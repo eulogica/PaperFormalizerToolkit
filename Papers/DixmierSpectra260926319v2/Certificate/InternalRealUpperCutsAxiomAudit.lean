@@ -1,0 +1,8 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalRealUpperCuts
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalRealUpperCutFormula_realizes
+#print axioms internalRealUpperCutCarrierFormula_realizes
+#print axioms zfcModel_internalRealUpperCuts
+#print axioms zfcModel_internalRealUpperCutsAndComplexPairs

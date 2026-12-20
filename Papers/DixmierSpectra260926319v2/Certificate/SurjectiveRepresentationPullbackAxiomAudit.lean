@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SurjectiveRepresentationPullback
+
+open Papers.DixmierSpectra260926319v2.Certificate.SurjectiveRepresentationPullback
+
+#print axioms pullback_factor
+#print axioms range_pullback
+#print axioms isIrreducibleRep_pullback_iff
+#print axioms isClosedEmbedding_pullback
+#print axioms measurableEmbedding_pullback

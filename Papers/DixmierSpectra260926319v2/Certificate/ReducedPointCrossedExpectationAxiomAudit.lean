@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedExpectation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms norm_reducedPointCrossedExpectation_le
+#print axioms reducedPointCrossedExpectation_coefficient
+#print axioms reducedPointCrossedExpectation_star_mul_self
+#print axioms regularPointRightShift_apply_single
+#print axioms reducedPointCrossed_eq_zero_of_expectation_star_mul_self

@@ -1,0 +1,23 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSNonunitalIdealistic
+
+/-! Executable dependency audit for the nonunital classwise GNS comparison. -/
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms isIrreducibleRep_pureStateGNSFixedRep
+#print axioms mem_unitizationNonzeroRestrictionCodes_iff
+#print axioms not_mem_unitizationNonzeroRestrictionCodes_iff
+#print axioms gnsCodeUnitaryEquivalent_of_restriction_zero
+#print axioms gnsCodeUnitaryEquivalent_iff_restriction
+#print axioms unitizationNonzeroRestrictionCodes_saturated
+#print axioms measurableSet_unitizationNonzeroRestrictionCodes
+#print axioms pureStateGNSEquivalent_iff_nonunitalCode
+#print axioms nonunitalCodeEquivalent_iff_firstVector
+#print axioms nonunitalGNS_firstVector_leftInverse
+#print axioms nonunitalGNS_firstVector_rightInverse_mod_unitary
+#print axioms measurable_nonunitalPureStateGNSCode
+#print axioms measurable_nonunitalCodeFirstVectorPureState
+#print axioms nonunitalGNSClasswiseBorelEquivalence
+#print axioms stronglyIdealistic_nonunitalPureStateGNSSetoid

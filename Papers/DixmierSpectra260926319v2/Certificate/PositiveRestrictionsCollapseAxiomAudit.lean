@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictionsCollapse
+
+open Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictions
+
+#print axioms ae_orbitHom_of_positive_restriction
+#print axioms no_reduction_on_positive_restriction

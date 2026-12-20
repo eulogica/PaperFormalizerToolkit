@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularDiagonalStar
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularPointDiagonal_star_inner
+#print axioms regularPointDiagonal_star
+#print axioms regularPointDiagonalStarAlgHom
+#print axioms regularPointDiagonalStarAlgHom_apply
+#print axioms norm_regularPointDiagonalStarAlgHom_le

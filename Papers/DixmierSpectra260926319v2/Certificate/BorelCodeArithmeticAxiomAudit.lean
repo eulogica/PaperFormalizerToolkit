@@ -1,0 +1,21 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticBranches
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticGenerators
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms primrec_decodeAddress
+#print axioms primrec_prefixIndex
+#print axioms primrec_childIndex
+#print axioms primrec_addressLength
+#print axioms primrec_addressEntry
+#print axioms activePath_iff_forall_index
+#print axioms holds_activePathFormula
+#print axioms holds_nodeTruthFormula
+#print axioms holds_truthAssignmentFormula
+#print axioms holds_baireTruthAssignmentFormula
+#print axioms holds_bairePairTruthAssignmentFormula
+#print axioms holds_branchPrefixFormula
+#print axioms holds_infiniteBranchFormula
+#print axioms acc_iff_forall_not_holds_infiniteBranchFormula

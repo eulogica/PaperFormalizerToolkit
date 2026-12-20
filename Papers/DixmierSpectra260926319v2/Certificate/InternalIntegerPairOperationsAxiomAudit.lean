@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerPairOperations
+
+open Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerDifference
+
+#print axioms pairNeg_pairNeg
+#print axioms pairNeg_eq_iff_witnessed
+#print axioms pairAdd_eq_iff_witnessed
+#print axioms pairAdd_congr
+#print axioms pairNeg_congr
+#print axioms pairAdd_pairNeg_related_diagonal

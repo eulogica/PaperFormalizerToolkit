@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerDifferenceGraph
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalIntegerDifferenceEqualityFormula_realizes
+#print axioms zfcModel_internalIntegerDifferenceGraph
+#print axioms InternalIntegerDifference.equivalence
+#print axioms zfcModel_internalIntegerCarrier

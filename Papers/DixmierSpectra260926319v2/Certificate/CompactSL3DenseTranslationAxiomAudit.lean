@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CompactSL3DenseTranslation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms compactSL3DenseTranslation_ergodic_propertyT

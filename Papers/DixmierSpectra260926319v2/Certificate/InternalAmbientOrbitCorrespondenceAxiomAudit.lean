@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalAmbientOrbitCorrespondence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalPureStateInverseConjugate_iff_unitary_orbit
+#print axioms internalPureStateInverseConjugate_iff_gnsEquivalent

@@ -1,0 +1,39 @@
+module
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphIntertwinerUnique
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelector
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelectorField
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2DenseCoordinatePointwiseCauchy
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2DenseCoordinateTopology
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2FixedDimension
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2FixedDimensionRepresentationSpace
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2GroupActionScalarPhase
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IntertwinerCocycleBridge
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCriterionBridge
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredRepresentationIsGdelta
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredSourceBallLift
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrreducibleRepresentationGDelta
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2L2CocyclePointwise
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2L2LinearAction
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2L2Representation
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2PointwiseLimitOperator
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2RepresentationClosedRange
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2RepresentationLimitLinearStar
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2RepresentationLimitMultiplication
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseDefect
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseMeasurable
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2UnitaryCompositionScalarMeasurable
+public import Papers.LiminaryCharacterization20261113
+public import Papers.NiemiecUniversalGroups260925151v1
+public import Papers.PedersenFellMooreRanks
+
+/-!
+# Papers
+
+Barrel of the per-paper Lean output. Each verified paper owns one module tree
+`Papers.<Slug>.*`, written by PaperFormalizer's F stages. A paper module may import `Toolkit.*` and
+the base libraries; nothing imports a paper module except its own run. Admitted reusable pieces
+are moved out into `Toolkit` and re-imported here.
+-/
+
+public section

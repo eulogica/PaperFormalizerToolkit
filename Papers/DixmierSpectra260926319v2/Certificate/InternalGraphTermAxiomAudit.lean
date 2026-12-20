@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalGraphTerm
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms InternalGraphTerm.formula_realizes
+#print axioms InternalGraphTerm.equationFormula_realizes

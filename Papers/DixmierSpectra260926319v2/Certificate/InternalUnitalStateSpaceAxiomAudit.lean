@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalUnitalStateSpace
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalUnitalStateConditionFormula_realizes
+#print axioms zfcModel_internalUnitalStateSpace

@@ -1,0 +1,18 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeMembershipArithmeticFormula
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms orderedPairAt_realizes
+#print axioms unaryGraphAt_realizes
+#print axioms binaryGraphAt_realizes
+#print axioms existsNumbers_realizes
+#print axioms forallNumber_realizes
+#print axioms symbolValueFormula_realizes
+#print axioms termValueFormula_realizes
+#print axioms numberComparisonFormula_realizes
+#print axioms membershipArithmeticFormula_realizes
+#print axioms membershipQuotientWitnessFormula
+#print axioms membershipQuotientWitnessFormula_realizes
+#print axioms finiteMembershipQuotientWitnessFormula_realizes

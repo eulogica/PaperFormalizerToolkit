@@ -1,0 +1,38 @@
+module
+
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelector
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredSourceBallLift
+public import Papers.DixmierSpectra260926319v2.Certificate.CollapseStrongUnitaryStandardBorel
+public import Papers.DixmierSpectra260926319v2.Certificate.CountableBorelRealization
+public import Papers.DixmierSpectra260926319v2.Certificate.FixedCarrierCompactAvoidance
+public import Papers.DixmierSpectra260926319v2.Certificate.GlimmMackeySmoothness
+public import Papers.DixmierSpectra260926319v2.Certificate.GlimmWeakClosure
+public import Papers.DixmierSpectra260926319v2.Certificate.IdealisticQuotient
+public import Papers.DixmierSpectra260926319v2.Certificate.InternalCHConsistency
+public import Papers.DixmierSpectra260926319v2.Certificate.InternalSpeckerCountableCover
+public import Papers.DixmierSpectra260926319v2.Certificate.JechOrdinalSequenceRecursion
+public import Papers.DixmierSpectra260926319v2.Certificate.OrbitIdealisticWitness
+public import Papers.DixmierSpectra260926319v2.Certificate.PinciroliSmoothQuotientNullity
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedBorelResults
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedClasswiseResults
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedPropertyT
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedRelativeConstructibility
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedResults
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedSetTheoryResults
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedSL3PropertyT
+public import Papers.DixmierSpectra260926319v2.Certificate.PureStateOrbitPublishedResults
+public import Papers.DixmierSpectra260926319v2.Certificate.SmoothHullFiber
+public import Papers.DixmierSpectra260926319v2.Certificate.StrictBorelComparison
+public import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableCoverQuotientObstruction
+public import Papers.DixmierSpectra260926319v2.Helpers.JechModelRelativeRecursion
+public import Toolkit.Foundations.Operator.Schatten
+
+/-!
+# Existing named literature assumptions for the Dixmier certificate
+
+This module gathers the current paper-local declarations and the published
+Schatten inputs at their original names. The final paper audit records which
+of these assumptions occur in proved theorem dependencies and gives the exact
+published source for each.
+-/

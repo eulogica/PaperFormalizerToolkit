@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeQuotientUpwardAbsoluteness
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms kanamori_theorem_13_15_upward_pi11
+#print axioms mem_acceptedQuotientProposals_of_internal
+#print axioms internalQuotientWitness_upward_same_codes
+#print axioms mem_quotientWitnessPresentationSet_of_internal
+#print axioms internalQuotientWitnessExistence_of_subset
+#print axioms codedQuotientEmbeddingWitness_of_internal

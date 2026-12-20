@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicStrictPureComparison
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms farah2011_proposition_3_car_reduction_of_nonsmooth
+#print axioms sl3Dyadic_crossed_pureState_nonsmooth
+#print axioms sl3Dyadic_strict_pureState_comparison

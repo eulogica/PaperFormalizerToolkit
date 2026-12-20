@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFFiniteRecursionPrefix
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalFiniteRecursion_prefixExists
+#print axioms zfModel_internalFiniteRecursion_prefix_agree

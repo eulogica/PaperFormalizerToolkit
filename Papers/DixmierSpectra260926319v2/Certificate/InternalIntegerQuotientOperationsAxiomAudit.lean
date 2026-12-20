@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerQuotientOperations
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalIntegerPairProjectionFormula_realizes
+#print axioms internalIntegerClassSumFormula_realizes
+#print axioms internalIntegerPairProjection_value_eq_iff
+#print axioms zfcModel_internalIntegerClassSum_existsUnique
+#print axioms zfcModel_internalIntegerQuotientAddition

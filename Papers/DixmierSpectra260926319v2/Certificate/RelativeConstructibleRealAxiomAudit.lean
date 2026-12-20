@@ -1,0 +1,23 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.RelativeConstructibleRealTuple
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms relativeStage_zero
+#print axioms relativeStage_add_one
+#print axioms relativeStage_limit
+#print axioms relativeConstructibleClass_isTransitive
+#print axioms oracle_mem_relativeConstructibleClass
+#print axioms jech_theorem_13_22_i_relative_inner_model
+#print axioms jech_lemma_13_23_oracle_inter_mem
+#print axioms oracle_mem_relativeConstructibleClass_of_entries
+#print axioms isOrdinal_setOmega
+#print axioms oracle_mem_relativeConstructibleClass_of_subset_ordinal
+#print axioms pair_mem_transitiveZFC
+#print axioms unarySetGraph_mem_relativeRealCarrier
+#print axioms relativeRealCarrier_model
+#print axioms pair_mem_taggedRealGraphs_iff
+#print axioms taggedRealGraphs_mem_relativeConstructibleClass
+#print axioms unarySetGraph_mem_relativeTaggedCarrier
+#print axioms relativeTaggedCarrier_model

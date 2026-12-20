@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseStrongUnitaryStandardBorel
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms kechris1995_example_9B_4_strongUnitaryPolish
+#print axioms kechris1995_example_9B_6_strongUnitaryPolish
+#print axioms strongUnitary_standardBorelSpace
+
+end Papers.DixmierSpectra260926319v2.Certificate

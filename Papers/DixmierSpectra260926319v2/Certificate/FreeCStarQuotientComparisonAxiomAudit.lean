@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.FreeCStarQuotientComparison
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms nonempty_freeCStar_classwiseEmbedding

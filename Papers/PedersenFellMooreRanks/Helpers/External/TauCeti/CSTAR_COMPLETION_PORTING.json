@@ -1,0 +1,79 @@
+{
+  "commit": "7550358f47732d3a41117cdb6dc90d7aae03dcad",
+  "upstreamLean": "4.36.0-rc2",
+  "targetLean": "4.33.0",
+  "targetMathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "status": "combined source elaboration PASS in pinned4.33; separate module artifact build pending",
+  "files": [
+    {
+      "upstreamPath": "TauCeti/Topology/Algebra/Star/Completion.lean",
+      "sourceLineRanges": [
+        [
+          1,
+          81
+        ]
+      ],
+      "upstreamSha256": "9882459a4fe1890de9af6c675a8c2421d7c8f7eaf1a737bf01d8527a52326414",
+      "portSha256": "fe6aed320dcc6c54bc1afd1267013fab1e441ef353bf5e60e2ff5d6267412841",
+      "modifications": [
+        "rewrite TauCeti module imports into paper-owned External path",
+        "replace scalar fun_prop with explicit continuity terms for pinned4.33"
+      ]
+    },
+    {
+      "upstreamPath": "TauCeti/Topology/Algebra/UniformRing.lean",
+      "sourceLineRanges": [
+        [
+          270,
+          369
+        ]
+      ],
+      "upstreamSha256": "5499a002f09f7f76e9582c7b5d38c5a385ea58b38a65accb486c101f4ad61353",
+      "portSha256": "d50dac29e583d445df50fa412911d0ecd80dd8a2195639b0674f833b501526e0",
+      "modifications": [
+        "rewrite TauCeti module imports into paper-owned External path",
+        "extract narrow declarations; preserve proofs",
+        "replace scalar fun_prop with explicit continuity terms for pinned4.33"
+      ]
+    },
+    {
+      "upstreamPath": "TauCeti/Analysis/Normed/Ring/Completion.lean",
+      "sourceLineRanges": [
+        [
+          68,
+          77
+        ]
+      ],
+      "upstreamSha256": "a5fe21d788c0d698583b5d3bd536f4e72ce21808ec6b60133ab8099ee85527cf",
+      "portSha256": "b7453a5e0ea4ebbf365e5cdaeefbed6c7629c2a20a44551518d21cc40c7dd076",
+      "modifications": [
+        "rewrite TauCeti module imports into paper-owned External path",
+        "extract narrow declarations; preserve proofs"
+      ]
+    },
+    {
+      "upstreamPath": "TauCeti/Analysis/CStarAlgebra/Completion.lean",
+      "sourceLineRanges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "upstreamSha256": "c52d7b29f7303e628ea30bcad8974b3a78bf58379beb3099abed23853f178731",
+      "portSha256": "aebfbdadb0ac7e9273f2a880e5cd9f79bfde59a04852ad52cef44cbdc51ec20f",
+      "modifications": [
+        "rewrite TauCeti module imports into paper-owned External path"
+      ]
+    }
+  ],
+  "verification": {
+    "command": "lake env lean <stage>/CompletionCoreProbe.lean",
+    "log": "completion-core-probe2.log",
+    "exitCode": 0,
+    "cstarRingAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

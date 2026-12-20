@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalSpeckerCountableCover
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#check halbeisen2012_proposition_4_12_specker
+#print axioms Toolkit.Foundations.SetTheory.ModelZF.satisfiesZF_of_satisfiesZFC
+#print axioms halbeisen2012_proposition_4_12_specker

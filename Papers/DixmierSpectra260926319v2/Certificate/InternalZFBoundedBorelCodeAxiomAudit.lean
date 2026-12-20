@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFBoundedBorelCode
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalBorelCodeTags_exists
+#print axioms internalBorelCodeHoldsAt_intersection
+#print axioms internalBorelCodeHoldsAt_union

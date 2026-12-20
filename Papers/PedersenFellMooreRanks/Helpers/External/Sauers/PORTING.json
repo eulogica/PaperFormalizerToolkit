@@ -1,0 +1,258 @@
+{
+  "repository": "https://github.com/SauersML/group-approximation",
+  "revision": "b4cbab68177c23556f0db49f8a45a431729f6e23",
+  "upstream_lean": "4.32.0",
+  "upstream_mathlib": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "toolkit_lean": "4.33.0",
+  "toolkit_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "license": "Apache-2.0",
+  "upstream_files": [
+    {
+      "path": "GroupApproximation/Analysis/CStarMaxTensorNorm.lean",
+      "git_blob_sha1": "8a97e50ab676c235ac2cbda6bd90e932b36ec1b0",
+      "expected": "8a97e50ab676c235ac2cbda6bd90e932b36ec1b0",
+      "matches": true,
+      "sha256": "F7409F68881CD2AED111A34603E4D8F9CD85C1B84AD20C27CE23B73625AA29EB",
+      "bytes": 20084
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarMinTensorNorm.lean",
+      "git_blob_sha1": "6eed3f6e00eb8a96a2363e385706cc9b0b2e860a",
+      "expected": "6eed3f6e00eb8a96a2363e385706cc9b0b2e860a",
+      "matches": true,
+      "sha256": "2B872D1253AEB5412928A237AC3B5F5BFAAC977717965976855B4F5B05197249",
+      "bytes": 11658
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletionHom.lean",
+      "git_blob_sha1": "27ea0cac13777e27a78c8b9658d2ae584a365093",
+      "expected": "27ea0cac13777e27a78c8b9658d2ae584a365093",
+      "matches": true,
+      "sha256": "5024DD2F0CA5DEB219E94DBC94A6F4E8F9D95A015BEC951DC8D78C22E208A510",
+      "bytes": 8020
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarStateGNS.lean",
+      "git_blob_sha1": "b58cae0761346356d138792696487d3fdde8196d",
+      "expected": "b58cae0761346356d138792696487d3fdde8196d",
+      "matches": true,
+      "sha256": "EF017ECCD206AC6A25061F08128BD158F3570BD1DDD2412E7770CA034E60694F",
+      "bytes": 11851
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductAlgebra.lean",
+      "git_blob_sha1": "1a6888822fcd3e1ad63b50bf54dce2b3f831022d",
+      "expected": "1a6888822fcd3e1ad63b50bf54dce2b3f831022d",
+      "matches": true,
+      "sha256": "6A8C07F2DAD44970A8B0481868AF75B3F4C82E5B7F88837414D2B1B1BFC3151D",
+      "bytes": 6352
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarSeminormQuotient.lean",
+      "git_blob_sha1": "2d5454e7bebf7bdd93ed121c12fef6524c900674",
+      "expected": "2d5454e7bebf7bdd93ed121c12fef6524c900674",
+      "matches": true,
+      "sha256": "FE68A1517EB3ECB0523907A37987E25C56B124AA5E8C14AFD2917E4C12A62A1D",
+      "bytes": 19143
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletion.lean",
+      "git_blob_sha1": "b9d1466ba268c399c0ed4eeb88d57b9fef92527d",
+      "expected": "b9d1466ba268c399c0ed4eeb88d57b9fef92527d",
+      "matches": true,
+      "sha256": "D859B1C4C8B7DD1030FE92403F1603C74A83F8FA88D70C6B4BF00802656DB034",
+      "bytes": 8753
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarStateSeparation.lean",
+      "git_blob_sha1": "fc1799103857ea671281e3b14c590d4d335905df",
+      "expected": "fc1799103857ea671281e3b14c590d4d335905df",
+      "matches": true,
+      "sha256": "F0BD6860B55929B2AF31130AB0C2AD23AE700513DACD3AAFFFDD0A0F24E534A7",
+      "bytes": 19169
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductConcrete.lean",
+      "git_blob_sha1": "097288f6225be239004a7de3c03b951a1a242706",
+      "expected": "097288f6225be239004a7de3c03b951a1a242706",
+      "matches": true,
+      "sha256": "DE54EC3F18927035A97F9F2B956787053FB632474BCDBEC6EF584E05B241FE09",
+      "bytes": 6909
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarNormBundled.lean",
+      "git_blob_sha1": "5cb864c86f89a7ed4f122b6147cebda667a926fe",
+      "expected": "5cb864c86f89a7ed4f122b6147cebda667a926fe",
+      "matches": true,
+      "sha256": "F956987EE26B29725DDB9CF67CBB566C6662BE3A6EBC563F4B558450898E86FC",
+      "bytes": 7540
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletionCoe.lean",
+      "git_blob_sha1": "baf361d454f3f63f19ca7537e69d8ac70dee4e6a",
+      "expected": "baf361d454f3f63f19ca7537e69d8ac70dee4e6a",
+      "matches": true,
+      "sha256": "0781C1C611142190DC7720A7E750CA53CB2FD3206E324BA824654ED936E1F60B",
+      "bytes": 4413
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean",
+      "git_blob_sha1": "be73ddfd1004ca8d49a3166544ae55b1640a6cbe",
+      "expected": "be73ddfd1004ca8d49a3166544ae55b1640a6cbe",
+      "matches": true,
+      "sha256": "CCD11B3BA0AFBD5C555F23FD1CB279AA02B58DB76940CC8F6F1465B76C5284AD",
+      "bytes": 9377
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductSpatial.lean",
+      "git_blob_sha1": "b446f693700a7b20756fc6177a0bfbcc73e49a5e",
+      "expected": "b446f693700a7b20756fc6177a0bfbcc73e49a5e",
+      "matches": true,
+      "sha256": "6C87CF4DCC05976BC2943FA815ABBA4800F97F1DA820752293D09158857E03AE",
+      "bytes": 30431
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductAdjointable.lean",
+      "git_blob_sha1": "d6a6748d3ea605f57ebf3a6e8fb14b31f654b774",
+      "expected": "d6a6748d3ea605f57ebf3a6e8fb14b31f654b774",
+      "matches": true,
+      "sha256": "BF3D44B806DDA573E10E49F08F5D4BC619695460CB08CEF2D61829CFA3B05243",
+      "bytes": 13146
+    }
+  ],
+  "modules": [
+    {
+      "path": "Analysis/CStarCompletion.lean",
+      "sha256": "A6B91E3054DBE48F64143BC82B36155EDBC9CEDB34ECE695CC12ADB9122967D2",
+      "lines": 214,
+      "upstream": "GroupApproximation/Analysis/CStarCompletion.lean"
+    },
+    {
+      "path": "Analysis/CStarCompletionCoe.lean",
+      "sha256": "B4EE1B2AE99684E2103F1B15FE78946FFBB4C911D18C67BB8653370244361264",
+      "lines": 107,
+      "upstream": "GroupApproximation/Analysis/CStarCompletionCoe.lean"
+    },
+    {
+      "path": "Analysis/CStarCompletionHom.lean",
+      "sha256": "0CA909CEECB2177AB5BA8B4B4A412B72F43392D01892364950B7FBAEAA104A84",
+      "lines": 182,
+      "upstream": "GroupApproximation/Analysis/CStarCompletionHom.lean"
+    },
+    {
+      "path": "Analysis/CStarMaxTensorNorm.lean",
+      "sha256": "AE9B8C93A76E8395EB9F7A966180BCAB9579D9AFF7BB7EB54EED7384E3003836",
+      "lines": 417,
+      "upstream": "GroupApproximation/Analysis/CStarMaxTensorNorm.lean"
+    },
+    {
+      "path": "Analysis/CStarMinTensorNorm.lean",
+      "sha256": "A48D180C6ACC44BEB66F1441A724FE21F5A14569F65DF6A70543245CD4232508",
+      "lines": 275,
+      "upstream": "GroupApproximation/Analysis/CStarMinTensorNorm.lean"
+    },
+    {
+      "path": "Analysis/CStarNormBundled.lean",
+      "sha256": "743D5DB7581B3439F555BFEB0A4CBD4BA7AB2B5817A9AD63F868FF1C5ADFA2AF",
+      "lines": 201,
+      "upstream": "GroupApproximation/Analysis/CStarNormBundled.lean"
+    },
+    {
+      "path": "Analysis/CStarSeminormQuotient.lean",
+      "sha256": "AF1480E6A78D46262DDCD3C42FE0FFE2AC49693A23924A1FBCEC6D9DA3FFA2BD",
+      "lines": 451,
+      "upstream": "GroupApproximation/Analysis/CStarSeminormQuotient.lean"
+    },
+    {
+      "path": "Analysis/CStarStateGNS.lean",
+      "sha256": "2D65B4D27679F5A4E58EF11001DE379C800EE4ABA6E2AC2844EFF9B7C171DDA5",
+      "lines": 284,
+      "upstream": "GroupApproximation/Analysis/CStarStateGNS.lean"
+    },
+    {
+      "path": "Analysis/CStarStateSeparation.lean",
+      "sha256": "2BCA1D6D74B81DE2E36722302B9BBF6DE405FA60EFDD87C153110F8BB6B35ECD",
+      "lines": 441,
+      "upstream": "GroupApproximation/Analysis/CStarStateSeparation.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductAdjointable.lean",
+      "sha256": "533F241F33186F82F846A1F274E3D35F753485D8182CDD81E4AD02B2E1B73577",
+      "lines": 301,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductAdjointable.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductAlgebra.lean",
+      "sha256": "C93436A05ED314594C1663617343C2BCBF6EF07DB369DD1F481FEEF3D999A33C",
+      "lines": 145,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductAlgebra.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductConcrete.lean",
+      "sha256": "4C806328428DCA75238F715B603831D4FA2A8457506F3F12EE3186F2872DD7DA",
+      "lines": 149,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductConcrete.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductSeminorm.lean",
+      "sha256": "3192CE38DBDB45C91250AD8450FFF241DA36BF8C855BD416178020ECC47D76B5",
+      "lines": 231,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductSpatial.lean",
+      "sha256": "837C8A15759882A275356175A6B66CD0C015255E0C8DFB11D1BF4AC90A755634",
+      "lines": 265,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductSpatial.lean"
+    },
+    {
+      "path": "Analysis/CStarTensorProductSpatialCore.lean",
+      "sha256": "751EC5A09CE59BC0887362A592977B73AF0BC72FD9E71635CA023E7BAB5D58E7",
+      "lines": 398,
+      "upstream": "GroupApproximation/Analysis/CStarTensorProductSpatial.lean"
+    }
+  ],
+  "spatial_split": {
+    "new_tail_header": "Restates original namespace, scopes, universe and variable block; no mathematical hypotheses changed.",
+    "tail_original_lines": [
+      386,
+      631
+    ],
+    "core_original_lines": [
+      1,
+      385
+    ]
+  },
+  "compatibility_changes": [
+    "Rewrote imports into paper-owned External.Sauers namespace; original GroupApproximation declaration namespaces retained.",
+    "Added Lean 4.33 public module exposure.",
+    "Split CStarTensorProductSpatial at its natural injectivity section to keep each module below 600 lines.",
+    "Exposed quotientStarHom and toAddSubgroup_le_quotientStarHom_ker because a public exposed quotient-star instance cannot refer to private implementation names."
+  ],
+  "build": {
+    "jobs": 3052,
+    "exit_code": 0,
+    "log": "formalization/sauers-port-2026-11-11/max-tensor-build-attempt-2.log",
+    "target": "Papers.PedersenFellMooreRanks.Helpers.External.Sauers.Analysis.CStarMaxTensorNorm"
+  },
+  "trust": {
+    "sorryAx": false,
+    "custom_axioms": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log": "formalization/sauers-port-2026-11-11/imported-axioms.log"
+  },
+  "scope": "Proved unital maximal tensor construction and unital universal property. The separate paper-owned NonUnitalTensorModel now supplies the checked nonunital unitization/closed-span adaptation, and the two former nonunital source gates have proved replacements with their original public signatures. Paper product Fell-rank proof and independent final correspondence review remain incomplete.",
+  "nonunital_adaptation": {
+    "checkpoint": "formalization/sauers-port-2026-11-11/nonunital-checkpoint.json",
+    "actual_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "axiom_log": "formalization/sauers-port-2026-11-11/nonunital-api-imported-axioms.log"
+  }
+}

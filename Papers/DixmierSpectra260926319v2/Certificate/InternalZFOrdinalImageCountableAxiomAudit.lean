@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFOrdinalImageCountable
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalLeastOrdinalPreimageFormula_realizes
+#print axioms zfModel_internalLeastOrdinalPreimage_existsUnique
+#print axioms zfModel_internalCountableImage_of_ordinal

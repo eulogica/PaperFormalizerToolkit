@@ -1,0 +1,16 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CompactDenseTranslation
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms compactDenseTranslation_free
+#print axioms compactDenseTranslation_isMinimal
+#print axioms compactNormalizedHaar_isProbabilityMeasure
+#print axioms compactNormalizedHaar_isHaarMeasure
+#print axioms compactDenseTranslation_measurePreserving
+#print axioms compactDenseTranslation_ergodicSMul
+#print axioms compactDenseTranslation_nullSingletonClass
+#print axioms compactDenseTranslation_facts
+
+end Papers.DixmierSpectra260926319v2.Certificate

@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CHEventualEqualityApplication
+import Papers.DixmierSpectra260926319v2.Certificate.CHCountableStrictComparison
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
+#print axioms nonempty_measurableQuotientEquiv_of_CH_countable
+#print axioms paper_eventualEquality_paperEInfinity_of_CH

@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFEqualRangeAddresses
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms equalRangeDirection_injective
+#print axioms zfModel_equalRangeTreeNumericalAddresses

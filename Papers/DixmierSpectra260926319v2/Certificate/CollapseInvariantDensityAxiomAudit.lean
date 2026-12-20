@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseInvariantDensity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapseNormalizeS2_norm
+#print axioms collapseDensityOfS2_nonneg
+#print axioms collapseDensityOfS2_trace
+#print axioms collapseDensityOfS2_functional
+#print axioms collapseDensityOfS2_conjugation
+#print axioms collapseDensityOfS2_covariant_evaluation

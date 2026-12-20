@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.RelativeConstructibleQuotientEmbedding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms CodedQuotientEmbeddingWitness.classwiseEmbedding
+#print axioms BorelRealCode.Arithmetic.nonempty_classwiseEmbedding_of_arithmeticGraphCarrier

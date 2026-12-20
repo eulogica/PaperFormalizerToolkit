@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodePairProjectionAbsoluteness
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms unpackRealTuple_graph_mem
+#print axioms exists_contained_pairProjectionWitness

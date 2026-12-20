@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalFunctionSpace
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalFunctionGraphIntoFormula_realizes
+#print axioms internalFunctionSpaceFormula_realizes
+#print axioms zfcModel_internalFunctionSpace

@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSequenceSpace
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalCartesianProduct
+#print axioms zfModel_internalSequenceSpace_of_cartesianProduct
+#print axioms zfModel_internalSequenceSpace

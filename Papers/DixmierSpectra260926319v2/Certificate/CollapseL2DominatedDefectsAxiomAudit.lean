@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseL2DominatedDefects
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapse_L2_norm_sq_eq_integral
+#print axioms tendsto_L2_norm_zero_of_sq_norm_bound
+#print axioms tendsto_L2_defect_of_covariance_bound
+
+end Papers.DixmierSpectra260926319v2.Certificate

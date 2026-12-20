@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicPositiveCARCollapse
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3Dyadic_pushforward_car_collapse_on_positive_restriction

@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseBorelIntertwinerEndpoint
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_equivalent_of_fixedCarrier_natural_averaging
+
+end Papers.DixmierSpectra260926319v2.Certificate

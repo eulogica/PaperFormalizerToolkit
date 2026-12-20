@@ -1,0 +1,20 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelBaireRealization
+import Papers.DixmierSpectra260926319v2.Certificate.CodedBaireQuotientEmbedding
+
+/-! Executable dependency audit for coordinate codes and coded quotient embeddings. -/
+
+open Papers.DixmierSpectra260926319v2.Certificate
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode
+
+#print axioms coordinateSlice_packCoordinateSlices
+#print axioms CoordinateCode.decode_mem_cell
+#print axioms CoordinateCode.measurable_decode
+#print axioms CoordinateCode.decode_eq_of_generatorAgreement
+#print axioms CoordinateCode.exists_of_measurable
+#print axioms CodedQuotientEmbeddingWitness.quotientEquiv
+#print axioms CodedQuotientEmbeddingWitness.classwiseEquiv
+#print axioms CodedQuotientEmbeddingWitness.exists_quotientMeasurableEmbedding
+#print axioms exists_baireRealization
+#print axioms classwiseEquivalence_has_baireCoordinateCodes

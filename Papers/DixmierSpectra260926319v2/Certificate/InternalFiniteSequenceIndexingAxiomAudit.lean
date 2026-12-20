@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalFiniteSequenceIndexing
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalCompositionValueFormula_realizes
+#print axioms zfcModel_internalSequenceComposition
+#print axioms zfcModel_internalEnumerationSection
+#print axioms zfcModel_internalCylinderSequenceIndexLift
+#print axioms zfcModel_internalFiniteCylinderSequences_of_indexEnumeration

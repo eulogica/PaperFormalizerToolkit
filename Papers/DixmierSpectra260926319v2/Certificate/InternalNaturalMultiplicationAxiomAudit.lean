@@ -1,0 +1,10 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNaturalMultiplication
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalNaturalMultiplicationStepFormula_realizes
+#print axioms internalNaturalMultiplicationFormula_realizes
+#print axioms zfcModel_internalNaturalMultiplication_graphExists
+#print axioms zfcModel_internalNaturalMultiplication_existsUnique
+#print axioms zfcModel_internalNaturalMultiplication_zero_iff
+#print axioms zfcModel_internalNaturalMultiplication_successor_iff

@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularIrreducibility
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms starProjection_commutes_of_starAlgHom_invariant
+#print axioms reducedPointCrossed_closedInvariant_eq_bot_or_top
+#print axioms crossedPointL2_nontrivial
+#print axioms isIrreducibleRep_reducedPointCrossedRepresentation

@@ -1,0 +1,59 @@
+module
+public import Papers.NiemiecUniversalGroups260925151v1.All
+public import Papers.NiemiecUniversalGroups260925151v1.Basic
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Algebra
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AlgebraFacts
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Amalgamation
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeAmalgamation
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeBaire
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeExtension
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeValues
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Codes
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Concentration
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Dynamics
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExactHalves
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.FiniteExtension
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.HalfExtension
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Implications
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.LevyConstruction
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.LevyLimits
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.LevyPowers
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Pinned
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Representations
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Submeasure
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.SubmeasurePrimitives
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.TorsionAmenability
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.UniverseTransport
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Urysohn
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.UrysohnIsometry
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueDynamics
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueSpaces
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueTransport
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueTruncation
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Valued
+public import Papers.NiemiecUniversalGroups260925151v1.PaperResultAnchors
+public import Papers.NiemiecUniversalGroups260925151v1.T1
+public import Papers.NiemiecUniversalGroups260925151v1.T10
+public import Papers.NiemiecUniversalGroups260925151v1.T11
+public import Papers.NiemiecUniversalGroups260925151v1.T12
+public import Papers.NiemiecUniversalGroups260925151v1.T13
+public import Papers.NiemiecUniversalGroups260925151v1.T14
+public import Papers.NiemiecUniversalGroups260925151v1.T15
+public import Papers.NiemiecUniversalGroups260925151v1.T2
+public import Papers.NiemiecUniversalGroups260925151v1.T3
+public import Papers.NiemiecUniversalGroups260925151v1.T4
+public import Papers.NiemiecUniversalGroups260925151v1.T5
+public import Papers.NiemiecUniversalGroups260925151v1.T6
+public import Papers.NiemiecUniversalGroups260925151v1.T7
+public import Papers.NiemiecUniversalGroups260925151v1.T8
+public import Papers.NiemiecUniversalGroups260925151v1.T9
+
+/-! # Run barrel (auto-generated)
+
+Aggregates every module of this paper run so the whole run is ONE buildable target
+(`lake build <this module>`). Paper modules are not reachable from the library barrels, so
+the default lake target skips them and reports green on stale oleans. Rewritten from the
+run's module set on every F-stage entry — do not hand-edit. -/
+
+public section

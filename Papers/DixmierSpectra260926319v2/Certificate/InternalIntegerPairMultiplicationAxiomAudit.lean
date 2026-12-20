@@ -1,0 +1,15 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerPairMultiplication
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms InternalNatural.mul_spec
+#print axioms InternalNatural.mul_eq_of_rep
+#print axioms InternalNatural.mul_comm
+#print axioms InternalNatural.add_mul
+#print axioms InternalIntegerDifference.pairMul_eq_iff_witnessed
+#print axioms InternalIntegerDifference.pairMul_comm
+#print axioms InternalIntegerDifference.pairMul_left_congr
+#print axioms InternalIntegerDifference.pairMul_right_congr
+#print axioms InternalIntegerDifference.pairMul_congr

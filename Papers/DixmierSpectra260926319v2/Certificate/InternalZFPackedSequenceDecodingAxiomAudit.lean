@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFPackedSequenceDecoding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_decodedBitTable
+#print axioms zfModel_code_of_bitTable
+#print axioms zfModel_packedSequenceDecoder

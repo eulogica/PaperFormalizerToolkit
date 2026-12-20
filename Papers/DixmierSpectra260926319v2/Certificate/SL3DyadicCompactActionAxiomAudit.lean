@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCompactAction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3DyadicCompletionQuotientLimitHomeomorph
+#print axioms sl3DyadicCompactAction

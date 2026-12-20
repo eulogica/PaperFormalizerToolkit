@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseErgodicConullRestriction
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapse_subMulAction_measurePreserving_val
+#print axioms collapse_subMulAction_measurePreserving_smul
+#print axioms collapse_subMulAction_isProbabilityMeasure
+#print axioms collapse_subMulAction_ergodicSMul
+
+end Papers.DixmierSpectra260926319v2.Certificate

@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.RegularHilbertTensor
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularHilbertTensorLinear_inner
+#print axioms regularHilbertTensorIsometry_denseRange
+#print axioms regularHilbertTensorCompletionIsometry_coe
+#print axioms regularHilbertTensorEquiv
+#print axioms regularHilbertTensorEquiv_tmul_apply
+#print axioms regularHilbertTensorEquiv_single_tmul

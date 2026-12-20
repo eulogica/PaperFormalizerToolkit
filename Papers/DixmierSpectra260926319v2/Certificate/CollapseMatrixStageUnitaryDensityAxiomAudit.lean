@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseMatrixStageUnitaryDensity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms matrixStageUnitaries_mono_of_factor
+#print axioms dense_iUnion_matrixStageUnitaries

@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFEqualRangeRecordNormalization
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalEqualRangeRecord_iff_nodeRecord

@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFLiteralQuotient
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalSurjectionFiberBijection
+#print axioms internalLiteralQuotientObstruction_of_countableCover
+#print axioms internalCountableCoverLiteralQuotientObstruction

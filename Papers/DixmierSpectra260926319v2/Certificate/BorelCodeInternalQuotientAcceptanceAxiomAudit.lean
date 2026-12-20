@@ -1,0 +1,16 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeInternalQuotientExistence
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms readsUnaryNumberGraph_iff_pair_mem
+#print axioms isOmegaFunctionGraph_iff
+#print axioms omegaFunctionGraphAt_realizes
+#print axioms forallBaireGraph_realizes
+#print axioms internalQuotientAcceptanceFormula_realizes
+#print axioms internalQuotientAcceptance_onProposal
+#print axioms internalQuotientAcceptance_of_ambient
+#print axioms existsBaireGraphs_realizes
+#print axioms internalQuotientWitnessExistenceFormula_realizes
+#print axioms internalQuotientWitnessExistence_onPresentation

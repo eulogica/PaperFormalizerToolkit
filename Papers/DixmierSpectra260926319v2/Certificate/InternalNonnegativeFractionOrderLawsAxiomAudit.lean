@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNonnegativeFractionOrderLaws
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalNonnegativeFractionClassLess_irrefl
+#print axioms internalNonnegativeFractionClassLess_trans
+#print axioms internalNonnegativeFractionClassLess_trichotomy

@@ -1,0 +1,17 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalFiniteCylinderBasis
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalSequenceIntersectionFormula_realizes
+#print axioms internalFiniteCylinderBasisMemberFormula_realizes
+#print axioms zfcModel_internalSequenceIntersection
+#print axioms internalSequenceIntersection_empty_index
+#print axioms zfcModel_internalFiniteCylinderBasis
+#print axioms internalFiniteCylinderBasis_mem_carrier
+#print axioms internalOpenFromBasisFormula_realizes
+#print axioms zfcModel_internalOpensFromBasis
+#print axioms zfcModel_internalOpenFromBasis_union
+#print axioms internalOpenFromBasis_of_union
+#print axioms zfcModel_internalFiniteCylinderBasisCover

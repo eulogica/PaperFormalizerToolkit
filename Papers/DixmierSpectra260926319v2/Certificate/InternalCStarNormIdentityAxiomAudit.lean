@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalCStarNormIdentity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalCStarNormIdentityFormula_realizes
+#print axioms internalCStarNormIdentity_iff_decoded

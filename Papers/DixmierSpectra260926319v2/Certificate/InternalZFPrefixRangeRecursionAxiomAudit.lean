@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFPrefixRangeRecursion
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalPrefixRangeRecursion_injective
+#print axioms internalCountableCover_excludesPrefixRangeRecursion

@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNaturalMultiplicationCancel
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalNaturalMultiplication_right_strict
+#print axioms zfcModel_internalNaturalMultiplication_right_injective
+#print axioms zfcModel_internalNaturalMultiplication_right_strict_iff
+#print axioms zfcModel_internalNaturalMultiplication_ne_zero

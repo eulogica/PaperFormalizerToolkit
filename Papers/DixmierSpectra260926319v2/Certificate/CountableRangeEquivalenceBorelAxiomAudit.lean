@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CountableRangeEquivalenceBorel
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms measurableSet_countableRangeSubset
+#print axioms measurableSet_countableRangeEquivalence
+#print axioms borel_countableRangeEquivalence_real
+#print axioms exists_ambientSequenceWithRange

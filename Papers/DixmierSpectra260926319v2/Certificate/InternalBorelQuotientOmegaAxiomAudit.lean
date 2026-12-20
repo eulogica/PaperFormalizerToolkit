@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalBorelQuotientOmega
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_existsUnique_internalOmega
+#print axioms internalBorelQuotientComparisonAtOmegaFormula_realizes_iff_of_presentations

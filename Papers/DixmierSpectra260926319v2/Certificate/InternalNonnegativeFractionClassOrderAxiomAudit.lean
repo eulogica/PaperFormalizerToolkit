@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNonnegativeFractionClassOrder
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalNonnegativeFractionCrossLessFormula_realizes
+#print axioms internalNonnegativeFractionCrossLess_congr
+#print axioms internalNonnegativeFractionClassLessFormula_realizes
+#print axioms internalNonnegativeFractionClassLess_iff_crossLess
+#print axioms zfcModel_internalNonnegativeFractionClassLessGraph

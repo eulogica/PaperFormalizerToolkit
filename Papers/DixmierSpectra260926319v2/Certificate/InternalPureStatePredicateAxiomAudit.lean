@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalPureStatePredicate
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalConvexDecompositionFormula_realizes
+#print axioms internalStateExtremalityFormula_realizes
+#print axioms zfcModel_internalPureStateSubset
+#print axioms zfcModel_internalPureStateEvaluationCylinders
+#print axioms zfcModel_internalPureStateSubsetWithoutAugmentation
+#print axioms internalPureStateSubset_iff_extremePoints

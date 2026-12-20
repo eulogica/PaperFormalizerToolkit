@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalCountableBasisBorel
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalMaskedBasisValueFormula_realizes
+#print axioms zfcModel_internalMaskedBasisSequence
+#print axioms internalMaskedBasisSequence_range
+#print axioms zfcModel_internalSigmaFamily_contains_opens_of_basis
+#print axioms zfcModel_internalGeneratedSigmaFamily_basis_eq_opens
+#print axioms zfcModel_internalCommonBasisBorelFamily

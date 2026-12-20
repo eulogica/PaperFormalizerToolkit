@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalCartesianProduct
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalCartesianProductFormula_realizes
+#print axioms zfcModel_internalCartesianProduct
+#print axioms zfcModel_internalBinaryGraphInto_value

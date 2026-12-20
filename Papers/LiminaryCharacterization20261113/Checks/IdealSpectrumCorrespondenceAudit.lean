@@ -1,0 +1,44 @@
+module
+import Papers.LiminaryCharacterization20261113.Helpers.IdealSpectrumCorrespondence
+
+/-! Type and transitive axiom audit for ideal and quotient dual correspondences. -/
+
+open Papers.LiminaryCharacterization20261113.Helpers
+
+#check primitiveIdealHull
+#check primitiveIdealHull_isClosed
+#check dualIdealHull_isClosed
+#check idealExtensionDualMap
+#check idealExtensionDualMap_isInducing
+#check idealDualHomeomorph
+#check representationDimension_idealDualHomeomorph
+#check elementRank_idealDualHomeomorph
+#check quotientDualMap
+#check quotientDualMap_mk
+#check algebraKernel_quotientDualMap
+#check range_quotientDualMap
+#check quotientDualMap_injective
+#check quotientDualMap_preimage_kernelOpen
+#check quotientDualMap_continuous
+#check quotientDualMap_isInducing
+#check quotientDualMap_isEmbedding
+#check quotientDualHomeomorph
+#check quotientDualHomeomorph_apply_coe
+#check representationDimension_quotientDualHomeomorph
+#check elementRank_quotientDualHomeomorph
+
+#print axioms primitiveIdealHull_isClosed
+#print axioms dualIdealHull_isClosed
+#print axioms idealDualHomeomorph
+#print axioms representationDimension_idealDualHomeomorph
+#print axioms elementRank_idealDualHomeomorph
+#print axioms quotientDualMap
+#print axioms algebraKernel_quotientDualMap
+#print axioms range_quotientDualMap
+#print axioms quotientDualMap_injective
+#print axioms quotientDualMap_preimage_kernelOpen
+#print axioms quotientDualMap_continuous
+#print axioms quotientDualMap_isInducing
+#print axioms quotientDualHomeomorph
+#print axioms representationDimension_quotientDualHomeomorph
+#print axioms elementRank_quotientDualHomeomorph

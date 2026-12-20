@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalAmbientMetricDensity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms decodeInternalMetricSequence_eq_iff
+#print axioms denseRange_iff_internalMetricDenseSequence
+#print axioms denseRange_decodeInternalMetricSequence_iff

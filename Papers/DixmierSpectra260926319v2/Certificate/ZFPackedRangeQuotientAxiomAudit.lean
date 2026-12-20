@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFPackedRangeQuotient
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_packedRangePartition_noInjection

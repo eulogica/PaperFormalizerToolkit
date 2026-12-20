@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNonnegativeFractionQuotient
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalNonnegativeFractionCrossEquality_equivalence_of_cancel
+#print axioms zfcModel_internalNonnegativeFractionQuotient

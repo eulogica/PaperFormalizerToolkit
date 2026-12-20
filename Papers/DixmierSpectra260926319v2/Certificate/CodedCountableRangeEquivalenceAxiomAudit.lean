@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CodedCountableRangeEquivalence
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms unpackRangeSequence_pack
+#print axioms holds_countableRangeEqualityCode
+#print axioms holds_countableRangeEqualityCode_pack
+#print axioms measurableSet_countableRangeEqualityCode

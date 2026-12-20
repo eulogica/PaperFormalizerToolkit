@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseNaturalAverageFields
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapseRankOneDensity_operator
+#print axioms collapseRankOneDensity_trace
+#print axioms collapseRankOneDensity_conjugation
+#print axioms exists_natural_average_fields
+
+end Papers.DixmierSpectra260926319v2.Certificate

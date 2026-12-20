@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicQuotientLimit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms mem_sl3DyadicProductClosure_iff
+#print axioms sl3DyadicQuotientLimitMap
+#print axioms sl3DyadicCompletionQuotientLimitEquiv
+#print axioms sl3DyadicCompletionQuotientLimitEquiv_map

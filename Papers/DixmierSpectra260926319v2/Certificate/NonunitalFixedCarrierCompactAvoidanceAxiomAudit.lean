@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.NonunitalFixedCarrierCompactAvoidance
+
+open Papers.DixmierSpectra260926319v2.Certificate.FixedCarrierCompactAvoidance
+
+#print axioms isClosed_range_nonunitalStarAlgHom
+#print axioms not_mem_nonunitalRange_iff_avoidanceTest
+#print axioms measurableSet_not_mem_nonunitalRange

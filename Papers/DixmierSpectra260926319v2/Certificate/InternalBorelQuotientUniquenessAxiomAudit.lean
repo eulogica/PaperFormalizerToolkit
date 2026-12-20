@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalBorelQuotientUniqueness
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalBorelQuotientPresentation_unique
+#print axioms internalBorelQuotientComparisonFormula_realizes_iff_of_presentations

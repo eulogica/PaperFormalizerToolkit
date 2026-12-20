@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseFixedCarrierIntertwinerSelector
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms exists_fixedCarrierBorelIntertwinerSelector
+
+end Papers.DixmierSpectra260926319v2.Certificate

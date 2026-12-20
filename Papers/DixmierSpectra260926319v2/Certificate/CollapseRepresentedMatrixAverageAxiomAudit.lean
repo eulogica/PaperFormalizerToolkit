@@ -1,0 +1,8 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseRepresentedMatrixAverage
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms representedMatrixUnit_normalization
+#print axioms representedMatrixAverage_rankOne_trace
+#print axioms traceFiniteMatrixAverage_natural
+#print axioms representedMatrixAverage_natural

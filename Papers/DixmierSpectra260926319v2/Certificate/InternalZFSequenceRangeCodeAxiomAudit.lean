@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSequenceRangeCode
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalUnrestrictedRangeFormula_realizes
+#print axioms internalSequenceRangeCodeFormula_realizes
+#print axioms internalSequenceRangeCode_existsUnique

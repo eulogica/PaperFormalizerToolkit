@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSigmaIntersections
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalSigmaFamily_complementSequence
+#print axioms zfModel_internalSigmaFamily_sequenceIntersection

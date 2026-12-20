@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalGraphTermDecoding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms InternalGraphTerm.evaluates_iff_exists_decoded_eq
+#print axioms InternalGraphTerm.sameValue_iff_ambientEval_eq
+#print axioms InternalGraphTerm.forall_sameValue_iff_forall_ambientEval_eq

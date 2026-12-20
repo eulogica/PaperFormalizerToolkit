@@ -1,0 +1,19 @@
+module
+
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers
+public import Papers.NiemiecUniversalGroups260925151v1.PaperResultAnchors
+public import Papers.NiemiecUniversalGroups260925151v1.T1
+public import Papers.NiemiecUniversalGroups260925151v1.T2
+public import Papers.NiemiecUniversalGroups260925151v1.T3
+public import Papers.NiemiecUniversalGroups260925151v1.T4
+public import Papers.NiemiecUniversalGroups260925151v1.T5
+public import Papers.NiemiecUniversalGroups260925151v1.T6
+public import Papers.NiemiecUniversalGroups260925151v1.T7
+public import Papers.NiemiecUniversalGroups260925151v1.T8
+public import Papers.NiemiecUniversalGroups260925151v1.T9
+public import Papers.NiemiecUniversalGroups260925151v1.T10
+public import Papers.NiemiecUniversalGroups260925151v1.T11
+public import Papers.NiemiecUniversalGroups260925151v1.T12
+public import Papers.NiemiecUniversalGroups260925151v1.T13
+public import Papers.NiemiecUniversalGroups260925151v1.T14
+public import Papers.NiemiecUniversalGroups260925151v1.T15

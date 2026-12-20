@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseMatrixStageCoalescence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms representedMatrixAverage_stage_rankOne_eq
+#print axioms tendsto_matrixStage_average_rankOne_diff

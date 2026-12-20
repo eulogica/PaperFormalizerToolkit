@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalUpperCutAbsoluteness
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalRealUpperCut_iff_embedding

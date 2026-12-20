@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalFiniteNaturalSequenceCoding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalFiniteNaturalFold_decode
+#print axioms internalFiniteNaturalSequenceCodeFormula_realizes
+#print axioms zfcModel_internalFiniteNaturalSequenceInjection
+#print axioms zfcModel_internalFiniteNaturalSequenceEnumeration

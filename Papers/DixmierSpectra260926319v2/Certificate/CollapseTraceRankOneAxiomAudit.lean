@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseTraceRankOne
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms norm_traceProduct_adjoint_le
+#print axioms traceRankOne_operator
+#print axioms trace_traceRankOne
+#print axioms continuous_traceRankOne
+#print axioms norm_collapseRankOneDensity_sub_le

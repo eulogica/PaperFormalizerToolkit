@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNonnegativeFractionOrder
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms InternalNatural.mul_assoc
+#print axioms InternalNatural.mul_right_strict_iff
+#print axioms InternalNatural.fraction_cross_mem_congr

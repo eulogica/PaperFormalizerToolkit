@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicSimpleSeparationMeasure
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3Dyadic_simple_separation_measure

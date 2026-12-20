@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseL2SquareRootFields
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapse_positiveSqrt_sq_norm
+#print axioms collapse_positiveSqrt_sq_norm_one
+#print axioms exists_L2_unit_root_field
+
+end Papers.DixmierSpectra260926319v2.Certificate

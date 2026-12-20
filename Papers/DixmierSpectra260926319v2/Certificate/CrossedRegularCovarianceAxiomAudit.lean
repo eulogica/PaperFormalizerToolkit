@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularCovariance
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularPointLeftShift_covariant
+#print axioms regularPointRightShift_intertwines_diagonal
+#print axioms regularPointRightShift_intertwines_left

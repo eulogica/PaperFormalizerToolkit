@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFBorelSequenceRange
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_equalRange_in_sigmaFamily

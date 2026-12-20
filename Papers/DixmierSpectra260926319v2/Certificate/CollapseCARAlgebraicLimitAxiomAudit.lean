@@ -1,0 +1,10 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseCARAlgebraicLimit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms carStageDirectedSystem
+#print axioms carStageMap_isometry
+#print axioms carAlgebraicInclusion_comp
+#print axioms carAlgebraicInclusion_injective
+#print axioms norm_carAlgebraicInclusion
+#print axioms carAlgebraicCStarRing

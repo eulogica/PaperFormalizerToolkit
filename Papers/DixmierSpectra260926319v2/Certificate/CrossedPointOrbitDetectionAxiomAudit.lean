@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedPointOrbitDetection
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms RegularPointDiagonalFormula
+#print axioms mem_orbit_of_regularPointDiagonalIntertwiner
+#print axioms eq_of_all_complexContinuousMap_apply_eq
+#print axioms mem_orbit_of_regularPointDiagonalIntertwiner_of_normalSpace

@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseCARRepresentationField
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_equivalent_of_car_representation_field

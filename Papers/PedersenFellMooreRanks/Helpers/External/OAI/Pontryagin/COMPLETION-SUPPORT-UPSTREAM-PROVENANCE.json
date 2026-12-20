@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-11T19:31:06.733Z",
+  "repository": "openai/math",
+  "revision": "4eaee87548250b2682affda7d05d947c05554bae",
+  "purpose": "Additional Fourier density and unitization spectrum proofs for the full group C-star completion bridge. Original upstream proofs only; local port and Lean checks are separate.",
+  "files": [
+    {
+      "file": "{workspace}/tmp/cstar-repository-audit-2026-11-11/upstream-oai-4eaee875/lean/OAI/Topology/Pontryagin/UnitizationSpectrum.lean",
+      "upstream_url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/UnitizationSpectrum.lean",
+      "git_blob_sha1": "4cbe268a1f118f54d34f4e831ece62ac03d4efce",
+      "sha256": "df82804a338f09fef643e2875d4f3975ce8d2fdef18240d079fe4a6e8b065b98",
+      "bytes": 12623,
+      "verified_git_blob": true
+    },
+    {
+      "file": "{workspace}/tmp/cstar-repository-audit-2026-11-11/upstream-oai-4eaee875/lean/OAI/Topology/Pontryagin/FourierDense.lean",
+      "upstream_url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/FourierDense.lean",
+      "git_blob_sha1": "a92f1fd4033154ec681775f6434c6abdc292c7d4",
+      "sha256": "b65a8b60301b2971fd1af14bb50224f4dfd558a7c26a0f66b7a7eb93b1c6de6e",
+      "bytes": 21924,
+      "verified_git_blob": true
+    },
+    {
+      "file": "{workspace}/tmp/cstar-repository-audit-2026-11-11/upstream-oai-4eaee875/lean/OAI/Topology/Pontryagin/StoneWeierstrass.lean",
+      "upstream_url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/StoneWeierstrass.lean",
+      "git_blob_sha1": "9f7bdc7c53e7b7fbd055ca966c7c2a49588c155b",
+      "sha256": "e3d7ffadfae78e121cf12af1374e4e17db522a08b0d09223108869d98f201323",
+      "bytes": 10360,
+      "verified_git_blob": true
+    },
+    {
+      "file": "{workspace}/tmp/cstar-repository-audit-2026-11-11/upstream-oai-4eaee875/lean/OAI/Topology/Pontryagin/FiniteMeasureFubini.lean",
+      "upstream_url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/FiniteMeasureFubini.lean",
+      "git_blob_sha1": "db901c1caf3158de8408a99924c8874b5e26a515",
+      "sha256": "d5609358a39a871a45ad047a21a19e17a17906497e6d94aba9724a5dca3dcc9c",
+      "bytes": 13041,
+      "verified_git_blob": true
+    }
+  ]
+}

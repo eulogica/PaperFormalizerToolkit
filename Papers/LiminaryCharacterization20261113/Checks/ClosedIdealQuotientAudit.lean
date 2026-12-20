@@ -1,0 +1,32 @@
+module
+import Papers.LiminaryCharacterization20261113.Helpers.ClosedIdealQuotient
+
+/-! Exact type and transitive axiom inspection for the adapted closed-ideal quotient. -/
+
+open Papers.LiminaryCharacterization20261113.Helpers
+
+#check smul_mem_closedTwoSidedIdeal
+#check star_mem_closedTwoSidedIdeal
+#check sq_infDist_closedIdeal_le
+#check closedIdealSubmodule
+#check ClosedIdealQuotient
+#check closedIdealQuotient_mul
+#check closedIdealQuotient_nonUnitalRing
+#check closedIdealQuotient_star
+#check closedIdealQuotient_starRing
+#check closedIdealQuotient_smulCommClass
+#check closedIdealQuotient_isScalarTower
+#check closedIdealQuotient_starModule
+#check norm_mk_closedIdealQuotient
+#check closedIdealQuotient_nonUnitalNormedRing
+#check closedIdealQuotient_cstarRing
+#check closedIdealQuotient_nonUnitalCStarAlgebra
+#check closedIdealQuotientMap
+
+#print axioms smul_mem_closedTwoSidedIdeal
+#print axioms star_mem_closedTwoSidedIdeal
+#print axioms sq_infDist_closedIdeal_le
+#print axioms closedIdealQuotient_nonUnitalNormedRing
+#print axioms closedIdealQuotient_cstarRing
+#print axioms closedIdealQuotient_nonUnitalCStarAlgebra
+#print axioms closedIdealQuotientMap

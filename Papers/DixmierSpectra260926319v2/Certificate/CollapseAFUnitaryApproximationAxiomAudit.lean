@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseAFUnitaryApproximation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms glimmKadison_corollary_7_unitary_transitivity
+#print axioms exists_stage_unitary_approximation

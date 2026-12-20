@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSequenceRangeQuotient
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_nonemptyCountableSubsetFamily_exists
+#print axioms zfModel_internalSequenceRangeSurjection
+#print axioms internalSequenceRangeValue_eq_iff

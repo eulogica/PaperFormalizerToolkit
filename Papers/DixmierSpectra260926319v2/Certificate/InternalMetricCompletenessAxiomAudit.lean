@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalMetricCompleteness
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalMetricCauchySequenceFormula_realizes
+#print axioms internalMetricSequenceConvergentFormula_realizes
+#print axioms internalMetricCompleteFormula_realizes

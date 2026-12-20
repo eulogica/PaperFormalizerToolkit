@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerQuotientNegation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalIntegerClassNegFormula_realizes
+#print axioms internalIntegerClassNeg_symm
+#print axioms zfcModel_internalIntegerClassNeg_existsUnique
+#print axioms zfcModel_internalIntegerQuotientNegation
+#print axioms internalIntegerQuotientNegation_value_involutive
+#print axioms zfcModel_internalIntegerClassSum_of_neg

@@ -1,0 +1,20 @@
+{
+  "commit": "7550358f47732d3a41117cdb6dc90d7aae03dcad",
+  "status": "exact source combined elaboration PASS in pinned4.33; both declarations standard3 only; separate artifact build pending",
+  "files": [
+    {
+      "upstreamPath": "TauCeti/Topology/Sequences/Small.lean",
+      "upstreamLines": 41,
+      "upstreamSha256": "14d9b0ee153377e342982cc0a944a0ae140ec080061ce785a95d3c27f688df40",
+      "portSha256": "14d9b0ee153377e342982cc0a944a0ae140ec080061ce785a95d3c27f688df40",
+      "modifications": []
+    },
+    {
+      "upstreamPath": "TauCeti/Analysis/InnerProductSpace/HilbertBasis/Small.lean",
+      "upstreamLines": 39,
+      "upstreamSha256": "dde2dfc6198d38f2f656ab7c281dec5a1c6c81220b74765c51f8da218113643f",
+      "portSha256": "dde2dfc6198d38f2f656ab7c281dec5a1c6c81220b74765c51f8da218113643f",
+      "modifications": []
+    }
+  ]
+}

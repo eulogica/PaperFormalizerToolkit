@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableRangePartition
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_countableRangePartition_noInjection

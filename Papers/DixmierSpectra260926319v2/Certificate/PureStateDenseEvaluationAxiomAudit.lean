@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.PureStateDenseEvaluation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms isClosedEmbedding_quasiStateDenseEvaluation
+#print axioms polishSpace_quasiStateSpace
+#print axioms pureStateDenseEvaluation_apply
+#print axioms isEmbedding_pureStateDenseEvaluation
+#print axioms borel_pureState_eq_comap_denseEvaluation
+#print axioms countable_pureStateDenseEvaluationCylinders
+#print axioms borel_pureState_eq_generateFrom_denseEvaluationCylinders

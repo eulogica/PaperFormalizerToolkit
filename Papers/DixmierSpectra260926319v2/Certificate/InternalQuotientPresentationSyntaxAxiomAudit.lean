@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalQuotientPresentationSyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalQuotientCarrier
+#print axioms zfcModel_internalQuotientProjection
+#print axioms zfcModel_internalQuotientPresentation
+#print axioms zfcModel_internalQuotientMeasurableFamily

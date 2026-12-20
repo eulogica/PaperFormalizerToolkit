@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableSubsetObstruction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_countableSubsets_noInjection_of_countableCover

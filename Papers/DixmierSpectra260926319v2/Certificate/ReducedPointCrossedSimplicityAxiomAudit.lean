@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedSimplicity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct

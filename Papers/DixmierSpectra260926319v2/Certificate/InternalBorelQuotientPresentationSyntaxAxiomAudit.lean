@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalBorelQuotientPresentationSyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalBorelQuotientPresentation
+#print axioms internalBorelQuotientPresentationFormula_realizes

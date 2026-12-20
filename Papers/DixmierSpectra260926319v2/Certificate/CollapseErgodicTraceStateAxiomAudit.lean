@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseErgodicTraceState
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_eq_const_of_ergodic_smul_invariant
+#print axioms exists_common_ae_evaluations_of_ergodic_smul
+#print axioms ae_unitarilyEquivalent_of_ergodic_trace_states

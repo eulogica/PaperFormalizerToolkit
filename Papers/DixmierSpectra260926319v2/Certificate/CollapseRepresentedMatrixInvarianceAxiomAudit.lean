@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseRepresentedMatrixInvariance
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms representedMatrixDualAverage_commutes
+#print axioms representedMatrixAverage_conjugate_eq
+#print axioms norm_representedMatrixAverage_le

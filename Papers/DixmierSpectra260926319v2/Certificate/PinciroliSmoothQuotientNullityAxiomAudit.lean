@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.PinciroliSmoothQuotientNullity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms pinciroli2007_remark3_no_zeroOne_nullSingleton_cantor
+#print axioms QuotientRetraction.exists_cantor_zeroOne_law_of_measure_one
+#print axioms QuotientRetraction.measure_eq_zero_of_measurable_injection_ambient
+#print axioms QuotientRetraction.measure_eq_zero_of_measurable_injection_ambient_via_pinciroli

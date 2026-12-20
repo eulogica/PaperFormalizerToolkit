@@ -1,0 +1,204 @@
+{
+  "repository": "openai/math",
+  "commit": "4eaee87548250b2682affda7d05d947c05554bae",
+  "retrieved": "2026-11-11T18:43:50.358Z",
+  "scope": "Exact transitive OAI import closure of Spectrum, including Algebra and FourierTransform. Pinned Mathlib imports are listed separately. No paper-source install or claim of model identification.",
+  "files": [
+    {
+      "module": "OAI.Topology.Pontryagin.Algebra",
+      "path": "lean/OAI/Topology/Pontryagin/Algebra.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/Algebra.lean",
+      "imports": [
+        "OAI.Topology.Pontryagin.Convolution",
+        "OAI.Topology.Pontryagin.Density",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Analysis.Normed.Operator.Extend",
+        "Mathlib.Analysis.CStarAlgebra.Basic"
+      ],
+      "expected_blob_sha": "e79c4dda48e1f3ddf5067a0511428aedf5bc6037",
+      "expected_bytes": 50140,
+      "actual_bytes": 50140,
+      "git_blob_sha": "e79c4dda48e1f3ddf5067a0511428aedf5bc6037",
+      "sha256": "0c38a1129d7d2d1756ef891c3733c3b4c025f126593b83cb821cf19bccac9958",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.FourierTransform",
+      "path": "lean/OAI/Topology/Pontryagin/FourierTransform.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/FourierTransform.lean",
+      "imports": [
+        "OAI.Topology.Pontryagin.Convolution",
+        "OAI.Topology.Pontryagin.Density",
+        "OAI.Topology.Pontryagin.DualPolars"
+      ],
+      "expected_blob_sha": "73e6d268547862789fd521491e2b3d44038bc641",
+      "expected_bytes": 30574,
+      "actual_bytes": 30574,
+      "git_blob_sha": "73e6d268547862789fd521491e2b3d44038bc641",
+      "sha256": "816fc8a3963a40f07b1189e346d2bda8a286d44f444c30e8975c0a3e864fdb27",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.Spectrum",
+      "path": "lean/OAI/Topology/Pontryagin/Spectrum.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/Spectrum.lean",
+      "imports": [
+        "OAI.Topology.Pontryagin.Algebra",
+        "OAI.Topology.Pontryagin.FourierTransform",
+        "Mathlib.Topology.Algebra.Module.Spaces.CharacterSpace",
+        "Mathlib.Topology.ContinuousMap.ZeroAtInfty",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap"
+      ],
+      "expected_blob_sha": "d4195c90df3065b446073d6810d941e442484357",
+      "expected_bytes": 49632,
+      "actual_bytes": 49632,
+      "git_blob_sha": "d4195c90df3065b446073d6810d941e442484357",
+      "sha256": "05c464be949d6a2a90eabcbc0bd1f557a25a2f4acd663cbb80ec6266feda092a",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.Convolution",
+      "path": "lean/OAI/Topology/Pontryagin/Convolution.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/Convolution.lean",
+      "imports": [
+        "OAI.Topology.Pontryagin.CcFubini",
+        "OAI.Topology.Pontryagin.Translation",
+        "Mathlib.MeasureTheory.Function.L2Space",
+        "Mathlib.MeasureTheory.Measure.Haar.Unique",
+        "Mathlib.Analysis.InnerProductSpace.Continuous"
+      ],
+      "expected_blob_sha": "dc7b8e7deaa94eb7cb94261f36f13da0e014ea7f",
+      "expected_bytes": 22975,
+      "actual_bytes": 22975,
+      "git_blob_sha": "dc7b8e7deaa94eb7cb94261f36f13da0e014ea7f",
+      "sha256": "d49264bfa8fb62b313c61dded10a51c66a6a6ff32c0156c542efa35c02f22c3d",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.Density",
+      "path": "lean/OAI/Topology/Pontryagin/Density.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/Density.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp",
+        "Mathlib.MeasureTheory.Function.LpSpace.Indicator",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Regular",
+        "Mathlib.Topology.UrysohnsLemma"
+      ],
+      "expected_blob_sha": "fe446c6322e58b7d4f1d9a9340a64aadc694836a",
+      "expected_bytes": 15658,
+      "actual_bytes": 15658,
+      "git_blob_sha": "fe446c6322e58b7d4f1d9a9340a64aadc694836a",
+      "sha256": "5f40602375b01d4942da211edaf94aef5df97805e876d7914ab29afacf06f814",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.DualPolars",
+      "path": "lean/OAI/Topology/Pontryagin/DualPolars.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/DualPolars.lean",
+      "imports": [
+        "Mathlib.Analysis.Complex.Trigonometric",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Topology.Algebra.PontryaginDual",
+        "Mathlib.Topology.UniformSpace.Ascoli",
+        "Mathlib.Topology.UniformSpace.CompactConvergence"
+      ],
+      "expected_blob_sha": "e66e1d30b61458202c5f6f4f8bfcc791e35d7bc4",
+      "expected_bytes": 14168,
+      "actual_bytes": 14168,
+      "git_blob_sha": "e66e1d30b61458202c5f6f4f8bfcc791e35d7bc4",
+      "sha256": "dec20f6b767beb080271a0c6421413f7b98e89720b15b778ce28e989da32fc38",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.CcFubini",
+      "path": "lean/OAI/Topology/Pontryagin/CcFubini.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/CcFubini.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable"
+      ],
+      "expected_blob_sha": "1cd36f82c868821f73882bf97c6476dfe3611136",
+      "expected_bytes": 11151,
+      "actual_bytes": 11151,
+      "git_blob_sha": "1cd36f82c868821f73882bf97c6476dfe3611136",
+      "sha256": "9fc565938a1a947b0cdf9c947a2fbfaef9f76bb362fe99a1045fd8fa6fa270fb",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "module": "OAI.Topology.Pontryagin.Translation",
+      "path": "lean/OAI/Topology/Pontryagin/Translation.lean",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/OAI/Topology/Pontryagin/Translation.lean",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+        "Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Group.Measure",
+        "Mathlib.Topology.Algebra.Group.Pointwise",
+        "Mathlib.Topology.UrysohnsLemma"
+      ],
+      "expected_blob_sha": "caf14bb71d44dcfc781164df06289ae94e8145ae",
+      "expected_bytes": 9733,
+      "actual_bytes": 9733,
+      "git_blob_sha": "caf14bb71d44dcfc781164df06289ae94e8145ae",
+      "sha256": "1117c1e1d6c58a43f52f86836af94ef6ccbd3f5713fd86e27b190bd658709191",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/lean-toolchain",
+      "expected_blob_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "expected_bytes": 25,
+      "actual_bytes": 25,
+      "git_blob_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/lake-manifest.json",
+      "expected_blob_sha": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+      "expected_bytes": 14622,
+      "actual_bytes": 14622,
+      "git_blob_sha": "67d01d2717d0aaff59fb8814bb53581b961f42b4",
+      "sha256": "cf6105a25d9dca2f166b241d9191bd12c7e13305890dc9c4d0952351cccc0794",
+      "serializedNewlineAdjusted": true
+    },
+    {
+      "path": "lean/LICENSE",
+      "url": "https://github.com/openai/math/blob/4eaee87548250b2682affda7d05d947c05554bae/lean/LICENSE",
+      "expected_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "expected_bytes": 11357,
+      "actual_bytes": 11357,
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "serializedNewlineAdjusted": true
+    }
+  ],
+  "closureComplete": true,
+  "allGitBlobsMatch": true,
+  "upstreamLean": "leanprover/lean4:v4.34.1",
+  "upstreamMathlib": {
+    "url": "https://github.com/leanprover-community/mathlib4.git",
+    "type": "git",
+    "subDir": null,
+    "scope": "",
+    "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "name": "mathlib",
+    "manifestFile": "lake-manifest.json",
+    "inputRev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "inherited": false,
+    "configFile": "lakefile.lean"
+  },
+  "localLean": "4.33.0",
+  "localMathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "sourceEscapes": [],
+  "limits": [
+    "Upstream sources verified, not compiled under the local pin yet.",
+    "Source and completion-model transport still required.",
+    "The token scan includes comments; final proof trust must be checked by Lean."
+  ]
+}

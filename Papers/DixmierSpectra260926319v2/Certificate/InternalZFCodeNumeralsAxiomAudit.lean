@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFCodeNumerals
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalCodeNumeral_unique
+#print axioms zfModel_finiteOmegaCodeNumerals
+#print axioms zfModel_numericalPairValue_zero
+#print axioms numericalTupleValue_allZero

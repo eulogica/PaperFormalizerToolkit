@@ -1,0 +1,20 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticWitnessBits
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticWitnessPacking
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms holds_rootValueFormula
+#print axioms holds_pointBitFormula
+#print axioms holds_carrierPointBitFormula
+#print axioms holds_pairBitFormula
+#print axioms holds_carrierPairBitFormula
+#print axioms exists_carrier_iff_exists_trueBit
+#print axioms unpackRealTuple_packRealTuple
+#print axioms forall_slots_iff_forall_packed
+#print axioms exists_slots_iff_exists_packed
+#print axioms eval_packedReadTerm
+#print axioms eval_termOnPackedWitness
+#print axioms holds_formulaOnPackedWitness
+#print axioms forall_slotFormula_iff_forall_packedFormula

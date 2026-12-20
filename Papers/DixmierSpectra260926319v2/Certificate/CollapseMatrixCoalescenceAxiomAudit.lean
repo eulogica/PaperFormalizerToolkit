@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseMatrixCoalescence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms tendsto_average_rankOne_diff_of_stage_approximation

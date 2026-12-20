@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseL2PropertyT
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms DiscretePropertyT
+#print axioms AlmostInvariantUnitVectors
+#print axioms bhv2008_proposition_1_2_1_discrete
+#print axioms inducedSchatten2L2Representation
+#print axioms exists_L2_invariant_of_almost_invariant
+
+end Papers.DixmierSpectra260926319v2.Certificate

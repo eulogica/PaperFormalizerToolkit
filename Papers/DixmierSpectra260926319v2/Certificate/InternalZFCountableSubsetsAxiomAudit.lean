@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFCountableSubsets
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalCountableSubsetFamilyFormula_realizes
+#print axioms internalCountableSubsetFamilyFormula_realizes_of_ZF
+#print axioms zfModel_internalCountableSubsetFamily_exists
+#print axioms internalEmptySet_mem_countableSubsetFamily

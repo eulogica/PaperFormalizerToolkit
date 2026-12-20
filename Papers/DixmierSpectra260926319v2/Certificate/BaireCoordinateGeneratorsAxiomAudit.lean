@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BaireCoordinateGenerators
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode
+
+#print axioms baireGenerator
+#print axioms mem_baireGenerator_pair
+#print axioms measurableSet_baireGenerator
+#print axioms baire_eq_generateFrom_coordinates
+#print axioms bairePair_eq_generateFrom_coordinates
+#print axioms baireCarrier_eq_generateFrom_coordinates
+#print axioms baireCarrierPair_eq_generateFrom_coordinates

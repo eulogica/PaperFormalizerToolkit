@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNaturalAdditionLeftLaws
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalNaturalAddition_left_zero
+#print axioms zfcModel_internalNaturalAddition_left_successor_iff
+#print axioms zfcModel_internalNaturalAddition_comm
+#print axioms zfcModel_internalNaturalAddition_assoc

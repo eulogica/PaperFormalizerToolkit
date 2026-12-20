@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalStateSegmentCorrespondence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalConvexDecomposition_iff_openSegment
+#print axioms internalPureStateSubset_iff_decoded_extremePoints

@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedExpectationFormula
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms reducedPointCrossedExpectation_monomial
+#print axioms reducedPointCrossedExpectation_finiteSum

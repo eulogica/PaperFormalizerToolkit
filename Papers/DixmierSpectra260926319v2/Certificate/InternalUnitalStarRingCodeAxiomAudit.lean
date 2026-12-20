@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalUnitalStarRingCode
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalUnitalStarRingCodeFormula_realizes
+#print axioms isInternalUnitalStarRingCode_of_decoding

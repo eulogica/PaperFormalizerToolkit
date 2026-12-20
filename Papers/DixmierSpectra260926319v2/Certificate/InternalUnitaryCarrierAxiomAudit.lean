@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalUnitaryCarrier
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalUnitaryElementFormula_realizes
+#print axioms zfcModel_internalUnitaryCarrier
+#print axioms internalUnitaryElement_iff_decode_mem_unitary
+#print axioms internalUnitaryCarrierEquiv

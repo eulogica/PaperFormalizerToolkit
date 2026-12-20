@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CompactTranslationPointNormContinuity
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointHaarRetractionCP
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms continuous_reducedPointCrossedRepresentation_of_mul
+#print axioms operator_eq_integral_of_integral_apply
+#print axioms cstarMatrix_map_nonneg_of_representation_integral
+#print axioms cstarMatrix_nonneg_of_injective_star_hom_map_nonneg
+#print axioms cstarMatrix_map_nonneg_reducedPointHaarAverage
+#print axioms reducedPointHaarRetractionCP

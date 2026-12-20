@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseDensityEvaluationMeasurability
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapse_measurable_leftMultiply_const
+#print axioms collapse_measurable_leftMultiply
+#print axioms collapse_measurable_density_evaluation
+
+end Papers.DixmierSpectra260926319v2.Certificate

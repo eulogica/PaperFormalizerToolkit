@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFCoordinateDiagonal
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalSequenceBitFormula_realizes
+#print axioms zfModel_coordinateMatch_in_sigmaFamily

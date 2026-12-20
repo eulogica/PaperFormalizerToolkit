@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalBorelQuotientComparisonSyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalBorelQuotientComparisonFormula_realizes

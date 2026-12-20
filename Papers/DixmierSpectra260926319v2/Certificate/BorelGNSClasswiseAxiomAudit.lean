@@ -1,0 +1,21 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSIdealistic
+
+/-! Executable dependency audit for the classwise GNS comparison. -/
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms exists_operatorUnitBall_strongDense_seq
+#print axioms nonempty_countableIrredTests
+#print axioms standardBorelSpace_gnsIrreducibleCode
+#print axioms gnsIrreducibleCodeSum_standardBorelSpace
+#print axioms gnsCodeUnitaryEquivalent_equivalence
+#print axioms pureStateGNSEquivalent_iff_codeUnitaryEquivalent
+#print axioms gnsCodeUnitaryEquivalent_iff_firstVector
+#print axioms measurableSet_pureStateGNSEquivalent
+#print axioms measurableSet_gnsCodeUnitaryEquivalent
+#print axioms pureStateGNSQuotientMeasurableEquiv
+#print axioms pureStateGNSBorelPresentation
+#print axioms pureStateGNSClasswiseBorelEquivalence
+#print axioms stronglyIdealistic_pureStateGNSSetoid

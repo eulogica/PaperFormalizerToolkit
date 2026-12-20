@@ -1,0 +1,21 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BaireCodedRelationTests
+import Papers.DixmierSpectra260926319v2.Certificate.BaireCoordinateValidity
+
+/-! Executable dependency audit for coordinate and relation truth tests. -/
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode
+
+#print axioms exists_uniformTruthReal
+#print axioms exists_coordinateTruthTable
+#print axioms coordinateRootBit_one_iff
+#print axioms coordinateRootBit_zero_iff
+#print axioms coordinatePartitions_iff_no_truthFailure
+#print axioms CoordinateCode.decode_eq_iff_exists_truthTable
+#print axioms CoordinateCode.mapsTo_iff_no_truthCounterexample
+#print axioms exists_coordinateCode_iff_valid_no_truthFailure
+#print axioms CoordinateRealization.exists_reads_iff
+#print axioms saturation_iff_no_truthCounterexample
+#print axioms CoordinateRealization.reduces_iff_no_truthCounterexample
+#print axioms CoordinateRealization.inverseIdentity_iff_no_truthCounterexample

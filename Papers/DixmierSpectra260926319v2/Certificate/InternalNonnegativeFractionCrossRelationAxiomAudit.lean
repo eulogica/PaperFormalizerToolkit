@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNonnegativeFractionCrossRelation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalNonzeroNaturalCarrier
+#print axioms internalNonnegativeFractionCrossEqualityFormula_realizes
+#print axioms zfcModel_internalNonnegativeFractionCrossRelation

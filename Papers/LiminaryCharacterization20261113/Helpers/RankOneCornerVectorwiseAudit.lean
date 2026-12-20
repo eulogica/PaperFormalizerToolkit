@@ -1,0 +1,7 @@
+module
+
+import Papers.LiminaryCharacterization20261113.Helpers.RankOneCornerVectorwiseScratch
+
+#print axioms Papers.LiminaryCharacterization20261113.scalarCornerEssentialSpace_cutoff_approximation
+#print axioms Papers.LiminaryCharacterization20261113.scalarCorner_closed_invariant_on_orbit_generators
+#print axioms Papers.LiminaryCharacterization20261113.scalarCornerEssentialSpace_invariant_irreducible_from_c0_cutoffs

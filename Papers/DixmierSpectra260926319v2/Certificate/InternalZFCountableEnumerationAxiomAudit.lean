@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFCountableEnumeration
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalZFInverseEnumerationValueFormula_realizes
+#print axioms zfModel_internalEnumerationFromInjection
+#print axioms zfModel_internalCountableEnumeration

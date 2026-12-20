@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalEvaluationCylinders
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalEvaluationCylinderFormula_realizes
+#print axioms internalEvaluationCylinderFamilyFormula_realizes
+#print axioms zfcModel_internalEvaluationCylinder
+#print axioms zfcModel_internalEvaluationCylinderFamily

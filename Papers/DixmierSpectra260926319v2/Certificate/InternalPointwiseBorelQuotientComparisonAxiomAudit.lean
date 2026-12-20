@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalPointwiseBorelQuotientComparisonSyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms Toolkit.Foundations.SetTheory.InternalOmega.induction_of_leastInductive
+#print axioms internalPointwiseBorelQuotientComparisonFormula_realizes
+#print axioms internalPointwiseBorelQuotientComparisonFormula_realizes_iff_of_presentations

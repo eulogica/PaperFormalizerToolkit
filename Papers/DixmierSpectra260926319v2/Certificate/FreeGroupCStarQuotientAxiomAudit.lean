@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.FreeGroupCStarQuotient
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms surjective_of_contains_denseUnitaryRange
+#print axioms exists_surjectiveStarAlgHom_of_freeGroupLift

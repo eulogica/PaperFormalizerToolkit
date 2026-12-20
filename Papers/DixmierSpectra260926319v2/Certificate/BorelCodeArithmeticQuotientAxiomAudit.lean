@@ -1,0 +1,14 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticQuotientWitness
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms quotientFailure_mem
+#print axioms quotientFailureFormula
+#print axioms holds_quotientCounterexampleFormula
+#print axioms packedQuotientWitnessFormula
+#print axioms forall_holds_packedQuotientWitnessFormula_iff
+#print axioms rawQuotientWitnessTests_iff_no_arithmetic_failure
+#print axioms rawQuotientWitnessTests_iff_forall_packed
+#print axioms nonempty_codedQuotientWitness_iff_exists_forall_packed

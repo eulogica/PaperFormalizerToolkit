@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedProduct
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms reducedPointCrossedSubalgebra
+#print axioms reducedPointCrossedRepresentation
+#print axioms reducedPointCrossedRepresentation_coefficient
+#print axioms reducedPointCrossedRepresentation_generator

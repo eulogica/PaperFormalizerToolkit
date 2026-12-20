@@ -1,0 +1,17 @@
+module
+
+public import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointHaarRetraction
+
+@[expose] public section
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms integrable_reducedPointCrossedRepresentation_apply
+#print axioms reducedPointHaarAverage_monomial
+#print axioms reducedPointHaarAverage_finiteSum
+#print axioms norm_reducedPointHaarAverage_le
+#print axioms reducedPointHaarAverage_mem
+#print axioms norm_reducedPointHaarRetraction_le
+#print axioms reducedPointHaarRetraction_inclusion
+
+end Papers.DixmierSpectra260926319v2.Certificate

@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseCARPureStateOrbit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_pureStateGNSEquivalent_of_car_orbit_hom

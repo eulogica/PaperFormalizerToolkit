@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseIntertwinerGraph
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapse_measurable_operator_eval
+#print axioms measurableSet_fixedCarrierIntertwinerGraph
+
+end Papers.DixmierSpectra260926319v2.Certificate

@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedFiniteSums
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms reducedPointCrossed_norm_eq_iSup
+#print axioms reducedPointCrossedShift_covariant
+#print axioms reducedPointCrossedMonomial_mul
+#print axioms reducedPointCrossedMonomial_star
+#print axioms reducedPointCrossed_mem_closure_span_monomials

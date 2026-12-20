@@ -1,0 +1,123 @@
+{
+  "repository": "SauersML/group-approximation",
+  "commit": "b4cbab68177c23556f0db49f8a45a431729f6e23",
+  "upstream_toolchain": "leanprover/lean4:v4.32.0",
+  "upstream_mathlib": "81a5d257c8e410db227a6665ed08f64fea08e997",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "GroupApproximation/Analysis/CStarMaxTensorNorm.lean",
+      "git_blob_sha1": "8a97e50ab676c235ac2cbda6bd90e932b36ec1b0",
+      "bytes": 19202,
+      "imports": [
+        "GroupApproximation/Analysis/CStarMinTensorNorm.lean",
+        "GroupApproximation/Analysis/CStarCompletionHom.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarMinTensorNorm.lean",
+      "git_blob_sha1": "6eed3f6e00eb8a96a2363e385706cc9b0b2e860a",
+      "bytes": 11226,
+      "imports": [
+        "GroupApproximation/Analysis/CStarStateGNS.lean",
+        "GroupApproximation/Analysis/CStarTensorProductAlgebra.lean",
+        "GroupApproximation/Analysis/CStarSeminormQuotient.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletionHom.lean",
+      "git_blob_sha1": "27ea0cac13777e27a78c8b9658d2ae584a365093",
+      "bytes": 7792,
+      "imports": [
+        "GroupApproximation/Analysis/CStarCompletion.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarStateGNS.lean",
+      "git_blob_sha1": "b58cae0761346356d138792696487d3fdde8196d",
+      "bytes": 11399,
+      "imports": [
+        "GroupApproximation/Analysis/CStarStateSeparation.lean",
+        "GroupApproximation/Analysis/CStarTensorProductConcrete.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductAlgebra.lean",
+      "git_blob_sha1": "1a6888822fcd3e1ad63b50bf54dce2b3f831022d",
+      "bytes": 6097,
+      "imports": [
+        "GroupApproximation/Analysis/CStarTensorProductConcrete.lean",
+        "GroupApproximation/Analysis/CStarNormBundled.lean",
+        "GroupApproximation/Analysis/CStarCompletionCoe.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarSeminormQuotient.lean",
+      "git_blob_sha1": "2d5454e7bebf7bdd93ed121c12fef6524c900674",
+      "bytes": 18646,
+      "imports": [
+        "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletion.lean",
+      "git_blob_sha1": "b9d1466ba268c399c0ed4eeb88d57b9fef92527d",
+      "bytes": 8632,
+      "imports": []
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarStateSeparation.lean",
+      "git_blob_sha1": "fc1799103857ea671281e3b14c590d4d335905df",
+      "bytes": 18065,
+      "imports": []
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductConcrete.lean",
+      "git_blob_sha1": "097288f6225be239004a7de3c03b951a1a242706",
+      "bytes": 6591,
+      "imports": [
+        "GroupApproximation/Analysis/CStarTensorProductSpatial.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarNormBundled.lean",
+      "git_blob_sha1": "5cb864c86f89a7ed4f122b6147cebda667a926fe",
+      "bytes": 7403,
+      "imports": [
+        "GroupApproximation/Analysis/CStarSeminormQuotient.lean",
+        "GroupApproximation/Analysis/CStarCompletion.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarCompletionCoe.lean",
+      "git_blob_sha1": "baf361d454f3f63f19ca7537e69d8ac70dee4e6a",
+      "bytes": 4318,
+      "imports": [
+        "GroupApproximation/Analysis/CStarCompletion.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean",
+      "git_blob_sha1": "be73ddfd1004ca8d49a3166544ae55b1640a6cbe",
+      "bytes": 9022,
+      "imports": [
+        "GroupApproximation/Analysis/CStarTensorProductAdjointable.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductSpatial.lean",
+      "git_blob_sha1": "b446f693700a7b20756fc6177a0bfbcc73e49a5e",
+      "bytes": 28835,
+      "imports": [
+        "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean"
+      ]
+    },
+    {
+      "path": "GroupApproximation/Analysis/CStarTensorProductAdjointable.lean",
+      "git_blob_sha1": "d6a6748d3ea605f57ebf3a6e8fb14b31f654b774",
+      "bytes": 12145,
+      "imports": []
+    }
+  ],
+  "pending": []
+}

@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalPointwiseTopologyInitial
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalPointwiseTopology_containsEvaluationCylinders
+#print axioms zfcModel_internalPointwiseTopologyPresentation_iff_least

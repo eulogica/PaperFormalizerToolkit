@@ -1,0 +1,10 @@
+module
+
+import Toolkit.Foundations.Operator.DiscreteFullGroupCStar
+
+open Toolkit.Foundations.Operator.DiscreteFullGroupCStar
+
+#print axioms maximalGroupCStar_existsUnique_lift
+#print axioms topologicalClosure_adjoin_separable_of_countable
+#print axioms maximalGroupCStar_separableSpace
+#print axioms freeCStar_existsUnique_lift

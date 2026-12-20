@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedSeparability
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms reducedPointCrossedProduct_separableSpace

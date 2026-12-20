@@ -1,0 +1,114 @@
+[
+  {
+    "path": "GroupApproximation/Analysis/CStarMaxTensorNorm.lean",
+    "git_blob_sha1": "8a97e50ab676c235ac2cbda6bd90e932b36ec1b0",
+    "expected": "8a97e50ab676c235ac2cbda6bd90e932b36ec1b0",
+    "matches": true,
+    "sha256": "F7409F68881CD2AED111A34603E4D8F9CD85C1B84AD20C27CE23B73625AA29EB",
+    "bytes": 20084
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarMinTensorNorm.lean",
+    "git_blob_sha1": "6eed3f6e00eb8a96a2363e385706cc9b0b2e860a",
+    "expected": "6eed3f6e00eb8a96a2363e385706cc9b0b2e860a",
+    "matches": true,
+    "sha256": "2B872D1253AEB5412928A237AC3B5F5BFAAC977717965976855B4F5B05197249",
+    "bytes": 11658
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarCompletionHom.lean",
+    "git_blob_sha1": "27ea0cac13777e27a78c8b9658d2ae584a365093",
+    "expected": "27ea0cac13777e27a78c8b9658d2ae584a365093",
+    "matches": true,
+    "sha256": "5024DD2F0CA5DEB219E94DBC94A6F4E8F9D95A015BEC951DC8D78C22E208A510",
+    "bytes": 8020
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarStateGNS.lean",
+    "git_blob_sha1": "b58cae0761346356d138792696487d3fdde8196d",
+    "expected": "b58cae0761346356d138792696487d3fdde8196d",
+    "matches": true,
+    "sha256": "EF017ECCD206AC6A25061F08128BD158F3570BD1DDD2412E7770CA034E60694F",
+    "bytes": 11851
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarTensorProductAlgebra.lean",
+    "git_blob_sha1": "1a6888822fcd3e1ad63b50bf54dce2b3f831022d",
+    "expected": "1a6888822fcd3e1ad63b50bf54dce2b3f831022d",
+    "matches": true,
+    "sha256": "6A8C07F2DAD44970A8B0481868AF75B3F4C82E5B7F88837414D2B1B1BFC3151D",
+    "bytes": 6352
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarSeminormQuotient.lean",
+    "git_blob_sha1": "2d5454e7bebf7bdd93ed121c12fef6524c900674",
+    "expected": "2d5454e7bebf7bdd93ed121c12fef6524c900674",
+    "matches": true,
+    "sha256": "FE68A1517EB3ECB0523907A37987E25C56B124AA5E8C14AFD2917E4C12A62A1D",
+    "bytes": 19143
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarCompletion.lean",
+    "git_blob_sha1": "b9d1466ba268c399c0ed4eeb88d57b9fef92527d",
+    "expected": "b9d1466ba268c399c0ed4eeb88d57b9fef92527d",
+    "matches": true,
+    "sha256": "D859B1C4C8B7DD1030FE92403F1603C74A83F8FA88D70C6B4BF00802656DB034",
+    "bytes": 8753
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarStateSeparation.lean",
+    "git_blob_sha1": "fc1799103857ea671281e3b14c590d4d335905df",
+    "expected": "fc1799103857ea671281e3b14c590d4d335905df",
+    "matches": true,
+    "sha256": "F0BD6860B55929B2AF31130AB0C2AD23AE700513DACD3AAFFFDD0A0F24E534A7",
+    "bytes": 19169
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarTensorProductConcrete.lean",
+    "git_blob_sha1": "097288f6225be239004a7de3c03b951a1a242706",
+    "expected": "097288f6225be239004a7de3c03b951a1a242706",
+    "matches": true,
+    "sha256": "DE54EC3F18927035A97F9F2B956787053FB632474BCDBEC6EF584E05B241FE09",
+    "bytes": 6909
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarNormBundled.lean",
+    "git_blob_sha1": "5cb864c86f89a7ed4f122b6147cebda667a926fe",
+    "expected": "5cb864c86f89a7ed4f122b6147cebda667a926fe",
+    "matches": true,
+    "sha256": "F956987EE26B29725DDB9CF67CBB566C6662BE3A6EBC563F4B558450898E86FC",
+    "bytes": 7540
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarCompletionCoe.lean",
+    "git_blob_sha1": "baf361d454f3f63f19ca7537e69d8ac70dee4e6a",
+    "expected": "baf361d454f3f63f19ca7537e69d8ac70dee4e6a",
+    "matches": true,
+    "sha256": "0781C1C611142190DC7720A7E750CA53CB2FD3206E324BA824654ED936E1F60B",
+    "bytes": 4413
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarTensorProductSeminorm.lean",
+    "git_blob_sha1": "be73ddfd1004ca8d49a3166544ae55b1640a6cbe",
+    "expected": "be73ddfd1004ca8d49a3166544ae55b1640a6cbe",
+    "matches": true,
+    "sha256": "CCD11B3BA0AFBD5C555F23FD1CB279AA02B58DB76940CC8F6F1465B76C5284AD",
+    "bytes": 9377
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarTensorProductSpatial.lean",
+    "git_blob_sha1": "b446f693700a7b20756fc6177a0bfbcc73e49a5e",
+    "expected": "b446f693700a7b20756fc6177a0bfbcc73e49a5e",
+    "matches": true,
+    "sha256": "6C87CF4DCC05976BC2943FA815ABBA4800F97F1DA820752293D09158857E03AE",
+    "bytes": 30431
+  },
+  {
+    "path": "GroupApproximation/Analysis/CStarTensorProductAdjointable.lean",
+    "git_blob_sha1": "d6a6748d3ea605f57ebf3a6e8fb14b31f654b774",
+    "expected": "d6a6748d3ea605f57ebf3a6e8fb14b31f654b774",
+    "matches": true,
+    "sha256": "BF3D44B806DDA573E10E49F08F5D4BC619695460CB08CEF2D61829CFA3B05243",
+    "bytes": 13146
+  }
+]

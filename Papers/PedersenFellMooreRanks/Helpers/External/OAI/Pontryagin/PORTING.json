@@ -1,0 +1,193 @@
+{
+  "repository": "openai/math",
+  "revision": "4eaee87548250b2682affda7d05d947c05554bae",
+  "upstream_prefix": "lean/OAI/Topology/Pontryagin",
+  "upstream_toolchain": "leanprover/lean4:v4.34.1",
+  "upstream_mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "target_toolchain": "leanprover/lean4:v4.33.0",
+  "target_mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "license": "Apache-2.0",
+  "upstream_provenance": "UPSTREAM-PROVENANCE.json",
+  "module_namespaces": "Original OAI.Topology.Pontryagin namespaces retained",
+  "adaptations": [
+    "OAI internal imports point to this paper-owned port",
+    "Algebra split after original line519 end MulCLM; Spectrum split after original line298 end TranslateL1; namespace/scalar/measure context reproduced",
+    "Convolution MemLp.mstar supplies measurability and seminorm bounds explicitly in the older MemLp predicate",
+    "Density uses the older eLpNorm_mono, small-indicator, exists_Lp_half, induction_dense, and eLpNorm_one_eq_lintegral_enorm interfaces",
+    "All14 paper-local ports converted to Lean module headers, public imports and exposed public sections to satisfy requiresModuleSystem; mathematical statements/proofs unchanged.",
+    "AlgebraCore:8 original private supporting declarations made public because public computational definitions ccMul/mulCLM require their names: ccSubmodule_mem_def, ccRep, ccRep_continuous, ccRep_hasCompactSupport, coeFn_ccRep, ccRep_add, ccRep_smul, mulCLMAux. Other13port private scopes retained."
+  ],
+  "combined_kernel_check": {
+    "exit_code": 0,
+    "probe": "{workspace}/tmp/OAIFourierCombinedProbe.lean",
+    "log": "{workspace}/tmp/OAIFourierCombinedProbe.log",
+    "audited": [
+      "L1G.fourierHom",
+      "L1G.characterSpace_exists_char"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "artifact_check": {
+    "exit_code": 0,
+    "jobs": 3274,
+    "command": "lake build Papers.PedersenFellMooreRanks.Helpers.External.OAI.Pontryagin.Spectrum Papers.PedersenFellMooreRanks.Helpers.InductionContinuity",
+    "log": "runs/pedersen_fell_moore_ranks/formalization/pontryagin-port-2026-11-11/artifact-build-attempt-1.log",
+    "warnings": "Upstream long-line style warnings retained; local topology/induction helper targets warning-clean"
+  },
+  "scope": "Actual Haar-L1 Fourier hom and character spectrum; no identification of the paper full C*-completion or open-subgroup embedding is asserted",
+  "fourier_convention": "OAI Fourier f at chi is integral f(t)*conj(chi(t)); compatibility with the paper positive-character integrated representation uses chi inverse explicitly",
+  "new_axioms": 0,
+  "library_promotions": 0,
+  "modules": [
+    {
+      "module": "Algebra",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/Algebra.lean",
+      "sha256": "0810B7E721367150329AD9C0943EE156BB1117D37AA8F74C02D4EBE5D56B6582",
+      "lines": 498
+    },
+    {
+      "module": "AlgebraCore",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/AlgebraCore.lean",
+      "sha256": "B9B82F33353CABB9807902AB8EEBD4CC1A1EDAC2E9E76146749D8CAC70439793",
+      "lines": 530
+    },
+    {
+      "module": "CcFubini",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/CcFubini.lean",
+      "sha256": "F7107650116B64D0A8A4BDA9C23CA872E12CFD76B0228E6DC0748A164AE30150",
+      "lines": 225
+    },
+    {
+      "module": "Convolution",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/Convolution.lean",
+      "sha256": "B4A5B442C4916EA4C8436DC8DB874A4F79712FCC5A542D8734CEC179520FA3F8",
+      "lines": 470
+    },
+    {
+      "module": "Density",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/Density.lean",
+      "sha256": "AFBAF38B7DB65C81ED10D7714F59C4449711EA90D1A273DA133758788D235E07",
+      "lines": 298
+    },
+    {
+      "module": "DualPolars",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/DualPolars.lean",
+      "sha256": "C21497B8F76A2727F8DD88185535B36496A1E8EE12882A21B6F8B5C5DD661DD8",
+      "lines": 296
+    },
+    {
+      "module": "FiniteMeasureFubini",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/FiniteMeasureFubini.lean",
+      "sha256": "DF5678857765B2124161A62935F3FD809C696062C07C495FB06D4B9F24000C8F",
+      "lines": 241
+    },
+    {
+      "module": "FourierDense",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/FourierDense.lean",
+      "sha256": "81E564C94628DAE89E939B7E05240050FA694B036AD2FCD67AA501126BA020CF",
+      "lines": 398
+    },
+    {
+      "module": "FourierTransform",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/FourierTransform.lean",
+      "sha256": "54CED5A7000F6B8922B9E37A7B90FD01229954465584FB57CA64D4296ABA66AB",
+      "lines": 555
+    },
+    {
+      "module": "Spectrum",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/Spectrum.lean",
+      "sha256": "347AD119ED76726A2FEF8F0C6586294907CD61E99C30952CCDFB7266BB107092",
+      "lines": 478
+    },
+    {
+      "module": "SpectrumCore",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/SpectrumCore.lean",
+      "sha256": "D73DE226341B2480ECE3CEFDE94FE66535E1BD0C5BAA96898D4C5766AD352323",
+      "lines": 309
+    },
+    {
+      "module": "StoneWeierstrass",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/StoneWeierstrass.lean",
+      "sha256": "C783E8452E0634798D18327329957DD644F140CAB1F3D795BC591C0F965EBDCA",
+      "lines": 225
+    },
+    {
+      "module": "Translation",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/Translation.lean",
+      "sha256": "AEC87D0FBC669C87E09B28D207699A69DDBB27624BA848D1E1EE6F3F1C1D61E5",
+      "lines": 233
+    },
+    {
+      "module": "UnitizationSpectrum",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/External/OAI/Pontryagin/UnitizationSpectrum.lean",
+      "sha256": "01C237F966A1A6CED91CDE22046788DF73F50BF460F508D04CC0E4E33D4E796A",
+      "lines": 214
+    }
+  ],
+  "imported_check": {
+    "exit_code": 0,
+    "probe": "runs/pedersen_fell_moore_ranks/formalization/pontryagin-port-2026-11-11/OAIPontryaginTrust.lean",
+    "log": "runs/pedersen_fell_moore_ranks/formalization/pontryagin-port-2026-11-11/imported-trust.log",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_hashes_stable": true
+  },
+  "local_helpers": [
+    {
+      "module": "SemidirectTopology",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/SemidirectTopology.lean",
+      "sha256": "517ED9303744116D7D537EB4DD0C8C4A7AC8316765CBBF3AF1108FD76C2629F1",
+      "lines": 77
+    },
+    {
+      "module": "InductionContinuity",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/InductionContinuity.lean",
+      "sha256": "C0CC2BD70C58A6EAFD479243DAAB4F0C479FD2A42F4A61107862C03BE16DA3F2",
+      "lines": 94
+    }
+  ],
+  "local_helpers_previous_checkpoint": [
+    {
+      "module": "SemidirectTopology",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/SemidirectTopology.lean",
+      "sha256": "517ED9303744116D7D537EB4DD0C8C4A7AC8316765CBBF3AF1108FD76C2629F1",
+      "lines": 77
+    },
+    {
+      "module": "InductionContinuity",
+      "path": "Papers/PedersenFellMooreRanks/Helpers/InductionContinuity.lean",
+      "sha256": "412EC21A6FABB9715764F84FFA1644A9C4CF9BCF68116E571C1DBDFA3E0C43B6",
+      "lines": 94
+    }
+  ],
+  "local_helper_followup": {
+    "reason": "inductionContinuity_carrier_finiteDimensional avoids collision with the independent LittleGroupMultiplicity helper",
+    "build_jobs": 3375,
+    "exit_code": 0,
+    "checkpoint": "runs/pedersen_fell_moore_ranks/formalization/semidirect-convergence-2026-11-11/analytic-checkpoint.json"
+  },
+  "module_system_checkpoint": {
+    "timestamp_utc": "2026-11-11T20:39:52.3836854Z",
+    "build_exit_code": 0,
+    "build_jobs": 3648,
+    "build_attempt": 3,
+    "build_log": "abelian-fourier-completion.build-attempt-3.log",
+    "failed_attempts": [
+      "Attempt1: module importing legacy OAI.Algebra",
+      "Attempt2: private AlgebraCore support invisible to public computational definitions"
+    ],
+    "old_sources_and_hashes_archive": "_archive/pontryagin_module_format_2026-11-11",
+    "imported_audit_exit_code": 0,
+    "imported_audit_log": "abelian-fourier-completion.imported-trust.log",
+    "axioms_OAI": "standard three only",
+    "new_axioms": 0,
+    "library_promotions": 0
+  }
+}

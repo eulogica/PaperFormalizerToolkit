@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalReciprocalFractionGraph
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalReciprocalFractionValueFormula_realizes
+#print axioms internalReciprocalFractionValue_mem_denominators
+#print axioms zfcModel_internalReciprocalFractionGraph
+#print axioms internalReciprocalFractionValue_classLess_iff
+#print axioms internalReciprocalFractionGraph_value_classLess_iff

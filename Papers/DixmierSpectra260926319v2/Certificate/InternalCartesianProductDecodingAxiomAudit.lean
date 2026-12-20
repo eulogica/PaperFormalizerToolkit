@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalCartesianProductDecoding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalCartesianProductEquiv
+#print axioms internalCartesianProductEquiv_symm_spec
+#print axioms internalCartesianProductEquiv_apply_eq_iff
+#print axioms internalComplexPairCarrierEquiv
+#print axioms internalComplexPairCarrierEquiv_apply_eq_iff

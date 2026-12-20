@@ -1,0 +1,696 @@
+{
+  "upstream_repository": "https://github.com/TauCetiProject/TauCeti",
+  "upstream_commit": "a6027b1d24fcb935c53bd5b50d11b40991cda418",
+  "upstream_lean": "4.36.0-rc2",
+  "upstream_mathlib": "1b1ccf4b088b32fa3f23f2de1127433254a81e1e",
+  "target_lean": "4.33.0",
+  "target_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "files": [
+    {
+      "upstream_file": "TauCeti/Algebra/GroupWithZero/Units/Basic.lean",
+      "upstream_sha256": "1989a4648757bcbd197334e3e67bcab7aa8ab80b3f2ac2be0ae9c6dfa5727ef6",
+      "port_file": "TauCeti/Algebra/GroupWithZero/Units/Basic.lean",
+      "initial_port_sha256": "1989a4648757bcbd197334e3e67bcab7aa8ab80b3f2ac2be0ae9c6dfa5727ef6",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          115
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "0f29d63afd0898c7ed1e14243fcc32b1f87b002c04a7cf6f051b0f46c63b72ce"
+    },
+    {
+      "upstream_file": "TauCeti/Data/Finsupp/Multiset.lean",
+      "upstream_sha256": "c60717101c1f1eba39e8e5c0a851cf3efd381efab7001c98df3bc440f705fec8",
+      "port_file": "TauCeti/Data/Finsupp/Multiset.lean",
+      "initial_port_sha256": "c60717101c1f1eba39e8e5c0a851cf3efd381efab7001c98df3bc440f705fec8",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "44859d1b84576d9ad8207d41503261f1fdf3d5e4356e74cf1c6570eecdf13e6e"
+    },
+    {
+      "upstream_file": "TauCeti/Data/Sym/Basic.lean",
+      "upstream_sha256": "49e380440746c9e0a5f0b210e53bd071c6d77f2a59f74cc11457c88267598d45",
+      "port_file": "TauCeti/Data/Sym/Basic.lean",
+      "initial_port_sha256": "c508c281624d5a891538a39d7554f2fcbc2f38d4d8e0688915c69f42e110d32b",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          17
+        ],
+        [
+          19,
+          81
+        ],
+        [
+          83,
+          216
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "504e5bf3721451dfa9d2000c734d4c56cb73b161f83b264043ea938fd44be0fb"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/Basis/Basic.lean",
+      "upstream_sha256": "80c6bc4c787c414f78818646172cab37dba79cdd58eda9a76ef00fa605384659",
+      "port_file": "TauCeti/LinearAlgebra/Basis/Basic.lean",
+      "initial_port_sha256": "80c6bc4c787c414f78818646172cab37dba79cdd58eda9a76ef00fa605384659",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "37d5339525992e94196fedef8cff3258f90dda1c30c9ec7ae298dc7b1f3344bf"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/Eigenspace/DiagonalBasis.lean",
+      "upstream_sha256": "5ddfbda377876c8aa0a5906f9929bd5721f069105273ca52fedbfa72d17f254e",
+      "port_file": "TauCeti/LinearAlgebra/Eigenspace/DiagonalBasis.lean",
+      "initial_port_sha256": "e8aeb075247acd137e324b44c4d9ea51e7c5d6a0c1c2b71a53a85e1b13bef7a7",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          9
+        ],
+        [
+          11,
+          251
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "66ea4490edc8869e77533848f76bc428edbf2e5852a14ea353f5622a646bd8ab"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/SymmetricPower/Basic.lean",
+      "upstream_sha256": "d7c2b0815d290049a793541a5ab8da4cdac366a5c48b0207c67141789f68e1d4",
+      "port_file": "TauCeti/LinearAlgebra/SymmetricPower/Basic.lean",
+      "initial_port_sha256": "d7c2b0815d290049a793541a5ab8da4cdac366a5c48b0207c67141789f68e1d4",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          147
+        ],
+        [
+          151,
+          153
+        ],
+        [
+          155,
+          260
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "9e27d7c626660605d950232c6332f2db10e35ed9c4ee6c784501cd91b8e898b7"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/SymmetricPower/Lift.lean",
+      "upstream_sha256": "09af907ee522b141cacb7251606d643ebc668687b5479fd7d53530844e56bba5",
+      "port_file": "TauCeti/LinearAlgebra/SymmetricPower/Lift.lean",
+      "initial_port_sha256": "d49091534cf055483f3224caf6f50f3b7a7942131f660d0b1fee40d7882471af",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          142
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "095e3e7bf06231a4cd4aa0794ef2964bf3732d96547cade9bf3c34c3694f9b13"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/SymmetricPower/Basis.lean",
+      "upstream_sha256": "1f68693d461d3822c71efcb651b53a445531a66748140f2fc6a027437e9ec792",
+      "port_file": "TauCeti/LinearAlgebra/SymmetricPower/Basis.lean",
+      "initial_port_sha256": "fcf2f46fe90b74dfde5029270deec32cb5bffc7b947d4bffecdb3e0340433bbe",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          10
+        ],
+        [
+          13,
+          218
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "20c9ee6c16f9fa1d3beaf47f0fe1835b99454aa38d3fb3ec1830bf069687cc61"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/SymmetricPower/Coordinates.lean",
+      "upstream_sha256": "9df45e31b5049ad0d29e5029fea4851623e406939d1e3a3b9f43245b09c9b62e",
+      "port_file": "TauCeti/LinearAlgebra/SymmetricPower/Coordinates.lean",
+      "initial_port_sha256": "c7ce0da9718681afce1f91c612263cb6ced71fadf25a545b598dc6b2e31f47ad",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          173
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "58ac151d169485fa821090e8db23b02c0bdb6dce8130ab853e61ff0f5730ff7b"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal/Basic.lean",
+      "upstream_sha256": "7cb9ac649612f38f7a37a4180142b47e03555d99f9efff232a2d7e216c55a5c2",
+      "port_file": "TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal/Basic.lean",
+      "initial_port_sha256": "7181a78fd63f3ec5a6314236299ca6a6abedd02a53ca8b52e3e12e10941dc176",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md. Retained diagGL, diagGL_coe, diagGL_apply only.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          90,
+          122
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "762a5fb683609b1906ca676b0b3da1fc4ef1150f8d1d4a04763de78e54428034"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SymmetricPower.lean",
+      "upstream_sha256": "cdb7145ba55af550462d8731e57267d55cde4a267671929a2db035ee22b0c9c9",
+      "port_file": "TauCeti/RepresentationTheory/SymmetricPower.lean",
+      "initial_port_sha256": "911a35786b157f46562271d29221bb1decd84a535c22b377ddb215923ded1071",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          10,
+          209
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "ec3fbf7dfd77c615725de07919263c2bb37e948d3ebfa2b9931ec7fca9ef1990"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/ClassicalGroups/Standard.lean",
+      "upstream_sha256": "96c7caf634e9865f9b001e5df51f66a1788e6b15435b72db12e65e9831cc15c2",
+      "port_file": "TauCeti/RepresentationTheory/ClassicalGroups/Standard.lean",
+      "initial_port_sha256": "96c7caf634e9865f9b001e5df51f66a1788e6b15435b72db12e65e9831cc15c2",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          40
+        ],
+        [
+          42,
+          121
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "0c4a44fd0075a4d2d391afb12a398f4aeecdbfe144bfa7c34f56a55a439fecd1"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/ClassicalGroups/Diagonal.lean",
+      "upstream_sha256": "9caa14235204e55b689d67e822c99a0e05fe026f2409cc351442ea205b2f0091",
+      "port_file": "TauCeti/RepresentationTheory/ClassicalGroups/Diagonal.lean",
+      "initial_port_sha256": "fe0418eb256c2690f5f84ba9745411785a2de09b5d9ef2c06395283a2095ec2a",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          10,
+          58
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "ab51eec74452ee7f24eaaa32e3e961224bc665ab3704c5846f8014c52b40f98c"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean",
+      "upstream_sha256": "789653f28fa1754a31316ac19c5e292dbfc776830da7a8a3bedf52964c389f39",
+      "port_file": "TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean",
+      "initial_port_sha256": "d585047a1995068e8a63eed29e5cea8e14ec145ac619555ce9ffe808418c3f96",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md. Retained symPowerRep only; omitted character calculations.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          41,
+          60
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "7bdf7b9b8c8ef192f221437f64cb2992af6ac195842cc84953c3730e21d2f183"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SU2/Basic.lean",
+      "upstream_sha256": "6fa0cf09ae2772fd13965513fa9574a67ed2d7a5b4ce4b612c355f22030198b6",
+      "port_file": "TauCeti/RepresentationTheory/SU2/Basic.lean",
+      "initial_port_sha256": "35063fb1d99ecac2e57775250ffc60319b57f8eb166695eac610984d59d7896b",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md. Retained diagonal-circle construction only; omitted centralizers and conjugacy.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          65,
+          70
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          108,
+          194
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "5a875803bd1a73024a0683931c259fa9f063e8090da158b6fe8f9cdd48a85eef"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SU2/SymmetricPower.lean",
+      "upstream_sha256": "f768b67f8182864475551423dadd199fe90355ff325f43eb2d974fdc07bbd9ce",
+      "port_file": "TauCeti/RepresentationTheory/SU2/SymmetricPower.lean",
+      "initial_port_sha256": "73f9c17915cc9ddd681c35dc3de281a0c9e947b0abb99f2a71dfdb0fe99494ea",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md. Retained action, diagonal action, pure tensor evaluation, finrank; omitted character computations and toSL bridge.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          57,
+          77
+        ],
+        [
+          91,
+          127
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "76ebc0599dbead67448b09e11024a45126ca953b6d55371ad80eb7758839fd9b"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SU2/Weight.lean",
+      "upstream_sha256": "dc493168c338fccba51f8aca3f2eb548e339d5be515eda7bca33ac4e83063826",
+      "port_file": "TauCeti/RepresentationTheory/SU2/Weight.lean",
+      "initial_port_sha256": "e3e424f23cbde21efaaf429ac4858e1171f8c8e03659c0749067159070f83a91",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          12,
+          224
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "82cc512a6ab9fbd46e3b2030de6d90c8fd6a0f398220981fe91c494bd58b06f4"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SU2/Irreducible.lean",
+      "upstream_sha256": "e11fa453c084d1d418476b6d500f0983abcd20ec387945b2f645c8268e5893e4",
+      "port_file": "TauCeti/RepresentationTheory/SU2/Irreducible.lean",
+      "initial_port_sha256": "82629d578c57c8a200f9125a80e694508586d08120430453a7c90244025cac4a",
+      "modifications": "Import paths rewritten; Lean 4.33 compatibility fixes recorded in PORTING.md. Replaced broad upstream irreducibility import by Mathlib irreducibility API.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          11,
+          210
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "b7fbf376b30bdb93f6a845341ff68b76ff2b190080f6f5c2dcf4c8a09a05427f"
+    },
+    {
+      "upstream_file": "TauCeti/LinearAlgebra/Multilinear/Basis.lean",
+      "upstream_sha256": "4f866812e5ffaecdb88258a63bd1549196c808743e2a297c5a3b568362f30161",
+      "port_file": "TauCeti/LinearAlgebra/Multilinear/Basis.lean",
+      "initial_port_sha256": "4f866812e5ffaecdb88258a63bd1549196c808743e2a297c5a3b568362f30161",
+      "modifications": "Only import paths rewritten.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          40
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "e372fc1991996c35d868132bc6c13adc0dbf7b152a48ded2cd9915380727f311"
+    },
+    {
+      "upstream_file": "TauCeti/Topology/Algebra/Module/FiniteDimension.lean",
+      "upstream_sha256": "321f40336598824b2d80fe6011b04e02e87cce4de2a0f3de8de712e3f958659c",
+      "port_file": "TauCeti/Topology/Algebra/Module/FiniteDimension.lean",
+      "initial_port_sha256": "cdbfa1874cce6316d1f82f99dc041f69b0bdf7dc71a2f043a2eee068d0fc32a5",
+      "modifications": "Only multilinear continuity subsection retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          72,
+          74
+        ],
+        [
+          115,
+          142
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "91e818739fd575406fa80276680a4d91240ee51a733acaab6ddaae2773becb4d"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Irreducible.lean",
+      "upstream_sha256": "8e36d974925750b7be25b72c82daf7128ead176a8ea8fdfa0be434ea42473271",
+      "port_file": "TauCeti/RepresentationTheory/Irreducible.lean",
+      "initial_port_sha256": "c1a7e24b49e44be08d65d0ef44b424940af200db72c0c5ec2bbbc71ae6b44f94",
+      "modifications": "Only carrier nontriviality and transport along a linear equivalence retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          8
+        ],
+        [
+          81,
+          84
+        ],
+        [
+          87,
+          101
+        ],
+        [
+          132,
+          139
+        ],
+        [
+          140,
+          159
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "257692f34e036bbc9844a6977fdf58714046b703f4c1a7b8adcb78f3f940fc59"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Continuous/Transport.lean",
+      "upstream_sha256": "0b2a048b1bfc75d099cd137cba2da2e27578bcefe479bf6a68969ca3e397d2f2",
+      "port_file": "TauCeti/RepresentationTheory/Continuous/Transport.lean",
+      "initial_port_sha256": "65ee8bfede925a46a87523bdafe3eb93329c0382e356dcc0c49f30531f1f8ae3",
+      "modifications": "Only conjugation, application, continuity, and irreducibility retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          46,
+          51
+        ],
+        [
+          53,
+          99
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "f8d9cc98931f1dcb6d3b048deb985ae0a447bb0501c4d7761e73595c10b245e7"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean",
+      "upstream_sha256": "33e82a30aceeac65c4a978b12ee3d87673b16f3bfa46bbae7571bf49ffc48a6e",
+      "port_file": "TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean",
+      "initial_port_sha256": "770e7b68ea0bdd8e96eb631420a96c1e42030e7ab0b8d73e5b2321936c9d6970",
+      "modifications": "Only IsUnitary and norm-preservation criterion retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          9
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          44,
+          62
+        ],
+        [
+          140,
+          160
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "eab2a9acca72d9d03d0cbecb319c5ef1fddcb188820b55cbb081fbe5430afe9c"
+    },
+    {
+      "upstream_file": "TauCeti/MeasureTheory/Measure/Haar/Unique.lean",
+      "upstream_sha256": "7d3802b700799e36ea25d6214d3eab88c14885fd00009bfc27ce2de9dc314ccb",
+      "port_file": "TauCeti/MeasureTheory/Measure/Haar/Unique.lean",
+      "initial_port_sha256": "810af5d89d3173edaa74c9414f6da33aecda1316a7a0e9830ce83c21ab12c41e",
+      "modifications": "Only finite-Haar uniqueness, right invariance, and inversion invariance retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          10
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          61,
+          108
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "85fe2ddeca4e95043aa466ec591d9ac45c5b07ebf0514757b63fc844f31150bc"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Compact/Haar.lean",
+      "upstream_sha256": "e820f4217baa89051ad9eeb5cba05ffe1d2ca2e188fed1bca7ea5e62311090d5",
+      "port_file": "TauCeti/RepresentationTheory/Compact/Haar.lean",
+      "initial_port_sha256": "fed38bb49785d75508c71cfaf9a3bd8e2d8876325c713b20866f7476a5930b57",
+      "modifications": "Only module import paths rewritten.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          67
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "0945f08379e4a2e727399118439fb6c53208b28482827be7a7e0228ff71f4222"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Compact/Averaging.lean",
+      "upstream_sha256": "1e81e0462405fddccfa39324f64584d9075c3b5469764d9b12605c9b25999b39",
+      "port_file": "TauCeti/RepresentationTheory/Compact/Averaging.lean",
+      "initial_port_sha256": "acd6540af5a10ef1071696bad3635d3ea66a77f7bbd8258b8a1acf4469d64121",
+      "modifications": "Only module import paths rewritten.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          9,
+          129
+        ],
+        [
+          132,
+          148
+        ],
+        [
+          151,
+          157
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "ffa0485fe28531ed903f8545c1b9286715fabba188dc400c51ba600697bad449"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Compact/Unitarizable.lean",
+      "upstream_sha256": "bf65d24557cef3e4d65d02158a67da41a15b9b61d41929a818096aebde1141bf",
+      "port_file": "TauCeti/RepresentationTheory/Compact/Unitarizable.lean",
+      "initial_port_sha256": "96132b8ecb826c97bd7e2be0ab076727143dfc364c1bc59f744f9c5107d1bfb0",
+      "modifications": "Gram subsection retained; omitted real bilinear form theorem and unused unitarity tail, removing their imports.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          64,
+          254
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "42aef92a24229c40b06cd9f752bcd577e10d0c92344ff031c2586e787de41746"
+    },
+    {
+      "upstream_file": "TauCeti/Analysis/InnerProductSpace/Positive/Definite.lean",
+      "upstream_sha256": "49ef35032f953b27d9f32e417d463cd6fb3788035201778aca102cc52d3be411",
+      "port_file": "TauCeti/Analysis/InnerProductSpace/Positive/Definite.lean",
+      "initial_port_sha256": "c6df72be758fd3d19189c71a3f0d3cd403f5279b9aa1d423525f4851f0b10f97",
+      "modifications": "Only finite-dimensional eigenbasis standardization retained; omitted prescribed-direction operator factorization and its square-root dependencies.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          9
+        ],
+        [
+          56,
+          109
+        ],
+        [
+          111,
+          119
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "058b5faeeae4b2005099d388b33a41a15d8d29141877185d8a79ba952077e95c"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Compact/UnitaryModel.lean",
+      "upstream_sha256": "ec88ab0cf1d3c42d2da32b222f62bea4eb0ba9824aefaf2b96a82bd7b688dbdc",
+      "port_file": "TauCeti/RepresentationTheory/Compact/UnitaryModel.lean",
+      "initial_port_sha256": "db327aeb6b6372dc45ae1c0781ab0dd37268f427e582e2c0521932a9829e6adb",
+      "modifications": "Only unitary-conjugation existence retained; representative-ring results and imports omitted.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          59,
+          64
+        ],
+        [
+          66,
+          104
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "52d704a9366909c9d4d62f3904d0c2bd77221de0b11575af3e6712c481cf6bc1"
+    },
+    {
+      "upstream_file": "TauCeti/Topology/Algebra/UnitaryGroup.lean",
+      "upstream_sha256": "87408d4ffc17eaef54356b5a77eac5a250f6e7642dd3cfc16abebeed3b811980",
+      "port_file": "TauCeti/Topology/Algebra/UnitaryGroup.lean",
+      "initial_port_sha256": "81590fedd16d578729b25cad7eb34d29a69337bdb299541ded495558576b24c7",
+      "modifications": "Only matrix special-unitary topological-group and compactness results retained.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          10
+        ],
+        [
+          54,
+          126
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "64c20e43166d86c0a18e54ed33b9f9ef15c5887d47e1f6265c9589f20bf551fb"
+    },
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/SU2/Exhaustion.lean",
+      "upstream_sha256": "bc6b9d25058be50edc4af010c514e6ec2d9b82b2b6cf1dfbf4d54c2b6929630a",
+      "port_file": "TauCeti/RepresentationTheory/SU2/Model.lean",
+      "initial_port_sha256": "e64f63f5c1dbbf0459afff04bcec67d4dfd14aa062878b9b4c1ecf8f7c30c11b",
+      "modifications": "Only weightEquiv, model, continuity, and irreducibility retained; character/exhaustion omitted.",
+      "retained_original_line_ranges": [
+        [
+          1,
+          7
+        ],
+        [
+          77,
+          182
+        ],
+        [
+          193,
+          199
+        ]
+      ],
+      "line_ranges_note": "Exact unchanged blocks of at least3 source lines; import/proof compatibility edits are separately described.",
+      "final_port_sha256": "cb23a9cc111083c5c21de8d9961566e86b35f5d51d39e2f9073d5009c4b1b949"
+    }
+  ],
+  "additional_subset_status": "Staged for pinned-version checking; no complete SU2 bridge claimed.",
+  "paper_owned_new_files": [
+    {
+      "file": "TauCeti/RepresentationTheory/SU2/PaperBridge.lean",
+      "sha256": "28c6dd1e3f7342eaaa82673aec10c2915ead65ba5abc7bcb6238860137230ba7",
+      "purpose": "Bridge to the actual paper GroupIrreducibleRepresentation and unbounded finite dimensions, using proved Haar unitarization."
+    }
+  ],
+  "additional_snippets": [
+    {
+      "upstream_file": "TauCeti/RepresentationTheory/Subrepresentation.lean",
+      "source_sha256": "49b39488f4520bc506e8f8c234ba13e801d89af0b84f4c1ef3450cb5b5398fe6",
+      "source_lines": [
+        104,
+        117
+      ],
+      "destination": "TauCeti/RepresentationTheory/Irreducible.lean",
+      "purpose": "bottom/top submodule equalities and nontrivial subrepresentation-lattice instance absent from pinned Mathlib"
+    }
+  ],
+  "status": "Pinned Lean build passed; nine target declarations audited to standard axioms only; independent review pending.",
+  "verification": {
+    "build_command": "lake build Papers.PedersenFellMooreRanks.Helpers.External.TauCeti.RepresentationTheory.SU2.PaperBridge",
+    "build_exit_code": 0,
+    "build_jobs": 3499,
+    "build_log": "port-build-final.log",
+    "trust_command": "lake env lean TrustProbe.lean",
+    "trust_exit_code": 0,
+    "trust_log": "port-trust.log",
+    "allowed_observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": [],
+    "sorryAx": false
+  }
+}

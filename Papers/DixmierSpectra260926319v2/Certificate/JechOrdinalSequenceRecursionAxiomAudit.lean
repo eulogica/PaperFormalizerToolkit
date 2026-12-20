@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.JechOrdinalSequenceRecursion
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#check jech2003_corollary_2_16_ordinal_sequence_recursion
+#print axioms jech2003_corollary_2_16_ordinal_sequence_recursion

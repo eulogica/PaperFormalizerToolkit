@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.RegularHilbertTensorIntertwining
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularHilbertTensorConjugate
+#print axioms regularHilbertTensorConjugate_apply_coe
+#print axioms regularHilbertTensorConjugate_tmul_apply
+#print axioms regularHilbertTensorConjugate_diagonal_apply
+#print axioms regularHilbertTensorConjugate_leftShift_apply

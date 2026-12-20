@@ -1,0 +1,8 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicStrictSpectrumComparison
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3Dyadic_crossedProduct_separableSpace
+#print axioms sl3Dyadic_crossedProduct_simple
+#print axioms sl3Dyadic_strict_spectrum_comparison
+#print axioms sl3Dyadic_strict_spectrum

@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalBorelFamilySyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalSigmaFamilyFormula_realizes
+#print axioms internalGeneratedFamilyMemberFormula_realizes
+#print axioms zfcModel_internalGeneratedSigmaFamily

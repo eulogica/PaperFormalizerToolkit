@@ -1,0 +1,11 @@
+module
+
+public import Papers.DixmierSpectra260926319v2.Certificate.PublishedReducedGroupNuclearity
+
+@[expose] public section
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms not_hasUniqueCStarTensorNorm_of_reducedGroupCPRetract
+
+end Papers.DixmierSpectra260926319v2.Certificate

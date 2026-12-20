@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseL2InvariantVector
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_forward_covariance_of_L2_invariant
+#print axioms ae_simultaneous_covariance_and_positive_norm_of_L2_invariant

@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSequenceRangeObstruction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_sequenceRangeQuotient_noInjection_of_countableCover

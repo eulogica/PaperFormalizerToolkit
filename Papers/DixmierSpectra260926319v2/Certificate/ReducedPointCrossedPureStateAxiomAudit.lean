@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedPureState
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms continuous_reducedPointCrossedPureState
+#print axioms injective_reducedPointCrossedPureState
+#print axioms dense_reducedPointCrossed_identityVector
+#print axioms reducedPointCrossedHilbertRepresentation_isIrreducible
+#print axioms reducedPointCrossedPureState_gnsEquivalent_iff_orbit

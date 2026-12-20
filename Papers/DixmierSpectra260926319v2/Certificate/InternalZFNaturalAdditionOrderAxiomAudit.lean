@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFNaturalAdditionOrder
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalNaturalAddition_left_eq_or_mem
+#print axioms zfModel_internalNaturalAddition_left_subset
+#print axioms zfModel_internalNaturalAddition_right_strict
+#print axioms zfModel_internalNaturalAddition_right_injective

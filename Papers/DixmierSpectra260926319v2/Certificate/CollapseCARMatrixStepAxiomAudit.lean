@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseCARMatrixStep
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms carMatrixStep_injective
+#print axioms carMatrixStep_isometry

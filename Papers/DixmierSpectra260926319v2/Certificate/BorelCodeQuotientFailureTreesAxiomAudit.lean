@@ -1,0 +1,15 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeQuotientFailureRankGraph
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms realPrefix_succ
+#print axioms take_mem_closedPrefixTree
+#print axioms isPrefixBranch_closedPrefixTree_iff
+#print axioms exists_quotientFailureClosedSections
+#print axioms exists_quotientFailureTrees
+#print axioms not_isPrefixBranch_of_mem_rank
+#print axioms mem_acceptedQuotientProposals_of_mem_rank
+#print axioms readsPrefixRank_iff
+#print axioms mem_acceptedQuotientProposals_of_internal_rank_graph

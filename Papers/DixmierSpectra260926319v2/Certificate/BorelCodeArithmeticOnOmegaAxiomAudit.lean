@@ -1,0 +1,20 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticOnOmega
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms setNumeral_mem_iff
+#print axioms mem_setOmega_iff
+#print axioms standardOmegaOfTransitive
+#print axioms mem_unarySetGraph_iff
+#print axioms mem_binarySetGraph_iff
+#print axioms unarySetGraph_injective
+#print axioms model_kuratowskiPair_iff
+#print axioms readsUnarySetGraph_iff
+#print axioms readsBinarySetGraph_iff
+#print axioms arithmeticOmegaEquiv
+#print axioms holdsOnOmega_iff
+#print axioms packedQuotientWitness_holdsOnOmega_iff
+#print axioms holdsOnOmega_agrees_of_equal_real_graphs
+#print axioms readsArithmeticSymbol_iff_funMap

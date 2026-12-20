@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseMatrixAverageContraction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms norm_traceFiniteMatrixDualAverage_le
+#print axioms trace_pair_finiteMatrixAverage
+#print axioms norm_traceFiniteMatrixAverage_le

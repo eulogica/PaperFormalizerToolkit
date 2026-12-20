@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalQuotientClassCorrespondence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalQuotientProjection_value_eq_iff

@@ -1,0 +1,6 @@
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCanonicalSeparation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3DyadicPointPureState_apply
+#print axioms sl3Dyadic_canonical_simple_separation

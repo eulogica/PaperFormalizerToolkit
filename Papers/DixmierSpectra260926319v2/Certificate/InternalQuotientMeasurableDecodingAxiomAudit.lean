@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalQuotientMeasurableDecoding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalPullback_exists
+#print axioms decodeRepresentedSubset_internalPullback
+#print axioms internalQuotientMeasurableFamily_mem_iff_measurablePreimage

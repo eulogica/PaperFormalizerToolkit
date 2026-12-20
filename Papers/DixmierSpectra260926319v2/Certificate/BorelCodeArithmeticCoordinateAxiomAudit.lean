@@ -1,0 +1,22 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeArithmeticCoordinateTable
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms eval_coordinateIndex
+#print axioms eval_readTerm
+#print axioms cellParameters_snoc
+#print axioms eval_termAtCell
+#print axioms holds_formulaAtCell
+#print axioms holds_cellTruthFormula
+#print axioms holds_coordinateTruthTableFormula
+#print axioms holds_carrierCoordinateTruthTableFormula
+#print axioms holds_cellBranchFormula
+#print axioms holds_coordinateBranchFormula
+#print axioms coordinateTreesValid_iff_forall_not_holds
+#print axioms eval_rootBitTerm
+#print axioms holds_rowFailureFormula
+#print axioms holds_coordinateReadingFormula
+#print axioms holds_tableRowCounterexampleFormula
+#print axioms holds_tableReadingFormula

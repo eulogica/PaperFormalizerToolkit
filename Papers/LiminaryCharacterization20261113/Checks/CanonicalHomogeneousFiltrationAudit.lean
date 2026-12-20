@@ -1,0 +1,9 @@
+module
+
+import Papers.LiminaryCharacterization20261113.Helpers.Sections
+
+#print axioms Papers.LiminaryCharacterization20261113.homogeneous_filtration
+#print axioms Papers.LiminaryCharacterization20261113.canonicalPedersenQuotientStratumHomeomorph
+#print axioms Papers.LiminaryCharacterization20261113.relativeQuotientHullHomeomorph
+#print axioms Papers.LiminaryCharacterization20261113.dimensionWeight_canonicalPedersenQuotientStratumHomeomorph
+#print axioms Papers.LiminaryCharacterization20261113.canonicalPedersenSuccessiveQuotient_homogeneous

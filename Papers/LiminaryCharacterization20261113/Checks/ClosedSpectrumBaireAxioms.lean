@@ -1,0 +1,10 @@
+module
+
+import Papers.LiminaryCharacterization20261113.Helpers.Sections
+
+#print axioms Papers.LiminaryCharacterization20261113.baireSpace_of_surjective_isInducing
+#print axioms Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire
+#print axioms Papers.LiminaryCharacterization20261113.spectrum_baire_of_primitive_baire
+#print axioms Papers.LiminaryCharacterization20261113.closed_spectrum_subspace_baire
+#print axioms Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire
+#print axioms Papers.LiminaryCharacterization20261113.pedersen_locality

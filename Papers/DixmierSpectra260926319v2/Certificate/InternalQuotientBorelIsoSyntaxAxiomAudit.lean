@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalQuotientBorelIsoSyntax
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalPullbackFormula_realizes
+#print axioms internalQuotientBorelIsoFormula_realizes

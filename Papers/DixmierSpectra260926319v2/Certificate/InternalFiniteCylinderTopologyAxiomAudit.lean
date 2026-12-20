@@ -1,0 +1,21 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalPointwiseTopologyPresentation
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalOmega_induction
+#print axioms zfcModel_internalMem_irrefl
+#print axioms zfcModel_internalSequence_restrictSuccessor
+#print axioms zfcModel_internalSequence_appendSuccessor
+#print axioms zfcModel_internalFiniteCylinderRangeUnion
+#print axioms zfcModel_internalFiniteCylinderTopology_of_internalOmega
+#print axioms zfcModel_internalBinaryIntersection
+#print axioms zfcModel_internalTopology_of_opensFromBasis
+#print axioms zfcModel_internalFiniteCylinderBasis_binaryIntersection
+#print axioms zfcModel_internalTopology_of_finiteCylinderBasis
+#print axioms zfcModel_internalFiniteCylinderTopology
+#print axioms internalPointwiseTopologyPresentationFormula_realizes
+#print axioms zfcModel_internalPointwiseTopologyPresentation_unique
+#print axioms zfcModel_internalPointwiseTopology
+#print axioms zfcModel_internalPointwiseBorelQuotient

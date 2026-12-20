@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalReciprocalRationalCofinality
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalReciprocalFractionGraph_value_positive
+#print axioms internalReciprocalFractionGraph_exists_positive_below

@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFRealCodeSparePoint
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalRealCodeShiftFormula_realizes
+#print axioms zfModel_internalSuccessor_predecessor_unique
+#print axioms zfModel_internalRealCodeShift_omitsSingletonZero
+#print axioms zfModel_internalRealCodeInjectionWithSparePoint

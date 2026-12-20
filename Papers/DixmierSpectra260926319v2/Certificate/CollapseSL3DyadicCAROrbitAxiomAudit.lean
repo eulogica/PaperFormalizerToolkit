@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseSL3DyadicCAROrbit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_pureStateGNSEquivalent_of_sl3Dyadic_orbit_hom

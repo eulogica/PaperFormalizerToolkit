@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseFixedCarrierEndpoint
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_equivalent_of_fixedCarrier_L2_invariant
+#print axioms ae_equivalent_of_fixedCarrier_trace_norm_covariance
+
+end Papers.DixmierSpectra260926319v2.Certificate

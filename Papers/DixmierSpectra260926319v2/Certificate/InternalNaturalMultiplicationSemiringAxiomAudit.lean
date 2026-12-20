@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalNaturalMultiplicationSemiring
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfcModel_internalNaturalMultiplication_zero_iff
+#print axioms zfcModel_internalNaturalMultiplication_left_zero
+#print axioms zfcModel_internalNaturalMultiplication_right_one_iff
+#print axioms zfcModel_internalNaturalMultiplication_left_one
+#print axioms zfcModel_internalNaturalMultiplication_left_successor_iff
+#print axioms zfcModel_internalNaturalMultiplication_comm
+#print axioms zfcModel_internalNaturalMultiplication_assoc

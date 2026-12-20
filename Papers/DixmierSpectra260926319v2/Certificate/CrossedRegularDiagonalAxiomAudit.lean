@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularDiagonal
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms boundedComplexDiagonal_apply
+#print axioms norm_boundedComplexDiagonal_le
+#print axioms regularPointDiagonal_apply
+#print axioms norm_regularPointDiagonal_le
+#print axioms regularPointDiagonal_apply_single

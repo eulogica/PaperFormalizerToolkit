@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalCylinderBasisEnumeration
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalEnumeratedCylinderIntersectionFormula_realizes
+#print axioms internalEnumeratedCylinderIntersection_unique
+#print axioms zfcModel_internalCylinderBasisEnumeration
+#print axioms zfcModel_internalCylinderBasisBorelFamily

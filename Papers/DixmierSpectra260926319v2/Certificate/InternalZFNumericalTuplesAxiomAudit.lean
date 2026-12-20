@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFNumericalTuples
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalNumericalTupleValueAt_realizes
+#print axioms zfModel_numericalPairValue_existsUnique
+#print axioms zfModel_numericalPairValue_injective
+#print axioms zfModel_numericalTupleValue_existsUnique
+#print axioms zfModel_numericalTupleValue_injective
+#print axioms zfModel_finiteOmegaTags

@@ -1,0 +1,11 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseCARCompletion
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms carCompletionCStarAlgebra
+#print axioms carInclusion_comp
+#print axioms carInclusion_isometry
+#print axioms dense_iUnion_carInclusion
+#print axioms monotone_carStageUnitaries
+#print axioms dense_iUnion_carStageUnitaries
+#print axioms carCompletionSeparableSpace

@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicBonding
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3DyadicFactorBond_reduce
+#print axioms sl3DyadicCongruenceKernel_antitone
+#print axioms sl3DyadicQuotientBond_surjective
+#print axioms sl3DyadicQuotientImageEquiv
+#print axioms finite_sl3DyadicQuotient
+#print axioms sl3DyadicQuotientImageEquiv_bond

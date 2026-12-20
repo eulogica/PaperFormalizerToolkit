@@ -1,0 +1,38 @@
+{
+  "upstream_repository": "https://github.com/TauCetiProject/TauCeti",
+  "upstream_commit": "7550358f47732d3a41117cdb6dc90d7aae03dcad",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "upstream_path": "TauCeti/Algebra/Group/Subgroup/ZPowers.lean",
+      "upstream_git_blob_sha1": "27cfb1d6cd7ee96b40487b5f6b80a0b9ee1b8907",
+      "upstream_sha256": "04c916195c0c4b1396fe97a35946381463bc578f2af0e0a0ba26b4bbbab4a41d",
+      "source_lines": [
+        160,
+        184
+      ],
+      "modified_sha256": "260beed22b0e383fb58ddbd4d58079a435917683c45c2558ec46d1b0c878a2e5",
+      "modifications": [
+        "Extracted only needed subgroup lemmas/rotation/reflection sections",
+        "Rewrote local imports to paper-owned subtree",
+        "Added extraction provenance; retained upstream theorem bodies"
+      ]
+    },
+    {
+      "upstream_path": "TauCeti/GroupTheory/SpecificGroups/Dihedral/Basic.lean",
+      "upstream_git_blob_sha1": "76b3b13877e60e4afdda754d9ae106db47d0f26a",
+      "upstream_sha256": "2b570beaa839dd4efe6ba0c16686e10741c448847439ba37b0a82b89cf051a75",
+      "source_lines": [
+        357,
+        578
+      ],
+      "modified_sha256": "fc54311f81d0323175e8a1c3316bcc98e3d8f200593f54b05f67026aa6d1468d",
+      "modifications": [
+        "Extracted only needed subgroup lemmas/rotation/reflection sections",
+        "Rewrote local imports to paper-owned subtree",
+        "Added extraction provenance; retained upstream theorem bodies",
+        "Made three private rotation-index helpers public because Lean4.33 export checking rejects private dependencies in the public rotation equivalence definition; statements/proofs unchanged"
+      ]
+    }
+  ]
+}

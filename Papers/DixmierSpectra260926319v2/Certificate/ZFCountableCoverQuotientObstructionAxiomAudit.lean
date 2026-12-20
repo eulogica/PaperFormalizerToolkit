@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableCoverQuotientObstruction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#check halbeisen2012_theorem_4_11_reals_surject_omegaOne
+#print axioms halbeisen2012_theorem_4_11_reals_surject_omegaOne
+#print axioms internalQuotientCardinalityObstruction_of_countableCover

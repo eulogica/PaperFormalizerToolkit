@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFSurjectionFibers
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms Toolkit.Foundations.SetTheory.ModelZF.separateMembershipFormula
+#print axioms Toolkit.Foundations.SetTheory.ModelZF.replacementImageWithParams
+#print axioms zfModel_internalFunctionFiber_existsUnique
+#print axioms zfModel_internalSurjectionFiberQuotient

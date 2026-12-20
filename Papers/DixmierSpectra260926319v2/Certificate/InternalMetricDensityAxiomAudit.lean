@@ -1,0 +1,7 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalMetricDensity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalMetricDenseSequenceFormula_realizes
+#print axioms zfcModel_internalMetricDenseSequence_iff_hitsBalls
+#print axioms zfcModel_internalMetricDenseSequence_iff_hitsBallFamily

@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.OrbitRetractionFromCore
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms exists_measurable_goodOrbitClosureLabel
+#print axioms exists_orbitRetractionExtension

@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFNaturalTriangular
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalNaturalTriangular_graphExists
+#print axioms zfModel_internalNaturalTriangular_existsUnique
+#print axioms zfModel_internalNaturalTriangular_zero_iff
+#print axioms zfModel_internalNaturalTriangular_step
+#print axioms zfModel_internalNaturalTriangular_successor

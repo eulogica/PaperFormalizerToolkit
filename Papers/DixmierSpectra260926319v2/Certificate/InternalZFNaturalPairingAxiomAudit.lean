@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFNaturalPairing
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalNaturalTriangular_interval
+#print axioms zfModel_internalNaturalPairInjection

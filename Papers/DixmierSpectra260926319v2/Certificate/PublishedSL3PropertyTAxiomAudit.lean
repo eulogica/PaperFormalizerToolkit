@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.PublishedSL3PropertyT
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms bhv2008_example_1_7_4_i_SL3Z

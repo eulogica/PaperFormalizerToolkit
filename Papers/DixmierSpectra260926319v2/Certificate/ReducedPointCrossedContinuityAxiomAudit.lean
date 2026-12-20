@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedContinuity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ReducedPointStrongContinuous.mul
+#print axioms isClosed_reducedPointStrongContinuous
+#print axioms isClosed_reducedPointStrongStarSubalgebra
+#print axioms continuous_reducedPointCrossedRepresentation_apply

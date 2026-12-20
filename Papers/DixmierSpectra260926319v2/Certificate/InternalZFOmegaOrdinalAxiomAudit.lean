@@ -1,0 +1,13 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFOmegaOrdinal
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalOmega_induction
+#print axioms internalMembershipOrdinal_successor
+#print axioms zfModel_internalMem_irrefl
+#print axioms zfModel_internalOmega_member_ordinal_subset
+#print axioms zfModel_internalOmega_mem_downward
+#print axioms zfModel_membershipOrdinal_compare
+#print axioms zfModel_internalOmega_isMembershipOrdinal

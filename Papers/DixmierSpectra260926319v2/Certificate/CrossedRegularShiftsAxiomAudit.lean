@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularShifts
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularPointL2ReindexIso
+#print axioms regularPointLeftShift
+#print axioms regularPointLeftShift_apply
+#print axioms regularPointRightShift
+#print axioms regularPointRightShift_apply

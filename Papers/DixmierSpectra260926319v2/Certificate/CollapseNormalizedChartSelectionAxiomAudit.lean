@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseNormalizedChartSelection
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms exists_measurable_selector_of_normalized_graph_cover
+
+end Papers.DixmierSpectra260926319v2.Certificate

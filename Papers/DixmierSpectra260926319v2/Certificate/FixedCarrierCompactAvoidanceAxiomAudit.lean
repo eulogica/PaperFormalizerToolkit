@@ -1,0 +1,10 @@
+import Papers.DixmierSpectra260926319v2.Certificate.FixedCarrierCompactAvoidance
+
+open Papers.DixmierSpectra260926319v2.Certificate.FixedCarrierCompactAvoidance
+
+#print axioms not_mem_range_iff_exists_rat_distance
+#print axioms measurable_operatorNorm_of_dense_eval
+#print axioms murphy_2_4_9_compacts_of_nonzero
+#print axioms not_contains_all_compacts_iff_avoidanceTest
+#print axioms measurableSet_compactAvoidanceTest
+#print axioms analyticSet_exists_irreducible_compactAvoidance

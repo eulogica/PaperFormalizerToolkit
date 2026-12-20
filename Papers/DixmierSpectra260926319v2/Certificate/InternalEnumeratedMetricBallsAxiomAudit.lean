@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.InternalEnumeratedMetricBalls
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalMetricBallFormula_realizes
+#print axioms zfcModel_internalMetricBall
+#print axioms zfcModel_internalMetricBallFamily
+#print axioms internalIndexedMetricBallFormula_realizes
+#print axioms zfcModel_internalEnumeratedMetricBalls

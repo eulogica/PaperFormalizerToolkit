@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularCommutant
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms regularPointLeftShift_apply_single
+#print axioms exists_regularPointDiagonal_commutant_single_one
+#print axioms exists_scalar_of_regularPoint_commutes

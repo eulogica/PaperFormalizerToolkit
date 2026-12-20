@@ -1,0 +1,3 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2GroupActionScalarPhase
+
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.CollapseS2GroupActionScalarPhase.measurable_groupActionScalarPhase

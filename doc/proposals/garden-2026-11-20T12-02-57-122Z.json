@@ -1,0 +1,1803 @@
+{
+  "created": "2026-11-20T12:02:57.122Z",
+  "findings": [
+    {
+      "kind": "split",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsAtomicValueGraphEntry",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsEqualityImplicationTerm",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsMembershipTerm",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsUnaryGraphEntry",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Term",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValuePairMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphOutputMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationJoinMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationPairMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationValueMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.mem",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermOperationMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermPairMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermValueMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedBinaryGraph",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedUnaryGraph",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MBooleanUltrafilter",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsMBooleanNameCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSubsetCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSupremumCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.MBooleanName",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder_isPreorder",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.equalityImplication_lookup_isPredecessor",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder_isPreorder",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.membershipTerm_lookup_isPredecessor",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode_mem_iff",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula_realizes",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicBooleanStepOutputCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicValueLookup_predecessor",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanInfimumOfFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSubsetOfFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSupremumOfFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityClauseInfima",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityImplicationInfimum",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_mBooleanNameCode_iff_closureFunctionCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_membershipTermSupremum",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_nameDomain",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_positiveCarrierCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MGenericUltrafilter",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MeetsMInternalDense",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.genericCarrier",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.genericContext_ofMGenericUltrafilter",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.genericFilter_ofMGenericUltrafilter",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.IsJechDefinableRankGraphOn",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildNamePairEdge",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildPairRankBelow",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_internalNameEntry_rankStrictlyLowers",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildNamePairEdge",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildPairRankBelow",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_pairRankBelow_implies_namePairEdge",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_predecessorRestrictedGraph"
+      ],
+      "components": [
+        [
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsAtomicValueGraphEntry",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsEqualityImplicationTerm",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsMembershipTerm",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsUnaryGraphEntry",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Term",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValuePairMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphOutputMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationEntryMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationJoinMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationPairMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationValueMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.mem",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermOperationMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermPairMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermValueMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryMap",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedBinaryGraph",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedUnaryGraph",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MBooleanUltrafilter",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsMBooleanNameCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSubsetCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSupremumCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.MBooleanName",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder_isPreorder",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.equalityImplication_lookup_isPredecessor",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder_isPreorder",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.membershipTerm_lookup_isPredecessor",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode_mem_iff",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula_realizes",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicBooleanStepOutputCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicValueLookup_predecessor",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanInfimumOfFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSubsetOfFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSupremumOfFormula",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityClauseInfima",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityImplicationInfimum",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_mBooleanNameCode_iff_closureFunctionCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_membershipTermSupremum",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_nameDomain",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_positiveCarrierCode",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MGenericUltrafilter",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MeetsMInternalDense",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.genericCarrier",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.genericContext_ofMGenericUltrafilter",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.genericFilter_ofMGenericUltrafilter"
+        ],
+        [
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.IsJechDefinableRankGraphOn",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildNamePairEdge",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildPairRankBelow",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_internalNameEntry_rankStrictlyLowers",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildNamePairEdge",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildPairRankBelow",
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_pairRankBelow_implies_namePairEdge"
+        ],
+        [
+          "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_predecessorRestrictedGraph"
+        ]
+      ],
+      "detail": "Toolkit/Foundations/SetTheory/CorazzaForcing.lean holds 3 groups of results that never use each other: Formula, IsAtomicValueGraphEntry, IsBinaryGraphEntry, IsEqualityImplicationTerm, IsMembershipTerm, IsNameEntry, IsUnaryGraphEntry, Term, atomicValueGraphFormula, atomicValueGraphFormula_realizes, atomicValueGraphMap, atomicValueGraphWitness, atomicValueGraphWitness_realizes, atomicValuePairMap, binaryGraphEntryWitness, binaryGraphEntryWitness_realizes, binaryGraphFormula, binaryGraphFormula_realizes, binaryGraphLeftMap, binaryGraphOutputMap, domainEntryMap, domainFormula, domainFormula_realizes, domainWitness, domainWitness_realizes, entryFormula, entryFormula_realizes, entryPairMap, entryWitness, entryWitness_realizes, equalityImplicationComplementMap, equalityImplicationEntryMap, equalityImplicationFormula, equalityImplicationFormula_realizes, equalityImplicationJoinMap, equalityImplicationPairMap, equalityImplicationValueMap, equalityImplicationWitness, equalityImplicationWitness_realizes, mem, membershipTermEntryMap, membershipTermFormula, membershipTermFormula_realizes, membershipTermOperationMap, membershipTermPairMap, membershipTermValueMap, membershipTermWitness, membershipTermWitness_realizes, unaryGraphEntryMap, unaryGraphEntryWitness, unaryGraphEntryWitness_realizes, unaryGraphFormula, unaryGraphFormula_realizes, IsCodedBinaryGraph, IsCodedUnaryGraph, IsMBooleanGeneric, MBooleanUltrafilter, MCompleteBooleanAlgebra, IsBooleanNameFunctionCode, IsInfimumCode, IsMBooleanNameCode, IsSubsetCode, IsSupremumCode, MBooleanName, booleanNamePreorder, booleanNamePreorder_isPreorder, equalityImplication_lookup_isPredecessor, forcingPreorder, forcingPreorder_isPreorder, membershipTerm_lookup_isPredecessor, positiveCarrierCode, positiveCarrierCode_mem_iff, positiveConditionFormula, positiveConditionFormula_realizes, zfcModel_atomicBooleanStepOutputCode, zfcModel_atomicValueLookup_predecessor, zfcModel_booleanInfimumOfFormula, zfcModel_booleanSubsetOfFormula, zfcModel_booleanSupremumOfFormula, zfcModel_equalityClauseInfima, zfcModel_equalityImplicationInfimum, zfcModel_mBooleanNameCode_iff_closureFunctionCode, zfcModel_membershipTermSupremum, zfcModel_nameDomain, zfcModel_positiveCarrierCode, MGenericUltrafilter, MeetsMInternalDense, corazza_ch3_proposition11, genericCarrier, genericContext_ofMGenericUltrafilter, genericFilter_ofMGenericUltrafilter | IsJechDefinableRankGraphOn, zfcModel_equalityChildNamePairEdge, zfcModel_equalityChildPairRankBelow, zfcModel_internalNameEntry_rankStrictlyLowers, zfcModel_membershipChildNamePairEdge, zfcModel_membershipChildPairRankBelow, zfcModel_pairRankBelow_implies_namePairEdge | zfcModel_predecessorRestrictedGraph",
+      "id": "g-1"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.hsData",
+        "Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32"
+      ],
+      "existing": "Toolkit.Foundations.Operator.Schatten.hsData",
+      "detail": "the same statement is in the toolkit 2 times: hsData, palmer_theorem_9_1_32",
+      "id": "g-2"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.IsFiniteRank",
+        "Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt"
+      ],
+      "existing": "Toolkit.Foundations.Operator.Schatten.IsFiniteRank",
+      "detail": "the same statement is in the toolkit 2 times: IsFiniteRank, IsHilbertSchmidt",
+      "id": "g-3"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.Schatten1",
+        "Toolkit.Foundations.Operator.Schatten.Schatten2",
+        "Toolkit.Foundations.Operator.Schatten.TraceDuality"
+      ],
+      "existing": "Toolkit.Foundations.Operator.Schatten.Schatten1",
+      "detail": "the same statement is in the toolkit 3 times: Schatten1, Schatten2, TraceDuality",
+      "id": "g-4"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+      "detail": "the same statement is in the toolkit 2 times: entryFormula, unaryGraphFormula",
+      "id": "g-5"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationPairMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+      "detail": "the same statement is in the toolkit 3 times: entryPairMap, unaryGraphEntryMap, relationPairMap",
+      "id": "g-6"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+      "detail": "the same statement is in the toolkit 2 times: entryWitness, unaryGraphEntryWitness",
+      "id": "g-7"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsUnaryGraphEntry",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.InternalRelation",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsGraphRestriction",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsNamePairRankRelationCode",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.NamePairRankBelow"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+      "detail": "the same statement is in the toolkit 6 times: IsNameEntry, IsUnaryGraphEntry, InternalRelation, IsGraphRestriction, IsNamePairRankRelationCode, NamePairRankBelow",
+      "id": "g-8"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.instSchatten1Complete"
+      ],
+      "detail": "instSchatten1Complete is used by no paper and no other toolkit result yet",
+      "id": "g-9"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.instSchatten2Complete"
+      ],
+      "detail": "instSchatten2Complete is used by no paper and no other toolkit result yet",
+      "id": "g-10"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/Operator/Schatten.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39"
+      ],
+      "detail": "palmer_theorem_9_1_39 is used by no paper and no other toolkit result yet",
+      "id": "g-11"
+    },
+    {
+      "id": "g-12",
+      "kind": "judgement",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean"
+      ],
+      "decls": [],
+      "detail": "Toolkit Foundations modules (the Corazza forcing module and the internal-recursion module) are built on semantic membership models that are defined inside one paper's helper folder. The model-theory and forcing-semantics helpers, and through them the two Toolkit modules, all import this membership-model helper."
+    },
+    {
+      "id": "g-13",
+      "kind": "judgement",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean"
+      ],
+      "decls": [],
+      "detail": "The notion of a semantic ZFC model, with Separation, Replacement and the other axioms used throughout the SetTheory Foundations, is defined in a paper's helper folder. Both the Corazza and internal-recursion modules state their results over it."
+    },
+    {
+      "id": "g-14",
+      "kind": "judgement",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/ForcingSemantics.lean"
+      ],
+      "decls": [],
+      "detail": "The internal preorders, dense sets, generic filters, forcing contexts, name formulas and name-rank formulas that the Corazza and internal-recursion modules use are defined in a paper's helper module. That helper already imports only the two helpers above and the toolkit's Jech rank module."
+    },
+    {
+      "kind": "merge",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/JechRank.lean"
+      ],
+      "decls": [],
+      "detail": "Toolkit/Foundations/SetTheory/CorazzaForcing.lean and Toolkit/Foundations/SetTheory/JechRank.lean, in one topic, use each other 8 time(s)",
+      "id": "g-15"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValuePairMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+      "detail": "the same statement is in the toolkit 2 times: atomicValueGraphMap, atomicValuePairMap",
+      "id": "g-16"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphOutputMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+      "detail": "the same statement is in the toolkit 2 times: binaryGraphLeftMap, binaryGraphOutputMap",
+      "id": "g-17"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateMapLeft",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateMapRight",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfOuterMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+      "detail": "the same statement is in the toolkit 4 times: domainEntryMap, pairContainsCoordinateMapLeft, pairContainsCoordinateMapRight, wfOuterMap",
+      "id": "g-18"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationPairMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+      "detail": "the same statement is in the toolkit 3 times: equalityImplicationComplementMap, equalityImplicationEntryMap, equalityImplicationPairMap",
+      "id": "g-19"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Term",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.Formula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.Term"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+      "detail": "the same statement is in the toolkit 4 times: Formula, Term, Formula, Term",
+      "id": "g-20"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsPairRankBelow"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+      "detail": "the same statement is in the toolkit 2 times: IsBinaryGraphEntry, IsPairRankBelow",
+      "id": "g-21"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermPairMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+      "detail": "the same statement is in the toolkit 2 times: membershipTermEntryMap, membershipTermPairMap",
+      "id": "g-22"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MeetsMInternalDense"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+      "detail": "the same statement is in the toolkit 2 times: IsMBooleanGeneric, MeetsMInternalDense",
+      "id": "g-23"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+      "detail": "the same statement is in the toolkit 2 times: booleanNamePreorder, forcingPreorder",
+      "id": "g-24"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsMBooleanNameCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSubsetCode"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+      "detail": "the same statement is in the toolkit 3 times: IsBooleanNameFunctionCode, IsMBooleanNameCode, IsSubsetCode",
+      "id": "g-25"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSupremumCode"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+      "detail": "the same statement is in the toolkit 2 times: IsInfimumCode, IsSupremumCode",
+      "id": "g-26"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CountableGenericFilter.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CountableGenericFilter.IsDenseSet",
+        "Toolkit.Foundations.SetTheory.CountableGenericFilter.IsForcingFilter"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.CountableGenericFilter.IsDenseSet",
+      "detail": "the same statement is in the toolkit 2 times: IsDenseSet, IsForcingFilter",
+      "id": "g-27"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/JechRank.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.JechRank.IsTransitiveSet",
+        "Toolkit.Foundations.SetTheory.JechRank.IsVonNeumannOrdinal"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.JechRank.IsTransitiveSet",
+      "detail": "the same statement is in the toolkit 2 times: IsTransitiveSet, IsVonNeumannOrdinal",
+      "id": "g-28"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.predecessorFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfMinimalFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfNonemptyFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfSubsetFormula"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairFormula",
+      "detail": "the same statement is in the toolkit 8 times: crossPairFormula, namePairRankEdgeFormula, namePairRankFormula, predecessorFormula, relationFormula, wfMinimalFormula, wfNonemptyFormula, wfSubsetFormula",
+      "id": "g-29"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedBody",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateBody"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedBody",
+      "detail": "the same statement is in the toolkit 2 times: internallyWellFoundedBody, pairContainsCoordinateBody",
+      "id": "g-30"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.notEqualFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankCodeFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairFormula",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryFormula"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedFormula",
+      "detail": "the same statement is in the toolkit 8 times: internallyWellFoundedFormula, membershipEdgeFormula, notEqualFormula, pairContainsCoordinateFormula, pairRankCodeFormula, pairRankEdgeFormula, productPairFormula, restrictionEntryFormula",
+      "id": "g-31"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsInternallyWellFounded",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsMembershipRelationCode",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsPairRankRelationCode",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsRelationCodeOn",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.PairContainsCoordinate",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.PairRankBelowCode"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsInternallyWellFounded",
+      "detail": "the same statement is in the toolkit 6 times: IsInternallyWellFounded, IsMembershipRelationCode, IsPairRankRelationCode, IsRelationCodeOn, PairContainsCoordinate, PairRankBelowCode",
+      "id": "g-32"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgePairMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgePairMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionPairMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgePairMap",
+      "detail": "the same statement is in the toolkit 4 times: membershipEdgePairMap, pairRankEdgePairMap, productPairMap, restrictionPairMap",
+      "id": "g-33"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeWitness",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeWitness",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairWitness",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryBody"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeWitness",
+      "detail": "the same statement is in the toolkit 4 times: membershipEdgeWitness, pairRankEdgeWitness, productPairWitness, restrictionEntryBody",
+      "id": "g-34"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgePairMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeSourceMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeTargetMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankInputMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankLeftMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankOutputMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankRightMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgePairMap",
+      "detail": "the same statement is in the toolkit 7 times: namePairRankEdgePairMap, namePairRankEdgeSourceMap, namePairRankEdgeTargetMap, namePairRankInputMap, namePairRankLeftMap, namePairRankOutputMap, namePairRankRightMap",
+      "id": "g-35"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeWitness",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankWitness"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeWitness",
+      "detail": "the same statement is in the toolkit 2 times: namePairRankEdgeWitness, namePairRankWitness",
+      "id": "g-36"
+    },
+    {
+      "kind": "duplicate",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankLeftMap",
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankRightMap"
+      ],
+      "existing": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankLeftMap",
+      "detail": "the same statement is in the toolkit 2 times: pairRankLeftMap, pairRankRightMap",
+      "id": "g-37"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.extensionMember_mk"
+      ],
+      "detail": "extensionMember_mk is used by no paper and no other toolkit result yet",
+      "id": "g-38"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.relationValue"
+      ],
+      "detail": "relationValue is used by no paper and no other toolkit result yet",
+      "id": "g-39"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.BooleanValuedTruth.jech_ch14_lemma14_14_quotient_truth"
+      ],
+      "detail": "jech_ch14_lemma14_14_quotient_truth is used by no paper and no other toolkit result yet",
+      "id": "g-40"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.BooleanValuedTruth.membershipSymbol"
+      ],
+      "detail": "membershipSymbol is used by no paper and no other toolkit result yet",
+      "id": "g-41"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.genericContext_ofMGenericUltrafilter"
+      ],
+      "detail": "genericContext_ofMGenericUltrafilter is used by no paper and no other toolkit result yet",
+      "id": "g-42"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder_isPreorder"
+      ],
+      "detail": "booleanNamePreorder_isPreorder is used by no paper and no other toolkit result yet",
+      "id": "g-43"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.equalityImplication_lookup_isPredecessor"
+      ],
+      "detail": "equalityImplication_lookup_isPredecessor is used by no paper and no other toolkit result yet",
+      "id": "g-44"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.MBooleanName"
+      ],
+      "detail": "MBooleanName is used by no paper and no other toolkit result yet",
+      "id": "g-45"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.membershipTerm_lookup_isPredecessor"
+      ],
+      "detail": "membershipTerm_lookup_isPredecessor is used by no paper and no other toolkit result yet",
+      "id": "g-46"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicBooleanStepOutputCode"
+      ],
+      "detail": "zfcModel_atomicBooleanStepOutputCode is used by no paper and no other toolkit result yet",
+      "id": "g-47"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_mBooleanNameCode_iff_closureFunctionCode"
+      ],
+      "detail": "zfcModel_mBooleanNameCode_iff_closureFunctionCode is used by no paper and no other toolkit result yet",
+      "id": "g-48"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_nameDomain"
+      ],
+      "detail": "zfcModel_nameDomain is used by no paper and no other toolkit result yet",
+      "id": "g-49"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_predecessorRestrictedGraph"
+      ],
+      "detail": "zfcModel_predecessorRestrictedGraph is used by no paper and no other toolkit result yet",
+      "id": "g-50"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildNamePairEdge"
+      ],
+      "detail": "zfcModel_equalityChildNamePairEdge is used by no paper and no other toolkit result yet",
+      "id": "g-51"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildNamePairEdge"
+      ],
+      "detail": "zfcModel_membershipChildNamePairEdge is used by no paper and no other toolkit result yet",
+      "id": "g-52"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CountableGenericFilter.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets"
+      ],
+      "detail": "jech_ch14_lemma14_4_countable_dense_sets is used by no paper and no other toolkit result yet",
+      "id": "g-53"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/JechRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.JechRecursion.jech_ch6_theorem6_11"
+      ],
+      "detail": "jech_ch6_theorem6_11 is used by no paper and no other toolkit result yet",
+      "id": "g-54"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedFormula_realizes"
+      ],
+      "detail": "internallyWellFoundedFormula_realizes is used by no paper and no other toolkit result yet",
+      "id": "g-55"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.isInternallyWellFounded_of_subrelation"
+      ],
+      "detail": "isInternallyWellFounded_of_subrelation is used by no paper and no other toolkit result yet",
+      "id": "g-56"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_binaryUnionOfForcingNameClosures"
+      ],
+      "detail": "zfcModel_binaryUnionOfForcingNameClosures is used by no paper and no other toolkit result yet",
+      "id": "g-57"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairContextWithRankFormula"
+      ],
+      "detail": "zfcModel_commonNamePairContextWithRankFormula is used by no paper and no other toolkit result yet",
+      "id": "g-58"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairRelation_internallyWellFounded"
+      ],
+      "detail": "zfcModel_commonNamePairRelation_internallyWellFounded is used by no paper and no other toolkit result yet",
+      "id": "g-59"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_membershipRelation_internallyWellFounded"
+      ],
+      "detail": "zfcModel_membershipRelation_internallyWellFounded is used by no paper and no other toolkit result yet",
+      "id": "g-60"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_membershipRelationCode"
+      ],
+      "detail": "zfcModel_membershipRelationCode is used by no paper and no other toolkit result yet",
+      "id": "g-61"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_namePairRankRelationCode"
+      ],
+      "detail": "zfcModel_namePairRankRelationCode is used by no paper and no other toolkit result yet",
+      "id": "g-62"
+    },
+    {
+      "kind": "unused",
+      "modules": [
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "decls": [
+        "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_replacementImageWithParams"
+      ],
+      "detail": "zfcModel_replacementImageWithParams is used by no paper and no other toolkit result yet",
+      "id": "g-63"
+    }
+  ],
+  "items": [
+    {
+      "finding_id": "g-1",
+      "title": "Move the name-rank edge lemmas and the predecessor-restriction lemma to SetTheory › ModelInternalRecursion",
+      "finding": "The Corazza forcing module holds three unrelated groups. The main group is the model-coded Boolean algebra, Boolean-name formulas, genericity and Corazza's Proposition 11. A second group (the Jech-rank provenance predicate and six lemmas) shows that a child of a coded forcing name has a strictly smaller rank pair, which gives an edge in the coded name-pair relation. The third is a single lemma that builds a predecessor set and restricts a graph to it. The last two groups use no Boolean algebra at all. They only use the internal-recursion module (name closures, pair-rank relations, predecessor sets, graph restriction) and Jech's rank, and that module already imports both.",
+      "reason": "The rank-lowering edges and the predecessor restriction are general steps of well-founded recursion over coded forcing names. They belong next to the name-pair rank relation and the predecessor/restriction constructions they build on, where anyone setting up such a recursion will look. The Corazza module then contains only the Boolean-valued forcing material. Nothing in the main group uses the moved results, so no imports change direction.",
+      "recommendation": "accept",
+      "action": "split",
+      "target_module": null,
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "parts": [
+        {
+          "module": "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+          "decls": [
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsAtomicValueGraphEntry",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsEqualityImplicationTerm",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsMembershipTerm",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsUnaryGraphEntry",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Term",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValuePairMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphOutputMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationEntryMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationJoinMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationPairMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationValueMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.mem",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermOperationMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermPairMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermValueMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryMap",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedBinaryGraph",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedUnaryGraph",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MBooleanUltrafilter",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsMBooleanNameCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSubsetCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSupremumCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.MBooleanName",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder_isPreorder",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.equalityImplication_lookup_isPredecessor",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder_isPreorder",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.membershipTerm_lookup_isPredecessor",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode_mem_iff",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula_realizes",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicBooleanStepOutputCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicValueLookup_predecessor",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanInfimumOfFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSubsetOfFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSupremumOfFormula",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityClauseInfima",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityImplicationInfimum",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_mBooleanNameCode_iff_closureFunctionCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_membershipTermSupremum",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_nameDomain",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_positiveCarrierCode",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MGenericUltrafilter",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MeetsMInternalDense",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.genericCarrier",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.genericContext_ofMGenericUltrafilter",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.genericFilter_ofMGenericUltrafilter"
+          ]
+        },
+        {
+          "module": "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean",
+          "decls": [
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.IsJechDefinableRankGraphOn",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_internalNameEntry_rankStrictlyLowers",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildPairRankBelow",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildPairRankBelow",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_pairRankBelow_implies_namePairEdge",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildNamePairEdge",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildNamePairEdge",
+            "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_predecessorRestrictedGraph"
+          ]
+        }
+      ],
+      "replacement": null,
+      "new_topic": null
+    },
+    {
+      "finding_id": "g-5",
+      "title": "Retire the unary-graph formula in favour of the name-entry formula",
+      "finding": "The formula for a unary graph entry is, symbol for symbol, the formula for a Boolean-name entry: there is a member of the first set that is the ordered pair of the other two. Its witness, index map and correctness lemma also repeat the name-entry versions. Retire the unary-graph formula and its correctness lemma. Its users (the atomic-value graph witness and the equality-implication witness) should use the name-entry formula and its correctness lemma instead.",
+      "reason": "One formula for 'this pair is in this set' avoids two parallel lemma chains that must be kept in step.",
+      "recommendation": "accept",
+      "action": "retire",
+      "target_module": null,
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "parts": [],
+      "replacement": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+      "new_topic": null
+    },
+    {
+      "finding_id": "g-6",
+      "title": "Retire the duplicate index maps in favour of the relation pair map",
+      "finding": "Three index maps are the same list (slots 1 and 2 of the parameters, then the single witness): the name-entry map, the unary-graph map and the relation-entry map in the internal-recursion module. Retire the name-entry map and the unary-graph map. Their users (the name-entry witness and the unary-graph witness, until that is retired) should use the relation pair map from the internal-recursion module, which the Corazza module already imports.",
+      "reason": "There should be one definition of this index map, kept in the more basic module.",
+      "recommendation": "accept",
+      "action": "retire",
+      "target_module": null,
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "parts": [],
+      "replacement": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationPairMap",
+      "new_topic": null
+    },
+    {
+      "finding_id": "g-7",
+      "title": "Retire the unary-graph witness in favour of the name-entry witness",
+      "finding": "The unary-graph witness formula and its correctness lemma are literal copies of the name-entry witness and its lemma. The relation-entry body in the internal-recursion module has the same form too. Retire the unary-graph witness and its correctness lemma, and point their users to the name-entry witness and its lemma. This item goes with the retirement of the unary-graph formula.",
+      "reason": "It removes a second copy of the same formula and lemma.",
+      "recommendation": "accept",
+      "action": "retire",
+      "target_module": null,
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean"
+      ],
+      "parts": [],
+      "replacement": "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+      "new_topic": null
+    },
+    {
+      "finding_id": "g-8",
+      "title": "Retire the name-entry and unary-graph-entry predicates in favour of the internal relation",
+      "finding": "Three of the six flagged definitions are word for word the same: the Boolean-name entry predicate, the unary-graph entry predicate, and the internal relation in the internal-recursion module. Each says some member of the set is the ordered pair of the two arguments. The other three (graph restriction, the name-pair rank relation code and the name-pair rank comparison) state different things and stay. Retire the name-entry and unary-graph-entry predicates. Their users, including the correctness lemmas, the membership and equality term predicates and the lookup lemmas, should state the property with the internal relation.",
+      "reason": "One basic predicate for 'the pair (x, y) is coded in R' lets results about relations, graphs and names compose without converting between three identical definitions. The base predicate lives in the more basic module.",
+      "recommendation": "accept",
+      "action": "retire",
+      "target_module": null,
+      "modules": [
+        "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+        "Toolkit/Foundations/SetTheory/ModelInternalRecursion.lean"
+      ],
+      "parts": [],
+      "replacement": "Toolkit.Foundations.SetTheory.ModelInternalRecursion.InternalRelation",
+      "new_topic": null
+    },
+    {
+      "title": "Move the membership-model base into Foundations › SetTheory",
+      "finding": "Toolkit Foundations modules (the Corazza forcing module and the internal-recursion module) are built on semantic membership models that are defined inside one paper's helper folder. The model-theory and forcing-semantics helpers, and through them the two Toolkit modules, all import this membership-model helper.",
+      "reason": "Foundations may only build on base libraries and other Foundations modules, never on a paper's own files. A textbook notion of a membership model belongs in the toolkit so other set-theory papers can reuse it. Moving it is the first of three relocations that free the SetTheory Foundations from the paper.",
+      "recommendation": "accept",
+      "action": "relocate",
+      "target_module": "Toolkit/Foundations/SetTheory/MembershipModel.lean",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean"
+      ],
+      "parts": [],
+      "replacement": null,
+      "new_topic": null,
+      "finding_id": "g-12"
+    },
+    {
+      "title": "Move the semantic ZFC models into Foundations › SetTheory",
+      "finding": "The notion of a semantic ZFC model, with Separation, Replacement and the other axioms used throughout the SetTheory Foundations, is defined in a paper's helper folder. Both the Corazza and internal-recursion modules state their results over it.",
+      "reason": "Toolkit results must not depend on a paper's own types. Semantic ZFC models are standard foundations and should sit in the SetTheory topic, after the membership-model move.",
+      "recommendation": "accept",
+      "action": "relocate",
+      "target_module": "Toolkit/Foundations/SetTheory/ModelTheoryZF.lean",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean"
+      ],
+      "parts": [],
+      "replacement": null,
+      "new_topic": null,
+      "finding_id": "g-13"
+    },
+    {
+      "title": "Move the model-relative forcing semantics into Foundations › SetTheory",
+      "finding": "The internal preorders, dense sets, generic filters, forcing contexts, name formulas and name-rank formulas that the Corazza and internal-recursion modules use are defined in a paper's helper module. That helper already imports only the two helpers above and the toolkit's Jech rank module.",
+      "reason": "This removes the last paper dependency from the SetTheory Foundations, so the forcing toolkit can be reused by other papers. Before moving, check the module for anything specific to the paper (for example the Sacks-forcing parts); anything specific should stay with the paper.",
+      "recommendation": "accept",
+      "action": "relocate",
+      "target_module": "Toolkit/Foundations/SetTheory/ForcingSemantics.lean",
+      "modules": [
+        "Papers/DixmierSpectra260926319v2/Helpers/ForcingSemantics.lean"
+      ],
+      "parts": [],
+      "replacement": null,
+      "new_topic": null,
+      "finding_id": "g-14"
+    }
+  ],
+  "left_as_is": [
+    {
+      "finding_id": "g-2",
+      "title": "Keep the canonical Hilbert–Schmidt ideal alongside Palmer's theorem",
+      "reason": "Keeping the source statement separate from the name used downstream follows the toolkit's convention for cited theorems. Retiring either one would mix provenance into every use or lose the citation. This is a deliberate alias, not a duplicate."
+    },
+    {
+      "finding_id": "g-3",
+      "title": "Keep finite-rank and Hilbert–Schmidt as separate notions",
+      "reason": "The graph matched them only because they have the same type. They are mathematically different, so there is nothing to merge."
+    },
+    {
+      "finding_id": "g-4",
+      "title": "Keep Schatten 1, Schatten 2 and trace duality",
+      "reason": "These are three different objects, so the duplicate finding is a false positive."
+    },
+    {
+      "finding_id": "g-9",
+      "title": "Keep the completeness instance for Schatten 1",
+      "reason": "Any argument that needs completeness of the trace class, such as limits or Banach-space results, depends on this instance. It is used, just invisibly."
+    },
+    {
+      "finding_id": "g-10",
+      "title": "Keep the completeness instance for Schatten 2",
+      "reason": "Schatten 2 is meant to be a Hilbert space, and it is not one without this instance."
+    },
+    {
+      "finding_id": "g-11",
+      "title": "Keep Palmer's trace-duality theorem",
+      "reason": "It is a standard textbook result with a citation, it sits exactly where operator-ideal work will look for it, and Dixmier-trace arguments are likely to need it. Being unused for now is not a reason to remove a Foundations result."
+    },
+    {
+      "finding_id": "g-15",
+      "title": "Keep definable rank separate from forcing",
+      "reason": "Repeated uses of a foundational interface justify an import, not a merge. Keeping rank separate supports applications unrelated to forcing."
+    },
+    {
+      "finding_id": "g-16",
+      "title": "Keep the two atomic-value variable maps",
+      "reason": "Both substitutions are required to assemble the atomic-value formula correctly."
+    },
+    {
+      "finding_id": "g-17",
+      "title": "Keep the two binary-graph substitutions",
+      "reason": "The shared function type hides different variable substitutions."
+    },
+    {
+      "finding_id": "g-18",
+      "title": "Keep the distinct coordinate substitutions",
+      "reason": "Their explicit index vectors differ; substituting one for another would change the formulas."
+    },
+    {
+      "finding_id": "g-19",
+      "title": "Keep the equality-clause substitutions",
+      "reason": "These are distinct substitutions used in different conjuncts of the equality formula."
+    },
+    {
+      "finding_id": "g-20",
+      "title": "Keep the local syntax abbreviations",
+      "reason": "These short transparent aliases do not duplicate mathematical results, and centralizing them would add naming overhead."
+    },
+    {
+      "finding_id": "g-21",
+      "title": "Keep graph entries separate from rank decrease",
+      "reason": "Equal numbers and types of arguments do not imply equal mathematical meaning."
+    },
+    {
+      "finding_id": "g-22",
+      "title": "Keep the membership-term substitutions",
+      "reason": "Both substitutions are necessary to express the membership summand."
+    },
+    {
+      "finding_id": "g-23",
+      "title": "Keep both formulations of genericity",
+      "reason": "The existing Proposition 11 source gate already explicitly connects these formulations. They are not identical definitions, and their equivalence requires the ultrafilter hypotheses."
+    },
+    {
+      "finding_id": "g-24",
+      "title": "Keep the full-algebra and positive-cone preorders",
+      "reason": "The different condition sets are essential to the distinction between Boolean names and forcing conditions."
+    },
+    {
+      "finding_id": "g-25",
+      "title": "Keep the three coding conditions",
+      "reason": "They impose different conditions on a model element despite sharing a predicate type."
+    },
+    {
+      "finding_id": "g-26",
+      "title": "Keep infimum and supremum specifications",
+      "reason": "Order duality does not make an infimum specification interchangeable with a supremum specification."
+    },
+    {
+      "finding_id": "g-27",
+      "title": "Keep density and filter properties",
+      "reason": "These are separate hypotheses and conclusions of the generic-filter theorem."
+    },
+    {
+      "finding_id": "g-28",
+      "title": "Keep transitivity and ordinalhood",
+      "reason": "The stronger ordinal predicate cannot replace the general transitivity predicate."
+    },
+    {
+      "finding_id": "g-29",
+      "title": "Keep the distinct three-variable formulas",
+      "reason": "Their shared syntax type records the variable context, not the fact expressed by each formula."
+    },
+    {
+      "finding_id": "g-30",
+      "title": "Keep the two formula bodies",
+      "reason": "These bodies have different logical connectives and meanings despite identical context types."
+    },
+    {
+      "finding_id": "g-31",
+      "title": "Keep the distinct two-variable formulas",
+      "reason": "A common number of free variables does not establish duplication."
+    },
+    {
+      "finding_id": "g-32",
+      "title": "Keep the distinct semantic predicates",
+      "reason": "Their bodies impose different conditions and serve different construction steps."
+    },
+    {
+      "finding_id": "g-33",
+      "title": "Keep the local pair-substitution names",
+      "reason": "The role-specific names make those formulas readable. Sharing a three-entry vector alone offers little maintenance benefit and does not eliminate a duplicated mathematical construction."
+    },
+    {
+      "finding_id": "g-34",
+      "title": "Keep the different pair-witness bodies",
+      "reason": "The extra conjuncts distinguish the constructions and must be preserved."
+    },
+    {
+      "finding_id": "g-35",
+      "title": "Keep the rank-assignment substitutions",
+      "reason": "They document different substitution roles, and the group is not a collection of interchangeable definitions."
+    },
+    {
+      "finding_id": "g-36",
+      "title": "Keep rank assignment separate from rank edges",
+      "reason": "The edge witness uses rank assignment but expresses a different fact."
+    },
+    {
+      "finding_id": "g-37",
+      "title": "Keep both rank-pair coordinate maps",
+      "reason": "The maps have different values and are both required."
+    },
+    {
+      "finding_id": "g-38",
+      "title": "Keep the quotient-membership simplification",
+      "reason": "A simplification rule for quotient constructors is a useful public interface and may be applied implicitly by simplification."
+    },
+    {
+      "finding_id": "g-39",
+      "title": "Keep Boolean relation evaluation",
+      "reason": "The unused report misses an actual dependency; removing the evaluator would break that definition."
+    },
+    {
+      "finding_id": "g-40",
+      "title": "Keep quotient truth",
+      "reason": "It is the module's principal reusable statement, with explicit model and fullness hypotheses."
+    },
+    {
+      "finding_id": "g-41",
+      "title": "Keep the named membership symbol",
+      "reason": "Users need the symbol to construct membership formulas without depending on its implementation."
+    },
+    {
+      "finding_id": "g-42",
+      "title": "Keep the generic-context adapter",
+      "reason": "This is a useful endpoint connecting two reusable interfaces, even before a paper consumes it."
+    },
+    {
+      "finding_id": "g-43",
+      "title": "Keep the name-preorder laws",
+      "reason": "Its public constructor should retain the laws needed to use it as a preorder; the positive-cone proof concerns a different domain."
+    },
+    {
+      "finding_id": "g-44",
+      "title": "Keep the equality-term predecessor bridge",
+      "reason": "It supplies a reusable boundary between graph restriction and atomic recursion, with its assumptions explicit."
+    },
+    {
+      "finding_id": "g-45",
+      "title": "Keep the bundled Boolean-name type",
+      "reason": "It is a natural public interface for future consumers. Its documented missing identification with the source hierarchy should remain explicit."
+    },
+    {
+      "finding_id": "g-46",
+      "title": "Keep the membership-term predecessor bridge",
+      "reason": "Its orientation differs from the equality clause, making it a useful separate API lemma."
+    },
+    {
+      "finding_id": "g-47",
+      "title": "Keep the atomic-step output constructor",
+      "reason": "This is a coherent construction endpoint. Its explicit limitation to one step prevents confusing it with an unproved total recursion."
+    },
+    {
+      "finding_id": "g-48",
+      "title": "Keep the name-code characterization",
+      "reason": "This equivalence is useful when switching between construction and consumption of the code; it does not duplicate the missing hierarchy-identification theorem."
+    },
+    {
+      "finding_id": "g-49",
+      "title": "Keep the internal name-domain constructor",
+      "reason": "Domain extraction is a basic reusable operation for subsequent name constructions."
+    },
+    {
+      "finding_id": "g-50",
+      "title": "Keep the predecessor-restriction constructor",
+      "reason": "It is useful for recursion interfaces. Its move to ModelInternalRecursion is fully covered by g-1; no deletion is warranted."
+    },
+    {
+      "finding_id": "g-51",
+      "title": "Keep the equality-child edge theorem",
+      "reason": "This is a useful endpoint of the rank-decrease argument. Its relocation is covered by g-1."
+    },
+    {
+      "finding_id": "g-52",
+      "title": "Keep the membership-child edge theorem",
+      "reason": "Its coordinate orientation is distinct from the equality case. Its relocation is covered by g-1."
+    },
+    {
+      "finding_id": "g-53",
+      "title": "Keep the countable generic-filter theorem",
+      "reason": "This standard theorem is broadly reusable in forcing and remains appropriately placed in Foundations › SetTheory."
+    },
+    {
+      "finding_id": "g-54",
+      "title": "Keep external well-founded recursion",
+      "reason": "It is a general reusable theorem. Its documented distinction from model-internal recursion is essential and should remain."
+    },
+    {
+      "finding_id": "g-55",
+      "title": "Keep the internal well-foundedness formula bridge",
+      "reason": "This bridge enables Separation and other formula-based operations on internal well-foundedness."
+    },
+    {
+      "finding_id": "g-56",
+      "title": "Keep transfer to subrelations",
+      "reason": "It is a small, general closure property with clear reuse potential."
+    },
+    {
+      "finding_id": "g-57",
+      "title": "Keep union closure for supplied name domains",
+      "reason": "The other union theorem starts with two names and existential closure witnesses. These are useful interfaces for different inputs."
+    },
+    {
+      "finding_id": "g-58",
+      "title": "Keep the rank-provenance context theorem",
+      "reason": "The simpler context theorem selects a source rank and forgets provenance. The stronger interface is needed by rank-lowering arguments."
+    },
+    {
+      "finding_id": "g-59",
+      "title": "Keep the simpler common-relation interface",
+      "reason": "It provides a simpler consumer interface while sharing the stronger theorem's proof, so there is no duplicated argument to maintain."
+    },
+    {
+      "finding_id": "g-60",
+      "title": "Keep internal well-foundedness of membership",
+      "reason": "This is a general foundational result independent of the specialized name-pair application."
+    },
+    {
+      "finding_id": "g-61",
+      "title": "Keep the internal membership-relation constructor",
+      "reason": "This is a basic reusable constructor and complements the membership well-foundedness theorem."
+    },
+    {
+      "finding_id": "g-62",
+      "title": "Keep the simpler rank-relation constructor",
+      "reason": "It offers a convenient interface without repeating the Separation construction."
+    },
+    {
+      "finding_id": "g-63",
+      "title": "Keep Replacement with arbitrary finite parameters",
+      "reason": "The general parameter form is a natural reusable foundation for further internal constructions."
+    }
+  ],
+  "main_results": [
+    "Toolkit.Foundations.Operator.Schatten.BoundedOperator",
+    "Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal",
+    "Toolkit.Foundations.Operator.Schatten.IsFiniteRank",
+    "Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt",
+    "Toolkit.Foundations.Operator.Schatten.IsTraceClass",
+    "Toolkit.Foundations.Operator.Schatten.PositiveSchatten1",
+    "Toolkit.Foundations.Operator.Schatten.Schatten1",
+    "Toolkit.Foundations.Operator.Schatten.Schatten2",
+    "Toolkit.Foundations.Operator.Schatten.TraceClassIdeal",
+    "Toolkit.Foundations.Operator.Schatten.TraceDuality",
+    "Toolkit.Foundations.Operator.Schatten.continuous_positiveSchatten1Sqrt",
+    "Toolkit.Foundations.Operator.Schatten.hsData",
+    "Toolkit.Foundations.Operator.Schatten.instSchatten1Complete",
+    "Toolkit.Foundations.Operator.Schatten.instSchatten2Complete",
+    "Toolkit.Foundations.Operator.Schatten.instSchatten2InnerProduct",
+    "Toolkit.Foundations.Operator.Schatten.instSchatten2NormedSpace",
+    "Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32",
+    "Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35",
+    "Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39",
+    "Toolkit.Foundations.Operator.Schatten.positiveSchatten1Sqrt",
+    "Toolkit.Foundations.Operator.Schatten.positiveSchatten1Sqrt_hölder",
+    "Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1",
+    "Toolkit.Foundations.Operator.Schatten.powers_stormer_positive_trace_class",
+    "Toolkit.Foundations.Operator.Schatten.powers_stormer_schatten1",
+    "Toolkit.Foundations.Operator.Schatten.powers_stormer_schatten1_of_order",
+    "Toolkit.Foundations.Operator.Schatten.traceData",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanUltrafilter",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.extensionMember",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.extensionMember_mk",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.nameSetoid",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.relationValue",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.termValue",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.MembershipLanguage",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.jech_ch14_lemma14_14_quotient_truth",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.membershipStructure",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth.membershipSymbol",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Formula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsAtomicValueGraphEntry",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsBinaryGraphEntry",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsEqualityImplicationTerm",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsMembershipTerm",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsNameEntry",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.IsUnaryGraphEntry",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.Term",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValueGraphWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.atomicValuePairMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphEntryWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphLeftMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.binaryGraphOutputMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainEntryMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.domainWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryPairMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.entryWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationComplementMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationEntryMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationJoinMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationPairMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationValueMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.equalityImplicationWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.mem",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermEntryMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermOperationMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermPairMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermValueMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.membershipTermWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryMap",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphEntryWitness_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.BooleanNameFormula.unaryGraphFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedBinaryGraph",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.IsCodedUnaryGraph",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.IsJechDefinableRankGraphOn",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.IsMBooleanGeneric",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MBooleanUltrafilter",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsBooleanNameFunctionCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsInfimumCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsMBooleanNameCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSubsetCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.IsSupremumCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.MBooleanName",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.booleanNamePreorder_isPreorder",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.equalityImplication_lookup_isPredecessor",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.forcingPreorder_isPreorder",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.membershipTerm_lookup_isPredecessor",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveCarrierCode_mem_iff",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.positiveConditionFormula_realizes",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicBooleanStepOutputCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_atomicValueLookup_predecessor",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanInfimumOfFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSubsetOfFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_booleanSupremumOfFormula",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityClauseInfima",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_equalityImplicationInfimum",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_mBooleanNameCode_iff_closureFunctionCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_membershipTermSupremum",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_nameDomain",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_positiveCarrierCode",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MCompleteBooleanAlgebra.zfcModel_predecessorRestrictedGraph",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MGenericUltrafilter",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.MeetsMInternalDense",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.genericCarrier",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.genericContext_ofMGenericUltrafilter",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.genericFilter_ofMGenericUltrafilter",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildNamePairEdge",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_equalityChildPairRankBelow",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_internalNameEntry_rankStrictlyLowers",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildNamePairEdge",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_membershipChildPairRankBelow",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing.zfcModel_pairRankBelow_implies_namePairEdge",
+    "Toolkit.Foundations.SetTheory.CountableGenericFilter.IsDenseSet",
+    "Toolkit.Foundations.SetTheory.CountableGenericFilter.IsForcingFilter",
+    "Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets",
+    "Toolkit.Foundations.SetTheory.JechRank.DefinableRank",
+    "Toolkit.Foundations.SetTheory.JechRank.IsTransitiveSet",
+    "Toolkit.Foundations.SetTheory.JechRank.IsVonNeumannOrdinal",
+    "Toolkit.Foundations.SetTheory.JechRank.jech_ch6_lemma6_3_definable_rank",
+    "Toolkit.Foundations.SetTheory.JechRecursion.IsWellFoundedOn",
+    "Toolkit.Foundations.SetTheory.JechRecursion.SatisfiesRecursion",
+    "Toolkit.Foundations.SetTheory.JechRecursion.jech_ch6_theorem6_11",
+    "Toolkit.Foundations.SetTheory.JechRecursion.predecessorGraph",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.Formula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.InternalRelation",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsForcingNameClosure",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsGraphRestriction",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsInternallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsMembershipRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsNamePairRankRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsPairRankBelow",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsPairRankRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.IsRelationCodeOn",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.NamePairRankBelow",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.PairContainsCoordinate",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.PairRankBelowCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.Term",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.crossPairWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedBody",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedBody_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.internallyWellFoundedFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.isInternallyWellFounded_of_subrelation",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.kuratowskiPair_doubleUnionCoordinates",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.mem",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgePairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.membershipEdgeWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeOrderMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgePairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeSourceMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeTargetMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankEdgeWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankFormula_unique",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankInputMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankLeftMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankOutputMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankRightMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.namePairRankWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.notEqualFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.notEqualFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.notEqualFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.ordinalWeakLeFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateBody",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateBody_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateMapLeft",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairContainsCoordinateMapRight",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankBelowCode_coordinates",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankBelowFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankBelowFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankBelow_swapTarget",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankCodeFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankCodeFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankCodeWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankCodeWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeCoordinatesMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgePairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankEdgeWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankLeftMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankOrderMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.pairRankRightMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.predecessorFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.predecessorFormulaMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.predecessorFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairFormula_realizesBounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairWitness",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.productPairWitness_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationEntryBody",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationEntryBody_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.relationPairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryBody",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryBody_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionEntryFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.restrictionPairMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfMinimalFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfMinimalFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfMinimalRelationMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfNonemptyFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfNonemptyFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfOuterMap",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfSubsetFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.wfSubsetFormula_realizes",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_binaryUnion",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_binaryUnionOfForcingNameClosures",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairContext",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairContextWithRankFormula",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairRelation_internallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_commonNamePairRelation_internallyWellFounded_with_relationOn",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_doubleUnion_pairCoordinates",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_kuratowskiCrossProduct",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_kuratowskiPair_mem_doublePowerSet",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_kuratowskiProduct",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_membershipRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_membershipRelation_internallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_namePairRankImage",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_namePairRankRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_namePairRankRelationCode_with_relationOn",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_namePairRankRelation_internallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_nameRankRange",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_pairContainsCoordinateSubset",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_pairRankRelationCode",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_pairRankRelation_internallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_predecessorSet",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_rankPairDomain",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_rankPairDomain_internallyWellFounded",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_removeCoordinate",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_replacementImageWithParameter",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_replacementImageWithParams",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_restrictGraph",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion.zfcModel_unionNameClosures"
+  ],
+  "module_hashes": {
+    "Toolkit.Foundations.Operator.Schatten": "4af214154df81f0cb86a36ffa79131a5f496478957b2fdc8d6779353693695a7",
+    "Toolkit.Foundations.SetTheory.BooleanValuedTruth": "91093e95638d491fa6333275eda279ebc78782226ee0c9175b48631cdeee0c21",
+    "Toolkit.Foundations.SetTheory.CorazzaForcing": "4af3b41782ffba65b099f06968ea89440e3b8977df5c80da2f4c4b27a63d968e",
+    "Toolkit.Foundations.SetTheory.CountableGenericFilter": "b08d88c66461407962c0c4f9bf302fee8c8b2fc0ebfdeff3a0fc620db3fba267",
+    "Toolkit.Foundations.SetTheory.JechRank": "de8cb42b408ef23bad789dcd9186370d412c4c587ab74e9f7e93eaaa0d42bf89",
+    "Toolkit.Foundations.SetTheory.JechRecursion": "2d05f961ec295e95f5aec233cbe8037af1bae9beccf4256d9b09e874a33e8974",
+    "Toolkit.Foundations.SetTheory.ModelInternalRecursion": "696aef144a3ace4487b39763362bd98044751d281f3fb18457578b8891df6f16"
+  }
+}

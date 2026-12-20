@@ -1,0 +1,17 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.RelativeConstructibleArithmeticGraphs
+import Papers.DixmierSpectra260926319v2.Certificate.RelativeConstructibleRealTuple
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms mem_taggedSection_iff
+#print axioms taggedSection_mem_transitiveZFC
+#print axioms unarySetGraph_mem_relativeTaggedCarrier
+#print axioms mem_taggedSetFamily_iff
+#print axioms taggedSection_taggedSetFamily
+#print axioms taggedSetFamily_mem_relativeConstructibleClass
+#print axioms setFamily_mem_relativeConstructibleClass
+#print axioms arithmeticGraphTag_injective
+#print axioms arithmeticGraphCarrier_contains
+#print axioms mem_quotientWitnessPresentationSet_of_arithmeticGraphCarrier

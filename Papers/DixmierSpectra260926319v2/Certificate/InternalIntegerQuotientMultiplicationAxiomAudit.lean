@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalIntegerQuotientMultiplication
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalIntegerPairMulFormula_realizes
+#print axioms internalIntegerClassMulFormula_realizes
+#print axioms zfcModel_internalIntegerClassMul_existsUnique
+#print axioms zfcModel_internalIntegerQuotientMultiplication

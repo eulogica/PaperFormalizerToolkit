@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalPureStateInnerOrbit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalPureStateInverseConjugacyFormula_realizes
+#print axioms internalPureStateInnerOrbitPairFormula_realizes
+#print axioms zfcModel_internalPureStateInnerOrbitGraph

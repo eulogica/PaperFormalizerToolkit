@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFPackedRangeTests
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_packedRead_iff
+#print axioms zfModel_packedRangeInclusion_iff
+#print axioms zfModel_packedRangeTest_iff
+#print axioms zfModel_packedRangeRelation_iff

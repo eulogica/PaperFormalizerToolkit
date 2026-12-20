@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFBoundedBorelTruth
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalBorelHoldsAtFormula_realizes

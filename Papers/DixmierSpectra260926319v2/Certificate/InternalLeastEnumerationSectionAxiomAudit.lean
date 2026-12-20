@@ -1,0 +1,10 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalLeastEnumerationSection
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalLeastEnumerationPreimageFormula_realizes
+#print axioms zfcModel_internalLeastEnumerationPreimage_existsUnique
+#print axioms zfcModel_internalNaturalEnumerationSection
+#print axioms zfcModel_internalFiniteCylinderSequences_of_naturalIndexEnumeration

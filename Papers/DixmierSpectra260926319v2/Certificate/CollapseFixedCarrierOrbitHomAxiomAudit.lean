@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseFixedCarrierOrbitHom
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ae_equivalent_of_fixedCarrier_orbit_hom
+
+end Papers.DixmierSpectra260926319v2.Certificate

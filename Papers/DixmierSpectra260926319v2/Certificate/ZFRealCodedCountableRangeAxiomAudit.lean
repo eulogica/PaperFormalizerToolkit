@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFRealCodedCountableRange
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_countableCover_realCodedRangeQuotient

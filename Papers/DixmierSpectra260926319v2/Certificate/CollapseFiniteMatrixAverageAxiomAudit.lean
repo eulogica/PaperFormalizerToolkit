@@ -1,0 +1,8 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseFiniteMatrixAverage
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms traceFiniteMatrixAverage_rankOne
+#print axioms traceFiniteMatrixAverage_rankOne_nonneg
+#print axioms traceFiniteMatrixAverage_rankOne_trace
+#print axioms measurable_traceFiniteMatrixAverage_rankOne

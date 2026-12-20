@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCongruence
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms finite_sl3DyadicFactor
+#print axioms sl3DyadicCongruenceKernel_normal
+#print axioms sl3DyadicCongruenceKernel_finiteIndex
+#print axioms sl3DyadicDiagonal_injective
+#print axioms iInf_sl3DyadicCongruenceKernel_eq_bot

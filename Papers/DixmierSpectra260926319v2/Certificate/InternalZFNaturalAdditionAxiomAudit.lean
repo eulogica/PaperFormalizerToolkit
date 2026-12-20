@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFNaturalAddition
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_internalNaturalAddition_existsUnique
+#print axioms zfModel_internalNaturalAddition_zero_iff
+#print axioms zfModel_internalNaturalAddition_successor_iff

@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicProductClosure
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms sl3DyadicCompletionMap_injective
+#print axioms sl3DyadicCompletionMap_denseRange
+#print axioms sl3DyadicCompletionIsTopologicalGroup
+#print axioms sl3DyadicCompletionCompact
+#print axioms sl3DyadicCompletionMetrizable
+#print axioms sl3DyadicCompletionInfinite

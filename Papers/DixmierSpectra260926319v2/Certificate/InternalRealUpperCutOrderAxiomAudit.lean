@@ -1,0 +1,11 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalRealUpperCutOrder
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms internalRealUpperCutLEFormula_realizes
+#print axioms internalRealUpperCutLTFormula_realizes
+#print axioms zfcModel_internalRealUpperCutOrderGraphs
+#print axioms internalRealUpperCutLE_iff_decoded_le
+#print axioms internalRealUpperCutLT_iff_decoded_lt

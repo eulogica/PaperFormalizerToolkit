@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFEqualRangeTree
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms EqualRangeTreeChild.depth_eq
+#print axioms zfModel_packedRead_iff_bitAt
+#print axioms zfModel_equalRangeTree_leaf

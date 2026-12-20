@@ -1,0 +1,12 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseL2RootCovariance
+
+namespace Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms collapseConjugatePositiveDensity
+#print axioms collapse_positiveSchatten1_norm
+#print axioms collapse_positiveSqrt_conjugation
+#print axioms exists_L2_invariant_of_trace_norm_covariance
+
+end Papers.DixmierSpectra260926319v2.Certificate

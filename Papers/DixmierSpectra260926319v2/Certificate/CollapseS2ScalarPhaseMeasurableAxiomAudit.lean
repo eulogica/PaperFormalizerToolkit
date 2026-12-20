@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseMeasurable
+
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseMeasurable.measurable_recoveredScalar
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseMeasurable.recoveredScalar_smul
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.CollapseS2ScalarPhaseMeasurable.measurable_recoveredScalar_and_smul

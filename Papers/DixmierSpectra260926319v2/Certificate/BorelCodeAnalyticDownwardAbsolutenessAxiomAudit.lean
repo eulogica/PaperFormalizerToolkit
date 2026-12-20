@@ -1,0 +1,5 @@
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeAnalyticDownwardAbsoluteness
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms exists_containedBaire_of_exists_arithmetic

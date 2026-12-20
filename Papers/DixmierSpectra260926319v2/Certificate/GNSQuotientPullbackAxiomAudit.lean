@@ -1,0 +1,15 @@
+import Papers.DixmierSpectra260926319v2.Certificate.GNSQuotientPullback
+
+open Papers.DixmierSpectra260926319v2
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms ClasswiseBorelEmbedding.ofSaturatedMeasurableEmbedding
+#print axioms MeasurableCantorBernstein.ClasswiseBorelEquivalence.toEmbedding
+#print axioms gnsCodePullback_injective
+#print axioms gnsCodePullback_measurable
+#print axioms gnsCodeUnitaryEquivalent_pullback_iff
+#print axioms range_gnsCodePullback
+#print axioms range_gnsCodePullback_saturated
+#print axioms gnsCodeClasswiseEmbedding_of_surjective
+#print axioms pureStateClasswiseEmbedding_of_surjective
+#print axioms pureStateClasswiseEmbedding_of_unitizationSurjective

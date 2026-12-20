@@ -1,0 +1,9 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.InternalZFGraphOfRealizedFunction
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_graphOfRealizedFunction
+#print axioms zfModel_internalSequenceComposition
+#print axioms zfModel_internalInjection_comp

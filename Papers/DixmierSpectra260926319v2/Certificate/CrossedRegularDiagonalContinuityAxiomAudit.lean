@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.CrossedRegularDiagonalContinuity
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms continuous_regularPointDiagonal_apply

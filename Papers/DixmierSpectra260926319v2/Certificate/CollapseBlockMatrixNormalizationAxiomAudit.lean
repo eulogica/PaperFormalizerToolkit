@@ -1,0 +1,8 @@
+import Papers.DixmierSpectra260926319v2.Certificate.CollapseBlockMatrixNormalization
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms normalizedBlockMatrixUnit_normalization
+#print axioms norm_representedBlockMatrixAverage_le
+#print axioms representedBlockMatrixAverage_rankOne_trace
+#print axioms representedBlockMatrixAverage_rankOne_nonneg

@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar
+
+open Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar
+
+#print axioms maximalGroupCStar_existsUnique_lift
+#print axioms topologicalClosure_adjoin_separable_of_countable
+#print axioms maximalGroupCStar_separableSpace
+#print axioms freeCStar_existsUnique_lift
+#print axioms freeCStar_exists_surjective

@@ -1,0 +1,8 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ZFBorelCountableRangePartition
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms zfModel_bitCylinderFamily
+#print axioms zfModel_borelCountableRangePartition_noInjection

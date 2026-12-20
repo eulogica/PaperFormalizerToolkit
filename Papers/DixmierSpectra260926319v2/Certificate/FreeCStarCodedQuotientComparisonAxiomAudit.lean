@@ -1,0 +1,9 @@
+import Papers.DixmierSpectra260926319v2.Certificate.FreeCStarCodedQuotientComparison
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms transportPresentation
+#print axioms classwiseEmbedding_has_codedWitness
+#print axioms classwiseEmbedding_has_presentationReals
+#print axioms mem_freeCStar_presentationReals
+#print axioms exists_freeCStar_presentationReals

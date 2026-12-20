@@ -1,0 +1,16 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.BorelCodeQuotientProjective
+
+open Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic
+
+#print axioms measurable_readAt
+#print axioms measurable_arithmeticEval
+#print axioms measurableSet_arithmeticHolds
+#print axioms measurable_unpackRealTuple
+#print axioms measurable_quotientMatrixParameters
+#print axioms measurableSet_quotientAcceptanceMatrix
+#print axioms compl_acceptedQuotientProposals
+#print axioms analyticSet_compl_acceptedQuotientProposals
+#print axioms quotientWitnessPresentationSet_projection_coanalytic
+#print axioms mem_quotientWitnessPresentationSet_iff

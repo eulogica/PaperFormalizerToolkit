@@ -1,0 +1,7 @@
+module
+
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedOrbit
+
+open Papers.DixmierSpectra260926319v2.Certificate
+
+#print axioms reducedPointCrossedRightShift_intertwines
