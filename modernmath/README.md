@@ -52,6 +52,7 @@ formal/sources.yaml                  the Lean libraries and their pinned commits
 formal/links/<area>.yaml             statement label -> Lean declarations, with the match category
 formal/data/manual-locations.yaml    locations of declarations that have no name in the source
 formal/data/locations.json           the located declarations (generated)
+formal/axioms/                       Lean's axiom check of the linked declarations (below)
 references/references.bib            the works the pages cite
 msc/entries.tsv                      primary and secondary MSC2020 codes of each page
 tools/                               the scripts below
@@ -93,6 +94,23 @@ The converter handles the LaTeX that the entries use:
 * the environments `definition`, `theorem`, `proposition`, `lemma`, `corollary`, `remark`, `example` and `proof`, each statement with one `\label` and a `\uses{...}` list;
 * `\section`, `\subsection`, `\ref`, `\cite` with an optional locator, `\href`, `\url`, `\emph`, `\textbf`, `\texttt` and `itemize` or `enumerate` lists;
 * mathematics in standard LaTeX and AMS commands, with no private macros.
+
+## Checking the axioms with Lean
+
+Each page's formalisation note lists the axioms through which cited results enter the formalisation. Lean itself confirms these lists: `#print axioms` names every axiom that a declaration depends on.
+
+1. `python3 modernmath/tools/axiom_checks.py` writes `formal/axioms/Check<Group>.lean`, one file for each paper and one for `Toolkit/`. Each file imports the modules that hold the linked declarations and runs `#print axioms` on each of them.
+2. On a machine where the toolkit builds, `modernmath/tools/axiom-check.ps1` builds those modules, runs the files with `lake env lean`, and saves Lean's output in `formal/axioms/output/`. If a paper's modules can't be built or imported together, it checks them one module at a time. In Windows PowerShell, from the toolkit root:
+
+   ```bash
+   powershell -ExecutionPolicy Bypass -File modernmath\tools\axiom-check.ps1
+   ```
+
+3. `python3 modernmath/tools/axiom_compare.py` reads that output and writes `formal/axioms/REPORT.md`. For each page, it lists:
+   * declarations that Lean could not check;
+   * declarations that depend on `sorryAx` or on native computation;
+   * axioms that linked declarations depend on but the page doesn't name;
+   * link notes that say "no axioms" for a declaration that depends on one.
 
 ## Licence
 
