@@ -1,0 +1,99 @@
+# Pages for the results formalised in the PaperFormalizer toolkit
+
+This folder holds eight encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Three present the background those formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+
+Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
+
+| wording of the link | the declaration… |
+| --- | --- |
+| Formalised in … as | proves the statement as given |
+| Formalised in …, in a more general form, as | proves a more general statement |
+| Formalised in part in … as | proves part of the statement |
+| Defined in … as | is the definition |
+| Assumed, not proved, in … as | is an axiom or a hypothesis of the formalisation, for a cited published result |
+| Related declaration in …: | is related, but its statement differs |
+
+Every page ends with a formalisation note. It names the version of the paper that the Lean code follows. It lists which results are formalised and where the formal statements differ from the printed ones. It also lists the axioms and hypotheses through which cited results enter.
+
+## The pages
+
+| page | source | LaTeX / MyST stem | statements | proofs | linked |
+| --- | --- | --- | ---: | ---: | ---: |
+| Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 128 | 88 | 128 |
+| Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 18 | 55 |
+| Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 35 | 88 |
+| Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 17 | 46 |
+| A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 39 | 62 |
+| Haar measure and representations of compact groups | background from Mathlib and Tau Ceti | `22-topological-groups/03-compact-groups-representations` | 47 | 19 | 37 |
+| C*-algebras and operators on Hilbert space | background from Mathlib and Tau Ceti | `46-functional-analysis/03-c-star-algebras-operators` | 46 | 17 | 44 |
+| Polish spaces and Borel sets | background from Mathlib | `54-general-topology/01-polish-spaces-borel-sets` | 42 | 11 | 39 |
+
+"Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
+
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The page on universal valued Abelian groups declares no axioms. On the other pages, some cited results enter as axioms; each page's formalisation note lists them, and flags any that are not published results.
+
+## Pinned commits
+
+The links point to these commits, recorded in `formal/sources.yaml`:
+
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `b128604a809f33c44412d44776cdbf82f677a0aa` (Lean `v4.33.0`);
+* Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
+* Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
+
+Every linked declaration was located in a checkout of its commit, and its first line was checked against the line the link names.
+
+## Layout
+
+```
+latex/entries/<area>/<NN-slug>.tex   the pages in LaTeX (the source)
+latex/pages.tex                      all pages as one LaTeX document
+myst/<area>/<NN-slug>.md             the pages in MyST, generated from the LaTeX
+formal/sources.yaml                  the Lean libraries and their pinned commits
+formal/links/<area>.yaml             statement label -> Lean declarations, with the match category
+formal/data/manual-locations.yaml    locations of declarations that have no name in the source
+formal/data/locations.json           the located declarations (generated)
+references/references.bib            the works the pages cite
+msc/entries.tsv                      primary and secondary MSC2020 codes of each page
+tools/                               the scripts below
+```
+
+## Regenerating and checking
+
+The LaTeX entries are the source; the link lines and the MyST twins are generated from them. After editing an entry or a file in `formal/`, run the following from the repository root. `lean_links.py` needs a checkout of Mathlib and of both Tau Ceti commits, given with `--lib`:
+
+```bash
+python3 modernmath/tools/lean_links.py --lib mathlib=PATH/mathlib4 --lib tauceti=PATH/TauCeti-a6027b1 --lib tauceti-7550358=PATH/TauCeti-7550358
+```
+
+```bash
+python3 modernmath/tools/tex2myst.py
+```
+
+```bash
+python3 modernmath/tools/check.py
+```
+
+`lean_links.py` locates each declaration of `formal/links/` in its library and writes the link lines at the end of the statements. It exits with an error if a declaration cannot be found or a label does not exist. `tex2myst.py` writes the MyST twins. `check.py` checks a number of things:
+
+* the labels are unique;
+* every `\uses` and `\ref` target exists, and the dependencies have no cycles;
+* every cited key is in `references/`;
+* each MyST twin carries the same labels as its LaTeX entry and stays under 250 KB.
+
+The scripts need Python 3 and PyYAML.
+
+To build the PDF:
+
+```bash
+cd modernmath/latex && pdflatex pages && bibtex pages && pdflatex pages && pdflatex pages
+```
+
+The converter handles the LaTeX that the entries use:
+
+* the environments `definition`, `theorem`, `proposition`, `lemma`, `corollary`, `remark`, `example` and `proof`, each statement with one `\label` and a `\uses{...}` list;
+* `\section`, `\subsection`, `\ref`, `\cite` with an optional locator, `\href`, `\url`, `\emph`, `\textbf`, `\texttt` and `itemize` or `enumerate` lists;
+* mathematics in standard LaTeX and AMS commands, with no private macros.
+
+## Licence
+
+The pages and the scripts are released under the Apache License 2.0, like the rest of the repository (see `LICENSE`). Mathlib and Tau Ceti, which the pages link to, are also released under the Apache License 2.0.

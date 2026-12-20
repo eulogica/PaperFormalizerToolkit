@@ -1,0 +1,36 @@
+% The entries of modernmath/ as one LaTeX document:
+%   cd modernmath/latex && pdflatex pages && bibtex pages && pdflatex pages && pdflatex pages
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\uses}[1]{}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Results formalised in the PaperFormalizer toolkit}
+\author{LogicArtificialis}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{entries/03-mathematical-logic/01-complexity-classes-polish-subgroups}
+\input{entries/22-topological-groups/01-universal-valued-abelian-groups}
+\input{entries/22-topological-groups/02-ranks-moore-groups}
+\input{entries/22-topological-groups/03-compact-groups-representations}
+\input{entries/46-functional-analysis/01-dixmier-problem-spectra}
+\input{entries/46-functional-analysis/02-liminary-c-star-algebras}
+\input{entries/46-functional-analysis/03-c-star-algebras-operators}
+\input{entries/54-general-topology/01-polish-spaces-borel-sets}
+\bibliographystyle{amsplain}
+\bibliography{../references/references}
+\end{document}

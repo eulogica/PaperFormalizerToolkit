@@ -23,3 +23,6 @@ Papers/*/tmp/
 runs/
 tmp/
 *.bak
+
+# Python bytecode written by modernmath/tools
+__pycache__/

@@ -1,0 +1,2768 @@
+# Formal links of the entries of 46-functional-analysis, in the format of ModernMath's formal/README.md.
+
+# 01-dixmier-problem-spectra
+def:dsp-borel-reducibility:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.BorelReduces
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.StrictBorelReduces
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.QuotientHasBorelClassifier
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechrisE0
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.paperEInfinity
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.BorelQuotientPresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. BorelReduces and StrictBorelReduces
+      are Borel reducibility and its strict form for relations on measurable spaces; smoothness is
+      expressed by the negation of QuotientHasBorelClassifier (a Borel classifier of the quotient);
+      beckerKechrisE0 is eventual equality on sequences of bits and paperEInfinity is the orbit
+      relation of the shift of the free group on two generators on its Boolean functions;
+      BorelQuotientPresentation packages a standard Borel space with a Borel equivalence relation,
+      whose quotient carries Lean's quotient measurable structure (the quotient sigma-algebra).
+    checked: 2026-12-20
+def:dsp-borel-definable:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.Idealistic
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. The idealistic condition (Definition
+      2.1). Borel-definable maps of spectra appear in the formalisation as Borel reductions between
+      presentations (BorelReduces), not as a separate notion.
+    checked: 2026-12-20
+def:dsp-spectrum:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.GNSIrreducibleCodeSum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. GNSIrreducibleCodeSum is the
+      disjoint union over dimensions 1, 2, ..., infinity of the irreducible representations on fixed
+      Hilbert spaces (lp spaces of the index sets), with the Borel structure of pointwise strong-
+      operator convergence, i.e. Irr(D); GNSCodeUnitaryEquivalent is unitary equivalence on it, i.e.
+      the irreducible-representation relation. pureStateGNSEquivalent / pureStateGNSSetoid is the
+      relation F_D on pure states (equivalence of GNS representations); the quotient-measurable
+      spectrum Q_D is used in this pure-state presentation. IrreducibleRepresentation is the toolkit's
+      bundled irreducible Hilbert-space representation.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.GNSCodeUnitaryEquivalent
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. GNSIrreducibleCodeSum is the
+      disjoint union over dimensions 1, 2, ..., infinity of the irreducible representations on fixed
+      Hilbert spaces (lp spaces of the index sets), with the Borel structure of pointwise strong-
+      operator convergence, i.e. Irr(D); GNSCodeUnitaryEquivalent is unitary equivalence on it, i.e.
+      the irreducible-representation relation. pureStateGNSEquivalent / pureStateGNSSetoid is the
+      relation F_D on pure states (equivalence of GNS representations); the quotient-measurable
+      spectrum Q_D is used in this pure-state presentation. IrreducibleRepresentation is the toolkit's
+      bundled irreducible Hilbert-space representation.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. GNSIrreducibleCodeSum is the
+      disjoint union over dimensions 1, 2, ..., infinity of the irreducible representations on fixed
+      Hilbert spaces (lp spaces of the index sets), with the Borel structure of pointwise strong-
+      operator convergence, i.e. Irr(D); GNSCodeUnitaryEquivalent is unitary equivalence on it, i.e.
+      the irreducible-representation relation. pureStateGNSEquivalent / pureStateGNSSetoid is the
+      relation F_D on pure states (equivalence of GNS representations); the quotient-measurable
+      spectrum Q_D is used in this pure-state presentation. IrreducibleRepresentation is the toolkit's
+      bundled irreducible Hilbert-space representation.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSSetoid
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. GNSIrreducibleCodeSum is the
+      disjoint union over dimensions 1, 2, ..., infinity of the irreducible representations on fixed
+      Hilbert spaces (lp spaces of the index sets), with the Borel structure of pointwise strong-
+      operator convergence, i.e. Irr(D); GNSCodeUnitaryEquivalent is unitary equivalence on it, i.e.
+      the irreducible-representation relation. pureStateGNSEquivalent / pureStateGNSSetoid is the
+      relation F_D on pure states (equivalence of GNS representations); the quotient-measurable
+      spectrum Q_D is used in this pure-state presentation. IrreducibleRepresentation is the toolkit's
+      bundled irreducible Hilbert-space representation.
+    checked: 2026-12-20
+  - decl: Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. GNSIrreducibleCodeSum is the
+      disjoint union over dimensions 1, 2, ..., infinity of the irreducible representations on fixed
+      Hilbert spaces (lp spaces of the index sets), with the Borel structure of pointwise strong-
+      operator convergence, i.e. Irr(D); GNSCodeUnitaryEquivalent is unitary equivalence on it, i.e.
+      the irreducible-representation relation. pureStateGNSEquivalent / pureStateGNSSetoid is the
+      relation F_D on pure states (equivalence of GNS representations); the quotient-measurable
+      spectrum Q_D is used in this pure-state presentation. IrreducibleRepresentation is the toolkit's
+      bundled irreducible Hilbert-space representation.
+    checked: 2026-12-20
+lem:dsp-intertwiner-selector:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_fixedCarrierBorelIntertwinerSelector
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For two Borel families of irreducible representations on one fixed separable Hilbert space,
+      indexed by a standard Borel parameter space, the set of parameters where they are equivalent is
+      Borel and carries a Borel selector of unitary intertwiners; applied to the projections of Irr_d
+      x Irr_d this is the paper's statement on one dimension stratum. The union over dimensions and
+      the Borelness of the whole relation on Irr(D) are not stated as one declaration. No `-- @node`
+      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's root
+      file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
+      declaration and the helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995,
+      Corollary 15.2 (Lusin-Souslin)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-
+      Gerard, Theorem 6.29 (Schur's lemma)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995,
+      Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction)).
+    checked: 2026-12-20
+prop:dsp-gns-presentation:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_pureStateGNSCodeMap
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState_leftInverse
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap_rightInverse_mod_unitary
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
+      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
+      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
+      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
+      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
+    checked: 2026-12-20
+def:dsp-measurable-embedding:
+  - decl: Papers.DixmierSpectra260926319v2.ClasswiseBorelEmbedding
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. Measurable embeddings are Mathlib's
+      MeasurableEmbedding. ClasswiseBorelEmbedding is a measurable embedding of quotients with a
+      measurable forward lift and a measurable inverse lift on the saturated range;
+      ClasswiseBorelEquivalence is a measurable equivalence of quotients with measurable lifts in both
+      directions.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.MeasurableCantorBernstein.ClasswiseBorelEquivalence
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. Measurable embeddings are Mathlib's
+      MeasurableEmbedding. ClasswiseBorelEmbedding is a measurable embedding of quotients with a
+      measurable forward lift and a measurable inverse lift on the saturated range;
+      ClasswiseBorelEquivalence is a measurable equivalence of quotients with measurable lifts in both
+      directions.
+    checked: 2026-12-20
+lem:dsp-measurable-cantor-bernstein:
+  - decl: Papers.DixmierSpectra260926319v2.paper_lem_cb_measurable_clause
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first clause is paper_lem_cb_measurable_clause (PaperCantorBernstein.lean), which is
+      Mathlib's MeasurableEmbedding.schroederBernstein; the classwise clause is
+      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q minus
+      g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `-- @node` marker (the Dixmier formalisation has
+      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
+      does not compile it. Neither rests on any axiom beyond Lean's (by name reachability).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.MeasurableCantorBernstein.classwiseBorelEquivalence
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first clause is paper_lem_cb_measurable_clause (PaperCantorBernstein.lean), which is
+      Mathlib's MeasurableEmbedding.schroederBernstein; the classwise clause is
+      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q minus
+      g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `-- @node` marker (the Dixmier formalisation has
+      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
+      does not compile it. Neither rests on any axiom beyond Lean's (by name reachability).
+    checked: 2026-12-20
+thm:dsp-schatten-ideals:
+  - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal; data-
+      carrying axiom, an axiomatised construction); the formalisation assumes it. These axioms are
+      data-carrying: they postulate the ideal (with its operations and the listed properties) rather
+      than construct it, so they are axiomatised constructions packaging Palmer's theorems. Module:
+      Toolkit/Foundations/Operator/Schatten.lean.
+    checked: 2026-12-20
+  - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying axiom, an
+      axiomatised construction); the formalisation assumes it. These axioms are data-carrying: they
+      postulate the ideal (with its operations and the listed properties) rather than construct it, so
+      they are axiomatised constructions packaging Palmer's theorems. Module:
+      Toolkit/Foundations/Operator/Schatten.lean.
+    checked: 2026-12-20
+  - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom); the formalisation
+      assumes it. These axioms are data-carrying: they postulate the ideal (with its operations and
+      the listed properties) rather than construct it, so they are axiomatised constructions packaging
+      Palmer's theorems. Module: Toolkit/Foundations/Operator/Schatten.lean.
+    checked: 2026-12-20
+thm:dsp-powers-stormer:
+  - decl: Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Powers-Stormer 1970, Lemma 4.1 (positive trace-class case); the formalisation
+      assumes it. Stated for positive elements of the postulated trace class, with square roots in the
+      postulated Hilbert-Schmidt class. Module: Toolkit/Foundations/Operator/Schatten.lean.
+    checked: 2026-12-20
+lem:dsp-square-root-continuity:
+  - decl: Papers.DixmierSpectra260926319v2.paper_lem_sqrt
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      States the inequality and the continuity of the square-root map on positive trace-class
+      operators of a separable complex Hilbert space, in the postulated Schatten classes. The
+      inequality is obtained directly from the axiom powers_stormer_lemma_4_1, so the paper's proof of
+      it is not formalised; only the continuity is derived. No `-- @node` marker (the Dixmier
+      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
+      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
+      helpers it uses): palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
+      axiom, an axiomatised construction)); powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1
+      (positive trace-class case)).
+    checked: 2026-12-20
+thm:dsp-gns-uniqueness:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_36_gns_uniqueness
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Derezinski-Gerard, Theorem 6.36 (GNS uniqueness); the formalisation assumes it.
+      Module: Certificate/PublishedResults.lean (not imported by Papers.lean).
+    checked: 2026-12-20
+thm:dsp-schur-intertwiners:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_29_intertwiner_space
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Derezinski-Gerard, Theorem 6.29 (Schur's lemma); the formalisation assumes it.
+      Module: Certificate/PublishedResults.lean (not imported by Papers.lean).
+    checked: 2026-12-20
+thm:dsp-irreducible-strongly-dense:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_4_1_12_irreducible_iff_strongOperatorDense
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 4.1.12; the formalisation assumes it. Stated for unital
+      representations on nonzero Hilbert spaces; the module CollapseS2IrredCountableDensityBridge is
+      imported by Papers.lean.
+    checked: 2026-12-20
+thm:dsp-polish-unitary-groups:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Section 9.B, Example 4; the formalisation assumes it. Example 4 is
+      the finite-dimensional case, Example 6 the infinite-dimensional one.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_6_strongUnitaryPolish
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Section 9.B, Example 6; the formalisation assumes it. Example 4 is
+      the finite-dimensional case, Example 6 the infinite-dimensional one.
+    checked: 2026-12-20
+thm:dsp-lusin-souslin:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelector.kechris1995_corollary_15_2_lusin_souslin
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Corollary 15.2 (Lusin-Souslin); the formalisation assumes it. The
+      module CollapseS2BorelGraphSelector is imported by Papers.lean.
+    checked: 2026-12-20
+lem:dsp-common-state:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CommonState.paper_lem_common_state
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For irreducible representations of a nonunital C*-algebra on separable Hilbert spaces and
+      positive trace-one trace-class operators S, T with Tr(S pi(a)) = theta(a) = Tr(T rho(a)), it
+      gives a unitary intertwiner; theta is an arbitrary function (no state hypothesis), so the
+      statement is slightly more general. The docstring of the GNS-uniqueness axiom says the edge from
+      this lemma to the collapse theorem 'remains open', but the collapse proof
+      (CollapseErgodicTraceState.lean) does call this declaration. No `-- @node` marker (the Dixmier
+      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
+      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
+      helpers it uses): derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem
+      6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem
+      6.36 (GNS uniqueness)); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
+      axiom, an axiomatised construction)).
+    checked: 2026-12-20
+def:dsp-property-t:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.DiscretePropertyT
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. Kazhdan pair formulation for
+      discrete groups: a finite set Q and epsilon > 0 such that every unitary representation on a
+      complex Hilbert space (in a given universe) with a (Q, epsilon)-invariant unit vector has a
+      nonzero invariant vector.
+    checked: 2026-12-20
+thm:dsp-collapse:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.ae_equivalent_of_natural_averaging
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For a countable property-(T) group acting measurably on a standard Borel probability space,
+      preserving the measure ergodically, and a separable (possibly nonunital) C*-algebra: Borel
+      families of irreducible representations on fixed separable Hilbert spaces indexed by an
+      invariant countable dimension label, orbitwise equivalent, with averaging maps (continuous
+      linear maps on the postulated trace class, depending on the point) that are Borel, positive,
+      trace-preserving and natural on the rank-one projection onto a fixed unit vector and coalescent
+      on differences of rank-one projections, are equivalent almost everywhere on one dimension
+      stratum. The averaging maps are indexed by points of the space rather than defined on all of
+      Irr_d, which is weaker than hypotheses (i)-(iii) on all of Irr_d. No `-- @node` marker (the
+      Dixmier formalisation has none). The module is not imported by the toolkit's root file
+      Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
+      declaration and the helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995,
+      Corollary 15.2 (Lusin-Souslin)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-
+      Gerard, Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-
+      Gerard, Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995,
+      Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
+      axiom, an axiomatised construction)); powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1
+      (positive trace-class case)).
+    checked: 2026-12-20
+cor:dsp-positive-restrictions:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_pushforward_car_collapse_on_positive_restriction
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Only the essential-constancy clause, only for the CAR algebra and for the push-forward of Haar
+      measure under a measurable embedding of the dyadic completion into the pure states of B that
+      reduces the orbit relation to a given relation, with homomorphisms on a positive-measure Borel
+      set of pure states. The general corollary and its non-reduction clause are not stated separately
+      (the non-reduction is part of the separation theorem). No `-- @node` marker (the Dixmier
+      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
+      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
+      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
+      Souslin)); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960, Corollary 7);
+      kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 4);
+      kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
+    checked: 2026-12-20
+thm:dsp-glimm-kadison-transitivity:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Glimm-Kadison 1960, Corollary 7; the formalisation assumes it. One-representation,
+      one-vector specialisation for a unital C*-algebra. The formalisation uses it, in place of the
+      paper's Kaplansky-density argument, for the density step in the proof of Proposition 5.4.
+    checked: 2026-12-20
+prop:dsp-af-averaging:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.ae_pureStateGNSEquivalent_of_car_orbit_hom
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Only the CAR algebra (the concrete matrix-limit completion), and only in combination with
+      Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting measurably,
+      preserving a probability ergodically, a Borel map into the pure states of CAR that is constant
+      up to GNS equivalence along orbits is constant up to equivalence almost everywhere. The matrix
+      averages and their coalescence (Collapse*Matrix* modules) are formalised for the CAR stages
+      only; the general AF statement is not. No `-- @node` marker (the Dixmier formalisation has
+      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
+      does not compile it. Axioms reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960, Corollary 7);
+      kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 4);
+      kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
+    checked: 2026-12-20
+def:dsp-dyadic-crossed-product:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SL3Integer
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCongruenceKernel
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCompletion
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCompletionMap
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedProduct
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedExpectation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedPureState
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CARAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation; no `-- @node` marker. SL3Integer is SL(3, Z);
+      sl3DyadicCongruenceKernel n is the kernel of reduction mod 2^n; SL3DyadicCompletion is realised
+      as the closure of the diagonal image of SL(3, Z) in the product of the finite groups SL(3, Z/2^n
+      Z) (isomorphic to the inverse limit), with sl3DyadicCompletionMap the canonical embedding and
+      the action by left translation. ReducedPointCrossedProduct is defined concretely as the norm
+      closure, in bounded families over the space of operators on l^2 of the group, of the *-algebra
+      generated by the point coefficients and shifts, so B is the reduced crossed product only via the
+      norm formula recalled in the definition (not proved as an identification in Lean).
+      reducedPointCrossedRepresentation x is evaluation at x, with (pi_x f v)(t) = f(t x) v(t) and
+      (pi_x u_g v)(t) = v(g^{-1} t), matching the paper's formulas; reducedPointCrossedExpectation is
+      E and reducedPointCrossedPureState x is phi_x. CARAlgebra is the completion of the algebraic
+      direct limit of the matrix algebras of size 2^n.
+    checked: 2026-12-20
+thm:dsp-kazhdan-sl3:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_example_1_7_4_i_SL3Z
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Bekka-de la Harpe-Valette, Example 1.7.4(i); the formalisation assumes it. Stated
+      with the Kazhdan-pair definition of property (T). Module: Certificate/PublishedSL3PropertyT.lean
+      (not imported by Papers.lean).
+    checked: 2026-12-20
+lem:dsp-compact-action:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCompactAction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Freeness, minimality, a Haar probability measure invariant under the action, measure
+      preservation, ergodicity, null singletons (nonatomic), and property (T) of SL(3, Z). No `--
+      @node` marker (the Dixmier formalisation has none). The module is not imported by the toolkit's
+      root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from
+      the declaration and the helpers it uses): bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-
+      Valette, Example 1.7.4(i)).
+    checked: 2026-12-20
+prop:dsp-point-representations:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.isIrreducibleRep_reducedPointCrossedRepresentation
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossed_unitaryEquivalent_iff_orbit
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedPureState_apply
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.continuous_reducedPointCrossedPureState
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.injective_reducedPointCrossedPureState
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedPureState_gnsEquivalent_iff_orbit
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
+      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
+      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
+      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
+      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
+      to F_B.
+    checked: 2026-12-20
+thm:dsp-archbold-spielberg:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Archbold-Spielberg 1994, Corollary to Theorem 1 (free minimal case); the
+      formalisation assumes it. Specialised to free minimal actions on compact Hausdorff spaces and to
+      the concrete closure model of the reduced crossed product.
+    checked: 2026-12-20
+thm:dsp-exactness-inputs:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Guentner-Higson-Weinberger 2005, Theorem 6; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kirchberg-Wassermann 1999 (Math. Ann.), Theorem 5.2; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Ara-Exel-Katsura 2013, Corollary 5.3 (not used in the paper); the formalisation
+      assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_15_commutative_nuclear
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.4.15; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.4.18; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_1_minimal_tensor_map_contractive
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.5.1; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_2_exact_of_nuclear
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.5.2; the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-nonnuclearity-inputs:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_theorem_3_8_7_CE_Kirchberg
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Brown-Ozawa, Theorem 3.8.7 (Choi-Effros-Kirchberg); the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_reduced_nuclear_iff_amenable
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Lance 1973, Theorem 4.2; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_theorem_1_1_6_amenable_propertyT_finite
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Bekka-de la Harpe-Valette, Theorem 1.1.6; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Brown-Ozawa, Exercise 4.1.4; the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-matrix-limits:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.1.3 (matrix-limit case); the formalisation assumes it.
+      Specialised to a dense increasing union of unital full matrix stages.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Murphy, Theorem 6.3.11 (matrix-limit case); the formalisation assumes it.
+      Specialised to a dense increasing union of unital full matrix stages.
+    checked: 2026-12-20
+prop:dsp-simple-crossed-product:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      B (concrete closure model) is topologically simple, separable, exact, not nuclear (not of unique
+      C*-tensor norm), and no nonzero element is mapped to a compact operator by an irreducible
+      representation (the form of antiliminarity proved in the paper); unitality is part of the
+      algebra structure. Exactness is derived from the Ara-Exel-Katsura axiom rather than from the
+      paper's direct argument, and the conditional expectation onto the reduced group algebra is taken
+      from the Brown-Ozawa exercise axiom. No `-- @node` marker (the Dixmier formalisation has none).
+      The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers` does
+      not compile it. Axioms reached (by name, from the declaration and the helpers it uses):
+      araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct (Ara-Exel-Katsura 2013, Corollary
+      5.3 (not used in the paper));
+      archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct (Archbold-Spielberg
+      1994, Corollary to Theorem 1 (free minimal case)); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la
+      Harpe-Valette, Example 1.7.4(i)); bhv2008_theorem_1_1_6_amenable_propertyT_finite (Bekka-de la
+      Harpe-Valette, Theorem 1.1.6); brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
+      (Brown-Ozawa, Exercise 4.1.4); brownOzawa2008_theorem_3_8_7_CE_Kirchberg (Brown-Ozawa, Theorem
+      3.8.7 (Choi-Effros-Kirchberg));
+      guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group (Guentner-Higson-Weinberger
+      2005, Theorem 6); kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences (Kirchberg-
+      Wassermann 1999 (Math. Ann.), Theorem 5.2); lance1973_theorem_4_2_reduced_nuclear_iff_amenable
+      (Lance 1973, Theorem 4.2); murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages
+      (Murphy, Theorem 6.3.11 (matrix-limit case)); murphy1990_theorem_6_4_15_commutative_nuclear
+      (Murphy, Theorem 6.4.15); murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm (Murphy,
+      Theorem 6.4.18); murphy1990_theorem_6_5_1_minimal_tensor_map_contractive (Murphy, Theorem
+      6.5.1); murphy1990_theorem_6_5_2_exact_of_nuclear (Murphy, Theorem 6.5.2).
+    checked: 2026-12-20
+thm:dsp-farah-car-lower-bound:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Farah 2011, Proposition 3 (arXiv v2 numbering); the formalisation assumes it.
+      Stated for unital separable C*-algebras with nonsmooth pure-state relation and the concrete CAR
+      algebra, in the pure-state presentation.
+    checked: 2026-12-20
+thm:dsp-borel-definable-separation:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_canonical_simple_separation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_strict_spectrum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_simple_separation_measure
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_simple
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_exact
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_antiliminary
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.carCompletionSeparableSpace
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
+      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
+      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
+      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
+      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
+      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
+      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
+      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
+      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
+      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
+      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
+      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
+      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
+      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
+      adds the axioms listed for Proposition 6.3 and
+      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
+    checked: 2026-12-20
+thm:dsp-classical-dst:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_8_41_kuratowski_ulam
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam); the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_16_1_comeager_sections
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Theorem 16.1 (Montgomery-Novikov); the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_18_10_lusin_novikov
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 1995, Theorem 18.10 (Lusin-Novikov); the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-finer-polish-topologies:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_1_3_b
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Becker-Kechris, Theorem 5.1.3(b); the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_corollary_5_1_6
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Becker-Kechris, Corollary 5.1.6; the formalisation assumes it.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_2_1
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Becker-Kechris, Theorem 5.2.1; the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-kechris-macdonald:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisMacdonald2016_lemma_3_8
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris-Macdonald 2016, Lemma 3.8; the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-feldman-moore:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_2_3_feldmanMoore
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore); the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-djk-universal:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.doughertyJacksonKechris1994_proposition_1_8
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Dougherty-Jackson-Kechris 1994, Proposition 1.8; the formalisation assumes it.
+    checked: 2026-12-20
+thm:dsp-e0-strict:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_5_10
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Kechris 2024 (CBER), Theorem 5.10; the formalisation assumes it. The entry's
+      description of the two relations follows the Lean statement; check against the book.
+    checked: 2026-12-20
+thm:dsp-ch-quotient-isomorphism:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_of_CH
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      nonempty_measurableQuotientEquiv_of_CH: for two Polish group actions (same universe) with
+      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth (no
+      Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the quotients;
+      nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the normalisation to
+      2^N/E_0 for a continuous action with countable closed cover. No `-- @node` marker (the Dixmier
+      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
+      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
+      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
+      Souslin)); beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8). The second declaration also
+      reaches beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1) and
+      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024, Theorem 2.3).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      nonempty_measurableQuotientEquiv_of_CH: for two Polish group actions (same universe) with
+      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth (no
+      Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the quotients;
+      nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the normalisation to
+      2^N/E_0 for a continuous action with countable closed cover. No `-- @node` marker (the Dixmier
+      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
+      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
+      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
+      Souslin)); beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8). The second declaration also
+      reaches beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1) and
+      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024, Theorem 2.3).
+    checked: 2026-12-20
+cor:dsp-ch-countable-quotients:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_of_CH_countable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      nonempty_measurableQuotientEquiv_of_CH_countable: CH implies that any two nonsmooth countable
+      Borel equivalence relations on standard Borel spaces have measurably equivalent quotients;
+      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are measurably
+      equivalent and E_0 is strictly below E_infinity. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached (by name, from the declaration and the helpers it
+      uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8);
+      beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1);
+      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore)). The
+      second declaration also reaches doughertyJacksonKechris1994_proposition_1_8 (Dougherty-Jackson-
+      Kechris, Proposition 1.8) and kechrisCBER_theorem_5_10 (Kechris 2024, Theorem 5.10).
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.paper_eventualEquality_paperEInfinity_of_CH
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      nonempty_measurableQuotientEquiv_of_CH_countable: CH implies that any two nonsmooth countable
+      Borel equivalence relations on standard Borel spaces have measurably equivalent quotients;
+      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are measurably
+      equivalent and E_0 is strictly below E_infinity. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
+      Papers` does not compile it. Axioms reached (by name, from the declaration and the helpers it
+      uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8);
+      beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1);
+      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore)). The
+      second declaration also reaches doughertyJacksonKechris1994_proposition_1_8 (Dougherty-Jackson-
+      Kechris, Proposition 1.8) and kechrisCBER_theorem_5_10 (Kechris 2024, Theorem 5.10).
+    checked: 2026-12-20
+thm:dsp-glimm-type-i:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_1_a2_a5
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Glimm 1961, Theorem 1 (a2)<=>(a5); the formalisation assumes it. Condition (a) is
+      the weak-closure (von Neumann) form of type I and (b) the GCR form used as the toolkit's
+      IsTypeI.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a1_a3
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Glimm 1961, Theorem 2 (a1)<=>(a3); the formalisation assumes it. Condition (a) is
+      the weak-closure (von Neumann) form of type I and (b) the GCR form used as the toolkit's
+      IsTypeI.
+    checked: 2026-12-20
+thm:dsp-glimm-kadison-conjugacy:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Glimm-Kadison 1960, Corollary 8; the formalisation assumes it. Unital case; the
+      formalisation applies it to the algebra or its unitisation.
+    checked: 2026-12-20
+thm:dsp-farah-fsigma:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom stating Farah 2011, Proposition 7 (arXiv v2 numbering); the formalisation assumes it.
+    checked: 2026-12-20
+lem:dsp-pure-state-fsigma:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_CHPolishOrbitRealization_pureState
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Produces, for a separable C*-algebra, a realisation of F_D as the orbit relation of a continuous
+      Polish group action (unitary group of the unitisation acting by conjugation) on the pure-state
+      space with a countable closed cover, which is the form used by the CH theorem; the two
+      assertions of the lemma are packaged together rather than stated separately. No `-- @node`
+      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's root
+      file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
+      declaration and the helpers it uses): derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-
+      Gerard, Theorem 6.36 (GNS uniqueness)); farah_proposition_7_pure_state_equivalence_closed_cover
+      (Farah 2011, Proposition 7 (arXiv v2 numbering)); glimmKadison_corollary_8_pure_state_conjugacy
+      (Glimm-Kadison 1960, Corollary 8).
+    checked: 2026-12-20
+thm:dsp-ch-spectra:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a) is nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma. Part (b) is
+      nonempty_pureStateQuotientEquiv_of_CH: for separable, possibly nonunital, C*-algebras that are
+      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence are
+      measurably equivalent; the spectrum is thus taken in its pure-state presentation (the transfer
+      to the representation-code presentation by Proposition 2.8 is not composed in this declaration).
+      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by the
+      toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached by
+      part (b): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
+      Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah_proposition_7_pure_state_equivalence_closed_cover (Farah 2011, Proposition 7 (arXiv v2
+      numbering)); glimm1961_theorem_1_a2_a5 (Glimm 1961, Theorem 1 (a2)<=>(a5));
+      glimm1961_theorem_2_a1_a3 (Glimm 1961, Theorem 2 (a1)<=>(a3));
+      glimmKadison_corollary_8_pure_state_conjugacy (Glimm-Kadison 1960, Corollary 8);
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8); part (a) as for Theorem
+      14.2.
+    checked: 2026-12-20
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a) is nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma. Part (b) is
+      nonempty_pureStateQuotientEquiv_of_CH: for separable, possibly nonunital, C*-algebras that are
+      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence are
+      measurably equivalent; the spectrum is thus taken in its pure-state presentation (the transfer
+      to the representation-code presentation by Proposition 2.8 is not composed in this declaration).
+      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by the
+      toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached by
+      part (b): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
+      Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
+      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
+      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
+      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah_proposition_7_pure_state_equivalence_closed_cover (Farah 2011, Proposition 7 (arXiv v2
+      numbering)); glimm1961_theorem_1_a2_a5 (Glimm 1961, Theorem 1 (a2)<=>(a5));
+      glimm1961_theorem_2_a1_a3 (Glimm 1961, Theorem 2 (a1)<=>(a3));
+      glimmKadison_corollary_8_pure_state_conjugacy (Glimm-Kadison 1960, Corollary 8);
+      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
+      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
+      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
+      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8); part (a) as for Theorem
+      14.2.
+    checked: 2026-12-20
+thm:dsp-measurable-dixmier:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Only the implication from CH to Phi (indeed to the isomorphism of the pure-state quotients of
+      any two separable non-type-I algebras). The Sacks-model half, the universal algebra U and the
+      consistency statements are not formalised (only Sacks-tree and forcing helpers exist in
+      Helpers/). No `-- @node` marker (the Dixmier formalisation has none). The module is not imported
+      by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms as
+      listed for Theorem B (b).
+    checked: 2026-12-20
+
+# 02-liminary-c-star-algebras
+def:lim-spectrum:
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Nonzero, nondegenerate, irreducible representations on complex Hilbert spaces (fields `nontrivial`, `nondegenerate`, `irreducible`), with the carrier in a chosen universe. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.AlgebraDual
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The spectrum as the quotient of irreducible representations by unitary equivalence. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Spectrum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The spectrum used throughout the formalisation: `AlgebraDual` with carriers in the universe of the algebra, which suffices for separable algebras. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.PrimitiveSpectrum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The primitive ideal space as the set of kernels of irreducible representations; its Jacobson topology `Helpers.primitiveSpectrumTopology` is generated by the sets of kernels not containing a given element, which gives the same topology as the ideals J in the entry. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spectrumTopology
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The topology on the spectrum induced by the kernel map to the primitive ideal space. Lean marker `-- @node: def:spectral-topology`.
+    checked: 2026-12-20
+def:lim-classes:
+  - decl: Papers.LiminaryCharacterization20261113.IsTypeI
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Type I in the form used in the entry: every compact operator on the space of an irreducible representation is in the image. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsLiminary
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every element acts as a compact operator in every irreducible representation. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsPreliminary
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Defined as type I together with finiteness of the dimension function; the type I clause is redundant by `isTypeI_of_finiteWeight` (see Remark~\ref{rem:lim-class-inclusions}), so this agrees with the entry. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsHomogeneous
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      n-homogeneity as constancy of the dimension function with value n; the condition n >= 1 is imposed where it is used. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+def:lim-rank-functions:
+  - decl: Papers.LiminaryCharacterization20261113.dimensionWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The dimension function, with values in the natural numbers extended by infinity. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.elementWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The element weight: the dimension of the closed range of the represented operator, allowing infinity. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.representationDimension
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Hilbert dimension of a representative of a spectral point, independent of the representative. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.elementRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Rank of the represented operator at a spectral point, independent of the representative. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+def:lim-ideals-hereditary:
+  - decl: Papers.LiminaryCharacterization20261113.idealOfSet
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The ideal I_U of elements vanishing at every point outside U. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.idealOpenSet
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The open set of spectral points not annihilating a given ideal. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.hereditaryAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The hereditary C*-subalgebra Her(a), the closure of aAa. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsStrictlyPositiveCStar
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A positive element h with Her(h) equal to the whole algebra. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.sectionHereditaryAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The subalgebra I_U intersected with Her(a). Lean marker `-- @node: def:hereditary-section-algebra`.
+    checked: 2026-12-20
+def:lim-constructions:
+  - decl: Papers.LiminaryCharacterization20261113.c0Sum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The c_0-direct sum as a C*-subalgebra of the l-infinity product. The scalar unitisation is Mathlib's `Unitization`. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.matrixAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The matrix amplification M_d(A), for algebras in Type. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsAF
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The local form of the AF property stated in the entry (finite sets approximated by a finite-dimensional subalgebra). No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsScattered
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every nonzero closed *-subalgebra contains a nonzero projection p with pBp = Cp, as in the entry. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:lim-adjoint-compact:
+  - decl: Toolkit.Foundations.Operator.IsCompactOperator.star
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Schauder's theorem for bounded operators on a complex Hilbert space. Promoted to the toolkit from this paper's run (formerly `compactOperator_adjoint`). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-rank-one-compact:
+  - decl: Toolkit.Foundations.Operator.isCompactOperator_rankOne
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for Mathlib's `InnerProductSpace.rankOne`. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-compacts-from-rank-one:
+  - decl: Toolkit.Foundations.Operator.isCompactOperator_mem_of_rankOne_mem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a closed non-unital *-subalgebra of the bounded operators on a complex Hilbert space. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-compact-fixed-range:
+  - decl: Toolkit.Foundations.Operator.finiteDimensional_closure_range_of_isCompactOperator_mul_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a complex inner product space, not necessarily complete. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-range-square:
+  - decl: Toolkit.Foundations.Operator.IsSelfAdjoint.closure_range_mul_self
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The closures of the ranges of T*T and T agree for self-adjoint T. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-orthogonal-norm:
+  - decl: Toolkit.Foundations.Operator.norm_add_eq_max_of_star_mul_eq_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For elements of a non-unital C*-algebra with a*b = 0 and ab* = 0. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-matrix-simple:
+  - decl: Toolkit.Foundations.Algebra.Module.End.isSimpleRing_of_finiteDimensional
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Simplicity of the ring of complex-linear endomorphisms of a nonzero finite-dimensional space. Promoted to the toolkit from this paper's run. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-one-point-second-countable:
+  - decl: Toolkit.Foundations.Topology.OnePoint.secondCountableTopology
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a locally compact, second countable Hausdorff space. Promoted to the toolkit from this paper's run (formerly `onePoint_secondCountable`). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+rem:lim-class-inclusions:
+  - decl: Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      An algebra with finite dimension function is of type I. No paper-level marker. Its proof uses Lemma~\ref{lem:lim-matrix-simple} and no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      A finite-dimensional irreducible representation is surjective onto the operators on its space. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.preliminary_isLiminary
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Preliminary algebras are liminary, for algebras in Type. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.isTypeI_of_isLiminary
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Liminary algebras are of type I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Closed ideals of algebras of type I are of type I, via Lemmas~\ref{lem:lim-rank-one-compact} and~\ref{lem:lim-compacts-from-rank-one}. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+thm:lim-prim-baire:
+  - decl: Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom of the formalisation stating Blackadar II.6.5.14 for the primitive ideal space built from representations with carriers one universe up (which gives every primitive ideal). It is used, through `spectrum_fellHereditarilyBaire`, to show that spectra are hereditarily Baire.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The same assertion, quantified over all C*-algebras of a universe, as a proposition that Proposition~\ref{prop:lim-pedersen-locality} takes as the hypothesis `h_baire_of_gate`. Lean marker `-- @node: lem:primitive-spectrum-baire`.
+    checked: 2026-12-20
+thm:lim-strictly-positive:
+  - decl: Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom of the formalisation stating Blackadar II.4.2.4 in the form used here: a separable C*-algebra has a positive h with hAh dense.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Derives a strictly positive element in the sense used for element weights. No paper-level marker. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+thm:lim-trace-estimate:
+  - decl: Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Archbold and Somerset 1993, Theorem 2.4, stated as a proposition for all C*-algebras of a universe and all nets indexed by nonempty directed preorders of a universe, with the trace defined as a supremum over finite orthonormal families. It is not proved: every result that needs it takes it as the hypothesis `h_trace_of_gate`. Lean marker `-- @node: lem:trace-estimate`.
+    checked: 2026-12-20
+thm:lim-hereditary-induction:
+  - decl: Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Axiom of the formalisation stating Blackadar II.7.6.13 for a full hereditary inclusion, with the induced representation in the larger of the two carrier universes.
+    checked: 2026-12-20
+thm:lim-fell-local-triviality:
+  - decl: Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Fell 1961, Theorem 3.2, in the local form of the entry, stated as a proposition for all separable n-homogeneous algebras of a universe. It is not proved: the results that need it take it as the hypothesis `h_homogeneous_of_gate`. Lean marker `-- @node: lem:homogeneous-local-structure`.
+    checked: 2026-12-20
+thm:lim-scattered-criterion:
+  - decl: Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Hida and Koszmider 2020, Theorem 2.2 (iii) and (vii), stated only for the realisation algebras A_alpha of Definition~\ref{def:lim-realisation-algebras} and a fixed choice of sequences. It is not proved: the results of Section 7 take it as the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: lem:scattered-spectral-criterion`.
+    checked: 2026-12-20
+def:lim-fell-space:
+  - decl: Papers.LiminaryCharacterization20261113.FellSpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Second countable, locally compact (in the sense of compact neighbourhood bases), hereditarily Baire and T_0. Lean marker `-- @node: def:fell-space`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.LocallyCompactSpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Abbreviation for Mathlib's `LocallyCompactSpace`, which is the convention of compact, not necessarily closed, neighbourhood bases. Lean marker `-- @node: def:local-compactness-convention`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The weight inequality for sequences, with values in the natural numbers extended by infinity. Lean marker `-- @node: def:weight`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsFiniteWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A weight with finite values. Lean marker `-- @node: def:finite-weight`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.IsFullySupportedWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A weight that is positive everywhere. Lean marker `-- @node: def:fully-supported-weight`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.weightSupport
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The support X_w. Lean marker `-- @node: def:weight-support`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.PreliminarySpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A Fell space with a fully supported finite weight. Lean marker `-- @node: def:preliminary-space`.
+    checked: 2026-12-20
+rem:lim-weight-basics:
+  - decl: Papers.LiminaryCharacterization20261113.isOpen_support_of_isWeight
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Openness of the support of a weight on a second countable space; the other observations of the remark are not stated separately. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:lim-derivative:
+  - decl: Papers.LiminaryCharacterization20261113.localConstancyLocus
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The set of points at which the weight is locally constant. Lean marker `-- @node: def:local-constancy-locus`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.weightDerivative
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The transfinite derivatives, defined for any weight on any space. Lean marker `-- @node: def:derivative`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.weightStratum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The strata. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:lim-locally-constant-polish:
+  - decl: Papers.LiminaryCharacterization20261113.polish_of_locallyConstant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lean marker `-- @node: lem:locally-constant-polish`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-exhaustion:
+  - decl: Papers.LiminaryCharacterization20261113.derivative_exhausts
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lean marker `-- @node: lem:exhaustion`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:lim-weighted-rank:
+  - decl: Papers.LiminaryCharacterization20261113.pointOrder
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The point order, defined as the least ordinal whose stratum contains the point (0 if none). Lean marker `-- @node: def:canonical-space-rank`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.pointRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      omega times the point order plus the weight, an infinite weight being read as 0 (it does not occur for finite weights). No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spaceLength
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The length, computed on the support of the weight, as in the entry. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spaceRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The rank, computed on the support of the weight. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.omegaOne
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      omega_1 as the ordinal of aleph_1. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.canonicalOrdinalConventions
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Records the ordinal conventions (omega, omega_1 and left multiplication by omega). Lean marker `-- @node: def:ordinal-conventions`.
+    checked: 2026-12-20
+lem:lim-last-stratum:
+  - decl: Papers.LiminaryCharacterization20261113.spaceRank_eq_lastStratumRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No paper-level marker; the right-hand side is the definition `lastStratumRank` (Lean marker `-- @node: def:last-stratum`). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.lastStratumRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      omega beta plus the supremum of the weights on the stratum of index beta. Lean marker `-- @node: def:last-stratum`.
+    checked: 2026-12-20
+lem:lim-locality:
+  - decl: Papers.LiminaryCharacterization20261113.open_locality
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lean marker `-- @node: lem:open-locality`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-rank-neighbourhood:
+  - decl: Papers.LiminaryCharacterization20261113.exists_open_rank_eq_pointRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lean marker `-- @node: lem:rank-neighborhood`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+prop:lim-finite-range:
+  - decl: Papers.LiminaryCharacterization20261113.finite_range_bounds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The values are given as a strictly increasing list v of natural numbers containing the range. Lean marker `-- @node: prop:finite-range`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:lim-spectrum-fell-space:
+  - decl: Papers.LiminaryCharacterization20261113.dimensionWeight_preliminarySpace
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For a preliminary algebra whose dimension function is a weight, the spectrum with w_A is a preliminary space. No paper-level marker. Its proof rests on the axiom `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spectrum_secondCountable_of_separable
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Second countability of the spectrum of a separable algebra. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spectrum_locallyCompact
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Local compactness of the spectrum (for any C*-algebra). No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The spectrum is hereditarily Baire (for any C*-algebra). No paper-level marker. Its proof rests on the axiom `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.spectrumKernelMap_isHomeomorph
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For an algebra of type I the kernel map onto the primitive ideal space is a homeomorphism, which gives the T_0 property. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.idealDualHomeomorph
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The spectrum of a closed ideal I is homeomorphic to the open set of points not annihilating I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.quotientDualHomeomorph
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The spectrum of A/I is homeomorphic to the hull of I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+prop:lim-representation-weights:
+  - decl: Papers.LiminaryCharacterization20261113.elementWeight_isWeight
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:representation-weights`. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+def:lim-local-section:
+  - decl: Papers.LiminaryCharacterization20261113.LocalSection
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      An open neighbourhood U of t and a positive a with 0 < w_a < infinity on U. Lean marker `-- @node: def:local-section`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.sectionRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The rank of (U, w_a restricted to U). Lean marker `-- @node: def:local-section-ranks`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.sectionLength
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The length of (U, w_a restricted to U). No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:lim-hereditary-realisation:
+  - decl: Papers.LiminaryCharacterization20261113.hereditary_section
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a separable algebra of type I and a local section; the homeomorphism of the spectrum of B onto U respects kernels and dimension functions. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:hereditary-section`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+def:lim-pedersen:
+  - decl: Papers.LiminaryCharacterization20261113.pedersenRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The rank of the dimension function, defined for every C*-algebra and computed on its support; for separable preliminary algebras it is the Pedersen rank of the entry. Lean marker `-- @node: def:pedersen`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.pedersenLength
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The length of the dimension function. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.pointPedersenOrder
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The point Pedersen order. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.pointPedersenRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The point Pedersen rank. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+def:lim-element-weight-rank:
+  - decl: Papers.LiminaryCharacterization20261113.elementWeightRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The rank of w_a, computed on its support. Lean marker `-- @node: def:element-weight-ranks`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.elementWeightLength
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The length of w_a, computed on its support. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+prop:lim-element-hereditary:
+  - decl: Papers.LiminaryCharacterization20261113.elementWeight_rank_eq_hereditary
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second part is stated for a strictly positive h in a preliminary algebra. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:element-hereditary`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+prop:lim-pedersen-locality:
+  - decl: Papers.LiminaryCharacterization20261113.pedersen_locality
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Baire property of primitive ideal spaces (Theorem~\ref{thm:lim-prim-baire}) is the hypothesis `h_baire_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:pedersen-locality`. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+prop:lim-homogeneous-filtration:
+  - decl: Papers.LiminaryCharacterization20261113.homogeneous_filtration
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The filtration is the canonical one given by the Pedersen derivative; the identification of each successive quotient is stated for alpha < delta (the hypothesis `PinSuccessiveQuotients`). The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:homogeneous-filtration`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+def:lim-fell-rank:
+  - decl: Papers.LiminaryCharacterization20261113.fellRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Takes a proof of type I as argument and has values in the ordinals with a top element; defined without a separability hypothesis. Lean marker `-- @node: def:fell-rank`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.pointFellRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The infimum of section ranks over local sections at t, with value top if there is none. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+def:lim-fell-forms:
+  - decl: Papers.LiminaryCharacterization20261113.fellOrdinalForms
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The set F of the entry, in Ordinal.{1}. Lean marker `-- @node: def:fell-ordinal-forms`.
+    checked: 2026-12-20
+prop:lim-fell-locality:
+  - decl: Papers.LiminaryCharacterization20261113.fell_locality
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The type I property of the ideal is part of the conclusion. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:fell-locality`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+lem:lim-rank-one-reduction:
+  - decl: Papers.LiminaryCharacterization20261113.rank_one_reduction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: lem:rank-one-reduction`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+cor:lim-fell-point-form:
+  - decl: Papers.LiminaryCharacterization20261113.fell_point_form
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: thm:fell-point-form`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+def:lim-fell-level-sets:
+  - decl: Papers.LiminaryCharacterization20261113.fellLevelSet
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The set F_gamma(A), for gamma < omega_1. Lean marker `-- @node: def:fell-level-set`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.fellLevelIdeal
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The ideal I_gamma(A) of F_gamma(A). No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+thm:lim-liminary-tfae:
+  - decl: Papers.LiminaryCharacterization20261113.ccr_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated as a list of equivalent propositions for a separable algebra of type I. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:ccr`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+thm:lim-liminary-countable-fell:
+  - decl: Papers.LiminaryCharacterization20261113.intro_ccr
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Countability is expressed as equality with an ordinal below omega_1. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-ccr`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+thm:lim-preliminary-filtration:
+  - decl: Papers.LiminaryCharacterization20261113.preliminary_iff_filtration
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lean's `IsPreliminary` includes type I, which follows from finiteness of the dimensions by `isTypeI_of_finiteWeight`; the second part states that the Pedersen filtration is a homogeneous filtration of the least length. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:preliminary`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+prop:lim-compact-spectrum:
+  - decl: Papers.LiminaryCharacterization20261113.compact_spectrum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Compactness is assumed for the primitive ideal space, as in the entry, and a second part restates the conclusions for unital algebras. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: prop:compact-spectrum`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+prop:lim-fell-ideals:
+  - decl: Papers.LiminaryCharacterization20261113.fell_ideals
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: prop:fell-ideals`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+prop:lim-finite-pedersen:
+  - decl: Papers.LiminaryCharacterization20261113.finite_pedersen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The decomposition is stated as an isomorphism onto the product of the ideals of points of dimension d, each zero or d-homogeneous; the commutative case and the bounds for bounded dimension are included. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:finite-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+thm:lim-finite-pedersen-intro:
+  - decl: Papers.LiminaryCharacterization20261113.intro_finite
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-finite`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
+    checked: 2026-12-20
+lem:lim-sums-amplification:
+  - decl: Papers.LiminaryCharacterization20261113.sums_and_amplification
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The type I property of the sum is part of the conclusion, and the matrix part also identifies the derivatives. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:sums`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+def:lim-realisation-algebras:
+  - decl: Papers.LiminaryCharacterization20261113.realizationAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The algebras A_alpha for a fixed choice of sequences satisfying `CofinalChoice`; the recursion gives C at uncountable stages, which are not used. Lean marker `-- @node: def:realization-algebras`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.CofinalChoice
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Nondecreasing sequences beta_n(alpha) < alpha with sup (beta_n + 1) = alpha, for 0 < alpha < omega_1. Lean marker `-- @node: ass:cofinal-choice`.
+    checked: 2026-12-20
+  - decl: Papers.LiminaryCharacterization20261113.distinguishedPoint
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The point infinity_alpha of the spectrum, given by the quotient character `distinguishedCharacter`. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:lim-unitisation-spectrum:
+  - decl: Papers.LiminaryCharacterization20261113.unitization_spectrum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Uses Mathlib's `Unitization` and `OnePoint`, and states the dimension at infinity and on each X_n and the convergence of X_n to infinity. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:unitization-spectrum`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+thm:lim-successor-realisation:
+  - decl: Papers.LiminaryCharacterization20261113.successor_realization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For each fixed choice of sequences. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:successor-realization`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+cor:lim-all-pedersen:
+  - decl: Papers.LiminaryCharacterization20261113.all_pedersen_ranks
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The limit case is realised by the c_0-sum of A_(a_n) with sup (a_n + 1) equal to the given ordinal. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:all-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+cor:lim-all-fell:
+  - decl: Papers.LiminaryCharacterization20261113.all_fell_ranks
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:all-fell`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+cor:lim-unital-realisations:
+  - decl: Papers.LiminaryCharacterization20261113.unital_realizations
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:unital-realizations`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+thm:lim-realisation-intro:
+  - decl: Papers.LiminaryCharacterization20261113.intro_realization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Also records the unital algebras of Theorem~\ref{thm:lim-successor-realisation}. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}) is assumed for the realisation algebras of every choice of sequences. Lean marker `-- @node: thm:intro-realization`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+prop:lim-fell-one-realisation:
+  - decl: Papers.LiminaryCharacterization20261113.fell_one_realization
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Assumes in addition that the algebra C_0(X, K) of compact-operator fields is separable (the hypothesis `hSep`), which holds for second countable X but is not proved here; the Lean proof of Corollary~\ref{cor:lim-independent-pedersen} uses the same construction directly, without this hypothesis. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: prop:fell-one-realization`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+cor:lim-independent-pedersen:
+  - decl: Papers.LiminaryCharacterization20261113.independent_pedersen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:independent-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
+    checked: 2026-12-20
+
+# 03-c-star-algebras-operators
+def:bgc-hilbert-space:
+  - decl: [InnerProductSpace, LinearIsometryEquiv, LinearIsometryEquiv.inner_map_map]
+    source: mathlib
+    match: definition
+    note: >-
+      `InnerProductSpace 𝕜 E` puts an inner product on a normed space whose norm is the induced
+      one; a complex Hilbert space is a type with `[NormedAddCommGroup H] [InnerProductSpace ℂ H]
+      [CompleteSpace H]`. Mathlib's inner product is conjugate linear in the first variable and
+      linear in the second, so Mathlib's ⟪x, y⟫ is the entry's ⟨y, x⟩. An isometric isomorphism is
+      a `LinearIsometryEquiv` H ≃ₗᵢ[ℂ] K, and `LinearIsometryEquiv.inner_map_map` states that it
+      preserves inner products.
+    checked: 2026-12-20
+
+ex:bgc-hilbert-spaces:
+  - decl: [lp, lp.instInnerProductSpace, lp.completeSpace, EuclideanSpace, Submodule.innerProductSpace]
+    source: mathlib
+    match: partial
+    note: >-
+      ℓ²(I) is `lp (fun _ : I => ℂ) 2`, with the inner product ∑' i, ⟪f i, g i⟫ of
+      `lp.instInnerProductSpace` (the entry's formula after the swap of variables) and completeness
+      from `lp.completeSpace`; ℂⁿ is `EuclideanSpace ℂ (Fin n)`, a separate type with the same
+      inner product. `Submodule.innerProductSpace` restricts the inner product to a subspace; a
+      closed subspace of a complete space is complete by Mathlib's general topology. The
+      identification of ℓ²(I) with L² of counting measure is not linked.
+    checked: 2026-12-20
+
+def:bgc-orthogonality:
+  - decl: Submodule.orthogonal
+    source: mathlib
+    match: definition
+    note: >-
+      Mathlib defines the orthogonal complement Kᗮ of a submodule K (as a submodule), not of an
+      arbitrary subset; for a subset S one takes the complement of its span, which has the same
+      orthogonal complement.
+    checked: 2026-12-20
+
+thm:bgc-orthogonal-projection:
+  - decl: [Submodule.starProjection, Submodule.starProjection_minimal, Submodule.isCompl_orthogonal, Submodule.range_starProjection, Submodule.ker_starProjection, Submodule.norm_starProjection_apply_le, Submodule.isIdempotentElem_starProjection, Submodule.starProjection_isSymmetric, Submodule.orthogonal_orthogonal_eq_closure]
+    source: mathlib
+    match: same
+    note: >-
+      Mathlib states the projection theorem for a submodule K with `[K.HasOrthogonalProjection]`,
+      an instance available whenever K is complete, in particular for a closed subspace of a
+      Hilbert space. `Submodule.starProjection` is P_K as an operator on the whole space;
+      `starProjection_minimal` gives the nearest point, `isCompl_orthogonal` the decomposition,
+      and the remaining lemmas the range, kernel, norm bound, idempotence and symmetry. Part (b)
+      is `Submodule.orthogonal_orthogonal_eq_closure` (Kᗮᗮ = K.topologicalClosure, for complete
+      E).
+    checked: 2026-12-20
+
+def:bgc-orthonormal-basis:
+  - decl: [Orthonormal, HilbertBasis, HilbertBasis.mk, HilbertBasis.orthonormal, HilbertBasis.dense_span, HilbertBasis.hasSum_repr]
+    source: mathlib
+    match: definition
+    note: >-
+      A `HilbertBasis ι 𝕜 E` is a structure holding an isometric isomorphism of E onto ℓ²(ι, 𝕜),
+      rather than a family; its vectors form an orthonormal family (`HilbertBasis.orthonormal`)
+      with dense span (`HilbertBasis.dense_span`), and `HilbertBasis.mk` builds a Hilbert basis
+      from an orthonormal family with dense span. `HilbertBasis.hasSum_repr` is the expansion
+      x = ∑ ⟨x, eᵢ⟩ eᵢ, with unconditional convergence expressed by `HasSum` over finite subsets.
+    checked: 2026-12-20
+
+thm:bgc-orthonormal-basis-existence:
+  - decl: [Orthonormal.exists_hilbertBasis_extension, exists_hilbertBasis]
+    source: mathlib
+    match: same
+    note: >-
+      For a complete inner product space E, every orthonormal set v (as a family indexed by
+      itself) extends to a set w ⊇ v with a Hilbert basis indexed by w whose vectors are the
+      elements of w; `exists_hilbertBasis` is the case v = ∅.
+    checked: 2026-12-20
+
+rem:bgc-universes:
+  - decl: Small
+    source: mathlib
+    match: definition
+    note: >-
+      `Small.{w} α` says that the type α is equivalent to a type in universe `w`; it is Lean's
+      counterpart of the remark's notion of a U-small set, with the universe `w` in place of the
+      Grothendieck universe U. The set-theoretic facts in the remark have no Lean statement.
+    checked: 2026-12-20
+
+lem:bgc-small-closure:
+  - decl: Set.small_closure
+    source: tauceti-7550358
+    match: partial
+    note: >-
+      In a Hausdorff Fréchet–Urysohn space (`[FrechetUrysohnSpace X] [T2Space X]`), if a set s is
+      `Small.{w}`, so is its closure; the proof maps convergent sequences in s to their limits, as
+      in the entry. The cardinal bound |closure S| ≤ |S|^ℵ₀ is not stated. The toolkit vendors this
+      file unchanged under `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti`.
+    checked: 2026-12-20
+
+prop:bgc-small-orthonormal-basis:
+  - decl: TauCeti.exists_hilbertBasis_of_small
+    source: tauceti-7550358
+    match: same
+    note: >-
+      If a complete inner product space E over ℝ or ℂ is `Small.{w}`, then there is a type
+      ι : Type w with a `HilbertBasis ι 𝕜 E`; the proof transports the basis of
+      `exists_hilbertBasis` along `equivShrink`, as in the entry. Vendored unchanged by the
+      toolkit.
+    checked: 2026-12-20
+
+def:bgc-bounded-operator:
+  - decl: [ContinuousLinearMap, ContinuousLinearMap.opNorm, ContinuousLinearMap.completeSpace, ContinuousLinearMap.opNorm_comp_le]
+    source: mathlib
+    match: definition
+    note: >-
+      Operators are continuous linear maps E →L[𝕜] F (bounded and continuous linear maps agree on
+      normed spaces), with the operator norm `opNorm`, defined as the infimum of the bounds; the
+      space is complete when F is (`ContinuousLinearMap.completeSpace`) and the norm is
+      submultiplicative (`opNorm_comp_le`).
+    checked: 2026-12-20
+
+thm:bgc-riesz-frechet:
+  - decl: InnerProductSpace.toDual
+    source: mathlib
+    match: same
+    note: >-
+      `toDual : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E` is the conjugate-linear isometric equivalence
+      y ↦ ⟪y, ·⟫ for a complete inner product space E; in the entry's convention ⟪y, x⟫ is
+      ⟨x, y⟩. Bijectivity gives existence and uniqueness of y, and isometry gives ‖f‖ = ‖y‖.
+    checked: 2026-12-20
+
+thm:bgc-adjoint:
+  - decl: [ContinuousLinearMap.adjoint, ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right, ContinuousLinearMap.adjoint_adjoint, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.norm_adjoint_comp_self]
+    source: mathlib
+    match: same
+    note: >-
+      `ContinuousLinearMap.adjoint` is a conjugate-linear isometric equivalence
+      (E →L[𝕜] F) ≃ₗᵢ⋆[𝕜] (F →L[𝕜] E) for complete inner product spaces; the two inner-product
+      lemmas characterise it (Mathlib writes ⟪adjoint A y, x⟫ = ⟪y, A x⟫), and the others give
+      A** = A, (AB)* = B*A* and ‖A*A‖ = ‖A‖².
+    checked: 2026-12-20
+
+prop:bgc-range-kernel-adjoint:
+  - decl: [ContinuousLinearMap.orthogonal_range, ContinuousLinearMap.ker_adjoint_comp_self, Submodule.orthogonal_orthogonal_eq_closure]
+    source: mathlib
+    match: same
+    note: >-
+      `orthogonal_range` is (range T)ᗮ = ker T*, and `ker_adjoint_comp_self` is ker(T*T) = ker T;
+      the description of the closure of the range follows by taking orthogonal complements and
+      `Submodule.orthogonal_orthogonal_eq_closure`.
+    checked: 2026-12-20
+
+def:bgc-operator-classes:
+  - decl: [IsSelfAdjoint, IsStarNormal, unitary, IsStarProjection, ContinuousLinearMap.IsPositive, ContinuousLinearMap.isPositive_iff_complex, ContinuousLinearMap.star_eq_adjoint]
+    source: mathlib
+    match: definition
+    note: >-
+      Self-adjoint, normal, unitary and projection are general notions for star monoids
+      (`IsStarProjection p` is `IsIdempotentElem p ∧ IsSelfAdjoint p`), applied to E →L[ℂ] E, whose
+      star is the adjoint (`star_eq_adjoint`). `ContinuousLinearMap.IsPositive T` requires T to be
+      symmetric with re⟪T x, x⟫ ≥ 0; over ℂ, `isPositive_iff_complex` shows that this means that
+      ⟪T x, x⟫ is real and non-negative for every x, as in the entry.
+    checked: 2026-12-20
+
+prop:bgc-unitary-operators:
+  - decl: [LinearIsometryEquiv.adjoint_eq_symm, Unitary.linearIsometryEquiv, Unitary.norm_map, Unitary.inner_map_map, LinearIsometryEquiv.conjStarAlgEquiv, StarAlgEquiv.isometry]
+    source: mathlib
+    match: same
+    note: >-
+      `LinearIsometryEquiv.adjoint_eq_symm` gives U* = U⁻¹ for an isometric isomorphism U : H → K,
+      and `Unitary.linearIsometryEquiv` identifies the unitary group of H →L[𝕜] H with the group of
+      linear isometric equivalences of H (with `Unitary.norm_map` and `Unitary.inner_map_map`).
+      For (b), `conjStarAlgEquiv` is the star-algebra isomorphism T ↦ U T U⁻¹ from H →L[𝕜] H onto
+      K →L[𝕜] K, and a star-algebra isomorphism of C*-algebras is isometric
+      (`StarAlgEquiv.isometry`). The converse in (a) for a bijection U : H → K with U* = U⁻¹ is
+      the computation in the entry's proof and has no separate lemma.
+    checked: 2026-12-20
+
+def:bgc-rank-one-operator:
+  - decl: [InnerProductSpace.rankOne, InnerProductSpace.rankOne_apply]
+    source: mathlib
+    match: definition
+    note: >-
+      `rankOne 𝕜 x y` is the operator z ↦ ⟪y, z⟫ • x, which is θ_{x,y} in the entry's notation
+      (Mathlib's ⟪y, z⟫ is the entry's ⟨z, y⟩). It is bundled as a continuous map that is linear
+      in x and conjugate linear in y.
+    checked: 2026-12-20
+
+prop:bgc-rank-one-calculus:
+  - decl: [InnerProductSpace.adjoint_rankOne, InnerProductSpace.comp_rankOne, InnerProductSpace.rankOne_comp, InnerProductSpace.rankOne_comp_rankOne, OrthonormalBasis.starProjection_eq_sum_rankOne]
+    source: mathlib
+    match: same
+    note: >-
+      (a) is `adjoint_rankOne`; (b) is `comp_rankOne` (f ∘ θ_{x,y} = θ_{f x,y}) and `rankOne_comp`
+      (θ_{x,y} ∘ f = θ_{x,f* y}); (c) is `rankOne_comp_rankOne`, with the scalar ⟪y, u⟫, the
+      entry's ⟨u, y⟩; (d) is `OrthonormalBasis.starProjection_eq_sum_rankOne` for an orthonormal
+      basis of a finite-dimensional subspace given as an `OrthonormalBasis`.
+    checked: 2026-12-20
+
+def:bgc-compact-operator:
+  - decl: [IsCompactOperator, isCompactOperator_iff_isCompact_closure_image_closedBall, compactOperator]
+    source: mathlib
+    match: definition
+    note: >-
+      Mathlib calls a map compact if the preimage of some compact set is a neighbourhood of 0;
+      `isCompactOperator_iff_isCompact_closure_image_closedBall` shows that for continuous linear
+      maps between normed spaces this means that the closure of the image of the closed unit ball
+      is compact, as in the entry. `compactOperator` is the submodule of compact operators.
+    checked: 2026-12-20
+
+prop:bgc-compact-operators-ideal:
+  - decl: [isClosed_setOfPred_isCompactOperator, IsCompactOperator.add, IsCompactOperator.smul, IsCompactOperator.clm_comp, IsCompactOperator.comp_clm, isCompactOperator_of_locallyCompactSpace_dom]
+    source: mathlib
+    match: same
+    note: >-
+      The compact operators into a complete space form a closed set
+      (`isClosed_setOfPred_isCompactOperator`) closed under sums and scalar multiples, and
+      composition on either side with a continuous linear map preserves compactness. A map of
+      finite rank factors through its range, a finite-dimensional and hence locally compact space,
+      so it is compact by `isCompactOperator_of_locallyCompactSpace_dom` composed with the
+      inclusion; Mathlib has no lemma stated for finite rank.
+    checked: 2026-12-20
+
+thm:bgc-compact-identity:
+  - decl: [isCompactOperator_id_iff_finiteDimensional, FiniteDimensional.of_isCompactOperator_id]
+    source: mathlib
+    match: same
+    note: >-
+      For a normed space E over a locally compact field such as ℂ, the identity of E is a compact
+      operator if and only if E is finite-dimensional.
+    checked: 2026-12-20
+
+def:bgc-c-star-algebra:
+  - decl: [NonUnitalCStarAlgebra, CStarAlgebra, CStarRing, NormedStarGroup, IsSelfAdjoint, IsStarNormal, unitary]
+    source: mathlib
+    match: definition
+    note: >-
+      `NonUnitalCStarAlgebra A` bundles a complete non-unital normed ring with a star operation,
+      a compatible complex normed-space structure and `CStarRing A`; `CStarAlgebra A` is the
+      unital version. `CStarRing` asks only for ‖x‖ * ‖x‖ ≤ ‖x⋆ * x‖, from which Mathlib derives
+      the C*-identity and the isometry of the involution (an instance of `NormedStarGroup`).
+      Self-adjoint, normal and unitary elements are the general notions for star monoids.
+    checked: 2026-12-20
+
+prop:bgc-bounded-operators-c-star:
+  - decl: [ContinuousLinearMap.norm_adjoint_comp_self, ContinuousLinearMap.star_eq_adjoint, compactOperator, isClosed_setOfPred_isCompactOperator, isCompactOperator_id_iff_finiteDimensional]
+    source: mathlib
+    match: partial
+    note: >-
+      Mathlib makes E →L[ℂ] E a C*-algebra, with the adjoint as star (`star_eq_adjoint`) and the
+      C*-identity `norm_adjoint_comp_self`, by an unnamed instance, which cannot be linked. The
+      compact operators form the closed submodule `compactOperator`, a two-sided ideal by the
+      composition lemmas of Proposition prop:bgc-compact-operators-ideal; their closure under the
+      adjoint, and hence the C*-algebra K(H), is not in Mathlib (the toolkit proves it,
+      see the paper pages). The criterion for a unit rests on
+      `isCompactOperator_id_iff_finiteDimensional`.
+    checked: 2026-12-20
+
+ex:bgc-c-star-algebras:
+  - decl: [ZeroAtInftyContinuousMap, ZeroAtInftyContinuousMap.instCStarRing, lp.inftyCStarRing, CStarMatrix, CStarMatrix.instNonUnitalCStarAlgebra, CStarMatrix.instCStarAlgebra]
+    source: mathlib
+    match: partial
+    note: >-
+      (a) C₀(X, A) is `ZeroAtInftyContinuousMap X A` (notation C₀(X, A)) with the C*-identity
+      `ZeroAtInftyContinuousMap.instCStarRing`; its C*-algebra instance is unnamed. (b) The
+      product of bounded families is `lp A ∞`, a C*-ring by `lp.inftyCStarRing`; the c₀-direct sum
+      is not in Mathlib. (c) `CStarMatrix m n A` carries the norm of the matrix as an operator on
+      the Hilbert C*-module of n-tuples over A, and `instNonUnitalCStarAlgebra` and
+      `instCStarAlgebra` make square matrices a C*-algebra.
+    checked: 2026-12-20
+
+def:bgc-star-homomorphism:
+  - decl: [NonUnitalStarAlgHom, StarAlgHom, StarAlgEquiv, LinearIsometryEquiv.conjStarAlgEquiv]
+    source: mathlib
+    match: definition
+    note: >-
+      A *-homomorphism is a `NonUnitalStarAlgHom` (A →⋆ₙₐ[ℂ] B), a unital one a `StarAlgHom`
+      (A →⋆ₐ[ℂ] B), and a *-isomorphism a `StarAlgEquiv`. Mathlib has no separate notion of
+      representation: the papers use non-unital star-algebra homomorphisms A →⋆ₙₐ[ℂ] (H →L[ℂ] H),
+      and unitary equivalence is expressed with `LinearIsometryEquiv.conjStarAlgEquiv`.
+    checked: 2026-12-20
+
+def:bgc-star-subalgebra:
+  - decl: [NonUnitalStarSubalgebra, StarSubalgebra, NonUnitalStarAlgebra.adjoin, StarAlgebra.adjoin, NonUnitalStarSubalgebra.topologicalClosure, StarSubalgebra.topologicalClosure]
+    source: mathlib
+    match: definition
+    note: >-
+      *-subalgebras are `NonUnitalStarSubalgebra` and, for unital ones, `StarSubalgebra`; the
+      generated *-subalgebras are `NonUnitalStarAlgebra.adjoin` and `StarAlgebra.adjoin`, and
+      C*(S) is the `topologicalClosure` of the former. Mathlib has no separate type of closed
+      *-subalgebras.
+    checked: 2026-12-20
+
+thm:bgc-star-homomorphism-contractive:
+  - decl: [NonUnitalStarAlgHom.norm_apply_le, NonUnitalStarAlgHom.norm_map, NonUnitalStarAlgHom.isometry]
+    source: mathlib
+    match: partial
+    note: >-
+      Every star-algebra homomorphism between (possibly non-unital) C*-algebras is contractive
+      (`norm_apply_le`), and an injective one is isometric (`norm_map`, `isometry`). That the range
+      is closed is not linked.
+    checked: 2026-12-20
+
+prop:bgc-closed-star-subalgebra:
+  - decl: [NonUnitalStarSubalgebra.topologicalClosure, NonUnitalStarSubalgebra.isClosed_topologicalClosure, NonUnitalStarSubalgebra.topologicalClosure_minimal, StarSubalgebra.topologicalClosure_minimal, NonUnitalStarSubalgebra.nonUnitalCStarAlgebra, StarSubalgebra.cstarAlgebra, StarAlgHom.ext_topologicalClosure, StarAlgHom.ext_adjoin]
+    source: mathlib
+    match: partial
+    note: >-
+      (a) The closure of a *-subalgebra is a *-subalgebra (`topologicalClosure`), closed and
+      minimal among closed ones containing it. (b) A closed (non-unital) star subalgebra is a
+      C*-algebra (`nonUnitalCStarAlgebra`, `cstarAlgebra`, which take closedness as a
+      hypothesis). (c) Mathlib proves uniqueness on the closure only for unital star-algebra
+      homomorphisms (`StarAlgHom.ext_topologicalClosure` and `StarAlgHom.ext_adjoin`); the
+      non-unital case is not stated.
+    checked: 2026-12-20
+
+prop:bgc-unitisation:
+  - decl: [Unitization, Unitization.norm_def, Unitization.instCStarRing, Unitization.instCStarAlgebra, Unitization.isometry_inr, Unitization.norm_inr, Unitization.starLift]
+    source: mathlib
+    match: same
+    note: >-
+      `Unitization 𝕜 A` is 𝕜 × A, with the scalar first, and always adjoins a new unit, also when
+      A has one. Its norm (`norm_def`) is the max of |λ| and the operator norm of
+      b ↦ λb + ab, as in the entry; `instCStarRing` and `instCStarAlgebra` make it a C*-algebra,
+      `isometry_inr` and `norm_inr` embed A isometrically, and `starLift` is the universal
+      property (non-unital star homomorphisms from A correspond to unital ones from the
+      unitisation). The identification with the minimal unitisation of a non-unital A is not
+      stated separately.
+    checked: 2026-12-20
+
+def:bgc-spectrum:
+  - decl: [spectrum, quasispectrum, Unitization.quasispectrum_eq_spectrum_inr, spectralRadius]
+    source: mathlib
+    match: definition
+    note: >-
+      `spectrum 𝕜 a` is the set of λ with algebraMap λ − a not a unit. For algebras without unit
+      Mathlib uses the `quasispectrum` (notation σₙ), which always contains 0 and agrees with the
+      spectrum in the unitisation (`Unitization.quasispectrum_eq_spectrum_inr`).
+      `spectralRadius 𝕜 a` is the supremum of ‖λ‖ over the spectrum, valued in [0, ∞].
+    checked: 2026-12-20
+
+thm:bgc-spectrum-compact:
+  - decl: [spectrum.isCompact, spectrum.nonempty, spectrum.subset_closedBall_norm]
+    source: mathlib
+    match: same
+    note: >-
+      Compactness holds in any complete normed algebra, the bound by ‖a‖ needs `NormOneClass`, and
+      non-emptiness is stated for non-trivial complex Banach algebras.
+    checked: 2026-12-20
+
+thm:bgc-spectral-radius-norm:
+  - decl: [IsStarNormal.spectralRadius_eq_nnnorm, IsSelfAdjoint.spectralRadius_eq_nnnorm]
+    source: mathlib
+    match: partial
+    note: >-
+      Mathlib states r(a) = ‖a‖ for normal and for self-adjoint elements of a unital C*-algebra
+      (`CStarAlgebra`), with the spectral radius in [0, ∞]; the non-unital case follows through
+      the unitisation but is not linked. The consequence ‖a‖² = r(a*a) is the self-adjoint case
+      applied to a*a together with the C*-identity.
+    checked: 2026-12-20
+
+thm:bgc-functional-calculus:
+  - decl: [continuousFunctionalCalculus, StarAlgebra.elemental, cfcHom, cfcHom_map_spectrum, cfcHom_comp, isometry_cfcHom, IsStarNormal.instContinuousFunctionalCalculus, IsStarNormal.instIsometricContinuousFunctionalCalculus]
+    source: mathlib
+    match: same
+    note: >-
+      For a normal element a of a unital C*-algebra, `continuousFunctionalCalculus` is a
+      star-algebra isomorphism of C(σ(a), ℂ) onto `StarAlgebra.elemental ℂ a`, the closed unital
+      star subalgebra generated by a. The papers use it through `cfcHom` (and the unlinkable
+      `cfc`), with the spectral mapping theorem `cfcHom_map_spectrum`, the composition rule
+      `cfcHom_comp` and isometry `isometry_cfcHom`; the instances make these available for normal
+      elements.
+    checked: 2026-12-20
+  - decl: [cfcₙHom, cfcₙHom_map_quasispectrum, isometry_cfcₙHom, IsStarNormal.instNonUnitalContinuousFunctionalCalculus, IsStarNormal.instNonUnitalIsometricContinuousFunctionalCalculus]
+    source: mathlib
+    match: partial
+    note: >-
+      The non-unital calculus `cfcₙHom` is an isometric non-unital star-algebra homomorphism from
+      the continuous functions on the quasispectrum vanishing at 0 (C(σₙ a, ℂ)₀) into A, with the
+      spectral mapping theorem for the quasispectrum. Its range is not described as C*(a) by a
+      named lemma.
+    checked: 2026-12-20
+
+def:bgc-positive-element:
+  - decl: [CStarAlgebra.spectralOrder, CStarAlgebra.spectralOrderedRing, StarOrderedRing, CStarAlgebra.nonneg_TFAE]
+    source: mathlib
+    match: definition
+    note: >-
+      `CStarAlgebra.spectralOrder` is the order of the entry (x ≤ y iff y − x is self-adjoint with
+      quasispectrum in [0, ∞)); it is a definition, not an instance. The papers instead assume a
+      partial order with `StarOrderedRing` (positive elements are the closure of the sums of
+      elements star b * b), which `CStarAlgebra.spectralOrderedRing` shows to be the spectral
+      order; the last item of `CStarAlgebra.nonneg_TFAE` is the spectral description of 0 ≤ a.
+    checked: 2026-12-20
+
+cor:bgc-square-root:
+  - decl: [CFC.sqrt, CFC.sqrt_nonneg, CFC.sqrt_mul_sqrt_self, CFC.sqrt_unique]
+    source: mathlib
+    match: same
+    note: >-
+      `CFC.sqrt a` is defined for every a by the non-unital functional calculus of the real square
+      root on [0, ∞); for 0 ≤ a it is positive, squares to a, and is the only positive square root
+      (`sqrt_unique`).
+    checked: 2026-12-20
+
+thm:bgc-positive-elements:
+  - decl: [CStarAlgebra.nonneg_iff_eq_star_mul_self, CStarAlgebra.nonneg_TFAE, CFC.abs, star_left_conjugate_le_conjugate, CStarAlgebra.spectralOrder]
+    source: mathlib
+    match: same
+    note: >-
+      (a) is `nonneg_iff_eq_star_mul_self` (0 ≤ a iff a = star b * b), within the list
+      `nonneg_TFAE`, and `CFC.abs a` is sqrt(star a * a). (b) The order is a partial order
+      (`spectralOrder`) and the positive elements form an additive cone. (c) is
+      `star_left_conjugate_le_conjugate`, which holds in any star-ordered ring.
+    checked: 2026-12-20
+
+prop:bgc-order-norm:
+  - decl: [CStarAlgebra.norm_le_iff_le_algebraMap, CStarAlgebra.norm_le_norm_of_nonneg_of_le]
+    source: mathlib
+    match: same
+    note: >-
+      (a) is `norm_le_iff_le_algebraMap` for a positive element of a unital C*-algebra and r ≥ 0
+      (‖a‖ ≤ r iff a ≤ algebraMap ℝ A r). (b) is `norm_le_norm_of_nonneg_of_le`, stated for
+      non-unital C*-algebras and proved through the unitisation, as in the entry.
+    checked: 2026-12-20
+
+prop:bgc-positive-operators:
+  - decl: [ContinuousLinearMap.nonneg_iff_isPositive, ContinuousLinearMap.instStarOrderedRing, ContinuousLinearMap.isPositive_iff_complex, ContinuousLinearMap.IsPositive.spectrumRestricts, CStarAlgebra.nonneg_TFAE]
+    source: mathlib
+    match: same
+    note: >-
+      Mathlib orders H →L[ℂ] H by the Loewner order, so that 0 ≤ T iff T.IsPositive
+      (`nonneg_iff_isPositive`, and `isPositive_iff_complex` for ⟪T x, x⟫ ≥ 0), and
+      `instStarOrderedRing` shows that this order is star-ordered; by `CStarAlgebra.nonneg_TFAE`
+      it is therefore the spectral order of the C*-algebra. `IsPositive.spectrumRestricts` gives
+      the spectrum in [0, ∞) directly.
+    checked: 2026-12-20
+
+def:bgc-approximate-unit:
+  - decl: [Filter.IsApproximateUnit, Filter.IsIncreasingApproximateUnit]
+    source: mathlib
+    match: definition
+    note: >-
+      Mathlib describes approximate units by filters, not nets: a filter l is an approximate unit
+      if x ↦ m x and x ↦ x m tend to m along l for every m (and l is not the bottom filter);
+      `IsIncreasingApproximateUnit` adds that l is eventually positive and eventually in the
+      closed unit ball. The monotonicity of a net is not part of the filter notion; the filter of
+      tails of an approximate unit in the entry's sense is an increasing approximate unit.
+    checked: 2026-12-20
+
+thm:bgc-approximate-unit-existence:
+  - decl: [CStarAlgebra.approximateUnit, CStarAlgebra.increasingApproximateUnit]
+    source: mathlib
+    match: partial
+    note: >-
+      `CStarAlgebra.approximateUnit` is the filter generated by the sets {x : a ≤ x} for positive
+      a of norm less than 1, intersected with the closed unit ball, and
+      `increasingApproximateUnit` shows that it is an increasing approximate unit; this is the
+      net of the entry viewed as a filter. The sequential approximate unit of a separable
+      C*-algebra is not in Mathlib.
+    checked: 2026-12-20
+
+def:bgc-ideal:
+  - decl: [TwoSidedIdeal, TwoSidedIdeal.ker]
+    source: mathlib
+    match: definition
+    note: >-
+      `TwoSidedIdeal R` is the algebraic notion (implemented through ring congruences); a closed
+      ideal of a C*-algebra is a two-sided ideal whose carrier is closed, stated separately.
+      `TwoSidedIdeal.ker` is the kernel of a ring homomorphism.
+    checked: 2026-12-20
+
+prop:bgc-quotient-banach-space:
+  - decl: [Submodule.Quotient.normedAddCommGroup, Submodule.Quotient.completeSpace, Submodule.Quotient.normedSpace, Submodule.Quotient.norm_mk_le]
+    source: mathlib
+    match: same
+    note: >-
+      For a closed submodule S (`[IsClosed (S : Set M)]`) the quotient M ⧸ S carries the quotient
+      norm (the infimum of the norms of the representatives); it is a normed space, complete when
+      M is, and the quotient map does not increase norms (`norm_mk_le`).
+    checked: 2026-12-20
+
+def:bgc-positive-functional:
+  - decl: PositiveLinearMap
+    source: mathlib
+    match: definition
+    note: >-
+      `PositiveLinearMap` (notation A →ₚ[ℂ] ℂ) is a linear map between ordered modules that is
+      monotone, which for a linear map means positive. States are not given a separate name.
+    checked: 2026-12-20
+
+thm:bgc-gns:
+  - decl: [PositiveLinearMap.PreGNS, PositiveLinearMap.GNS, PositiveLinearMap.gnsNonUnitalStarAlgHom, PositiveLinearMap.gnsStarAlgHom]
+    source: mathlib
+    match: partial
+    note: >-
+      For a positive linear functional f on a C*-algebra, `PreGNS` is A with the semi-inner
+      product given by f (Mathlib writes it as f(star a * b), conjugate linear in a), `GNS` is its
+      Hausdorff completion, and `gnsNonUnitalStarAlgHom` (`gnsStarAlgHom` in the unital case) is
+      the representation by left multiplication. The cyclic vector and the formula
+      f(a) = ⟨π_f(a) x_f, x_f⟩ are not constructed at this commit.
+    checked: 2026-12-20
+
+thm:bgc-c-star-completion:
+  - decl: [UniformSpace.Completion.cstarRing, UniformSpace.Completion.instNormedStarGroup, UniformSpace.Completion.instNonUnitalNormedRing, UniformSpace.Completion.instStarRing]
+    source: tauceti-7550358
+    match: partial
+    note: >-
+      Tau Ceti works with a non-unital seminormed ring E with a star operation, an isometric
+      involution (`NormedStarGroup`) and ‖x‖ * ‖x‖ ≤ ‖star x * x‖, which is a C*-seminorm. Its
+      Hausdorff completion `UniformSpace.Completion E` (which divides out the null vectors) is a
+      normed ring with a star operation and an isometric involution, and `cstarRing` (a theorem,
+      not an instance) shows that it satisfies the C*-identity. The null ideal and the quotient
+      B/N are not stated separately, and the complex algebra structure comes from Mathlib. The
+      toolkit vendors these files with changes to import paths and documentation only.
+    checked: 2026-12-20
+  - decl: [UniformSpace.Completion, UniformSpace.Completion.completeSpace, UniformSpace.Completion.denseRange_coe]
+    source: mathlib
+    match: partial
+    note: >-
+      Mathlib's Hausdorff completion of a uniform space is complete, and the image of the space is
+      dense.
+    checked: 2026-12-20

@@ -1,0 +1,525 @@
+\section{C*-algebras and operators on Hilbert space}\label{sec:bgc-c-star-algebras-operators}
+
+A C*-algebra is a complex Banach algebra with an involution $a\mapsto a^*$ satisfying $\|a^*a\|=\|a\|^2$ for every element $a$; the bounded operators on a Hilbert space, with the adjoint as involution, form the basic example.
+Conversely, every C*-algebra is isometrically $*$-isomorphic to a norm-closed self-adjoint algebra of operators on a Hilbert space \cite[Theorem~I.9.12]{Davidson1996}, so that the theory of C*-algebras and the theory of operators on Hilbert space are two views of one subject. For example, the algebra $M_n(\mathbb{C})$ of complex $n\times n$ matrices, with the conjugate transpose as involution and the operator norm of $\mathbb{C}^n$, is a unital C*-algebra in which the norm of a self-adjoint matrix is the largest absolute value of its eigenvalues (Theorem~\ref{thm:bgc-spectral-radius-norm}); the compact operators on the space $\ell^2$ of square-summable sequences form a C*-algebra without unit (Proposition~\ref{prop:bgc-bounded-operators-c-star}).
+
+This entry collects the definitions and results on C*-algebras and on operators on Hilbert space that three formalised papers of the PaperFormalizer toolkit take from Mathlib and from Tau Ceti. Lupini's characterisation of liminary and preliminary C*-algebras \cite{LupiniPreliminary2026} works with representations of separable C*-algebras by operators, with compact and rank-one operators, with hereditary subalgebras, closed ideals and their quotients, and with approximate units and the functional calculus. The preprint of LogicArtificialis with Alessandro Codenotti and Francesco Milizia on the Pedersen and Fell ranks of Moore groups \cite{CodenottiLupiniMilizia2026} obtains the full C*-algebra of a locally compact group as the completion of its $L^1$ algebra for a C*-seminorm, uses the Gelfand--Naimark--Segal construction for tensor products of C*-algebras, and keeps the Hilbert spaces of its representations in one universe through a bound on the size of orthonormal bases. Lupini's solution of Dixmier's problem on spectra of C*-algebras \cite{LupiniDixmierSpectra2026} uses irreducible representations of separable C*-algebras, unitary equivalence and square roots of positive operators. The paper pages of the three papers state the results that the toolkit proves on top of this material, such as the closure of the compact operators under the adjoint.
+
+Inner products are linear in the first variable, as in the other entries of ModernMath; Mathlib's inner products are linear in the second variable, and the formal links say how each statement translates. Algebras need not have a unit; Mathlib has one class for C*-algebras in general and another for unital ones.
+
+This entry contains:
+\begin{itemize}
+\item Section~\ref{sec:bgc-hilbert-spaces}: inner products, orthogonal projections and orthonormal bases, with the bound on the size of an orthonormal basis that keeps a Hilbert space in a fixed universe (Lemma~\ref{lem:bgc-small-closure} and Proposition~\ref{prop:bgc-small-orthonormal-basis});
+\item Section~\ref{sec:bgc-bounded-operators}: bounded operators, the Riesz--Fr\'echet theorem and the adjoint, unitary, positive, rank-one and compact operators;
+\item Section~\ref{sec:bgc-c-star-algebras}: C*-algebras and their examples, $*$-homomorphisms, which are contractive (Theorem~\ref{thm:bgc-star-homomorphism-contractive}), C*-subalgebras and the unitisation;
+\item Section~\ref{sec:bgc-spectrum-functional-calculus}: the spectrum, the equality of norm and spectral radius for normal elements, and the continuous functional calculus;
+\item Section~\ref{sec:bgc-positivity}: positive elements, square roots, the order and the norm, positive operators, and approximate units;
+\item Section~\ref{sec:bgc-ideals-quotients}: closed ideals and quotients;
+\item Section~\ref{sec:bgc-gns}: positive functionals and the Gelfand--Naimark--Segal construction;
+\item Section~\ref{sec:bgc-c-star-completion}: the completion of a $*$-algebra for a C*-seminorm (Theorem~\ref{thm:bgc-c-star-completion}).
+\end{itemize}
+Most statements are formalised in Lean, in Mathlib or in Tau Ceti, and each formalised statement links to its declaration; the main exception is the quotient of a C*-algebra by a closed ideal (Theorem~\ref{thm:bgc-quotient-c-star-algebra}), which Mathlib does not contain at the commit used by the toolkit.
+
+\subsection{Hilbert spaces}\label{sec:bgc-hilbert-spaces}
+
+Hilbert spaces are the spaces on which the operators of this entry act. Besides the projection theorem and orthonormal bases, this section bounds the size of an orthonormal basis: the formalisations need this bound to place the Hilbert spaces of their representations in a fixed universe (Remark~\ref{rem:bgc-universes}).
+
+\begin{definition}[Inner products and Hilbert spaces]\label{def:bgc-hilbert-space}
+\uses{}
+An \emph{inner product} on a complex vector space $H$ is a map $\langle\cdot,\cdot\rangle\colon H\times H\to\mathbb{C}$ that is linear in the first variable and satisfies $\langle y,x\rangle=\overline{\langle x,y\rangle}$ and $\langle x,x\rangle>0$ for $x\neq0$; it is conjugate linear in the second variable. The formula $\|x\|=\langle x,x\rangle^{1/2}$ defines a norm, which satisfies the Cauchy--Schwarz inequality $|\langle x,y\rangle|\leq\|x\|\,\|y\|$, and a \emph{Hilbert space} is an inner product space that is complete for this norm \cite[Section~2.3]{Davidson2025}, \cite[Section~5.1]{Brezis2011}. An \emph{isometric isomorphism} of Hilbert spaces $H$ and $K$ is a linear bijection $U\colon H\to K$ with $\|Ux\|=\|x\|$ for all $x\in H$; by the polarisation identity it satisfies $\langle Ux,Uy\rangle=\langle x,y\rangle$ for all $x,y\in H$ \cite[Section~2.3]{Davidson2025}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Defs.lean#L107-L116}{\texttt{InnerProductSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/LinearIsometry.lean#L416-L422}{\texttt{LinearIsometryEquiv}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/LinearMap.lean#L120-L121}{\texttt{LinearIsometryEquiv.inner\_map\_map}}.
+\end{definition}
+
+\begin{example}\label{ex:bgc-hilbert-spaces}
+\uses{def:bgc-hilbert-space}
+For a set $I$, the space $\ell^2(I)$ of families $(x_i)_{i\in I}$ of complex numbers with $\sum_i|x_i|^2<\infty$ is a Hilbert space for the inner product $\langle x,y\rangle=\sum_ix_i\overline{y_i}$; it is the space $L^2$ of the counting measure on $I$ \cite[Example~2.1.5]{Davidson2025}. For $I=\{1,\dots,n\}$ it is $\mathbb{C}^n$ with its standard inner product, and for $I=\mathbb{N}$ it is the space $\ell^2$. A closed subspace of a Hilbert space is a Hilbert space for the restricted inner product.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Lp/lpSpace.lean#L371-L377}{\texttt{lp}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L117-L152}{\texttt{lp.instInnerProductSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Lp/lpSpace.lean#L1361-L1370}{\texttt{lp.completeSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/PiL2.lean#L113-L114}{\texttt{EuclideanSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Subspace.lean#L36-L37}{\texttt{Submodule.innerProductSpace}}.
+\end{example}
+
+\begin{definition}[Orthogonal complement]\label{def:bgc-orthogonality}
+\uses{def:bgc-hilbert-space}
+Vectors $x$ and $y$ of a Hilbert space $H$ are \emph{orthogonal} if $\langle x,y\rangle=0$. The \emph{orthogonal complement} of a subset $S$ of $H$ is the closed subspace
+\[
+S^\perp=\{x\in H:\langle x,y\rangle=0\text{ for all }y\in S\}
+\]
+\cite[Section~2.3]{Davidson2025}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Orthogonal.lean#L43-L50}{\texttt{Submodule.orthogonal}}.
+\end{definition}
+
+\begin{theorem}[Orthogonal projections]\label{thm:bgc-orthogonal-projection}
+\uses{def:bgc-orthogonality}
+Let $M$ be a closed subspace of a Hilbert space $H$.
+\begin{enumerate}
+\item[(a)] Every $x\in H$ has a unique decomposition $x=y+z$ with $y\in M$ and $z\in M^\perp$, and $y$ is the point of $M$ nearest to $x$. The map $P_M\colon x\mapsto y$, the \emph{orthogonal projection} onto $M$, is linear, satisfies $\|P_Mx\|\leq\|x\|$, $P_M^2=P_M$ and $\langle P_Mx,x'\rangle=\langle x,P_Mx'\rangle$ for $x,x'\in H$, and has range $M$ and kernel $M^\perp$.
+\item[(b)] For every linear subspace $N$ of $H$, $N^{\perp\perp}$ is the closure of $N$.
+\end{enumerate}
+The nearest point, its characterisation by $x-y\perp M$ and the linearity of $P_M$ are in \cite[Theorem~5.2, Proposition~5.3, Corollary~5.4 and Proposition~11.26]{Brezis2011}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L124-L125}{\texttt{Submodule.starProjection}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L220-L223}{\texttt{Submodule.starProjection\_minimal}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L89-L93}{\texttt{Submodule.isCompl\_orthogonal}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L252-L256}{\texttt{Submodule.range\_starProjection}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L285-L288}{\texttt{Submodule.ker\_starProjection}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L361-L362}{\texttt{Submodule.norm\_starProjection\_apply\_le}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L248-L251}{\texttt{Submodule.isIdempotentElem\_starProjection}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean#L608-L610}{\texttt{Submodule.starProjection\_isSymmetric}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean#L87-L92}{\texttt{Submodule.orthogonal\_orthogonal\_eq\_closure}}.
+\end{theorem}
+
+\begin{proof}
+\uses{def:bgc-orthogonality}
+In (a), $z=x-P_Mx$ lies in $M^\perp$ by the characterisation of the nearest point, and if $x=y'+z'$ is a second decomposition, then $y-y'=z'-z$ lies in $M\cap M^\perp=\{0\}$. Since $\|x\|^2=\|P_Mx\|^2+\|x-P_Mx\|^2$, $P_M$ is contractive; uniqueness of the decomposition gives the range, the kernel and $P_M^2=P_M$, and $\langle P_Mx,x'\rangle=\langle P_Mx,P_Mx'\rangle=\langle x,P_Mx'\rangle$ because $x-P_Mx$ and $x'-P_Mx'$ lie in $M^\perp$. For (b), $N^\perp$ equals the orthogonal complement of the closure of $N$ by continuity of the inner product, so we may assume that $N$ is closed. Then $N\subseteq N^{\perp\perp}$, and for $x\in N^{\perp\perp}$ the vector $x-P_Nx$ lies in $N^\perp\cap N^{\perp\perp}=\{0\}$, so $x\in N$.
+\end{proof}
+
+\begin{definition}[Orthonormal bases]\label{def:bgc-orthonormal-basis}
+\uses{def:bgc-orthogonality, ex:bgc-hilbert-spaces}
+A family $(e_i)_{i\in I}$ in a Hilbert space $H$ is \emph{orthonormal} if $\langle e_i,e_j\rangle$ is $1$ for $i=j$ and $0$ for $i\neq j$, and it is an \emph{orthonormal basis} of $H$ if moreover its linear span is dense in $H$ \cite[Definitions~2.3.1 and~2.3.4]{Davidson2025}. For an orthonormal basis, every $x\in H$ is the sum of the unconditionally convergent series $\sum_i\langle x,e_i\rangle e_i$, and $x\mapsto(\langle x,e_i\rangle)_{i\in I}$ is an isometric isomorphism of $H$ onto $\ell^2(I)$ \cite[Theorem~2.3.3]{Davidson2025}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Orthonormal.lean#L49-L50}{\texttt{Orthonormal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L378-L382}{\texttt{HilbertBasis}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L540-L541}{\texttt{HilbertBasis.mk}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L421-L427}{\texttt{HilbertBasis.orthonormal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L450-L460}{\texttt{HilbertBasis.dense\_span}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L446-L449}{\texttt{HilbertBasis.hasSum\_repr}}.
+\end{definition}
+
+\begin{theorem}\label{thm:bgc-orthonormal-basis-existence}
+\uses{def:bgc-orthonormal-basis}
+Every orthonormal subset of a Hilbert space $H$ is contained in an orthonormal basis of $H$. In particular, $H$ has an orthonormal basis, which may be taken to be a subset $E$ of $H$ indexed by itself \cite[Proposition~2.3.5]{Davidson2025}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L582-L589}{\texttt{Orthonormal.exists\_hilbertBasis\_extension}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/l2Space.lean#L594-L596}{\texttt{exists\_hilbertBasis}}.
+\end{theorem}
+
+\begin{proof}
+\uses{def:bgc-orthonormal-basis, thm:bgc-orthogonal-projection}
+By Zorn's lemma, a given orthonormal set is contained in a maximal one, $E$. If the closure $M$ of the span of $E$ were not $H$, a unit vector of $M^\perp$, which is non-zero by Theorem~\ref{thm:bgc-orthogonal-projection}, could be added to $E$. So $E$ is an orthonormal basis.
+\end{proof}
+
+\begin{remark}[Universes]\label{rem:bgc-universes}
+\uses{def:bgc-hilbert-space}
+Set-theoretic size enters the formalisations because Lean stratifies its types into universes, and a construction that ranges over Hilbert spaces, such as the set of irreducible representations of a group up to unitary equivalence, has to fix the universe in which these spaces live. A universe of types behaves like a \emph{Grothendieck universe}: a transitive set $U$ such that $\{x,y\}$, the power set of $x$ and $\bigcup_{i\in I}x_i$ belong to $U$ whenever $x$, $y$, $I$ and all $x_i$ do. We assume that $\omega\in U$. Then $U$ is closed under subsets, finite products and function sets; in particular $S^{\mathbb{N}}\in U$ and $\mathbb{C}$ is in bijection with an element of $U$. A set is \emph{$U$-small} if it is in bijection with an element of $U$; subsets and images of $U$-small sets are $U$-small. If a $U$-small group $G$ acts on a Hilbert space $H$ by bounded operators, then the linear span of an orbit $Gx$ is $U$-small. Lemma~\ref{lem:bgc-small-closure} and Proposition~\ref{prop:bgc-small-orthonormal-basis} show that its closure, the closed invariant subspace generated by $x$, is $U$-small and has an orthonormal basis indexed by an element $I$ of $U$, so that it is isometrically isomorphic to $\ell^2(I)$ with $I\in U$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Logic/Small/Defs.lean#L37-L39}{\texttt{Small}}.
+\end{remark}
+
+\begin{lemma}\label{lem:bgc-small-closure}
+\uses{rem:bgc-universes}
+Let $X$ be a Hausdorff topological space in which every point of the closure of a set is the limit of a sequence in that set (a \emph{Fr\'echet--Urysohn} space; every metric space is one). Then every subset $S$ of $X$ satisfies $|\overline{S}|\leq|S|^{\aleph_0}$. In particular, if $S$ is $U$-small for a Grothendieck universe $U$ containing $\omega$, then so is $\overline{S}$.
+% lean-link
+\par\noindent Formalised in part in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Topology/Sequences/Small.lean#L33-L39}{\texttt{Set.small\_closure}}.
+\end{lemma}
+
+\begin{proof}
+\uses{rem:bgc-universes}
+Every point of $\overline{S}$ is the limit of a sequence in $S$, and this limit is unique because $X$ is Hausdorff. So the map that sends a convergent sequence in $S$ to its limit is a surjection from a subset of $S^{\mathbb{N}}$ onto $\overline{S}$, which gives both assertions (Remark~\ref{rem:bgc-universes}).
+\end{proof}
+
+\begin{proposition}\label{prop:bgc-small-orthonormal-basis}
+\uses{thm:bgc-orthonormal-basis-existence, rem:bgc-universes}
+Let $U$ be a Grothendieck universe containing $\omega$, and let $H$ be a Hilbert space that is $U$-small. Then $H$ has an orthonormal basis indexed by an element of $U$.
+% lean-link
+\par\noindent Formalised in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Analysis/InnerProductSpace/HilbertBasis/Small.lean#L30-L37}{\texttt{TauCeti.exists\_hilbertBasis\_of\_small}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-orthonormal-basis-existence, rem:bgc-universes}
+By Theorem~\ref{thm:bgc-orthonormal-basis-existence}, $H$ has an orthonormal basis $E\subseteq H$. As a subset of a $U$-small set, $E$ is $U$-small, so there are $I\in U$ and a bijection $\beta\colon I\to E$, and $(\beta(i))_{i\in I}$ is an orthonormal basis of $H$.
+\end{proof}
+
+\subsection{Bounded operators}\label{sec:bgc-bounded-operators}
+
+Every bounded operator between Hilbert spaces has an adjoint, which the Riesz--Fr\'echet theorem provides. Rank-one operators, built from two vectors, are the simplest compact operators, and the compact operators on a Hilbert space form the C*-algebra $\mathcal{K}(H)$ of Section~\ref{sec:bgc-c-star-algebras}.
+
+\begin{definition}[Operators]\label{def:bgc-bounded-operator}
+\uses{}
+For normed spaces $X$ and $Y$, an \emph{operator} $T\colon X\to Y$ is a bounded linear map, and $B(X,Y)$ is the space of operators from $X$ to $Y$ with the \emph{operator norm} $\|T\|=\sup\{\|Tx\|:\|x\|\leq1\}$; it is a Banach space when $Y$ is complete, and $\|ST\|\leq\|S\|\,\|T\|$ for composable operators. We write $B(X)=B(X,X)$ \cite[Definition~2.2.2 and Proposition~2.2.3]{Davidson2025}. An operator has \emph{finite rank} if its range is finite-dimensional.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean#L61-L73}{\texttt{ContinuousLinearMap}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Basic.lean#L173-L174}{\texttt{ContinuousLinearMap.opNorm}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean#L172-L175}{\texttt{ContinuousLinearMap.completeSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Basic.lean#L395-L398}{\texttt{ContinuousLinearMap.opNorm\_comp\_le}}.
+\end{definition}
+
+\begin{theorem}[Riesz--Fr\'echet representation theorem {\cite[Theorem~2.3.6]{Davidson2025}}]\label{thm:bgc-riesz-frechet}
+\uses{def:bgc-hilbert-space, def:bgc-bounded-operator}
+Let $H$ be a Hilbert space. For every continuous linear functional $f$ on $H$ there is a unique $y\in H$ such that $f(x)=\langle x,y\rangle$ for all $x\in H$, and $\|f\|=\|y\|$. See also \cite[Theorem~5.5 and Proposition~11.27]{Brezis2011}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Dual.lean#L135-L169}{\texttt{InnerProductSpace.toDual}}.
+\end{theorem}
+
+\begin{theorem}[Adjoint]\label{thm:bgc-adjoint}
+\uses{thm:bgc-riesz-frechet}
+Let $H$, $K$ and $L$ be Hilbert spaces. For every $T\in B(H,K)$ there is a unique $T^*\in B(K,H)$, the \emph{adjoint} of $T$, such that
+\[
+\langle Tx,y\rangle=\langle x,T^*y\rangle\qquad(x\in H,\ y\in K).
+\]
+The map $T\mapsto T^*$ is conjugate linear and isometric, $T^{**}=T$, $(ST)^*=T^*S^*$ for $S\in B(K,L)$, and $\|T^*T\|=\|T\|^2$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L114-L119}{\texttt{ContinuousLinearMap.adjoint}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L123-L124}{\texttt{ContinuousLinearMap.adjoint\_inner\_left}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L127-L128}{\texttt{ContinuousLinearMap.adjoint\_inner\_right}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L132-L133}{\texttt{ContinuousLinearMap.adjoint\_adjoint}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L138-L141}{\texttt{ContinuousLinearMap.adjoint\_comp}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L283-L300}{\texttt{ContinuousLinearMap.norm\_adjoint\_comp\_self}}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:bgc-riesz-frechet}
+For fixed $y\in K$, the functional $x\mapsto\langle Tx,y\rangle$ is continuous and linear, of norm at most $\|T\|\,\|y\|$, so Theorem~\ref{thm:bgc-riesz-frechet} gives a unique vector $T^*y$ with $\langle Tx,y\rangle=\langle x,T^*y\rangle$ for all $x$, and $\|T^*y\|\leq\|T\|\,\|y\|$. Uniqueness makes $T^*$ linear, and the defining identity gives the conjugate linearity of $T\mapsto T^*$, $T^{**}=T$ and $(ST)^*=T^*S^*$. Hence $\|T^*\|\leq\|T\|=\|T^{**}\|\leq\|T^*\|$. Finally $\|Tx\|^2=\langle T^*Tx,x\rangle\leq\|T^*T\|\,\|x\|^2$, so that $\|T\|^2\leq\|T^*T\|\leq\|T^*\|\,\|T\|=\|T\|^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:bgc-range-kernel-adjoint}
+\uses{thm:bgc-adjoint, thm:bgc-orthogonal-projection}
+For every operator $T\in B(H,K)$ between Hilbert spaces, $(TH)^\perp=\ker T^*$, the closure of $TH$ is $(\ker T^*)^\perp$, and $\ker(T^*T)=\ker T$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L201-L203}{\texttt{ContinuousLinearMap.orthogonal\_range}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L231-L234}{\texttt{ContinuousLinearMap.ker\_adjoint\_comp\_self}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.lean#L87-L92}{\texttt{Submodule.orthogonal\_orthogonal\_eq\_closure}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-adjoint, thm:bgc-orthogonal-projection}
+A vector $y\in K$ is orthogonal to $TH$ if and only if $\langle x,T^*y\rangle=0$ for all $x\in H$, that is, if and only if $T^*y=0$. Taking orthogonal complements and applying Theorem~\ref{thm:bgc-orthogonal-projection}(b) gives the second assertion. If $T^*Tx=0$, then $\|Tx\|^2=\langle T^*Tx,x\rangle=0$.
+\end{proof}
+
+\begin{definition}[Classes of operators]\label{def:bgc-operator-classes}
+\uses{thm:bgc-adjoint, thm:bgc-orthogonal-projection}
+An operator $T\in B(H)$ on a Hilbert space is \emph{self-adjoint} if $T^*=T$, \emph{normal} if $T^*T=TT^*$, \emph{unitary} if $T^*T=TT^*=1$, a \emph{projection} if $T=T^*=T^2$, and \emph{positive} if $\langle Tx,x\rangle\geq0$ for every $x\in H$. By Theorem~\ref{thm:bgc-orthogonal-projection}, the orthogonal projection onto a closed subspace is a projection.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/SelfAdjoint.lean#L50-L51}{\texttt{IsSelfAdjoint}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/SelfAdjoint.lean#L55-L61}{\texttt{IsStarNormal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/Unitary.lean#L35-L47}{\texttt{unitary}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/StarProjection.lean#L27-L32}{\texttt{IsStarProjection}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Positive.lean#L266-L267}{\texttt{ContinuousLinearMap.IsPositive}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Positive.lean#L450-L452}{\texttt{ContinuousLinearMap.isPositive\_iff\_complex}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L274-L275}{\texttt{ContinuousLinearMap.star\_eq\_adjoint}}.
+\end{definition}
+
+\begin{proposition}[Unitary operators]\label{prop:bgc-unitary-operators}
+\uses{def:bgc-operator-classes, def:bgc-hilbert-space}
+Let $H$ and $K$ be Hilbert spaces.
+\begin{enumerate}
+\item[(a)] A linear bijection $U\colon H\to K$ is an isometric isomorphism if and only if it is bounded and $U^*=U^{-1}$. In particular, the unitary operators on $H$ are exactly the isometric isomorphisms of $H$ onto itself.
+\item[(b)] If $U\colon H\to K$ is an isometric isomorphism, then $T\mapsto UTU^*$ is a bijection of $B(H)$ onto $B(K)$ that preserves sums, scalar multiples, products, adjoints and norms.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L859-L866}{\texttt{LinearIsometryEquiv.adjoint\_eq\_symm}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L966-L985}{\texttt{Unitary.linearIsometryEquiv}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L957-L958}{\texttt{Unitary.norm\_map}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L960-L962}{\texttt{Unitary.inner\_map\_map}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L902-L904}{\texttt{LinearIsometryEquiv.conjStarAlgEquiv}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Spectrum.lean#L311-L312}{\texttt{StarAlgEquiv.isometry}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-adjoint, def:bgc-hilbert-space}
+If $U$ is an isometric isomorphism, then $\langle x,U^*Uy\rangle=\langle Ux,Uy\rangle=\langle x,y\rangle$ for all $x$ and $y$ (Definition~\ref{def:bgc-hilbert-space}), so $U^*U=1$, and $U^*=U^{-1}$ because $U$ is bijective. Conversely, if $U^*=U^{-1}$, then $\|Ux\|^2=\langle U^*Ux,x\rangle=\|x\|^2$. For (b), $T\mapsto UTU^*$ is linear, it is multiplicative because $U^*U=1$, it has the inverse $S\mapsto U^*SU$, it preserves adjoints by Theorem~\ref{thm:bgc-adjoint}, and $\|UTU^*\|\leq\|T\|=\|U^*(UTU^*)U\|\leq\|UTU^*\|$.
+\end{proof}
+
+\begin{definition}[Rank-one operators]\label{def:bgc-rank-one-operator}
+\uses{def:bgc-bounded-operator, def:bgc-hilbert-space}
+For vectors $x$ of a Hilbert space $K$ and $y$ of a Hilbert space $H$, the \emph{rank-one operator} $\theta_{x,y}\in B(H,K)$ is
+\[
+\theta_{x,y}(z)=\langle z,y\rangle x\qquad(z\in H).
+\]
+Its range is contained in $\mathbb{C}x$, and $\|\theta_{x,y}\|\leq\|x\|\,\|y\|$ by the Cauchy--Schwarz inequality.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/LinearMap.lean#L307-L308}{\texttt{InnerProductSpace.rankOne}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/LinearMap.lean#L326-L326}{\texttt{InnerProductSpace.rankOne\_apply}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgc-rank-one-calculus}
+\uses{def:bgc-rank-one-operator, thm:bgc-adjoint, thm:bgc-orthogonal-projection, def:bgc-orthonormal-basis}
+Let $H$, $K$ and $L$ be Hilbert spaces, $x\in K$ and $y\in H$.
+\begin{enumerate}
+\item[(a)] $\theta_{x,y}^*=\theta_{y,x}$.
+\item[(b)] $S\theta_{x,y}=\theta_{Sx,y}$ for $S\in B(K,L)$, and $\theta_{x,y}T=\theta_{x,T^*y}$ for $T\in B(L,H)$.
+\item[(c)] $\theta_{x,y}\theta_{u,v}=\langle u,y\rangle\theta_{x,v}$ for $u\in H$ and $v\in L$.
+\item[(d)] If $e_1,\dots,e_n$ is an orthonormal basis of a finite-dimensional subspace $M$ of $H$, then $P_M=\sum_{i=1}^n\theta_{e_i,e_i}$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L333-L335}{\texttt{InnerProductSpace.adjoint\_rankOne}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/LinearMap.lean#L328-L330}{\texttt{InnerProductSpace.comp\_rankOne}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L337-L343}{\texttt{InnerProductSpace.rankOne\_comp}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/LinearMap.lean#L340-L342}{\texttt{InnerProductSpace.rankOne\_comp\_rankOne}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/PiL2.lean#L574-L577}{\texttt{OrthonormalBasis.starProjection\_eq\_sum\_rankOne}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgc-rank-one-operator, thm:bgc-adjoint, thm:bgc-orthogonal-projection, def:bgc-orthonormal-basis}
+For (a), $\langle\theta_{x,y}z,w\rangle=\langle z,y\rangle\langle x,w\rangle=\langle z,\langle w,x\rangle y\rangle=\langle z,\theta_{y,x}w\rangle$. For (b), $S(\langle z,y\rangle x)=\langle z,y\rangle Sx$ and $\langle Tz,y\rangle x=\langle z,T^*y\rangle x$. For (c), $\theta_{x,y}(\langle z,v\rangle u)=\langle z,v\rangle\langle u,y\rangle x$. For (d), the vector $Qz=\sum_i\langle z,e_i\rangle e_i$ lies in $M$, and $z-Qz$ is orthogonal to every $e_j$, hence to $M$; so $Qz=P_Mz$ by Theorem~\ref{thm:bgc-orthogonal-projection}.
+\end{proof}
+
+\begin{definition}[Compact operators]\label{def:bgc-compact-operator}
+\uses{def:bgc-bounded-operator}
+An operator $T\colon X\to Y$ between Banach spaces is \emph{compact} if the image under $T$ of the closed unit ball of $X$ has compact closure in $Y$ \cite[Definition~5.1.1]{Davidson2025}. We write $\mathcal{K}(H)$ for the set of compact operators on a Hilbert space $H$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L71-L73}{\texttt{IsCompactOperator}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L196-L201}{\texttt{isCompactOperator\_iff\_isCompact\_closure\_image\_closedBall}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L261-L266}{\texttt{compactOperator}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgc-compact-operators-ideal}
+\uses{def:bgc-compact-operator}
+Let $W$, $X$, $Y$ and $Z$ be Banach spaces. The compact operators form a norm-closed linear subspace of $B(X,Y)$ that contains the operators of finite rank \cite[Theorem~5.1.2 and Example~5.1.3]{Davidson2025}. If $T\in B(X,Y)$ is compact, $R\in B(W,X)$ and $S\in B(Y,Z)$, then $STR$ is compact.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L418-L455}{\texttt{isClosed\_setOfPred\_isCompactOperator}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L242-L247}{\texttt{IsCompactOperator.add}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L214-L219}{\texttt{IsCompactOperator.smul}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L290-L293}{\texttt{IsCompactOperator.clm\_comp}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L276-L281}{\texttt{IsCompactOperator.comp\_clm}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L296-L298}{\texttt{isCompactOperator\_of\_locallyCompactSpace\_dom}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgc-compact-operator}
+Let $B_W$ and $B_X$ be the closed unit balls. Since $TR(B_W)\subseteq\|R\|\,T(B_X)$, the operator $TR$ is compact. If $T'$ is a compact operator with domain $W$, then the image under $S$ of the compact closure of $T'(B_W)$ is a compact set that contains $ST'(B_W)$, so $ST'$ is compact. Taking $T'=TR$ shows that $STR$ is compact.
+\end{proof}
+
+\begin{theorem}[Riesz {\cite[Theorem~6.5]{Brezis2011}}]\label{thm:bgc-compact-identity}
+\uses{def:bgc-compact-operator}
+The closed unit ball of a normed space $X$ is compact, that is, the identity operator of $X$ is compact, if and only if $X$ is finite-dimensional. See also \cite[Proposition~2.2.17]{Davidson2025}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean#L26-L29}{\texttt{isCompactOperator\_id\_iff\_finiteDimensional}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean#L33-L39}{\texttt{FiniteDimensional.of\_isCompactOperator\_id}}.
+\end{theorem}
+
+\subsection{C*-algebras}\label{sec:bgc-c-star-algebras}
+
+C*-algebras need not have a unit: the compact operators on an infinite-dimensional Hilbert space (Proposition~\ref{prop:bgc-bounded-operators-c-star}) and the algebra $C_0(X)$ of a non-compact locally compact space have none. Every C*-algebra sits in a unital one as an ideal of codimension one (Proposition~\ref{prop:bgc-unitisation}), and many statements about general C*-algebras reduce in this way to unital ones.
+
+\begin{definition}[C*-algebra]\label{def:bgc-c-star-algebra}
+\uses{}
+A \emph{Banach algebra} is a complex algebra $A$, not necessarily unital, with a complete norm such that $\|ab\|\leq\|a\|\,\|b\|$ for all $a,b\in A$; a \emph{Banach $*$-algebra} is a Banach algebra with a conjugate linear involution $a\mapsto a^*$ such that $(ab)^*=b^*a^*$ and $a^{**}=a$. A \emph{C*-algebra} is a Banach $*$-algebra $A$ such that
+\[
+\|a^*a\|=\|a\|^2\qquad(a\in A)
+\]
+\cite[Section~I.1]{Davidson1996}. Its involution is isometric. An element $a$ of $A$ is \emph{self-adjoint} if $a^*=a$ and \emph{normal} if $a^*a=aa^*$; if $A$ has a unit $1$, then $1^*=1$, and $u\in A$ is \emph{unitary} if $u^*u=uu^*=1$ \cite[Section~I.1]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Classes.lean#L30-L31}{\texttt{NonUnitalCStarAlgebra}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Classes.lean#L38-L39}{\texttt{CStarAlgebra}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Basic.lean#L109-L113}{\texttt{CStarRing}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Basic.lean#L46-L47}{\texttt{NormedStarGroup}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/SelfAdjoint.lean#L50-L51}{\texttt{IsSelfAdjoint}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/SelfAdjoint.lean#L55-L61}{\texttt{IsStarNormal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/Unitary.lean#L35-L47}{\texttt{unitary}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgc-bounded-operators-c-star}
+\uses{def:bgc-c-star-algebra, thm:bgc-adjoint, prop:bgc-compact-operators-ideal, def:bgc-rank-one-operator, thm:bgc-compact-identity}
+For a Hilbert space $H$, the algebra $B(H)$, with the operator norm and the adjoint as involution, is a unital C*-algebra, and $\mathcal{K}(H)$ is a norm-closed two-sided ideal of $B(H)$ closed under the adjoint, hence a C*-algebra \cite[Examples~I.1.1 and~I.1.2]{Davidson1996}. The C*-algebra $\mathcal{K}(H)$ has a unit if and only if $H$ is finite-dimensional, and then $\mathcal{K}(H)=B(H)$.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L283-L300}{\texttt{ContinuousLinearMap.norm\_adjoint\_comp\_self}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L274-L275}{\texttt{ContinuousLinearMap.star\_eq\_adjoint}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L261-L266}{\texttt{compactOperator}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/Basic.lean#L418-L455}{\texttt{isClosed\_setOfPred\_isCompactOperator}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Operator/Compact/FiniteDimension.lean#L26-L29}{\texttt{isCompactOperator\_id\_iff\_finiteDimensional}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-adjoint, prop:bgc-compact-operators-ideal, def:bgc-rank-one-operator, thm:bgc-compact-identity}
+Theorem~\ref{thm:bgc-adjoint} gives the properties of the involution and the C*-identity $\|T^*T\|=\|T\|^2$, and Proposition~\ref{prop:bgc-compact-operators-ideal} shows that $\mathcal{K}(H)$ is a closed two-sided ideal; for its closure under the adjoint we refer to Davidson. If $E$ is a unit of $\mathcal{K}(H)$, then for $x\neq0$ the identity $E\theta_{x,x}x=\theta_{x,x}x$ reads $\|x\|^2Ex=\|x\|^2x$, so $E$ is the identity operator, which is then compact, and $H$ is finite-dimensional by Theorem~\ref{thm:bgc-compact-identity}. Conversely, if $H$ is finite-dimensional, every operator on $H$ has finite rank, so $\mathcal{K}(H)=B(H)$ by Proposition~\ref{prop:bgc-compact-operators-ideal}.
+\end{proof}
+
+\begin{example}\label{ex:bgc-c-star-algebras}
+\uses{def:bgc-c-star-algebra}
+The following are C*-algebras.
+\begin{enumerate}
+\item[(a)] For a locally compact Hausdorff space $X$ and a C*-algebra $A$, the algebra $C_0(X,A)$ of continuous functions $f\colon X\to A$ vanishing at infinity, with pointwise operations and the norm $\|f\|=\sup_{x\in X}\|f(x)\|$. For $A=\mathbb{C}$ this is the commutative C*-algebra $C_0(X)$ \cite[Examples~I.1.1 and~I.1.2]{Davidson1996}.
+\item[(b)] For a family $(A_i)_{i\in I}$ of C*-algebras, the algebra $\prod_{i\in I}A_i$ of bounded families $(a_i)_{i\in I}$, with coordinatewise operations and the norm $\|(a_i)\|=\sup_i\|a_i\|$, and its closed ideal $\bigoplus_{i\in I}A_i$ of the families with $\lim_i\|a_i\|=0$.
+\item[(c)] For a C*-algebra $A$ and $n\geq1$, the algebra $M_n(A)$ of $n\times n$ matrices over $A$, with the matrix operations, the involution $[a_{ij}]^*=[a_{ji}^*]$ and the norm of $[a_{ij}]$ as an operator by matrix multiplication on the Hilbert $A$-module $A^n$. For $A=\mathbb{C}$ this is $B(\mathbb{C}^n)$ with the operator norm.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/ContinuousMap/ZeroAtInfty.lean#L44-L53}{\texttt{ZeroAtInftyContinuousMap}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/ContinuousMap/ZeroAtInfty.lean#L561-L562}{\texttt{ZeroAtInftyContinuousMap.instCStarRing}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Lp/lpSpace.lean#L895-L900}{\texttt{lp.inftyCStarRing}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean#L44-L44}{\texttt{CStarMatrix}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean#L800-L803}{\texttt{CStarMatrix.instNonUnitalCStarAlgebra}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/CStarMatrix.lean#L826-L826}{\texttt{CStarMatrix.instCStarAlgebra}}.
+\end{example}
+
+\begin{definition}[$*$-homomorphisms and representations]\label{def:bgc-star-homomorphism}
+\uses{def:bgc-c-star-algebra, prop:bgc-bounded-operators-c-star, def:bgc-hilbert-space}
+A \emph{$*$-homomorphism} $\varphi\colon A\to B$ between $*$-algebras is a linear map with $\varphi(ab)=\varphi(a)\varphi(b)$ and $\varphi(a^*)=\varphi(a)^*$ for all $a,b\in A$; if $A$ and $B$ are unital, it is \emph{unital} if $\varphi(1)=1$, and a \emph{$*$-isomorphism} is a bijective $*$-homomorphism. A \emph{representation} of a C*-algebra $A$ on a Hilbert space $H$ is a $*$-homomorphism $\pi\colon A\to B(H)$, and representations $\pi_1$ on $H_1$ and $\pi_2$ on $H_2$ are \emph{unitarily equivalent} if there is an isometric isomorphism $U\colon H_1\to H_2$ with $U\pi_1(a)U^*=\pi_2(a)$ for every $a\in A$ \cite[Section~I.9]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/StarAlgHom.lean#L55-L63}{\texttt{NonUnitalStarAlgHom}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/StarAlgHom.lean#L286-L293}{\texttt{StarAlgHom}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/StarAlgHom.lean#L630-L637}{\texttt{StarAlgEquiv}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Adjoint.lean#L902-L904}{\texttt{LinearIsometryEquiv.conjStarAlgEquiv}}.
+\end{definition}
+
+\begin{definition}[C*-subalgebras]\label{def:bgc-star-subalgebra}
+\uses{def:bgc-c-star-algebra}
+A \emph{$*$-subalgebra} of a $*$-algebra $A$ is a subalgebra $B$ with $b^*\in B$ for every $b\in B$, and a \emph{C*-subalgebra} of a C*-algebra is a norm-closed $*$-subalgebra. For a subset $S$ of a C*-algebra $A$, the $*$-subalgebra generated by $S$ is the linear span of the finite products of elements of $S\cup S^*$, and its closure $C^*(S)$ is the \emph{C*-subalgebra generated by $S$}; if $A$ is unital, $C^*(S\cup\{1\})$ is the unital C*-subalgebra generated by $S$ \cite[Examples~I.1.1 and~I.1.2]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/NonUnitalSubalgebra.lean#L101-L105}{\texttt{NonUnitalStarSubalgebra}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/Subalgebra.lean#L26-L29}{\texttt{StarSubalgebra}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/NonUnitalSubalgebra.lean#L663-L667}{\texttt{NonUnitalStarAlgebra.adjoin}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/Subalgebra.lean#L433-L437}{\texttt{StarAlgebra.adjoin}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.lean#L49-L52}{\texttt{NonUnitalStarSubalgebra.topologicalClosure}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/StarSubalgebra.lean#L64-L69}{\texttt{StarSubalgebra.topologicalClosure}}.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem~I.5.5]{Davidson1996}}]\label{thm:bgc-star-homomorphism-contractive}
+\uses{def:bgc-star-homomorphism, def:bgc-star-subalgebra}
+Every $*$-homomorphism $\varphi\colon A\to B$ between C*-algebras satisfies $\|\varphi(a)\|\leq\|a\|$ for all $a\in A$, and it is isometric if it is injective. Its range is a C*-subalgebra of $B$.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Spectrum.lean#L285-L286}{\texttt{NonUnitalStarAlgHom.norm\_apply\_le}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Hom.lean#L55-L72}{\texttt{NonUnitalStarAlgHom.norm\_map}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Hom.lean#L78-L79}{\texttt{NonUnitalStarAlgHom.isometry}}.
+\end{theorem}
+
+\begin{proposition}\label{prop:bgc-closed-star-subalgebra}
+\uses{def:bgc-star-subalgebra, thm:bgc-star-homomorphism-contractive}
+Let $A$ be a C*-algebra and $S\subseteq A$.
+\begin{enumerate}
+\item[(a)] The closure of a $*$-subalgebra of $A$ is a $*$-subalgebra; hence $C^*(S)$ is the smallest C*-subalgebra of $A$ that contains $S$.
+\item[(b)] Every C*-subalgebra of $A$, with the restricted operations and norm, is a C*-algebra.
+\item[(c)] Two $*$-homomorphisms from $C^*(S)$ to a C*-algebra that agree on $S$ are equal.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.lean#L49-L52}{\texttt{NonUnitalStarSubalgebra.topologicalClosure}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.lean#L57-L58}{\texttt{NonUnitalStarSubalgebra.isClosed\_topologicalClosure}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.lean#L60-L65}{\texttt{NonUnitalStarSubalgebra.topologicalClosure\_minimal}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/StarSubalgebra.lean#L92-L96}{\texttt{StarSubalgebra.topologicalClosure\_minimal}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Classes.lean#L63-L67}{\texttt{NonUnitalStarSubalgebra.nonUnitalCStarAlgebra}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Classes.lean#L50-L54}{\texttt{StarSubalgebra.cstarAlgebra}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/StarSubalgebra.lean#L146-L155}{\texttt{StarAlgHom.ext\_topologicalClosure}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Star/Subalgebra.lean#L777-L787}{\texttt{StarAlgHom.ext\_adjoin}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgc-star-subalgebra, thm:bgc-star-homomorphism-contractive}
+(a) Addition, multiplication, scalar multiplication and the involution are continuous, so they map the closure of a $*$-subalgebra into itself. (b) A closed subspace of a Banach space is complete, and the C*-identity is inherited. (c) Two $*$-homomorphisms that agree on $S$ agree on the $*$-subalgebra generated by $S$, which is dense in $C^*(S)$; they are continuous by Theorem~\ref{thm:bgc-star-homomorphism-contractive}, so they agree on $C^*(S)$.
+\end{proof}
+
+\begin{proposition}[Unitisation]\label{prop:bgc-unitisation}
+\uses{def:bgc-c-star-algebra, def:bgc-star-homomorphism}
+Let $A$ be a C*-algebra. The vector space $\widetilde{A}=A\oplus\mathbb{C}$ with the product $(a,\lambda)(b,\mu)=(ab+\lambda b+\mu a,\lambda\mu)$, the involution $(a,\lambda)^*=(a^*,\overline{\lambda})$ and the norm
+\[
+\|(a,\lambda)\|=\max\bigl\{|\lambda|,\ \sup\{\|ab+\lambda b\|:b\in A,\ \|b\|\leq1\}\bigr\}
+\]
+is a unital C*-algebra with unit $(0,1)$, and $a\mapsto(a,0)$ embeds $A$ isometrically in $\widetilde{A}$ as a closed two-sided ideal of codimension one. If $A$ has no unit, the norm equals $\sup\{\|ab+\lambda b\|:\|b\|\leq1\}$, and $\widetilde{A}$ is the unitisation of \cite[Proposition~I.1.3]{Davidson1996} and \cite[Proposition~1.1.3]{Pedersen2018}. Every $*$-homomorphism $\varphi$ from $A$ to a unital $*$-algebra $B$ extends uniquely to a unital $*$-homomorphism $\widetilde{\varphi}\colon\widetilde{A}\to B$, namely $\widetilde{\varphi}(a,\lambda)=\varphi(a)+\lambda1$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Algebra/Unitization.lean#L69-L69}{\texttt{Unitization}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Unitization.lean#L135-L136}{\texttt{Unitization.norm\_def}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Unitization.lean#L132-L176}{\texttt{Unitization.instCStarRing}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Unitization.lean#L182-L183}{\texttt{Unitization.instCStarAlgebra}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Unitization.lean#L256-L259}{\texttt{Unitization.isometry\_inr}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Unitization.lean#L250-L251}{\texttt{Unitization.norm\_inr}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Algebra/Unitization.lean#L804-L811}{\texttt{Unitization.starLift}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-star-homomorphism-contractive, ex:bgc-c-star-algebras, def:bgc-c-star-algebra}
+The product and the involution make $\widetilde{A}$ a unital $*$-algebra in which $A$ is the kernel of the $*$-homomorphism $\chi(a,\lambda)=\lambda$. Suppose first that $A$ has no unit. By the cited propositions, $\widetilde{A}$ is a C*-algebra for the norm $\|(a,\lambda)\|'=\sup\{\|ab+\lambda b\|:\|b\|\leq1\}$, and $\chi$ is contractive for this norm by Theorem~\ref{thm:bgc-star-homomorphism-contractive}, that is, $|\lambda|\leq\|(a,\lambda)\|'$; so the two norms agree. Suppose next that $A$ has a unit $e$, and $A\neq0$ (the case $A=0$ is trivial). Then $(a,\lambda)\mapsto(a+\lambda e,\lambda)$ is a $*$-isomorphism of $\widetilde{A}$ onto the C*-algebra $A\oplus\mathbb{C}$ of Example~\ref{ex:bgc-c-star-algebras}(b), and it is isometric because $\sup\{\|ab+\lambda b\|:\|b\|\leq1\}=\|a+\lambda e\|$, as $\|e\|=1$. In both cases $\|(a,0)\|=\sup\{\|ab\|:\|b\|\leq1\}=\|a\|$, the supremum being attained at $b=a^*/\|a\|$ by the C*-identity. The formula for $\widetilde{\varphi}$ defines a unital $*$-homomorphism extending $\varphi$, and every such extension must be given by it.
+\end{proof}
+
+\subsection{Spectrum and continuous functional calculus}\label{sec:bgc-spectrum-functional-calculus}
+
+The C*-identity ties the norm to the spectrum: the norm of a normal element is its spectral radius. The continuous functional calculus, the main tool for computing with single elements, follows from this and from the commutative Gelfand--Naimark theorem.
+
+\begin{definition}[Spectrum]\label{def:bgc-spectrum}
+\uses{def:bgc-c-star-algebra, prop:bgc-unitisation}
+Let $A$ be a Banach algebra with unit $1$. The \emph{spectrum} of $a\in A$ is
+\[
+\sigma(a)=\{\lambda\in\mathbb{C}:\lambda1-a\text{ is not invertible in }A\},
+\]
+and its \emph{spectral radius} is $r(a)=\sup\{|\lambda|:\lambda\in\sigma(a)\}$ \cite[Section~I.2]{Davidson1996}. For an element $a$ of a C*-algebra $A$ without unit, $\sigma(a)$ is the spectrum of $a$ in the unitisation $\widetilde{A}$ of Proposition~\ref{prop:bgc-unitisation}; it contains $0$ \cite[1.1.4]{Pedersen2018}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Algebra/Spectrum/Basic.lean#L72-L73}{\texttt{spectrum}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.lean#L252-L253}{\texttt{quasispectrum}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.lean#L350-L357}{\texttt{Unitization.quasispectrum\_eq\_spectrum\_inr}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Spectrum.lean#L55-L57}{\texttt{spectralRadius}}.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem~I.2.1]{Davidson1996}}]\label{thm:bgc-spectrum-compact}
+\uses{def:bgc-spectrum}
+In a non-zero Banach algebra $A$ with unit $1$ of norm one, the spectrum of every element $a$ is a non-empty compact subset of $\{\lambda\in\mathbb{C}:|\lambda|\leq\|a\|\}$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Spectrum.lean#L151-L154}{\texttt{spectrum.isCompact}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/GelfandFormula.lean#L146-L158}{\texttt{spectrum.nonempty}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Algebra/Spectrum.lean#L143-L146}{\texttt{spectrum.subset\_closedBall\_norm}}.
+\end{theorem}
+
+\begin{theorem}[{\cite[1.1.4]{Pedersen2018}}]\label{thm:bgc-spectral-radius-norm}
+\uses{def:bgc-spectrum, def:bgc-c-star-algebra}
+Every normal element $a$ of a C*-algebra satisfies $\|a\|=r(a)$. In particular $\|a\|^2=\|a^*a\|=r(a^*a)$ for every element $a$, so that the norm of a C*-algebra is determined by its $*$-algebra structure. See also \cite[Corollary~I.3.4]{Davidson1996}.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Spectrum.lean#L135-L149}{\texttt{IsStarNormal.spectralRadius\_eq\_nnnorm}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/Spectrum.lean#L117-L126}{\texttt{IsSelfAdjoint.spectralRadius\_eq\_nnnorm}}.
+\end{theorem}
+
+\begin{theorem}[Continuous functional calculus {\cite[Corollaries~I.3.2 and~I.3.3]{Davidson1996}}]\label{thm:bgc-functional-calculus}
+\uses{def:bgc-spectrum, def:bgc-star-subalgebra, def:bgc-star-homomorphism, thm:bgc-spectrum-compact}
+Let $a$ be a normal element of a unital C*-algebra $A$. There is an isometric $*$-isomorphism $f\mapsto f(a)$ of $C(\sigma(a))$ onto the unital C*-subalgebra $C^*(a,1)$ generated by $a$ (Definition~\ref{def:bgc-star-subalgebra}) that sends the identity function $z$ to $a$. It satisfies $\sigma(f(a))=f(\sigma(a))$, and $g(f(a))=(g\circ f)(a)$ for every continuous function $g$ on $f(\sigma(a))$. If $A$ has no unit, the same holds with $C(\sigma(a))$ replaced by the algebra $C_0(\sigma(a)\setminus\{0\})$ of continuous functions on $\sigma(a)$ that vanish at $0$, with $C^*(a,1)$ replaced by the C*-subalgebra $C^*(a)$ generated by $a$, and with the functions $g$ in the composition rule vanishing at $0$. See also \cite[Proposition~1.1.8]{Pedersen2018}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L129-L132}{\texttt{continuousFunctionalCalculus}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/StarSubalgebra.lean#L185-L186}{\texttt{StarAlgebra.elemental}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean#L239-L242}{\texttt{cfcHom}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean#L254-L256}{\texttt{cfcHom\_map\_spectrum}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.lean#L269-L281}{\texttt{cfcHom\_comp}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean#L45-L50}{\texttt{isometry\_cfcHom}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L151-L168}{\texttt{IsStarNormal.instContinuousFunctionalCalculus}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L177-L181}{\texttt{IsStarNormal.instIsometricContinuousFunctionalCalculus}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/NonUnital.lean#L138-L141}{\texttt{cfc\ensuremath{_n}Hom}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/NonUnital.lean#L152-L154}{\texttt{cfc\ensuremath{_n}Hom\_map\_quasispectrum}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.lean#L234-L239}{\texttt{isometry\_cfc\ensuremath{_n}Hom}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L196-L200}{\texttt{IsStarNormal.instNonUnitalContinuousFunctionalCalculus}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L208-L217}{\texttt{IsStarNormal.instNonUnitalIsometricContinuousFunctionalCalculus}}.
+\end{theorem}
+
+\subsection{Positivity and approximate units}\label{sec:bgc-positivity}
+
+The positive elements of a C*-algebra form a convex cone that orders the self-adjoint elements. That every element $b^*b$ is positive is the deepest of the elementary facts; together with square roots it identifies the positive elements with the elements $b^*b$, which is the form in which the formalised papers use positivity. Approximate units, increasing nets of positive contractions, replace a unit in algebras without one.
+
+\begin{definition}[Positive elements]\label{def:bgc-positive-element}
+\uses{def:bgc-spectrum}
+An element $a$ of a C*-algebra $A$ is \emph{positive}, written $a\geq0$, if $a$ is self-adjoint and $\sigma(a)\subseteq[0,\infty)$; we write $A_+$ for the set of positive elements, and $a\leq b$ for self-adjoint $a,b\in A$ with $b-a\geq0$ \cite[Sections~I.1 and~I.4]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L382-L399}{\texttt{CStarAlgebra.spectralOrder}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L403-L429}{\texttt{CStarAlgebra.spectralOrderedRing}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Order/Star/Basic.lean#L79-L82}{\texttt{StarOrderedRing}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L353-L373}{\texttt{CStarAlgebra.nonneg\_TFAE}}.
+\end{definition}
+
+\begin{corollary}[Square roots {\cite[Corollary~I.4.1]{Davidson1996}}]\label{cor:bgc-square-root}
+\uses{def:bgc-positive-element, thm:bgc-functional-calculus}
+Every positive element $a$ of a C*-algebra $A$ has a unique positive square root, a positive element $a^{1/2}$ with $(a^{1/2})^2=a$; it lies in $C^*(a)$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L236-L238}{\texttt{CFC.sqrt}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L239-L241}{\texttt{CFC.sqrt\_nonneg}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L265-L268}{\texttt{CFC.sqrt\_mul\_sqrt\_self}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L283-L285}{\texttt{CFC.sqrt\_unique}}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:bgc-functional-calculus, def:bgc-positive-element}
+Let $f(t)=t^{1/2}$ on $\sigma(a)\subseteq[0,\infty)$. Since $f$ is real and $f(0)=0$, the element $b=f(a)$ is self-adjoint and lies in $C^*(a)$, and Theorem~\ref{thm:bgc-functional-calculus} gives $\sigma(b)=f(\sigma(a))\subseteq[0,\infty)$ and $b^2=a$. If $c$ is another positive square root of $a$, then $a=g(c)$ for the function $g(t)=t^2$ on $\sigma(c)\subseteq[0,\infty)$, and the composition rule of Theorem~\ref{thm:bgc-functional-calculus}, applied to $c$, gives $b=f(g(c))=(f\circ g)(c)=c$, since $f\circ g$ is the identity function on $\sigma(c)$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem~I.4.5]{Davidson1996}}]\label{thm:bgc-positive-elements}
+\uses{def:bgc-positive-element, cor:bgc-square-root}
+Let $A$ be a C*-algebra.
+\begin{enumerate}
+\item[(a)] An element $a$ of $A$ is positive if and only if $a=b^*b$ for some $b\in A$. In particular $x^*x\geq0$ for every $x\in A$, and $|x|=(x^*x)^{1/2}$ is the \emph{absolute value} of $x$.
+\item[(b)] $A_+$ is a convex cone with $A_+\cap(-A_+)=\{0\}$, so $\leq$ is a partial order on the self-adjoint elements.
+\item[(c)] If $a\leq b$ are self-adjoint and $x\in A$, then $x^*ax\leq x^*bx$.
+\end{enumerate}
+The equivalence in (a), the cone in (b) and the inequality in (c) are \cite[Theorem~I.4.5, Corollary~I.4.4 and Corollary~I.4.6]{Davidson1996}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L381-L382}{\texttt{CStarAlgebra.nonneg\_iff\_eq\_star\_mul\_self}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L353-L373}{\texttt{CStarAlgebra.nonneg\_TFAE}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Abs.lean#L46-L48}{\texttt{CFC.abs}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Order/Star/Basic.lean#L257-L262}{\texttt{star\_left\_conjugate\_le\_conjugate}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.lean#L382-L399}{\texttt{CStarAlgebra.spectralOrder}}.
+\end{theorem}
+
+\begin{proof}
+\uses{cor:bgc-square-root, thm:bgc-spectral-radius-norm}
+In (a), if $a\geq0$, then $a=(a^{1/2})^*a^{1/2}$ by Corollary~\ref{cor:bgc-square-root}; the converse is the cited theorem. In (b), if $a$ and $-a$ are positive, then $\sigma(a)\subseteq[0,\infty)\cap(-\infty,0]=\{0\}$, so $\|a\|=r(a)=0$ by Theorem~\ref{thm:bgc-spectral-radius-norm}; reflexivity and transitivity of $\leq$ follow from $0\in A_+$ and $A_++A_+\subseteq A_+$.
+\end{proof}
+
+\begin{proposition}\label{prop:bgc-order-norm}
+\uses{thm:bgc-positive-elements, thm:bgc-functional-calculus, thm:bgc-spectral-radius-norm}
+Let $A$ be a C*-algebra.
+\begin{enumerate}
+\item[(a)] If $A$ is unital, $a\in A$ is positive and $t\geq0$, then $\|a\|\leq t$ if and only if $a\leq t1$.
+\item[(b)] If $0\leq a\leq b$ in $A$, then $\|a\|\leq\|b\|$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean#L232-L238}{\texttt{CStarAlgebra.norm\_le\_iff\_le\_algebraMap}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.lean#L449-L458}{\texttt{CStarAlgebra.norm\_le\_norm\_of\_nonneg\_of\_le}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-positive-elements, thm:bgc-functional-calculus, thm:bgc-spectral-radius-norm, prop:bgc-unitisation}
+(a) Under the functional calculus of $a$, the element $t1-a$ corresponds to the function $t-z$, so $\sigma(t1-a)=t-\sigma(a)$ by Theorem~\ref{thm:bgc-functional-calculus}. Hence $a\leq t1$ if and only if $\sigma(a)\subseteq[0,t]$, that is, if and only if $r(a)\leq t$, and $r(a)=\|a\|$ by Theorem~\ref{thm:bgc-spectral-radius-norm}. (b) If $A$ has no unit, then $A$ lies isometrically in $\widetilde{A}$ (Proposition~\ref{prop:bgc-unitisation}), where its positive elements are defined, so we may assume that $A$ is unital. Then $b\leq\|b\|1$ by (a), so $a\leq\|b\|1$ by Theorem~\ref{thm:bgc-positive-elements}(b), and $\|a\|\leq\|b\|$ by (a).
+\end{proof}
+
+\begin{proposition}[Positive operators]\label{prop:bgc-positive-operators}
+\uses{def:bgc-positive-element, def:bgc-operator-classes, prop:bgc-bounded-operators-c-star}
+An operator $T$ on a Hilbert space $H$ is positive in the C*-algebra $B(H)$ (Definition~\ref{def:bgc-positive-element}) if and only if $\langle Tx,x\rangle\geq0$ for every $x\in H$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Positive.lean#L474-L475}{\texttt{ContinuousLinearMap.nonneg\_iff\_isPositive}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/StarOrder.lean#L78-L80}{\texttt{ContinuousLinearMap.instStarOrderedRing}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/Positive.lean#L450-L452}{\texttt{ContinuousLinearMap.isPositive\_iff\_complex}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/InnerProductSpace/StarOrder.lean#L34-L54}{\texttt{ContinuousLinearMap.IsPositive.spectrumRestricts}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean#L353-L373}{\texttt{CStarAlgebra.nonneg\_TFAE}}.
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bgc-positive-elements, prop:bgc-range-kernel-adjoint, thm:bgc-adjoint}
+If $T\geq0$, then $T=S^*S$ for some $S\in B(H)$ by Theorem~\ref{thm:bgc-positive-elements}, and $\langle Tx,x\rangle=\|Sx\|^2\geq0$. Conversely, suppose that $\langle Tx,x\rangle\geq0$ for all $x$. Then $\langle(T-T^*)x,x\rangle=\langle Tx,x\rangle-\overline{\langle Tx,x\rangle}=0$ for all $x$, and the polarisation identity gives $T=T^*$. Let $\lambda\in\mathbb{C}\setminus[0,\infty)$ and $d=\operatorname{dist}(\lambda,[0,\infty))>0$. For $x\neq0$ the number $s=\langle Tx,x\rangle/\|x\|^2$ is non-negative, so
+\[
+\|(T-\lambda1)x\|\,\|x\|\geq|\langle(T-\lambda1)x,x\rangle|=|s-\lambda|\,\|x\|^2\geq d\|x\|^2,
+\]
+and the same bound holds for $(T-\lambda1)^*=T-\overline{\lambda}1$. Thus $T-\lambda1$ is injective with closed range, and its range is dense because its orthogonal complement is $\ker(T-\overline{\lambda}1)=\{0\}$ (Proposition~\ref{prop:bgc-range-kernel-adjoint}). So $T-\lambda1$ is a bijection whose inverse has norm at most $1/d$, and $\sigma(T)\subseteq[0,\infty)$.
+\end{proof}
+
+\begin{definition}[Approximate unit]\label{def:bgc-approximate-unit}
+\uses{def:bgc-positive-element}
+An \emph{approximate unit} of a C*-algebra $A$ is an increasing net $(e_\lambda)_{\lambda\in\Lambda}$ of positive elements of norm at most $1$ such that $\lim_\lambda\|e_\lambda a-a\|=\lim_\lambda\|ae_\lambda-a\|=0$ for every $a\in A$ \cite[Section~I.4]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/ApproximateUnit.lean#L29-L36}{\texttt{Filter.IsApproximateUnit}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ApproximateUnit.lean#L142-L144}{\texttt{Filter.IsIncreasingApproximateUnit}}.
+\end{definition}
+
+\begin{theorem}[{\cite[Theorem~I.4.8]{Davidson1996}}]\label{thm:bgc-approximate-unit-existence}
+\uses{def:bgc-approximate-unit, prop:bgc-order-norm, thm:bgc-functional-calculus}
+Every C*-algebra $A$ has an approximate unit; one may take the net of all positive elements of norm less than $1$, ordered by the order of $A$. If $A$ is separable, there is an approximate unit that is an increasing sequence \cite[Corollary~I.4.9]{Davidson1996}.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ApproximateUnit.lean#L212-L213}{\texttt{CStarAlgebra.approximateUnit}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/ApproximateUnit.lean#L319-L334}{\texttt{CStarAlgebra.increasingApproximateUnit}}.
+\end{theorem}
+
+\subsection{Ideals and quotients}\label{sec:bgc-ideals-quotients}
+
+Closed ideals of C*-algebras are self-adjoint, and the quotient by a closed ideal is again a C*-algebra. Mathlib provides the quotient as a Banach space; the formalised papers add the C*-algebra structure themselves.
+
+\begin{definition}[Ideals]\label{def:bgc-ideal}
+\uses{def:bgc-c-star-algebra, def:bgc-star-homomorphism, thm:bgc-star-homomorphism-contractive}
+A \emph{two-sided ideal} of an algebra $A$ is a linear subspace $J$ with $aj\in J$ and $ja\in J$ for all $a\in A$ and $j\in J$. In a C*-algebra, an \emph{ideal} is usually a norm-closed two-sided ideal \cite[Section~I.5]{Davidson1996}. The kernel of a $*$-homomorphism between C*-algebras is a closed two-sided ideal, since the $*$-homomorphism is continuous (Theorem~\ref{thm:bgc-star-homomorphism-contractive}).
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/RingTheory/TwoSidedIdeal/Basic.lean#L38-L42}{\texttt{TwoSidedIdeal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean#L33-L41}{\texttt{TwoSidedIdeal.ker}}.
+\end{definition}
+
+\begin{proposition}[Quotient spaces]\label{prop:bgc-quotient-banach-space}
+\uses{def:bgc-bounded-operator}
+Let $M$ be a closed subspace of a Banach space $X$. Then $\|x+M\|=\inf\{\|x-m\|:m\in M\}$ is a norm on $X/M$ for which $X/M$ is a Banach space, and the quotient map $x\mapsto x+M$ is a bounded linear surjection with kernel $M$ \cite[Definition~2.2.8, Propositions~2.2.9 and~2.2.10]{Davidson2025}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Group/Quotient.lean#L430-L432}{\texttt{Submodule.Quotient.normedAddCommGroup}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Group/Quotient.lean#L434-L435}{\texttt{Submodule.Quotient.completeSpace}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Group/Quotient.lean#L463-L465}{\texttt{Submodule.Quotient.normedSpace}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Normed/Group/Quotient.lean#L443-L444}{\texttt{Submodule.Quotient.norm\_mk\_le}}.
+\end{proposition}
+
+\begin{theorem}[{\cite[Theorem~I.5.4]{Davidson1996}}]\label{thm:bgc-quotient-c-star-algebra}
+\uses{def:bgc-ideal, prop:bgc-quotient-banach-space, thm:bgc-approximate-unit-existence}
+Let $J$ be a closed two-sided ideal of a C*-algebra $A$. Then $J$ is self-adjoint \cite[Lemma~I.5.1]{Davidson1996}, and the quotient Banach space $A/J$, with the product $(a+J)(b+J)=ab+J$ and the involution $(a+J)^*=a^*+J$, is a C*-algebra; the quotient map is a $*$-homomorphism with kernel $J$.
+\end{theorem}
+
+\subsection{Positive functionals and the GNS construction}\label{sec:bgc-gns}
+
+A positive functional on a C*-algebra defines a semi-inner product on the algebra, and completing gives a representation by left multiplication. This is the Gelfand--Naimark--Segal (GNS) construction, which represents every C*-algebra on a Hilbert space.
+
+\begin{definition}[Positive functionals and states]\label{def:bgc-positive-functional}
+\uses{def:bgc-positive-element}
+A linear functional $f$ on a C*-algebra $A$ is \emph{positive} if $f(a)\geq0$ for every $a\geq0$, and a \emph{state} if moreover $\|f\|=1$ \cite[Section~I.9]{Davidson1996}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Order/Module/PositiveLinearMap.lean#L31-L33}{\texttt{PositiveLinearMap}}.
+\end{definition}
+
+\begin{theorem}[Gelfand--Naimark--Segal construction {\cite[Theorem~I.9.6]{Davidson1996}}]\label{thm:bgc-gns}
+\uses{def:bgc-positive-functional, def:bgc-star-homomorphism, thm:bgc-positive-elements}
+Let $f$ be a positive linear functional on a C*-algebra $A$. There are a representation $\pi_f$ of $A$ on a Hilbert space $H_f$ and a cyclic vector $x_f\in H_f$, that is, a vector with $\pi_f(A)x_f$ dense in $H_f$, such that $\|x_f\|^2=\|f\|$ and $f(a)=\langle\pi_f(a)x_f,x_f\rangle$ for all $a\in A$. Here $H_f$ is the Hausdorff completion of $A$ for the positive semidefinite form $\langle a,b\rangle_f=f(b^*a)$, and $\pi_f(a)$ is the continuous extension of left multiplication by $a$; $\pi_f$ is unital if $A$ is unital.
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean#L53-L56}{\texttt{PositiveLinearMap.PreGNS}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean#L102-L102}{\texttt{PositiveLinearMap.GNS}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean#L151-L171}{\texttt{PositiveLinearMap.gnsNonUnitalStarAlgHom}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean#L198-L201}{\texttt{PositiveLinearMap.gnsStarAlgHom}}.
+\end{theorem}
+
+\subsection{The C*-completion of a $*$-algebra}\label{sec:bgc-c-star-completion}
+
+A $*$-algebra with a seminorm that satisfies the C*-identity becomes a C*-algebra after the null vectors are divided out and the quotient is completed. The full C*-algebra of a locally compact group arises in this way from its $L^1$ algebra and the supremum of the seminorms defined by its unitary representations \cite[II.10.2.3]{Blackadar2006}; Tau Ceti proves the passage of the C*-identity to the completion.
+
+\begin{definition}[C*-seminorm]\label{def:bgc-c-star-seminorm}
+\uses{}
+A \emph{C*-seminorm} on a complex $*$-algebra $B$ is a seminorm $p$ on $B$ such that
+\[
+p(xy)\leq p(x)p(y),\qquad p(x^*)=p(x),\qquad p(x^*x)=p(x)^2\qquad(x,y\in B).
+\]
+\end{definition}
+
+\begin{theorem}[C*-completion]\label{thm:bgc-c-star-completion}
+\uses{def:bgc-c-star-seminorm, def:bgc-c-star-algebra, def:bgc-star-subalgebra}
+Let $p$ be a C*-seminorm on a complex $*$-algebra $B$, and let $N=\{x\in B:p(x)=0\}$. Then $N$ is a self-adjoint two-sided ideal of $B$, the quotient $B/N$ is a normed $*$-algebra for the norm $\|x+N\|=p(x)$, and its completion, with the continuous extensions of the operations, is a C*-algebra that contains $B/N$ as a dense $*$-subalgebra.
+% lean-link
+\par\noindent Formalised in part in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Analysis/CStarAlgebra/Completion.lean#L51-L57}{\texttt{UniformSpace.Completion.cstarRing}}; Formalised in part in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Analysis/CStarAlgebra/Completion.lean#L40-L45}{\texttt{UniformSpace.Completion.instNormedStarGroup}}; Formalised in part in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Analysis/Normed/Ring/Completion.lean#L70-L77}{\texttt{UniformSpace.Completion.instNonUnitalNormedRing}}; Formalised in part in Tau Ceti as \href{https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/TauCeti/Topology/Algebra/UniformRing.lean#L361-L365}{\texttt{UniformSpace.Completion.instStarRing}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/UniformSpace/Completion.lean#L291-L291}{\texttt{UniformSpace.Completion}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/UniformSpace/Completion.lean#L301-L302}{\texttt{UniformSpace.Completion.completeSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/UniformSpace/Completion.lean#L325-L327}{\texttt{UniformSpace.Completion.denseRange\_coe}}.
+\end{theorem}
+
+\begin{proof}
+\uses{def:bgc-c-star-seminorm, def:bgc-c-star-algebra}
+The set $N$ is a linear subspace; the inequality $p(xy)\leq p(x)p(y)$ shows that it is a two-sided ideal, and $p(x^*)=p(x)$ that it is self-adjoint. So $p$ induces a norm on the $*$-algebra $B/N$ with $\|xy\|\leq\|x\|\,\|y\|$, $\|x^*\|=\|x\|$ and $\|x^*x\|=\|x\|^2$. These inequalities make multiplication uniformly continuous on bounded sets and the involution isometric, so both extend continuously to the completion $C$ of $B/N$, and the algebraic identities, the submultiplicativity of the norm, the isometry of the involution and the C*-identity pass from the dense subalgebra $B/N$ to $C$ by continuity.
+\end{proof}
+
+% formalisation-note
+The statements of this entry link to Mathlib at commit db584cd6d46c92f209a44c0f1c829460d327499d, the commit pinned by the PaperFormalizer toolkit (commit b128604a809f33c44412d44776cdbf82f677a0aa, Lean v4.33.0), and to Tau Ceti at commit 7550358f47732d3a41117cdb6dc90d7aae03dcad; both libraries are released under the Apache License 2.0. The toolkit vendors the Tau Ceti files used here, with their licence and copyright notices, in \texttt{Papers/PedersenFellMooreRanks/Helpers/External/TauCeti}: the files on small closures and small Hilbert bases (Lemma~\ref{lem:bgc-small-closure} and Proposition~\ref{prop:bgc-small-orthonormal-basis}) unchanged, and the four files on completions of $*$-rings (Theorem~\ref{thm:bgc-c-star-completion}) with changes to import paths and documentation only; the links point to the upstream files at commit 7550358f47732d3a41117cdb6dc90d7aae03dcad, where the declarations have the same names. The quotient of a C*-algebra by a closed ideal (Theorem~\ref{thm:bgc-quotient-c-star-algebra}) and C*-seminorms (Definition~\ref{def:bgc-c-star-seminorm}) are not in Mathlib at this commit, and the remark on universes has no Lean statement (its notion of a small set corresponds to Lean's \texttt{Small}); the formalised papers construct the quotients and the C*-completions in their own helper files, which the paper pages link. Several statements are formalised only in part, as the link notes say: Mathlib states the equality of norm and spectral radius for unital algebras, describes approximate units by a filter rather than a net, does not contain the closure of the compact operators under the adjoint or the cyclic vector of the GNS construction, and provides several C*-algebra structures as unnamed instances. Mathlib and the Tau Ceti files used here declare no axioms of their own; their results rest only on Lean's standard axioms (propositional extensionality, the soundness of quotients and the axiom of choice).

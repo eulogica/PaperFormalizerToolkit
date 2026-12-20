@@ -1,0 +1,52 @@
+# The Lean libraries that the entries of modernmath/ link to, each pinned to one commit:
+# the links in formal/links/ were checked against it, in the format of ModernMath's
+# formal/README.md. tools/lean_links.py turns them into links to the source.
+
+paperformalizertoolkit:
+  name: the PaperFormalizer toolkit
+  about: the Lean project in this repository; Papers/ holds one module tree per formalised paper, Toolkit/ the reusable results
+  kind: lean
+  repository: https://github.com/eulogica/PaperFormalizerToolkit
+  commit: b128604a809f33c44412d44776cdbf82f677a0aa
+  date: 2026-12-20
+  lean: leanprover/lean4:v4.33.0
+  mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  folders: [Papers, Toolkit]
+  source: https://github.com/eulogica/PaperFormalizerToolkit/blob/{commit}/{file}#L{line}-L{end}
+
+mathlib:
+  name: Mathlib
+  about: the community library of formalised mathematics for the Lean theorem prover; the toolkit builds on it at this commit (lakefile.toml, lake-manifest.json)
+  kind: lean
+  repository: https://github.com/leanprover-community/mathlib4
+  commit: db584cd6d46c92f209a44c0f1c829460d327499d
+  lean: leanprover/lean4:v4.33.0
+  licence: Apache License 2.0
+  licence_url: https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/LICENSE
+  folders: [Mathlib]
+  source: https://github.com/leanprover-community/mathlib4/blob/{commit}/{file}#L{line}-L{end}
+
+tauceti:
+  name: Tau Ceti
+  about: a library of formal mathematics downstream of Mathlib; the toolkit vendors part of it, ported to its Lean and Mathlib versions, in Papers/PedersenFellMooreRanks/Helpers/External/TauCeti (PORTING.md), from this commit
+  kind: lean
+  repository: https://github.com/TauCetiProject/TauCeti
+  commit: a6027b1d24fcb935c53bd5b50d11b40991cda418
+  lean: leanprover/lean4:v4.36.0-rc2
+  mathlib: 1b1ccf4b088b32fa3f23f2de1127433254a81e1e
+  licence: Apache License 2.0
+  licence_url: https://github.com/TauCetiProject/TauCeti/blob/a6027b1d24fcb935c53bd5b50d11b40991cda418/LICENSE
+  folders: [TauCeti]
+  source: https://github.com/TauCetiProject/TauCeti/blob/{commit}/{file}#L{line}-L{end}
+
+tauceti-7550358:
+  name: Tau Ceti
+  about: the later Tau Ceti commit from which the toolkit vendors the C*-completion, small-Hilbert-basis and dihedral-group files (CSTAR_COMPLETION_PORTING.json, CSTAR_SMALL_HILBERT_PORTING.json, DIHEDRAL_PORTING.json)
+  kind: lean
+  repository: https://github.com/TauCetiProject/TauCeti
+  commit: 7550358f47732d3a41117cdb6dc90d7aae03dcad
+  lean: leanprover/lean4:v4.36.0-rc2
+  licence: Apache License 2.0
+  licence_url: https://github.com/TauCetiProject/TauCeti/blob/7550358f47732d3a41117cdb6dc90d7aae03dcad/LICENSE
+  folders: [TauCeti]
+  source: https://github.com/TauCetiProject/TauCeti/blob/{commit}/{file}#L{line}-L{end}

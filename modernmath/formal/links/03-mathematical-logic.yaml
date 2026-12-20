@@ -1,0 +1,1500 @@
+# Formal links of the entries of 03-mathematical-logic, in the format of ModernMath's formal/README.md.
+
+# 01-complexity-classes-polish-subgroups
+thm:cps-automatic-continuity:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.kechris_automatic_continuity
+      - Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem restates the published result, which the formalisation assumes as an
+      axiom. Marker: `-- @node: thm:kechris-automatic-continuity`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)).
+    checked: 2026-12-20
+def:cps-polish-subgroup:
+  - decl: Papers.ComplexityPolishSubgroups20261115.PolishSubgroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A Polish subgroup is bundled as a subgroup with a Polish group topology whose Borel sets are
+      the traces of the ambient Borel sets. No `-- @node` marker is attached to this declaration.
+    checked: 2026-12-20
+lem:cps-countable-intersection:
+  - decl: Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.countable_intersection_polish
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-intersection-polishable`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-complexity-class:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsSigma
+      - Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsPi
+      - Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsDifferencePi
+      - Papers.ComplexityPolishSubgroups20261115.PolishPointclass.Exact
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The additive, multiplicative and difference classes, and exactness of a nonselfdual class. No
+      `-- @node` marker is attached to this declaration.
+    checked: 2026-12-20
+def:cps-borel-index:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal
+      - Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.borelIndex
+      - Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.IsDeltaIndex
+      - Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexZ
+      - Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexB
+      - Papers.ComplexityPolishSubgroups20261115.CosetComplexity.cosetBorelIndex
+      - Papers.ComplexityPolishSubgroups20261115.ExactFractionalPointclass
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The fractional ordinals, the Borel index, the index sets and the exact class attached to an
+      index. No `-- @node` marker is attached to this declaration.
+    checked: 2026-12-20
+lem:cps-borel-continuous-comeagre:
+  - decl: Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:criterion-baire-continuity`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-borel-continuous-comeagre-open:
+  - decl: Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual_open
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:local-coset-baire-continuity`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-vaught-transforms:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.delta
+      - Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.star
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The two Vaught transforms of a set along an open set of the acting group. No `-- @node`
+      marker is attached to this declaration.
+    checked: 2026-12-20
+lem:cps-vaught-operations:
+  - decl: Papers.ComplexityPolishSubgroups20261115.vaught_transform_properties
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:vaught-transform-induction-properties`. Proved with no axiom beyond
+      Lean's. Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-vaught-class-bound:
+  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation assumes the published bound as an axiom. No `-- @node` marker is attached
+      to this declaration. Axioms: `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive
+      Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound)).
+    checked: 2026-12-20
+lem:cps-full-vaught-bound:
+  - decl: Papers.ComplexityPolishSubgroups20261115.limit_vaught_transform_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:limit-vaught-transform-bound`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-comeagre-restriction:
+  - decl: Papers.ComplexityPolishSubgroups20261115.hkl_comeager_restriction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:hkl-comeager-continuity`. Proved with no axiom beyond Lean's. Proved
+      at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-borel-subgroup-criterion:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialSigma_two_iff_isSigma_two
+      - Papers.ComplexityPolishSubgroups20261115.CosetComplexity.prop_borel_multiplicative
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The 15 November 2026 manuscript has two statements in place of Proposition 3.1 of
+      arXiv:2202.01965v2: its Proposition 3.4, the equivalence for the class Sigma^0_2, and its
+      Proposition 7.3, the equivalence for every multiplicative class Pi^0_alpha. The additive
+      classes Sigma^0_alpha with alpha other than 2 and the difference classes are not covered by
+      these declarations; for Polish subgroups they are covered by the declaration linked to
+      Theorem 3.3 (thm:cps-potential-coset-complexity). Markers: `-- @node: prop:prop-criterion`,
+      `-- @node: prop:prop-borel-multiplicative`. Axioms: `Literature.gaoVaughtTransformBound`
+      (Gao, Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform
+      bound)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-dual-difference:
+  - decl: Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.dualDifference_collapse
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-difference`. Axioms: `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-potential-coset-complexity:
+  - decl: Papers.ComplexityPolishSubgroups20261115.CosetComplexity.theorem_polishable_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-polishable-complexity`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-potentially-open-countable:
+  - decl: Papers.ComplexityPolishSubgroups20261115.potential_open_countably_many_classes
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:potential-open-countably-many-classes`. Proved with no axiom beyond
+      Lean's. Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-potentially-closed-smooth:
+  - decl: Papers.ComplexityPolishSubgroups20261115.potential_pi2_smoothness
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:potential-pi2-smoothness`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-orbit-classes-comeagre:
+  - decl: Papers.ComplexityPolishSubgroups20261115.PotentialOrbitComplexity.proposition_hkl
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proposition 3.1 of the 15 November 2026 manuscript; it has no counterpart in
+      arXiv:2202.01965v2. Marker: `-- @node: prop:proposition-hkl`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-local-coset-relation:
+  - decl: Papers.ComplexityPolishSubgroups20261115.localCosetRel
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:local-coset-restriction`.
+    checked: 2026-12-20
+cor:cps-local-coset-complexity:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_local_coset_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Corollary 3.5 of the 15 November 2026 manuscript; it has no counterpart in
+      arXiv:2202.01965v2. Marker: `-- @node: thm:cor-local-coset-complexity`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-farah-solecki-collapse:
+  - decl: Papers.ComplexityPolishSubgroups20261115.farahSoleckiLimitReduction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The formalisation proves this result of Farah and Solecki rather than assuming it. Marker:
+      `-- @node: prop:proposition-fs-reduce`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-solecki-first-stage:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.solecki_first_stage_source
+      - Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem derives the stated form from the published lemma, which the formalisation
+      assumes as an axiom. Marker: `-- @node: lem:solecki-first-stage-source`. Axioms:
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)).
+    checked: 2026-12-20
+def:cps-solecki-subgroups:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.soleckiFirst
+      - Papers.ComplexityPolishSubgroups20261115.soleckiFirstTopology
+      - Papers.ComplexityPolishSubgroups20261115.soleckiRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The first Solecki subgroup, its topology, and the Solecki rank. Markers: `-- @node:
+      def:first-solecki-construction`, `-- @node: def:solecki-stage-topology`, `-- @node:
+      def:solecki-rank`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris, Classical
+      Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)).
+    checked: 2026-12-20
+lem:cps-nonarchimedean-first-stage:
+  - decl: Papers.ComplexityPolishSubgroups20261115.non_archimedean_solecki
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-non-archimedean-solecki`. Axioms: `Literature.soleckiFirstStage`
+      (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-first-stage-criterion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.characterize_solecki
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-characterize-solecki`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-solecki-subgroups-of-products:
+  - decl: Papers.ComplexityPolishSubgroups20261115.characterize_solecki_product
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-characterize-solecki-product`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-stage-open-sets:
+  - decl: Papers.ComplexityPolishSubgroups20261115.solecki_open_set_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:solecki-open-set-bound`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-stage-vaught-base:
+  - decl: Papers.ComplexityPolishSubgroups20261115.solecki_vaught_base_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:solecki-vaught-base-bound`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-stage-upper-bound:
+  - decl: Papers.ComplexityPolishSubgroups20261115.solecki_stage_upper_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:solecki-stage-upper-bound`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-unrelativize:
+  - decl: Papers.ComplexityPolishSubgroups20261115.unrelativize
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-unrelativize`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-relativize:
+  - decl: Papers.ComplexityPolishSubgroups20261115.relativize
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-relativize`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-relativize-subgroups:
+  - decl: Papers.ComplexityPolishSubgroups20261115.corollary_relativize
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:corollary-relativize`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-solecki-minimality:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-characterize-solecki`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-unrelativize-subgroups:
+  - decl: Papers.ComplexityPolishSubgroups20261115.unrelativize_subgroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-unrelativize-subgroup`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-wadge-completeness:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.kechris_wadge_completeness
+      - Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem restates the published result, which the formalisation assumes as an
+      axiom. Marker: `-- @node: lem:zero-dimensional-borel-completeness`. Axioms:
+      `Literature.kechrisWadgeCompleteness` (Kechris (1995), Theorem 22.10, p. 169 (Wadge
+      completeness)).
+    checked: 2026-12-20
+lem:cps-product-exact-class:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lemma_product
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-product`. Axioms: `Literature.kechrisWadgeCompleteness` (Kechris
+      (1995), Theorem 22.10, p. 169 (Wadge completeness)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-product-common-rank:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lemma_product2
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-product2`. Axioms: `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-local-translates:
+  - decl: Papers.ComplexityPolishSubgroups20261115.localTranslateUnion
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:local-translate-sets`.
+    checked: 2026-12-20
+prop:cps-local-difference-criterion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.prop_local
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: prop:prop-local`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-pi4-neighbourhoods:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lemma_pi4
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Lemma 6.3 of the 15 November 2026 manuscript; it has no counterpart in arXiv:2202.01965v2.
+      Marker: `-- @node: lem:lemma-pi4`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-sigma3-gdelta-core:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lemma_sigma3
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Lemma 6.4 of the 15 November 2026 manuscript, stronger than Lemma 6.2 of arXiv:2202.01965v2.
+      Marker: `-- @node: lem:lemma-sigma3`. Axioms: `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-pi3-local-criterion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.prop_pi3_local
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Numbered Proposition 6.2 in the 15 November 2026 manuscript. Marker: `-- @node:
+      prop:prop-pi3-local`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris, Classical
+      Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-limit-additive-collapse:
+  - decl: Papers.ComplexityPolishSubgroups20261115.limit_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-limit-complexity`. Axioms: `Literature.gaoVaughtTransformBound`
+      (Gao, Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform
+      bound)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-ambiguous-successor:
+  - decl: Papers.ComplexityPolishSubgroups20261115.delta_complexity2
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Lemma 6.6 of the 15 November 2026 manuscript; the declaration concludes only that the
+      subgroup lies in the difference class of the ambient group, not the relative statement of
+      Lemma 6.5 of arXiv:2202.01965v2. Marker: `-- @node: lem:lemma-delta-complexity2`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-nonarchimedean-additive-collapse:
+  - decl: Papers.ComplexityPolishSubgroups20261115.proposition_hkl2
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved through the countable-structures route (Friedman, Becker-Kechris and the collapse of
+      Hjorth, Kechris and Louveau for the infinite symmetric group), not by the argument of Hjorth,
+      Kechris and Louveau for general closed subgroups. Marker: `-- @node: prop:proposition-hkl2`.
+      Axioms: `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-nonarchimedean-potential-collapse:
+  - decl: Papers.ComplexityPolishSubgroups20261115.nonarch_limit_potential_collapse
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A statement of the 15 November 2026 manuscript without counterpart in arXiv:2202.01965v2.
+      Marker: `-- @node: lem:nonarch-limit-potential-collapse`. Axioms:
+      `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-last-two-stages:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.complexityLastStage
+      - Papers.ComplexityPolishSubgroups20261115.complexityEarlierStage
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The last proper Solecki subgroup and the earlier stage used in the two-stage test. Markers:
+      `-- @node: def:complexity-terminal-stages`, `-- @node: def:complexity-two-stage-test`.
+      Axioms: `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory
+      (1995), Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)).
+    checked: 2026-12-20
+thm:cps-classification-by-stages:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-complexity`. Axioms: `Literature.friedmanBoundedness`
+      (Friedman (2000), Theorem 1.5, pp. 64-65); `Literature.gaoPermOrbitSigmaCollapse`
+      (Hjorth-Kechris-Louveau, as stated in Gao (2009), Theorem 12.5.7(i)-(ii), pp. 296-297);
+      `Literature.gaoPolishBorelAction` (Becker-Kechris, as stated in Gao (2009), Theorem 4.4.6, p.
+      113); `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009),
+      Theorem 3.2.7, p. 78 (Vaught transform bound)); `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-classwise-inverse-lift:
+  - decl: Papers.ComplexityPolishSubgroups20261115.classwise_inverse_lift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The formalisation proves the lifting directly, by a Borel selection for the right-translation
+      action of the intrinsic group, rather than invoking the cited corollary. Marker: `-- @node:
+      lem:classwise-inverse-lift`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-coset-bijection:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_coset_bijection
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-coset-bijection`. Axioms: `Literature.gaoVaughtTransformBound`
+      (Gao, Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform
+      bound)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-rank-under-coset-injections:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_solecki_rank_borel
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Numbered Corollary 7.4 in the 15 November 2026 manuscript. Marker: `-- @node:
+      thm:cor-solecki-rank-borel`. Axioms: `Literature.gaoVaughtTransformBound` (Gao, Invariant
+      Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-nonnormal-compatible-lifts:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_solecki_nonnormal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Numbered Corollary 7.5 in the 15 November 2026 manuscript. Marker: `-- @node:
+      thm:cor-solecki-nonnormal`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-normal-quotient-homomorphisms:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_solecki_isomorphism
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Numbered Corollary 7.6 in the 15 November 2026 manuscript. Marker: `-- @node:
+      thm:cor-solecki-isomorphism`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-saint-raymond-rank:
+  - decl: Papers.ComplexityPolishSubgroups20261115.saintRaymondRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:definition-degree`.
+    checked: 2026-12-20
+thm:cps-saint-raymond-equals-solecki:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_saint_raymond_rank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:thm-saint-raymond-rank`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-sequence-groups:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.SequenceGroups.sequenceLength
+      - Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceP
+      - Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceS
+      - Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceD
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The marker is on the tree of sequence lengths; the groups of convergent, summable and
+      bounded-variation sequences are the further declarations. Marker: `-- @node:
+      def:sequence-lengths`.
+    checked: 2026-12-20
+lem:cps-construct-element:
+  - decl: Papers.ComplexityPolishSubgroups20261115.construct_element
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-construct-element`. Proved with no axiom beyond Lean's. Proved
+      at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-closure-neighbourhood:
+  - decl: Papers.ComplexityPolishSubgroups20261115.closure_neighborhood
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-closure-neighborhood`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-sequence-solecki-subgroups:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.solecki_subgroups_P0
+      - Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_eq_before_of_summable_sandwich
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The marked declaration is the case N = S_beta; the second declaration covers every Polish
+      subgroup N with S_beta contained in N contained in P_<beta. The case N = P_<mu with mu < beta
+      a positive limit is not stated. Marker: `-- @node: prop:proposition-solecki-subgroups-p0`.
+      Axioms: `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory
+      (1995), Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-insertion-homomorphism:
+  - decl: Papers.ComplexityPolishSubgroups20261115.proper
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-proper`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-basic-sequence-classes:
+  - decl: Papers.ComplexityPolishSubgroups20261115.complexity_sequences
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-complexity-sequences`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-terminal-relative-classes:
+  - decl: Papers.ComplexityPolishSubgroups20261115.basic_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:corollary-basic-complexity`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-sequence-group-classes:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_complexity_P
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for a nondiscrete complete separable normed commutative group G. Marker: `-- @node:
+      thm:theorem-complexityp`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris, Classical
+      Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-realisation-in-powers:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_main
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-main`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-hjorth-unbounded:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.hjorth_2006_unbounded_borel_ranks
+      - Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem is derived from the published result, which the formalisation assumes as
+      an axiom. Marker: `-- @node: thm:hjorth-2006-unbounded-borel-ranks`. Axioms:
+      `Literature.hjorth2006CofinalNotPi` (Hjorth (2006), Sections 1-2, Lemma 3.3 and Corollary
+      3.5).
+    checked: 2026-12-20
+def:cps-nonarchimedean-sequence-groups:
+  - decl: Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.nonarchStage
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The non-Archimedean stage built over a countable power of a countable discrete group. No `--
+      @node` marker is attached to this declaration.
+    checked: 2026-12-20
+thm:cps-nonarchimedean-sequence-classes:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_complexity_nAP
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The countable power is indexed by the positive integers. Marker: `-- @node:
+      thm:theorem-complexitynap`. Axioms: `Literature.friedmanBoundedness` (Friedman (2000),
+      Theorem 1.5, pp. 64-65); `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as
+      stated in Gao (2009), Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction`
+      (Becker-Kechris, as stated in Gao (2009), Theorem 4.4.6, p. 113);
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-nonarchimedean-realisation:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_nonarch_cli_realization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:thm-nonarch-cli-realization`. Proved with no axiom beyond Lean's.
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-classifiable-countable-structures:
+  - decl: Papers.ComplexityPolishSubgroups20261115.CountableStructures.CountableStructuresClassifiability
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Borel reducibility to isomorphism of structures with universe the natural numbers in a
+      countable language. Marker: `-- @node: ass:countable-structures-classifiability`.
+    checked: 2026-12-20
+thm:cps-friedman-boundedness:
+  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation assumes the published theorem as an axiom. No `-- @node` marker is attached
+      to this declaration. Axioms: `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5,
+      pp. 64-65).
+    checked: 2026-12-20
+thm:cps-becker-kechris:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.beckerKechrisTopology
+      - Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem restates the published theorem, which the formalisation assumes as an
+      axiom in the form given by Gao. Marker: `-- @node: lem:polish-topology-for-borel-action`.
+      Axioms: `Literature.gaoPolishBorelAction` (Becker-Kechris, as stated in Gao (2009), Theorem
+      4.4.6, p. 113).
+    checked: 2026-12-20
+thm:cps-hkl-collapse:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.hklCountableAdditiveCollapse
+      - Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation assumes the published theorem as an axiom only for continuous actions of
+      the infinite symmetric group itself, in the form given by Gao; the entry states it for closed
+      subgroups. Marker: `-- @node: lem:countable-structures-additive-collapse`. Axioms:
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297).
+    checked: 2026-12-20
+lem:cps-classifiable-borel-target:
+  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedRankCoding
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The declaration reduces a Borel equivalence relation on a Polish space that is classifiable
+      by countable structures to the orbit relation of the infinite symmetric group on codes of
+      bounded Friedman rank, the target used in the proof of Lemma 7.6 with Q the infinite
+      symmetric group. Marker: `-- @node: lem:friedman-bounded-rank-coding`. Axioms:
+      `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-classwise-borel-embedding:
+  - decl: Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_intrinsicCoset
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The formalisation proves the case used in Theorem 7.7, for the coset action and the
+      bounded-code target, instead of invoking the cited lemma. Marker: `-- @node:
+      lem:classwise-borel-embedding`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity)). Proved
+      at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-countable-structures:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_countable_structures
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The realisations are in the countable power of the integers. Marker: `-- @node:
+      thm:thm-countable-structures`. Axioms: `Literature.friedmanBoundedness` (Friedman (2000),
+      Theorem 1.5, pp. 64-65); `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as
+      stated in Gao (2009), Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction`
+      (Becker-Kechris, as stated in Gao (2009), Theorem 4.4.6, p. 113);
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-frechet-subspace:
+  - decl: Papers.ComplexityPolishSubgroups20261115.FrechetSubspace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:definition-frechetable`.
+    checked: 2026-12-20
+lem:cps-frechet-convex-basis:
+  - decl: Papers.ComplexityPolishSubgroups20261115.frechetSubspace_iff_exists_polishSubgroup_absConvexBasis
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:frechet-absolutely-convex-characterization`. Proved with no axiom
+      beyond Lean's. Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-frechet-first-stage:
+  - decl: Papers.ComplexityPolishSubgroups20261115.frechetable_solecki
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lemma-frechetable-solecki`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-frechet-solecki-minimality:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki_frechet
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-characterize-solecki-frechet`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-saint-raymond-least-frechet:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.saint_raymond_frechet_least_canonical_family
+      - Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem restates the published result, which the formalisation assumes as an
+      axiom. Marker: `-- @node: thm:saint-raymond-frechet-least-canonical-family`. Axioms:
+      `Literature.saintRaymondFrechetLeastFamily` (Saint Raymond (1976), Theoreme 31 and Corollaire
+      53).
+    checked: 2026-12-20
+thm:cps-frechet-realisation:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_complexity_frechetable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The realising spaces are indexed by the positive integers. Marker: `-- @node:
+      thm:theorem-complexity-frechetable`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-banach-successor-stages:
+  - decl: Papers.ComplexityPolishSubgroups20261115.banachable_successors
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: prop:prop-banachable-successors`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-banach-limit-stage:
+  - decl: Papers.ComplexityPolishSubgroups20261115.banachable_limit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: prop:proposition-banachable-limit`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-banach-limit-collapse:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_banachable_limit_collapse
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-banachable-limit-collapse`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-saint-raymond-canonical-models:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.CanonicalModels.canonicalModel
+      - Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker is on the definition of the canonical models, built from the published family,
+      which the formalisation assumes as an axiom. Marker: `-- @node: def:canonical-models`.
+      Axioms: `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31, 36 and
+      38, pp. 233-237).
+    checked: 2026-12-20
+thm:cps-saint-raymond-scalar:
+  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation assumes the published corollary as an axiom. No `-- @node` marker is
+      attached to this declaration. Axioms: `Literature.saintRaymondScalarClassification` (Saint
+      Raymond (1976), Corollaire 42, p. 241).
+    checked: 2026-12-20
+lem:cps-adjoint-derived-criterion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.range_adjoint_derived_set_criterion
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:range-adjoint-derived-set-criterion`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.saintRaymondCanonicalFamily` (Saint
+      Raymond (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42, p. 241).
+      Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-range-inverse-adjoint-criterion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.range_inverse_adjoint_criterion
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:range-inverse-adjoint-criterion`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.saintRaymondCanonicalFamily` (Saint
+      Raymond (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42, p. 241);
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-closed-sum:
+  - decl: Papers.ComplexityPolishSubgroups20261115.inverse_class_one_closed_sum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The formalisation proves this remark of Banakh, Dobrowolski and Plichko. Marker: `-- @node:
+      lem:inverse-class-one-closed-sum`. Axioms: `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31, 36 and 38, pp.
+      233-237); `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42,
+      p. 241). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-quotient-completion:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_quotient
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:add-lem-quotient`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-adjoint-uniqueness:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_uniqueness
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:add-lem-uniqueness`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-successor-bidual:
+  - decl: Papers.ComplexityPolishSubgroups20261115.Cor125SuccessorBidual.add_cor_successor_bidual
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:add-cor-successor-bidual`. Axioms:
+      `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31, 36 and 38, pp.
+      233-237). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-gdelta-bounded-images:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_gdelta
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:add-lem-gdelta`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-bounded-images:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_bounded_images
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:add-lem-bounded-images`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.saintRaymondCanonicalFamily` (Saint
+      Raymond (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42, p. 241);
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-additive-extension:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_prop_extension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: prop:add-prop-extension`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31,
+      36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification` (Saint Raymond (1976),
+      Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351,
+      with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-james-direct-sum:
+  - decl: Papers.ComplexityPolishSubgroups20261115.jamesDirectSum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The formalisation uses the James space of the 1951 paper, with its cyclic norm. Marker: `--
+      @node: def:james-direct-sum`.
+    checked: 2026-12-20
+thm:cps-james-space:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis
+      - Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry
+      - Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation assumes the three published properties as axioms. arXiv:2202.01965v2 cites
+      James (1950) for the same input. No `-- @node` marker is attached to this declaration.
+      Axioms: `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of
+      James space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)).
+    checked: 2026-12-20
+thm:cps-ostrovskii-2023:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskii_published_restatement
+      - Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The marker theorem restates the published result, which the formalisation assumes as an
+      axiom. Marker: `-- @node: thm:ostrovskii-2023-published-restatement`. Axioms:
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291).
+    checked: 2026-12-20
+thm:cps-ostrovskii-derived-order:
+  - decl: Papers.ComplexityPolishSubgroups20261115.OstrovskiiDerivedOrder
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The formalisation derives the 1987 theorem from its published 2023 restatement, assumed as an
+      axiom, by comparing the two derived-set recursions. Marker: `-- @node:
+      thm:ostrovskii-derived-order`. Axioms: `Literature.ostrovskiiPublishedAdjacentStages`
+      (Ostrovskii (2023), Studia Math. 268, p. 293, with the derived sets of p. 291).
+    checked: 2026-12-20
+lem:cps-james-seed:
+  - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_seed
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:add-lem-seed`. Axioms: `Literature.jamesAbstractBidualIsometry` (James
+      (1951), pp. 175-177 (an isometry of James space onto its second dual));
+      `Literature.jamesCanonicalBasis` (James (1951), p. 176 (canonical basis of James space; basis
+      defined p. 174)); `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the
+      canonical image has codimension one in the second dual));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.ostrovskiiPublishedAdjacentStages`
+      (Ostrovskii (2023), Studia Math. 268, p. 293, with the derived sets of p. 291);
+      `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31, 36 and 38, pp.
+      233-237); `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42,
+      p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p.
+      352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-additive-ranges:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_additive_ranges
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The successor is written m+1 in the declaration. Marker: `-- @node: thm:thm-additive-ranges`.
+      Axioms: `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of
+      James space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification`
+      (Saint Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-sigma3-banach-subspace:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_additive_counterexample
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-additive-counterexample`. Axioms:
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification`
+      (Saint Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-linear-first-stage:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.linearFirstStage
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:linear-first-solecki-formula`.
+    checked: 2026-12-20
+lem:cps-successor-gauges:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.lim_lem_gauge
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lim-lem-gauge`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-closed-ball-test:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lim_lem_ball
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lim-lem-ball`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-cofinal-assembly:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.cofinalAssembly
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:cofinal-assembly`. Axioms: `Literature.jamesAbstractBidualIsometry`
+      (James (1951), pp. 175-177 (an isometry of James space onto its second dual));
+      `Literature.jamesCanonicalBasis` (James (1951), p. 176 (canonical basis of James space; basis
+      defined p. 174)); `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the
+      canonical image has codimension one in the second dual));
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.ostrovskiiPublishedAdjacentStages`
+      (Ostrovskii (2023), Studia Math. 268, p. 293, with the derived sets of p. 291);
+      `Literature.saintRaymondCanonicalFamily` (Saint Raymond (1976), Theoremes 31, 36 and 38, pp.
+      233-237); `Literature.saintRaymondScalarClassification` (Saint Raymond (1976), Corollaire 42,
+      p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p.
+      352 (first Solecki stage)).
+    checked: 2026-12-20
+lem:cps-small-vectors:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_small
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lim-lem-small`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-assembly-hyperplane:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.assemblyHyperplane
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Marker: `-- @node: def:assembly-hyperplane`.
+    checked: 2026-12-20
+lem:cps-equal-towers:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_towers
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lim-lem-towers`. Axioms: `Literature.kechrisAutomaticContinuity`
+      (Kechris, Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic
+      continuity)); `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim
+      2, p. 352 (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa
+      of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+prop:cps-terminal-difference:
+  - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_prop_terminal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: prop:lim-prop-terminal`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-limit-difference:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_limit_difference
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:thm-limit-difference`. Axioms:
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification`
+      (Saint Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-saint-raymond-realisations:
+  - decl: Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The declaration provides, for every countable ordinal, the compact multiplicative factor used
+      in the Banach list, obtained from the published constructions, which the formalisation
+      assumes as an axiom. Marker: `-- @node: lem:saint-raymond-multiplicative-realizations`.
+      Axioms: `Literature.saintRaymondPublishedMultiplicativeSystem` (Saint Raymond (1976),
+      Theoremes 21 and 23 and Corollaire 24, pp. 221-227). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-banach-realisations:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_banach_realizations
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-banach-realizations`. Axioms:
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondPublishedMultiplicativeSystem` (Saint Raymond (1976), Theoremes 21
+      and 23 and Corollaire 24, pp. 221-227); `Literature.saintRaymondScalarClassification` (Saint
+      Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma
+      2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-dense-compact-injection:
+  - decl: Papers.ComplexityPolishSubgroups20261115.dense_compact_injection_of_infiniteDimensional
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The formalisation proves this proposition of Banakh, Dobrowolski and Plichko. Marker: `--
+      @node: lem:dense-compact-injection-into-target`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-banach-fixed-target:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_banach_fixed_target
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-banach-fixed-target`. Axioms:
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondPublishedMultiplicativeSystem` (Saint Raymond (1976), Theoremes 21
+      and 23 and Corollaire 24, pp. 221-227); `Literature.saintRaymondScalarClassification` (Saint
+      Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma
+      2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+def:cps-banach-tree-spaces:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.BanachTree.treeSpace
+      - Papers.ComplexityPolishSubgroups20261115.BanachTree.beforeSpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The spaces X_gamma and X_<gamma as subtypes of the leaf-coordinate space. No `-- @node`
+      marker is attached to this declaration.
+    checked: 2026-12-20
+lem:cps-tree-banach:
+  - decl: Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_banach
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lem-printed-banach`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-tree-truncation:
+  - decl: Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_truncation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lem-printed-truncation`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-tree-density-balls:
+  - decl: Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_density_balls
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Numbered Lemma 11.7 in the 15 November 2026 manuscript. Marker: `-- @node:
+      lem:lem-printed-density-balls`. Proved with no axiom beyond Lean's. Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-c0-cube-trace:
+  - decl: Papers.ComplexityPolishSubgroups20261115.lem_c0_cube_trace
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lem-c0-cube-trace`. Proved with no axiom beyond Lean's. Proved at
+      commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+lem:cps-tree-relative-pi3:
+  - decl: Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_relative_pi3
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lem-printed-relative-pi3`. Proved with no axiom beyond Lean's. Proved
+      at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-tree-solecki-stages:
+  - decl: Papers.ComplexityPolishSubgroups20261115.thm_printed_solecki_stages
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:thm-printed-solecki-stages`. Axioms:
+      `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory (1995),
+      Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki (1999),
+      Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+cor:cps-tree-multiplicative:
+  - decl: Papers.ComplexityPolishSubgroups20261115.cor_printed_multiplicative
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:cor-printed-multiplicative`. Axioms:
+      `Literature.gaoVaughtTransformBound` (Gao, Invariant Descriptive Set Theory (2009), Theorem
+      3.2.7, p. 78 (Vaught transform bound)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.soleckiFirstStage` (Solecki (1999), Lemma 2.3, p. 351, with Claim 2, p. 352
+      (first Solecki stage)). Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-polish-subgroup-classification:
+  - decl: Papers.ComplexityPolishSubgroups20261115.corollary_complexity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Formalised in the Borel-index form stated after the theorem in the entry; the realisations in
+      the countable power of the integers. Marker: `-- @node: thm:corollary-complexity`. Axioms:
+      `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification`
+      (Saint Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-nonarchimedean-classification:
+  - decl: Papers.ComplexityPolishSubgroups20261115.corollary_complexity_nonarchimedean
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The realisations are in the power of the integers indexed by the positive integers. Marker:
+      `-- @node: thm:corollary-complexity-nonarchimedean`. Axioms: `Literature.friedmanBoundedness`
+      (Friedman (2000), Theorem 1.5, pp. 64-65); `Literature.gaoPermOrbitSigmaCollapse`
+      (Hjorth-Kechris-Louveau, as stated in Gao (2009), Theorem 12.5.7(i)-(ii), pp. 296-297);
+      `Literature.gaoPolishBorelAction` (Becker-Kechris, as stated in Gao (2009), Theorem 4.4.6, p.
+      113); `Literature.kechrisAutomaticContinuity` (Kechris, Classical Descriptive Set Theory
+      (1995), Theorem 9.10, p. 61 (automatic continuity)); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-frechet-classification:
+  - decl: Papers.ComplexityPolishSubgroups20261115.corollary_complexity_frechetable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for real Frechet spaces. Marker: `-- @node: thm:corollary-complexity-frechetable`.
+      Axioms: `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237); `Literature.saintRaymondScalarClassification`
+      (Saint Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki
+      (1999), Lemma 2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-banach-subspace-classification:
+  - decl: Papers.ComplexityPolishSubgroups20261115.theorem_complexity_banachable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: thm:theorem-complexity-banachable`. Axioms:
+      `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondPublishedMultiplicativeSystem` (Saint Raymond (1976), Theoremes 21
+      and 23 and Corollaire 24, pp. 221-227); `Literature.saintRaymondScalarClassification` (Saint
+      Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma
+      2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20
+thm:cps-banach-classification:
+  - decl: Papers.ComplexityPolishSubgroups20261115.corollary_complexity_banachable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for real Banach spaces. Marker: `-- @node: thm:corollary-complexity-banachable`.
+      Axioms: `Literature.friedmanBoundedness` (Friedman (2000), Theorem 1.5, pp. 64-65);
+      `Literature.gaoPermOrbitSigmaCollapse` (Hjorth-Kechris-Louveau, as stated in Gao (2009),
+      Theorem 12.5.7(i)-(ii), pp. 296-297); `Literature.gaoPolishBorelAction` (Becker-Kechris, as
+      stated in Gao (2009), Theorem 4.4.6, p. 113); `Literature.gaoVaughtTransformBound` (Gao,
+      Invariant Descriptive Set Theory (2009), Theorem 3.2.7, p. 78 (Vaught transform bound));
+      `Literature.jamesAbstractBidualIsometry` (James (1951), pp. 175-177 (an isometry of James
+      space onto its second dual)); `Literature.jamesCanonicalBasis` (James (1951), p. 176
+      (canonical basis of James space; basis defined p. 174));
+      `Literature.jamesCanonicalImageMaximal` (James (1951), p. 175 (the canonical image has
+      codimension one in the second dual)); `Literature.kechrisAutomaticContinuity` (Kechris,
+      Classical Descriptive Set Theory (1995), Theorem 9.10, p. 61 (automatic continuity));
+      `Literature.ostrovskiiPublishedAdjacentStages` (Ostrovskii (2023), Studia Math. 268, p. 293,
+      with the derived sets of p. 291); `Literature.saintRaymondCanonicalFamily` (Saint Raymond
+      (1976), Theoremes 31, 36 and 38, pp. 233-237);
+      `Literature.saintRaymondPublishedMultiplicativeSystem` (Saint Raymond (1976), Theoremes 21
+      and 23 and Corollaire 24, pp. 221-227); `Literature.saintRaymondScalarClassification` (Saint
+      Raymond (1976), Corollaire 42, p. 241); `Literature.soleckiFirstStage` (Solecki (1999), Lemma
+      2.3, p. 351, with Claim 2, p. 352 (first Solecki stage)). Proved at commit
+      b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
+    checked: 2026-12-20

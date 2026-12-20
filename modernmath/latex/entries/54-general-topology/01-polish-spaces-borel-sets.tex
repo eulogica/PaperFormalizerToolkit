@@ -1,0 +1,453 @@
+\section{Polish spaces and Borel sets}\label{sec:bgt-polish-spaces-borel-sets}
+
+Polish spaces are the separable completely metrizable spaces; with their Borel sets, their Baire category, the groups carrying such a topology and the actions of these groups, they form the setting of descriptive set theory.
+
+The real line, the Cantor space $2^{\mathbb{N}}$ and the Baire space $\mathbb{N}^{\mathbb{N}}$ are Polish. So is the set of irrational numbers: the usual metric on it is not complete, but it is a $G_\delta$ subset of $\mathbb{R}$, hence Polish (Proposition~\ref{prop:bgt-polish-subspaces}), and it is dense, hence comeagre (Proposition~\ref{prop:bgt-meagre-ideal}). The group $S_\infty$ of all permutations of $\mathbb{N}$, with the topology of pointwise convergence, is a Polish group in which the open subgroups form a neighbourhood basis of the identity (Definition~\ref{def:bgt-nonarchimedean-group}).
+
+This entry gathers the definitions and results of this kind that the formalised papers of the PaperFormalizer toolkit take from Mathlib. Lupini's paper on complexity classes of Polish subgroups \cite{LupiniPolishSubgroupsArXiv2026} determines which classes of the Borel hierarchy contain the Polish subgroups of a Polish group, with sharper results for subgroups that are non-Archimedean in their own Polish topology, through ranks that are countable ordinals; its proofs use meagre sets and the Baire property, coset equivalence relations, analytic sets, and refinements of a Polish topology that keep its Borel sets. Codenotti and Lupini's paper on the universal valued Abelian groups of Niemiec \cite{CodenottiLupiniNiemiec2026} applies the Baire category theorem in Polish spaces of values and in Polish groups, to show that generic values and topological generators form comeagre sets. Lupini's solution of Dixmier's problem on spectra of C*-algebras \cite{LupiniDixmierSpectra2026} compares quotients of standard Borel spaces by orbit equivalence relations through measurable embeddings and a Schr\"oder--Bernstein theorem; under the continuum hypothesis $2^{\aleph_0}=\aleph_1$ it builds isomorphisms of such quotients by a recursion of length $\omega_1$. The papers of Codenotti, Lupini and Milizia on Pedersen and Fell ranks of Moore groups \cite{CodenottiLupiniMilizia2026} and of Lupini on (pre)liminary C*-algebras \cite{LupiniPreliminary2026} use the Polish and Baire spaces, the continuity of Borel maps in a finer Polish topology and the countable ordinals of this entry.
+
+This entry contains:
+\begin{itemize}
+\item Section~\ref{sec:bgt-polish-spaces}: Polish spaces, $G_\delta$ sets, the Polish subspaces and products of Polish spaces, and Polish and non-Archimedean groups;
+\item Section~\ref{sec:bgt-borel-sets}: measurable spaces, Borel sets and Borel maps, measurable embeddings and their Schr\"oder--Bernstein theorem, Theorem~\ref{thm:bgt-schroeder-bernstein}, quotient $\sigma$-algebras and countably separated spaces;
+\item Section~\ref{sec:bgt-baire-category}: meagre and comeagre sets, the Baire category theorem, Theorem~\ref{thm:bgt-baire-category}, its consequences in Baire spaces, and the Baire property;
+\item Section~\ref{sec:bgt-standard-borel}: standard Borel spaces, the Lusin--Souslin theorem, Theorem~\ref{thm:bgt-lusin-souslin}, finer Polish topologies with the same Borel sets, and analytic sets with the separation theorems of Lusin and Souslin;
+\item Section~\ref{sec:bgt-ordinals}: ordinals, transfinite recursion, the alephs, the countable ordinals and the continuum;
+\item Section~\ref{sec:bgt-borel-hierarchy}: the Borel hierarchy;
+\item Section~\ref{sec:bgt-group-actions}: Polish $G$-spaces, orbit equivalence relations and coset equivalence relations.
+\end{itemize}
+The results are formalised in Lean, in Mathlib, and each statement links to its Mathlib declaration, except the statements on the Borel hierarchy, which Mathlib lacks at the commit used; Proposition~\ref{prop:bgt-polish-subspaces} is formalised only in part.
+
+\subsection{Polish spaces and Polish groups}\label{sec:bgt-polish-spaces}
+
+Separability and a compatible complete metric are the two hypotheses behind the results of this entry: the first supplies countable bases and countable separating families, the second the Baire category theorem.
+
+\begin{definition}[Polish space {\cite[Definition~3.1]{Kechris1995}}]\label{def:bgt-polish-space}
+\uses{}
+A topological space $X$ is \emph{completely metrizable} if its topology is induced by a metric $d$ for which $(X,d)$ is complete. A \emph{Polish space} is a separable completely metrizable space. A metrizable space is separable if and only if it is second countable, so the Polish spaces are the second countable completely metrizable spaces.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L62-L69}{\texttt{PolishSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Metrizable/CompletelyMetrizable.lean#L154-L156}{\texttt{TopologicalSpace.IsCompletelyMetrizableSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Metrizable/CompletelyMetrizable.lean#L205-L208}{\texttt{TopologicalSpace.upgradeIsCompletelyMetrizable}}.
+\end{definition}
+
+\begin{definition}[$G_\delta$ and $F_\sigma$ sets {\cite[Section~1.A]{Kechris1995}}]\label{def:bgt-gdelta}
+\uses{}
+A subset of a topological space $X$ is a \emph{$G_\delta$ set} if it is the intersection of a sequence of open subsets of $X$, equivalently of a countable family of open subsets, the intersection of the empty family being $X$. It is an \emph{$F_\sigma$ set} if its complement is a $G_\delta$ set, that is, if it is the union of a sequence of closed sets.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L63-L64}{\texttt{IsG\ensuremath{\delta}}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L90-L101}{\texttt{isG\ensuremath{\delta}\_iff\_eq\_iInter\_nat}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-gdelta-operations}
+\uses{def:bgt-gdelta}
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}
+\item Every open subset of $X$ is a $G_\delta$ set, and so are the intersection of a countable family of $G_\delta$ subsets of $X$ and the union of finitely many.
+\item If $f\colon X\to Y$ is continuous and $B\subseteq Y$ is a $G_\delta$ set, then $f^{-1}(B)$ is a $G_\delta$ set.
+\item If $X$ is metrizable, every closed subset of $X$ is a $G_\delta$ set \cite[Proposition~3.7]{Kechris1995}.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L67-L70}{\texttt{IsOpen.isG\ensuremath{\delta}}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L104-L109}{\texttt{IsG\ensuremath{\delta}.iInter}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L123-L125}{\texttt{IsG\ensuremath{\delta}.inter}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L128-L134}{\texttt{IsG\ensuremath{\delta}.union}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L145-L148}{\texttt{IsG\ensuremath{\delta}.biUnion}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L155-L161}{\texttt{IsG\ensuremath{\delta}.preimage}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Separation/GDelta.lean#L111-L122}{\texttt{IsClosed.isG\ensuremath{\delta}}}.
+\end{proposition}
+
+\begin{proposition}[{\cite[Proposition~3.3 and Theorem~3.11]{Kechris1995}}]\label{prop:bgt-polish-subspaces}
+\uses{def:bgt-polish-space, def:bgt-gdelta}
+\begin{enumerate}
+\item A subspace of a Polish space is Polish if and only if it is a $G_\delta$ subset. In particular, closed subspaces and open subspaces of a Polish space are Polish.
+\item A space that admits a closed embedding into a Polish space is Polish; in particular, a space homeomorphic to a Polish space is Polish.
+\item The product of a finite or countable family of Polish spaces is Polish.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L97-L99}{\texttt{IsClosed.polishSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L245-L249}{\texttt{IsOpen.polishSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L80-L88}{\texttt{Topology.IsClosedEmbedding.polishSpace}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L91-L94}{\texttt{Equiv.polishSpace\_induced}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Metrizable/CompletelyMetrizable.lean#L220-L223}{\texttt{TopologicalSpace.IsCompletelyMetrizableSpace.pi\_countable}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Metrizable/CompletelyMetrizable.lean#L234-L238}{\texttt{TopologicalSpace.IsCompletelyMetrizableSpace.prod}}.
+\end{proposition}
+
+\begin{example}[{\cite[Section~3.A]{Kechris1995}}]\label{ex:bgt-polish-spaces}
+\uses{prop:bgt-polish-subspaces, prop:bgt-gdelta-operations}
+The spaces $\mathbb{R}^n$ and $[0,1]$ and every countable discrete space are Polish, and so are the Cantor space $2^{\mathbb{N}}$, the Baire space $\mathbb{N}^{\mathbb{N}}$ and the Hilbert cube $[0,1]^{\mathbb{N}}$, by Proposition~\ref{prop:bgt-polish-subspaces}~(3). The set $\mathbb{R}\setminus\mathbb{Q}$ of irrational numbers is the intersection of the open sets $\mathbb{R}\setminus\{q\}$, $q\in\mathbb{Q}$, so it is a Polish subspace of $\mathbb{R}$ by Proposition~\ref{prop:bgt-polish-subspaces}~(1), although the usual metric on it is not complete.
+\end{example}
+
+\begin{definition}[Polish group {\cite[Definition~9.2]{Kechris1995}}]\label{def:bgt-polish-group}
+\uses{def:bgt-polish-space}
+A \emph{topological group} is a group $G$ with a topology for which multiplication $G\times G\to G$ and inversion $G\to G$ are continuous. A \emph{Polish group} is a topological group whose topology is Polish. The additive group $\mathbb{R}$, the countable discrete groups, the compact metrizable groups and the group $S_\infty$ of all permutations of $\mathbb{N}$, with the topology of pointwise convergence, are Polish groups; $S_\infty$ is a $G_\delta$ subset of $\mathbb{N}^{\mathbb{N}}$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/Group/Defs.lean#L110-L111}{\texttt{IsTopologicalGroup}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/MetricSpace/Polish.lean#L62-L69}{\texttt{PolishSpace}}.
+\end{definition}
+
+\begin{definition}[Non-Archimedean group {\cite[Section~2.4]{Gao2009}}]\label{def:bgt-nonarchimedean-group}
+\uses{def:bgt-polish-group}
+A topological group $G$ is \emph{non-Archimedean} if every neighbourhood of the identity contains an open subgroup of $G$, that is, if the open subgroups form a neighbourhood basis of the identity. The group $S_\infty$ is non-Archimedean: the pointwise stabilisers of the finite subsets of $\mathbb{N}$ are open subgroups and form a neighbourhood basis of the identity.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/Nonarchimedean/Basic.lean#L43-L45}{\texttt{NonarchimedeanGroup}}.
+\end{definition}
+
+\subsection{Borel sets and measurable maps}\label{sec:bgt-borel-sets}
+
+A topology determines a $\sigma$-algebra, its Borel sets, and descriptive set theory often keeps only the $\sigma$-algebra. Measurable embeddings and quotient $\sigma$-algebras are the terms in which the Dixmier paper compares spectra.
+
+\begin{definition}[Measurable spaces {\cite[Section~10.A]{Kechris1995}}]\label{def:bgt-measurable-space}
+\uses{}
+A \emph{$\sigma$-algebra} on a set $X$ is a family $\mathcal{S}$ of subsets of $X$ that contains $\emptyset$ and is closed under complements and countable unions; the pair $(X,\mathcal{S})$ is a \emph{measurable space}, and the members of $\mathcal{S}$ are its \emph{measurable sets}. A map $f\colon X\to Y$ between measurable spaces is \emph{measurable} if $f^{-1}(B)$ is measurable for every measurable $B\subseteq Y$, and an \emph{isomorphism} if it is bijective and $f$ and $f^{-1}$ are measurable. A subset $Y\subseteq X$ carries the \emph{subspace $\sigma$-algebra} $\{A\cap Y:A\in\mathcal{S}\}$, and the product of a finite or countable family of measurable spaces carries the \emph{product $\sigma$-algebra}, generated by the sets $\pi_i^{-1}(A)$ with $\pi_i$ a coordinate projection and $A$ measurable.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L49-L61}{\texttt{MeasurableSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L64-L65}{\texttt{MeasurableSet}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L493-L499}{\texttt{Measurable}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L179-L186}{\texttt{MeasurableEquiv}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L185-L187}{\texttt{Subtype.instMeasurableSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L376-L378}{\texttt{Prod.instMeasurableSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L575-L576}{\texttt{MeasurableSpace.pi}}.
+\end{definition}
+
+\begin{definition}[Borel sets and Borel maps {\cite[Sections~11.A and~11.C]{Kechris1995}}]\label{def:bgt-borel-sets}
+\uses{def:bgt-measurable-space}
+The \emph{Borel sets} of a topological space $X$ form the $\sigma$-algebra $\mathbf{B}(X)$ generated by the open sets; if $\tau$ is a topology on $X$, we also write $\mathbf{B}(\tau)$. A map between topological spaces is \emph{Borel} if it is measurable for the Borel $\sigma$-algebras, and a \emph{Borel isomorphism} if it is an isomorphism of these measurable spaces. A topological space is given its Borel $\sigma$-algebra whenever it is regarded as a measurable space.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L51-L52}{\texttt{borel}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L113-L115}{\texttt{BorelSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L107-L109}{\texttt{OpensMeasurableSpace}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-continuous-borel}
+\uses{def:bgt-borel-sets, def:bgt-gdelta}
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}
+\item Open, closed, $G_\delta$ and $F_\sigma$ subsets of $X$ are Borel.
+\item A map $f\colon X\to Y$ is Borel if and only if $f^{-1}(U)$ is Borel for every open $U\subseteq Y$. In particular, continuous maps are Borel.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L222-L223}{\texttt{IsOpen.measurableSet}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L256-L257}{\texttt{IsClosed.measurableSet}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L248-L250}{\texttt{IsG\ensuremath{\delta}.measurableSet}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L304-L307}{\texttt{measurable\_of\_isOpen}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L492-L493}{\texttt{Continuous.measurable}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-borel-sets, def:bgt-gdelta}
+(1) The $\sigma$-algebra $\mathbf{B}(X)$ contains the open sets and is closed under complements and countable unions, hence under countable intersections. (2) Since preimages commute with complements and unions, the sets $B\subseteq Y$ with $f^{-1}(B)\in\mathbf{B}(X)$ form a $\sigma$-algebra. If it contains the open sets, it contains $\mathbf{B}(Y)$.
+\end{proof}
+
+\begin{proposition}\label{prop:bgt-borel-products-subspaces}
+\uses{def:bgt-borel-sets, def:bgt-measurable-space}
+\begin{enumerate}
+\item If $(X_i)_{i\in I}$ is a finite or countable family of second countable spaces, the Borel $\sigma$-algebra of $\prod_iX_i$ is the product of the Borel $\sigma$-algebras of the spaces $X_i$. In particular, this holds for Polish spaces $X_i$.
+\item If $Y$ is a subspace of a topological space $X$, then $\mathbf{B}(Y)=\{B\cap Y:B\in\mathbf{B}(X)\}$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L656-L658}{\texttt{Prod.borelSpace}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L645-L648}{\texttt{Pi.borelSpace}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/BorelSpace/Basic.lean#L187-L189}{\texttt{Subtype.borelSpace}}.
+\end{proposition}
+
+\begin{definition}[Measurable embedding {\cite[Section~2.5]{LupiniDixmierSpectra2026}}]\label{def:bgt-measurable-embedding}
+\uses{def:bgt-measurable-space}
+A map $f\colon X\to Y$ between measurable spaces is a \emph{measurable embedding} if it is injective and measurable and $f(A)$ is measurable for every measurable $A\subseteq X$. Equivalently, $f$ is injective, $f(X)$ is measurable, and $f$ is an isomorphism of $X$ with $f(X)$, the latter with the subspace $\sigma$-algebra; this is the form in which the Dixmier paper defines measurable embeddings. Isomorphisms are measurable embeddings, and so is the inclusion of a measurable subset with its subspace $\sigma$-algebra.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L60-L68}{\texttt{MeasurableEmbedding}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L92-L94}{\texttt{MeasurableEmbedding.measurableSet\_range}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L703-L705}{\texttt{MeasurableEmbedding.equivRange}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L707-L713}{\texttt{MeasurableEmbedding.of\_measurable\_inverse\_on\_range}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L349-L352}{\texttt{MeasurableEquiv.measurableEmbedding}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L87-L90}{\texttt{MeasurableEmbedding.subtype\_coe}}.
+\end{definition}
+
+\begin{theorem}[Schr\"oder--Bernstein theorem for measurable embeddings {\cite[Lemma~2.11]{LupiniDixmierSpectra2026}}]\label{thm:bgt-schroeder-bernstein}
+\uses{def:bgt-measurable-embedding}
+Let $X$ and $Y$ be measurable spaces, and let $f\colon X\to Y$ and $g\colon Y\to X$ be measurable embeddings. There are measurable sets $A\subseteq X$ and $B\subseteq Y$ with $f(A)=Y\setminus B$ and $g(B)=X\setminus A$, and the map equal to $f$ on $A$ and to $g^{-1}$ on $X\setminus A$ is an isomorphism of $X$ with $Y$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Embedding.lean#L721-L772}{\texttt{MeasurableEmbedding.schroederBernstein}}.
+\end{theorem}
+
+\begin{proof}
+\uses{def:bgt-measurable-embedding}
+By definition, $f$ and $g$ map measurable sets to measurable sets. For $C\subseteq X$ put $F(C)=X\setminus g(Y\setminus f(C))$. The map $F$ sends measurable sets to measurable sets, and since $f$ and $g$ are injective, $F(\bigcap_nC_n)=\bigcap_nF(C_n)$ for every sequence $(C_n)$ of subsets of $X$. Let $A=\bigcap_nF^n(X)$, a measurable set. As $F^0(X)=X$ contains $F(X)$, we get $F(A)=\bigcap_nF^{n+1}(X)=A$. The set $B=Y\setminus f(A)$ is measurable, $f(A)=Y\setminus B$, and $g(B)=X\setminus F(A)=X\setminus A$. Hence the map $h$ equal to $f$ on $A$ and to $g^{-1}$ on $X\setminus A$ is a bijection of $X$ onto $Y$. Since $f$ restricts to an isomorphism of $A$ with $Y\setminus B$, and $g$ to an isomorphism of $B$ with $X\setminus A$, and all four sets are measurable, $h$ and $h^{-1}$ are measurable.
+\end{proof}
+
+\begin{definition}[Quotient $\sigma$-algebra {\cite[Section~2.5]{LupiniDixmierSpectra2026}}]\label{def:bgt-quotient-sigma-algebra}
+\uses{def:bgt-measurable-space}
+Let $(X,\mathcal{S})$ be a measurable space, $E$ an equivalence relation on $X$, and $q\colon X\to X/E$ the map sending a point to its class. The \emph{quotient $\sigma$-algebra} on $X/E$ consists of the sets $S\subseteq X/E$ with $q^{-1}(S)\in\mathcal{S}$. It is the largest $\sigma$-algebra on $X/E$ for which $q$ is measurable, and a map $h$ from $X/E$ to a measurable space is measurable if and only if $h\circ q$ is measurable.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L134-L138}{\texttt{Quotient.instMeasurableSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L143-L145}{\texttt{measurableSet\_quotient}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L147-L151}{\texttt{measurable\_from\_quotient}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L156-L159}{\texttt{measurable\_quotient\_mk''}}.
+\end{definition}
+
+\begin{definition}[Countably separated measurable space]\label{def:bgt-countably-separated}
+\uses{def:bgt-measurable-space}
+A family $\mathcal{A}$ of subsets of a set $X$ \emph{separates points} if for all distinct $x,y\in X$ some $A\in\mathcal{A}$ contains exactly one of $x$ and $y$. A measurable space is \emph{countably separated} if some countable family of measurable sets separates its points.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean#L320-L321}{\texttt{MeasurableSpace.CountablySeparated}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Order/Filter/CountableSeparatingOn.lean#L87-L89}{\texttt{HasCountableSeparatingOn}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-countably-separated-cantor}
+\uses{def:bgt-countably-separated, def:bgt-borel-sets}
+Let $X$ be a measurable space, and give the Cantor space $2^{\mathbb{N}}$ its Borel $\sigma$-algebra.
+\begin{enumerate}
+\item $X$ is countably separated if and only if there is an injective measurable map $X\to2^{\mathbb{N}}$.
+\item If $X$ is countably separated, every singleton of $X$ is measurable.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean#L448-L452}{\texttt{MeasurableSpace.measurable\_injection\_nat\_bool\_of\_countablySeparated}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean#L457-L463}{\texttt{MeasurableSpace.measurableSingletonClass\_of\_countablySeparated}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-countably-separated, prop:bgt-borel-products-subspaces}
+By Proposition~\ref{prop:bgt-borel-products-subspaces}, the Borel $\sigma$-algebra of $2^{\mathbb{N}}$ is generated by the sets $V_n=\{y:y(n)=1\}$, and these sets separate points. (1) If measurable sets $A_n$ separate the points of $X$, the map $c\colon X\to2^{\mathbb{N}}$ with $c(x)(n)=1$ if and only if $x\in A_n$ is injective, and it is measurable because $c^{-1}(V_n)=A_n$. Conversely, if $c\colon X\to2^{\mathbb{N}}$ is injective and measurable, the measurable sets $c^{-1}(V_n)$ separate points. (2) If the measurable sets $A_n$ separate points and $x\in X$, then $\{x\}$ is the intersection of the sets $A_n$ that contain $x$ and of the complements of the others.
+\end{proof}
+
+\subsection{Baire category and the Baire property}\label{sec:bgt-baire-category}
+
+Meagre sets are the topological counterpart of null sets. In a nonempty Polish space a comeagre set is dense and nonempty, so a property that holds on a comeagre set has instances: this is how the Niemiec paper finds its generic values and generators, and the Polish subgroups paper argues in the same way throughout.
+
+\begin{definition}[Nowhere dense, meagre and comeagre sets {\cite[Section~8.A]{Kechris1995}}]\label{def:bgt-meagre}
+\uses{}
+A subset $A$ of a topological space $X$ is \emph{nowhere dense} if its closure has empty interior. It is \emph{meagre} if it is contained in the union of a sequence of nowhere dense sets, equivalently if it is the union of such a sequence, and \emph{comeagre} if $X\setminus A$ is meagre.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L200-L200}{\texttt{IsNowhereDense}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L260-L260}{\texttt{IsMeagre}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L170-L171}{\texttt{residual}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L296-L307}{\texttt{isMeagre\_iff\_countable\_union\_isNowhereDense}}.
+\end{definition}
+
+\begin{proposition}[{\cite[Section~8.A]{Kechris1995}}]\label{prop:bgt-meagre-ideal}
+\uses{def:bgt-meagre, def:bgt-gdelta}
+Let $X$ be a topological space.
+\begin{enumerate}
+\item The empty set and every nowhere dense set are meagre, every subset of a meagre set is meagre, and the union of a countable family of meagre sets is meagre.
+\item A set $A\subseteq X$ is comeagre if and only if it contains the intersection of a sequence of dense open subsets of $X$. In particular, dense open sets and dense $G_\delta$ sets are comeagre, and the comeagre sets are closed under supersets and countable intersections.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L263-L265}{\texttt{IsMeagre.empty}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L315-L317}{\texttt{IsNowhereDense.isMeagre}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L269-L270}{\texttt{IsMeagre.mono}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L282-L285}{\texttt{isMeagre\_iUnion}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L188-L191}{\texttt{mem\_residual\_iff}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L177-L178}{\texttt{residual\_of\_dense\_open}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L181-L185}{\texttt{residual\_of\_dense\_G\ensuremath{\delta}}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/GDelta/Basic.lean#L173-L174}{\texttt{countableInterFilter\_residual}}.
+\end{proposition}
+
+\begin{definition}[Baire space {\cite[Proposition~8.1 and Definition~8.2]{Kechris1995}}]\label{def:bgt-baire-space}
+\uses{}
+A topological space is a \emph{Baire space} if the intersection of every sequence of dense open subsets of it is dense.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Defs/Basic.lean#L232-L233}{\texttt{BaireSpace}}.
+\end{definition}
+
+\begin{theorem}[Baire category theorem {\cite[Theorem~8.4]{Kechris1995}}]\label{thm:bgt-baire-category}
+\uses{def:bgt-baire-space, def:bgt-polish-space}
+Every completely metrizable space, and in particular every Polish space, is a Baire space.
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/CompleteMetrizable.lean#L26-L117}{\texttt{BaireSpace.of\_completelyPseudoMetrizable}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L142-L144}{\texttt{dense\_iInter\_of\_isOpen}}.
+\end{theorem}
+
+\begin{proposition}\label{prop:bgt-comeagre-baire}
+\uses{def:bgt-baire-space, def:bgt-meagre, def:bgt-gdelta}
+Let $X$ be a Baire space.
+\begin{enumerate}
+\item A set $A\subseteq X$ is comeagre if and only if it contains a dense $G_\delta$ set. Every comeagre set is dense, and the intersection of two dense $G_\delta$ sets is a dense $G_\delta$ set.
+\item No nonempty open subset of $X$ is meagre. If $X$ is nonempty, no comeagre subset of $X$ is meagre; in particular, every comeagre subset of $X$ is nonempty.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L147-L154}{\texttt{mem\_residual}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L162-L164}{\texttt{dense\_of\_mem\_residual}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L197-L200}{\texttt{Dense.inter\_of\_G\ensuremath{\delta}}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L170-L174}{\texttt{not\_isMeagre\_of\_isOpen}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/Lemmas.lean#L270-L274}{\texttt{not\_isMeagre\_of\_mem\_residual}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-baire-space, prop:bgt-meagre-ideal, prop:bgt-gdelta-operations}
+(1) By Proposition~\ref{prop:bgt-meagre-ideal}, a comeagre set contains the intersection of a sequence of dense open sets, which is a $G_\delta$ set and, as $X$ is a Baire space, dense; conversely, dense $G_\delta$ sets are comeagre. Hence comeagre sets are dense. The intersection of two dense $G_\delta$ sets is a $G_\delta$ set by Proposition~\ref{prop:bgt-gdelta-operations} and comeagre by Proposition~\ref{prop:bgt-meagre-ideal}, hence dense. (2) If a nonempty open set $U$ were meagre, $X\setminus U$ would be comeagre, hence dense, although it misses $U$. If $A$ is both comeagre and meagre, then $\emptyset=A\cap(X\setminus A)$ is comeagre, hence dense, so $X$ is empty.
+\end{proof}
+
+\begin{proposition}\label{prop:bgt-meagre-open-maps}
+\uses{def:bgt-meagre}
+Let $f\colon X\to Y$ be a continuous open map between topological spaces. If $B\subseteq Y$ is meagre, then $f^{-1}(B)$ is meagre; equivalently, the preimage of a comeagre subset of $Y$ is comeagre in $X$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L172-L174}{\texttt{IsMeagre.preimage\_of\_isOpenMap}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L165-L169}{\texttt{tendsto\_residual\_of\_isOpenMap}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-meagre}
+The closure of a nowhere dense set is closed and nowhere dense, so $B$ is contained in the union of a sequence of closed nowhere dense sets $N_n$. Each $f^{-1}(N_n)$ is closed, and its interior $U$ is empty, for otherwise $f(U)$ would be a nonempty open subset of $N_n$. So each $f^{-1}(N_n)$ is nowhere dense, and $f^{-1}(B)\subseteq\bigcup_nf^{-1}(N_n)$ is meagre.
+\end{proof}
+
+\begin{definition}[Baire property {\cite[Section~8.F]{Kechris1995}}]\label{def:bgt-baire-property}
+\uses{def:bgt-meagre}
+A subset $A$ of a topological space $X$ has the \emph{Baire property} if there is an open set $U\subseteq X$ such that the symmetric difference $A\mathbin{\triangle}U=(A\setminus U)\cup(U\setminus A)$ is meagre.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L64-L65}{\texttt{BaireMeasurableSet}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L155-L157}{\texttt{BaireMeasurableSet.iff\_residualEq\_isOpen}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-baire-property}
+\uses{def:bgt-baire-property, def:bgt-borel-sets}
+Let $X$ and $Y$ be topological spaces.
+\begin{enumerate}
+\item The subsets of $X$ with the Baire property form a $\sigma$-algebra that contains the open sets and the meagre sets; in particular, every Borel set has the Baire property \cite[Proposition~8.22]{Kechris1995}.
+\item A set $A\subseteq X$ has the Baire property if and only if there is a Borel set $B\subseteq X$ such that $A\mathbin{\triangle}B$ is meagre.
+\item If $f\colon X\to Y$ is continuous and open and $B\subseteq Y$ has the Baire property, then $f^{-1}(B)$ has the Baire property.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L83-L83}{\texttt{BaireMeasurableSet.compl}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L90-L92}{\texttt{BaireMeasurableSet.iUnion}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L79-L81}{\texttt{IsOpen.baireMeasurableSet}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L87-L88}{\texttt{IsMeagre.baireMeasurableSet}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L74-L77}{\texttt{MeasurableSet.baireMeasurableSet}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L147-L152}{\texttt{BaireMeasurableSet.residualEq\_isOpen}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Baire/BaireMeasurable.lean#L177-L182}{\texttt{BaireMeasurableSet.preimage}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-baire-property, def:bgt-borel-sets, prop:bgt-meagre-ideal, prop:bgt-meagre-open-maps}
+(1) is \cite[Proposition~8.22]{Kechris1995}. (2) Open sets are Borel, which gives one direction. Conversely, if $B$ is Borel and $A\mathbin{\triangle}B$ is meagre, (1) gives an open set $U$ with $B\mathbin{\triangle}U$ meagre, and $A\mathbin{\triangle}U\subseteq(A\mathbin{\triangle}B)\cup(B\mathbin{\triangle}U)$ is meagre by Proposition~\ref{prop:bgt-meagre-ideal}. (3) If $U\subseteq Y$ is open and $B\mathbin{\triangle}U$ is meagre, then $f^{-1}(U)$ is open and $f^{-1}(B)\mathbin{\triangle}f^{-1}(U)=f^{-1}(B\mathbin{\triangle}U)$ is meagre by Proposition~\ref{prop:bgt-meagre-open-maps}.
+\end{proof}
+
+\subsection{Standard Borel spaces and analytic sets}\label{sec:bgt-standard-borel}
+
+A standard Borel space keeps only the Borel sets of a Polish topology. The Lusin--Souslin theorem makes this category rigid: a Borel injection is an isomorphism onto a Borel image, and refining a Polish topology does not change its Borel sets.
+
+\begin{definition}[Standard Borel space {\cite[Definition~12.5]{Kechris1995}}]\label{def:bgt-standard-borel}
+\uses{def:bgt-borel-sets, def:bgt-polish-space}
+A measurable space $(X,\mathcal{S})$ is \emph{standard Borel} if there is a Polish topology on $X$ whose Borel $\sigma$-algebra is $\mathcal{S}$; equivalently, if it is isomorphic to $(Y,\mathbf{B}(Y))$ for some Polish space $Y$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L81-L83}{\texttt{StandardBorelSpace}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L98-L101}{\texttt{upgradeStandardBorel}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L105-L108}{\texttt{eq\_borel\_upgradeStandardBorel}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-standard-borel-closure}
+\uses{def:bgt-standard-borel, def:bgt-countably-separated}
+\begin{enumerate}
+\item Every Polish space, with its Borel $\sigma$-algebra, is a standard Borel space.
+\item The product of a finite or countable family of standard Borel spaces is standard Borel \cite[Section~12.B]{Kechris1995}.
+\item A Borel subset of a standard Borel space, with the subspace $\sigma$-algebra, is standard Borel \cite[Corollary~13.4]{Kechris1995}.
+\item A standard Borel space is countably separated, its $\sigma$-algebra is generated by a countable family of sets, and its singletons are measurable.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L117-L120}{\texttt{standardBorel\_of\_polish}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L146-L149}{\texttt{StandardBorelSpace.prod}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L152-L159}{\texttt{StandardBorelSpace.pi\_countable}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L1108-L1112}{\texttt{MeasurableSet.standardBorel}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L128-L133}{\texttt{countablyGenerated\_of\_standardBorel}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L134-L137}{\texttt{measurableSingleton\_of\_standardBorel}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean#L354-L359}{\texttt{MeasurableSpace.separatesPoints\_of\_measurableSingletonClass}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/CountablyGenerated.lean#L380-L386}{\texttt{MeasurableSpace.countablySeparated\_of\_separatesPoints}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-standard-borel, def:bgt-countably-separated, prop:bgt-polish-subspaces, prop:bgt-borel-products-subspaces}
+(1) is the definition. (2) Choose Polish topologies inducing the $\sigma$-algebras of the factors. Their product is Polish by Proposition~\ref{prop:bgt-polish-subspaces}, and its Borel $\sigma$-algebra is the product $\sigma$-algebra by Proposition~\ref{prop:bgt-borel-products-subspaces}. (3) is \cite[Corollary~13.4]{Kechris1995}. (4) Let $(U_n)$ be a countable basis of a Polish topology inducing the $\sigma$-algebra. The sets $U_n$ generate the Borel sets, since every open set is a union of some of them, and they separate points, since the topology is Hausdorff; singletons are closed, hence measurable.
+\end{proof}
+
+\begin{theorem}[Lusin--Souslin theorem {\cite[Theorem~15.1 and Corollary~15.2]{Kechris1995}}]\label{thm:bgt-lusin-souslin}
+\uses{def:bgt-standard-borel, def:bgt-countably-separated, def:bgt-measurable-embedding}
+Let $X$ be a standard Borel space, $Y$ a countably separated measurable space, for instance a standard Borel space, and $f\colon X\to Y$ a measurable map. If $A\subseteq X$ is Borel and $f$ is injective on $A$, then $f(A)$ is measurable. Consequently, every injective measurable map from $X$ to $Y$ is a measurable embedding, and two standard Borel spaces that admit Borel injections into each other are Borel isomorphic \cite[Theorem~15.7]{Kechris1995}.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L834-L850}{\texttt{MeasurableSet.image\_of\_measurable\_injOn}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L881-L887}{\texttt{Measurable.measurableEmbedding}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L1125-L1129}{\texttt{PolishSpace.borelSchroederBernstein}}.
+\end{theorem}
+
+\begin{proof}
+\uses{prop:bgt-countably-separated-cantor, prop:bgt-standard-borel-closure, thm:bgt-schroeder-bernstein}
+If $Y$ is standard Borel, the first assertion is \cite[Theorem~15.1 and Corollary~15.2]{Kechris1995}. In general, Proposition~\ref{prop:bgt-countably-separated-cantor} gives an injective measurable map $c\colon Y\to2^{\mathbb{N}}$. Then $c\circ f$ is injective on $A$ and $2^{\mathbb{N}}$ is standard Borel, so $c(f(A))$ is Borel, and $f(A)=c^{-1}(c(f(A)))$ is measurable. The second assertion follows, since the measurable subsets of $X$ are its Borel sets. For the third, standard Borel spaces are countably separated by Proposition~\ref{prop:bgt-standard-borel-closure}, so the two Borel injections are measurable embeddings, and Theorem~\ref{thm:bgt-schroeder-bernstein} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:bgt-finer-topology-borel}
+\uses{def:bgt-borel-sets, def:bgt-polish-space}
+Let $\tau\subseteq\tau'$ be Polish topologies on a set $X$. Then $\mathbf{B}(\tau)=\mathbf{B}(\tau')$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L890-L899}{\texttt{MeasureTheory.borel\_eq\_borel\_of\_le}}.
+\end{corollary}
+
+\begin{proof}
+\uses{prop:bgt-continuous-borel, prop:bgt-standard-borel-closure, thm:bgt-lusin-souslin}
+Every $\tau$-open set is $\tau'$-open, so $\mathbf{B}(\tau)\subseteq\mathbf{B}(\tau')$. Conversely, the identity map from $(X,\tau')$ to $(X,\tau)$ is continuous, hence Borel by Proposition~\ref{prop:bgt-continuous-borel}, and injective. Both spaces are standard Borel by Proposition~\ref{prop:bgt-standard-borel-closure}, so Theorem~\ref{thm:bgt-lusin-souslin} shows that every $\tau'$-Borel set, which is its own image under the identity, is $\tau$-Borel.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem~13.11]{Kechris1995}}]\label{thm:bgt-borel-map-continuous}
+\uses{def:bgt-polish-space, def:bgt-borel-sets, cor:bgt-finer-topology-borel}
+Let $(X,\tau)$ be a Polish space, $Y$ a second countable space and $f\colon X\to Y$ a Borel map. There is a Polish topology $\tau'\supseteq\tau$ on $X$ for which $f$ is continuous; by Corollary~\ref{cor:bgt-finer-topology-borel}, $\tau'$ has the same Borel sets as $\tau$.
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L329-L347}{\texttt{Measurable.exists\_continuous}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L890-L899}{\texttt{MeasureTheory.borel\_eq\_borel\_of\_le}}.
+\end{theorem}
+
+\begin{definition}[Analytic sets {\cite[Definition~14.1]{Kechris1995}}]\label{def:bgt-analytic}
+\uses{def:bgt-polish-space}
+A subset $A$ of a Polish space $X$ is \emph{analytic} if there are a Polish space $Y$ and a continuous map $f\colon Y\to X$ with $f(Y)=A$; equivalently, $A$ is empty or the image of a continuous map from $\mathbb{N}^{\mathbb{N}}$ to $X$. A set is \emph{coanalytic} if its complement is analytic.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L184-L185}{\texttt{MeasureTheory.AnalyticSet}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L210-L224}{\texttt{MeasureTheory.analyticSet\_iff\_exists\_polishSpace\_range}}.
+\end{definition}
+
+\begin{proposition}[{\cite[Section~14.A and Proposition~14.4]{Kechris1995}}]\label{prop:bgt-analytic-images}
+\uses{def:bgt-analytic, def:bgt-standard-borel}
+Let $X$ be a standard Borel space, $Y$ a Polish space and $f\colon X\to Y$ a Borel map. For every Borel set $A\subseteq X$, the image $f(A)$ is analytic. In particular, every Borel subset of a Polish space is analytic.
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L351-L361}{\texttt{MeasurableSet.analyticSet\_image}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L315-L325}{\texttt{MeasurableSet.analyticSet}}.
+\end{proposition}
+
+\begin{theorem}[Lusin separation theorem {\cite[Theorem~14.7]{Kechris1995}}]\label{thm:bgt-lusin-separation}
+\uses{def:bgt-analytic, def:bgt-borel-sets}
+Let $X$ be a Polish space and $A,B\subseteq X$ disjoint analytic sets. There is a Borel set $C\subseteq X$ with $A\subseteq C$ and $C\cap B=\emptyset$.
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L510-L518}{\texttt{MeasureTheory.AnalyticSet.measurablySeparable}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L378-L379}{\texttt{MeasureTheory.MeasurablySeparable}}.
+\end{theorem}
+
+\begin{corollary}[Souslin's theorem {\cite[Theorem~14.11]{Kechris1995}}]\label{cor:bgt-souslin}
+\uses{def:bgt-analytic, def:bgt-borel-sets}
+Let $X$ be a Polish space. A set $A\subseteq X$ is Borel if and only if it is both analytic and coanalytic.
+% lean-link
+\par\noindent Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L522-L526}{\texttt{MeasureTheory.AnalyticSet.measurableSet\_of\_compl}}; Formalised in Mathlib, in a more general form, as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/Constructions/Polish/Basic.lean#L315-L325}{\texttt{MeasurableSet.analyticSet}}.
+\end{corollary}
+
+\begin{proof}
+\uses{prop:bgt-analytic-images, thm:bgt-lusin-separation}
+Borel sets and their complements are analytic by Proposition~\ref{prop:bgt-analytic-images}. If $A$ and $X\setminus A$ are analytic, Theorem~\ref{thm:bgt-lusin-separation} gives a Borel set $C$ with $A\subseteq C$ and $C\cap(X\setminus A)=\emptyset$, that is, $A=C$.
+\end{proof}
+
+\subsection{Ordinals and cardinals}\label{sec:bgt-ordinals}
+
+Ranks of Borel sets and of subgroups are countable ordinals, and the continuum hypothesis of the Dixmier paper is a statement about cardinals. This section fixes the vocabulary.
+
+\begin{definition}[Ordinals {\cite[Definitions~2.9 and~2.10]{Jech2003}}]\label{def:bgt-ordinal}
+\uses{}
+A set is \emph{transitive} if each of its elements is a subset of it, and an \emph{ordinal} is a transitive set that is well-ordered by $\in$; ordinals are compared by $\alpha<\beta$ if $\alpha\in\beta$. Every well-ordered set is isomorphic to exactly one ordinal, its \emph{order type}. The \emph{successor} of an ordinal $\alpha$ is $\alpha+1=\alpha\cup\{\alpha\}$, and an ordinal is a \emph{limit ordinal} if it is neither $0=\emptyset$ nor a successor. The least limit ordinal is $\omega$, the order type of $\mathbb{N}$. The \emph{sum} $\alpha+\beta$ is the order type of the disjoint union of $\alpha$ and $\beta$, ordered so that every element of $\alpha$ precedes every element of $\beta$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L105-L106}{\texttt{Ordinal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L142-L143}{\texttt{Ordinal.type}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Order/SuccPred/Limit.lean#L90-L94}{\texttt{Order.IsSuccLimit}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L795-L799}{\texttt{Ordinal.omega0}}.
+\end{definition}
+
+\begin{proposition}[Transfinite induction and recursion {\cite[Theorems~2.14 and~2.15]{Jech2003}}]\label{prop:bgt-transfinite-induction}
+\uses{def:bgt-ordinal}
+\begin{enumerate}
+\item Every ordinal is $0$, a successor ordinal or a limit ordinal.
+\item If a class $C$ of ordinals contains $0$, contains $\alpha+1$ whenever it contains $\alpha$, and contains every limit ordinal $\lambda$ such that it contains every $\xi<\lambda$, then $C$ contains every ordinal.
+\item Given a set $a$ and operations $S$ and $L$, there is exactly one function $F$ on the ordinals with $F(0)=a$, with $F(\alpha+1)=S(\alpha,F(\alpha))$ for every ordinal $\alpha$, and with $F(\lambda)=L(\lambda,F|\lambda)$ for every limit ordinal $\lambda$, where $F|\lambda$ is the restriction of $F$ to $\lambda$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L149-L150}{\texttt{Ordinal.zero\_or\_succ\_or\_isSuccLimit}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L158-L163}{\texttt{Ordinal.limitRecOn}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L164-L167}{\texttt{Ordinal.limitRecOn\_zero}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L168-L172}{\texttt{Ordinal.limitRecOn\_add\_one}}; Formalised in part in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L178-L180}{\texttt{Ordinal.limitRecOn\_limit}}.
+\end{proposition}
+
+\begin{definition}[Cardinals, alephs and the continuum {\cite[p.~30 and p.~37]{Jech2003}}]\label{def:bgt-cardinal}
+\uses{def:bgt-ordinal, prop:bgt-transfinite-induction}
+The \emph{cardinality} $|X|$ of a set $X$ is the least ordinal in bijection with $X$; the ordinals of this form are the \emph{cardinals}, and $X$ is \emph{countable} if $|X|\le\aleph_0=\omega$. For every ordinal $\alpha$ the infinite cardinal $\aleph_\alpha$, written $\omega_\alpha$ when it is used as an ordinal, is defined by recursion: $\aleph_0=\omega$, $\aleph_{\alpha+1}$ is the least cardinal greater than $\aleph_\alpha$, and $\aleph_\lambda$ is the supremum of the cardinals $\aleph_\alpha$, $\alpha<\lambda$, for a limit ordinal $\lambda$. Thus $\omega_1$ is the least uncountable ordinal. The \emph{continuum} is $\mathfrak{c}=2^{\aleph_0}=|\mathcal{P}(\mathbb{N})|$, and the \emph{continuum hypothesis} is the statement $2^{\aleph_0}=\aleph_1$.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Defs.lean#L81-L82}{\texttt{Cardinal}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Defs.lean#L87-L91}{\texttt{Cardinal.mk}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L1039-L1045}{\texttt{Cardinal.ord}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L598-L601}{\texttt{Ordinal.card}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Defs.lean#L478-L482}{\texttt{Cardinal.aleph0}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L414-L418}{\texttt{Cardinal.aleph}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L205-L209}{\texttt{Ordinal.omega}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L436-L437}{\texttt{Cardinal.ord\_aleph}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Continuum.lean#L31-L36}{\texttt{Cardinal.continuum}}.
+\end{definition}
+
+\begin{proposition}\label{prop:bgt-countable-ordinals}
+\uses{def:bgt-cardinal}
+Let $\alpha$ and $\beta$ be ordinals.
+\begin{enumerate}
+\item $\beta<\omega_\alpha$ if and only if $|\beta|<\aleph_\alpha$. In particular, $\beta<\omega_1$ if and only if $\beta$ is countable, and a cardinal $\kappa$ satisfies $\kappa<\aleph_1$ if and only if $\kappa\le\aleph_0$.
+\item Every $\omega_\alpha$ is a limit ordinal, and $\omega<\omega_1$.
+\item The supremum of a countable set of countable ordinals is a countable ordinal.
+\item Every limit ordinal $\lambda$ satisfies $\omega\le\lambda$, and $1+\beta=\beta$ for every $\beta\ge\omega$.
+\item The set of ordinals smaller than $\alpha$ has cardinality $|\alpha|$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L522-L525}{\texttt{Cardinal.lt\_omega\_iff\_card\_lt}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L534-L535}{\texttt{Cardinal.lt\_aleph\_one\_iff}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Basic.lean#L442-L445}{\texttt{Cardinal.mk\_le\_aleph0\_iff}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L508-L512}{\texttt{Cardinal.isSuccLimit\_omega}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Aleph.lean#L252-L254}{\texttt{Ordinal.omega0\_lt\_omega\_one}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Regular.lean#L100-L105}{\texttt{Ordinal.iSup\_lt\_omega\_one}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L955-L956}{\texttt{Ordinal.omega0\_le\_of\_isSuccLimit}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Arithmetic.lean#L977-L978}{\texttt{Ordinal.one\_add\_of\_omega0\_le}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Ordinal/Basic.lean#L785-L790}{\texttt{Cardinal.mk\_Iio\_ordinal}}.
+\end{proposition}
+
+\begin{proof}
+\uses{def:bgt-cardinal, def:bgt-ordinal}
+(1) The ordinal $\omega_\alpha$ is the least ordinal of cardinality $\aleph_\alpha$. If $\beta<\omega_\alpha$, then $\beta\subseteq\omega_\alpha$, so $|\beta|\le\aleph_\alpha$, and $|\beta|\ne\aleph_\alpha$ by minimality; if $\beta\ge\omega_\alpha$, then $|\beta|\ge\aleph_\alpha$. The rest follows because $\aleph_1$ is the least cardinal greater than $\aleph_0$. (2) An infinite ordinal $\gamma$ is in bijection with $\gamma+1$, so the least ordinal of a given infinite cardinality is not a successor; and $\omega$ is countable. (3) The supremum of a set of ordinals is its union, and a countable union of countable sets is countable. (4) The first assertion holds because $\omega$ is the least limit ordinal. If $\beta\ge\omega$, then $\beta=\omega+\delta$ for some ordinal $\delta$, and $1+\beta=(1+\omega)+\delta=\omega+\delta=\beta$, since $1+\omega$ is the order type of $\mathbb{N}$ with one point added below, which is again $\omega$. (5) The set of ordinals smaller than $\alpha$ is $\alpha$ itself.
+\end{proof}
+
+\begin{proposition}[{\cite[(4.1), p.~37, and Theorem~4.1]{Jech2003}}]\label{prop:bgt-continuum}
+\uses{def:bgt-cardinal}
+$|\mathbb{R}|=\mathfrak{c}$ and $\aleph_0<\mathfrak{c}$. Hence $\aleph_1\le\mathfrak{c}$, and the continuum hypothesis says that $\mathbb{R}$ is in bijection with $\omega_1$.
+% lean-link
+\par\noindent Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Real/Cardinality.lean#L185-L195}{\texttt{Cardinal.mk\_real}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Continuum.lean#L65-L66}{\texttt{Cardinal.aleph0\_lt\_continuum}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Continuum.lean#L85-L89}{\texttt{Cardinal.aleph\_one\_le\_continuum}}; Formalised in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/SetTheory/Cardinal/Continuum.lean#L37-L40}{\texttt{Cardinal.two\_power\_aleph0}}.
+\end{proposition}
+
+\subsection{The Borel hierarchy}\label{sec:bgt-borel-hierarchy}
+
+Sorting Borel sets by the number of alternations of countable unions and complements needed to obtain them from open sets gives the Borel hierarchy, indexed by the countable ordinals. The Polish subgroups paper classifies Polish subgroups by their position in it.
+
+\begin{definition}[Borel hierarchy {\cite[Section~11.B]{Kechris1995}}]\label{def:bgt-borel-hierarchy}
+\uses{def:bgt-borel-sets, def:bgt-gdelta, def:bgt-cardinal, prop:bgt-transfinite-induction}
+Let $X$ be a metrizable space. For $1\le\xi<\omega_1$ define by transfinite recursion
+\[
+\boldsymbol{\Sigma}^0_1(X)=\{U\subseteq X:U\text{ is open}\},\qquad
+\boldsymbol{\Pi}^0_\xi(X)=\{X\setminus A:A\in\boldsymbol{\Sigma}^0_\xi(X)\},
+\]
+and, for $\xi>1$, let $\boldsymbol{\Sigma}^0_\xi(X)$ consist of the sets $\bigcup_nA_n$ with $A_n\in\boldsymbol{\Pi}^0_{\xi_n}(X)$ for some $1\le\xi_n<\xi$. Put $\boldsymbol{\Delta}^0_\xi(X)=\boldsymbol{\Sigma}^0_\xi(X)\cap\boldsymbol{\Pi}^0_\xi(X)$. Thus $\boldsymbol{\Sigma}^0_1$ and $\boldsymbol{\Pi}^0_1$ consist of the open and the closed sets, and $\boldsymbol{\Sigma}^0_2$ and $\boldsymbol{\Pi}^0_2$ of the $F_\sigma$ and the $G_\delta$ sets.
+\end{definition}
+
+\begin{proposition}[{\cite[Section~11.B, Proposition~22.1 and Theorem~22.4]{Kechris1995}}]\label{prop:bgt-borel-hierarchy}
+\uses{def:bgt-borel-hierarchy, def:bgt-polish-space}
+Let $X$ be a metrizable space and $1\le\xi<\omega_1$.
+\begin{enumerate}
+\item $\boldsymbol{\Sigma}^0_\xi(X)\cup\boldsymbol{\Pi}^0_\xi(X)\subseteq\boldsymbol{\Delta}^0_{\xi+1}(X)$, and $\mathbf{B}(X)$ is the union of the classes $\boldsymbol{\Sigma}^0_\eta(X)$, $1\le\eta<\omega_1$.
+\item The classes $\boldsymbol{\Sigma}^0_\xi(X)$, $\boldsymbol{\Pi}^0_\xi(X)$ and $\boldsymbol{\Delta}^0_\xi(X)$ are closed under finite unions, finite intersections and preimages by continuous maps between metrizable spaces; $\boldsymbol{\Sigma}^0_\xi(X)$ is closed under countable unions, $\boldsymbol{\Pi}^0_\xi(X)$ under countable intersections, and $\boldsymbol{\Delta}^0_\xi(X)$ under complements.
+\item If $X$ is an uncountable Polish space, then $\boldsymbol{\Sigma}^0_\xi(X)\ne\boldsymbol{\Pi}^0_\xi(X)$, so that $\boldsymbol{\Delta}^0_\xi(X)\subsetneq\boldsymbol{\Sigma}^0_\xi(X)\subsetneq\boldsymbol{\Delta}^0_{\xi+1}(X)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Group actions and orbit equivalence relations}\label{sec:bgt-group-actions}
+
+Polish groups enter descriptive set theory through their actions. In the Dixmier paper the spectrum of a separable C*-algebra is the quotient of a Polish space of irreducible representations by unitary equivalence, the orbit equivalence relation of a unitary group, and in the Polish subgroups paper a subgroup is studied through its coset equivalence relation.
+
+\begin{definition}[Polish $G$-spaces and orbit equivalence relations {\cite[Section~3.1]{Gao2009}}]\label{def:bgt-polish-g-space}
+\uses{def:bgt-polish-group, def:bgt-standard-borel, def:bgt-quotient-sigma-algebra}
+An \emph{action} of a group $G$ on a set $X$ is a map $G\times X\to X$, $(g,x)\mapsto g\cdot x$, with $1\cdot x=x$ and $g\cdot(h\cdot x)=(gh)\cdot x$. If $G$ is a Polish group, a \emph{Polish $G$-space} is a Polish space $X$ with an action of $G$ that is continuous as a map $G\times X\to X$ \cite[Section~2.1]{BeckerKechris1996}. The \emph{orbit} of $x\in X$ is $G\cdot x=\{g\cdot x:g\in G\}$, and the \emph{orbit equivalence relation} $E^X_G$ relates $x$ and $y$ if $y\in G\cdot x$. The orbit space $X/G=X/E^X_G$ of a Polish $G$-space carries the quotient $\sigma$-algebra of $\mathbf{B}(X)$; more generally, the quotient of a standard Borel space by an equivalence relation that is a Borel subset of $X\times X$, with the quotient $\sigma$-algebra, is a \emph{quotient Borel space} \cite[Section~2.5]{LupiniDixmierSpectra2026}.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Group/Action/Defs.lean#L135-L137}{\texttt{MulAction}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/MulAction.lean#L46-L51}{\texttt{ContinuousSMul}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/GroupAction/Defs.lean#L49-L50}{\texttt{MulAction.orbit}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/GroupAction/Defs.lean#L282-L284}{\texttt{MulAction.orbitRel}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/GroupAction/Defs.lean#L289-L290}{\texttt{MulAction.orbitRel\_apply}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/GroupAction/Defs.lean#L344-L345}{\texttt{MulAction.orbitRel.Quotient}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/MeasureTheory/MeasurableSpace/Constructions.lean#L134-L138}{\texttt{Quotient.instMeasurableSpace}}.
+\end{definition}
+
+\begin{definition}[Coset equivalence relation]\label{def:bgt-coset-equivalence}
+\uses{def:bgt-polish-g-space}
+Let $H$ be a subgroup of a group $G$. The \emph{left coset relation} of $H$ relates $x,y\in G$ if $x^{-1}y\in H$, that is, if $xH=yH$; its classes are the left cosets of $H$, and its quotient is $G/H$. It is the orbit equivalence relation of the action of $H$ on $G$ given by $h\cdot x=xh^{-1}$. If $G$ is a topological group and $H$ carries a group topology for which the inclusion $H\to G$ is continuous, for instance the subspace topology, this action is continuous.
+% lean-link
+\par\noindent Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/Coset/Defs.lean#L66-L67}{\texttt{QuotientGroup.leftRel}}; Defined in Mathlib as \href{https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/Coset/Defs.lean#L71-L79}{\texttt{QuotientGroup.leftRel\_apply}}.
+\end{definition}
+
+% formalisation-note
+
+The statements of this entry are formalised in Mathlib, the mathematical library of Lean~4 (\href{https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d}{leanprover-community/mathlib4}, commit \texttt{db584cd6d46c92f209a44c0f1c829460d327499d}, the commit pinned by the PaperFormalizer toolkit, with Lean~4.33.0), released under the Apache License~2.0; as Mathlib background they rest on no axiom beyond those of Lean. Some statements are not formalised, or only in part, at this commit. Mathlib has no Borel hierarchy, so Definition~\ref{def:bgt-borel-hierarchy} and Proposition~\ref{prop:bgt-borel-hierarchy} have no Mathlib counterpart; the formalisation of \cite{LupiniPolishSubgroupsArXiv2026} defines the hierarchy itself, by the recursion of Definition~\ref{def:bgt-borel-hierarchy}. Mathlib does not prove that $G_\delta$ subspaces of Polish spaces are Polish, nor the converse, in Proposition~\ref{prop:bgt-polish-subspaces}~(1); the same formalisation proves the first of these for its own use. Mathlib does not state the uniqueness in Proposition~\ref{prop:bgt-transfinite-induction}~(3) or the converse in Proposition~\ref{prop:bgt-countably-separated-cantor}~(1), both of which follow at once from what it does state. Tau Ceti (\href{https://github.com/TauCetiProject/TauCeti}{TauCetiProject/TauCeti}, commits \texttt{a6027b1d24fcb935c53bd5b50d11b40991cda418} and \texttt{7550358f47732d3a41117cdb6dc90d7aae03dcad}, also under the Apache License~2.0) contributes no declaration to this entry: the papers take these notions from Mathlib alone. The toolkit vendors part of Tau Ceti, from these two commits, in \texttt{Papers/PedersenFellMooreRanks/Helpers/External/TauCeti}; that copy concerns representations of compact groups, completions of C*-algebras and Haar measure, not the topics of this entry. The formalised papers that use this entry are in \texttt{Papers/ComplexityPolishSubgroups20261115}, \texttt{Papers/NiemiecUniversalGroups260925151v1}, \texttt{Papers/DixmierSpectra260926319v2}, \texttt{Papers/PedersenFellMooreRanks} and \texttt{Papers/LiminaryCharacterization20261113} of the toolkit, at commit \texttt{b128604a809f33c44412d44776cdbf82f677a0aa}.

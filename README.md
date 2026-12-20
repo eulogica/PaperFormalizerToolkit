@@ -1,1 +1,24 @@
 # PaperFormalizerToolkit
+
+A Lean 4 project with Mathlib (Lean `v4.33.0`, Mathlib at `db584cd6d46c92f209a44c0f1c829460d327499d`), built with PaperFormalizer. It has two libraries:
+
+* `Toolkit/`: reusable results (`Foundations`, `Tricks`, and `Staging` for results not yet promoted);
+* `Papers/`: one module tree for each formalised paper.
+
+The formalised papers are:
+
+| folder | paper |
+| --- | --- |
+| `Papers/ComplexityPolishSubgroups20261115` | M. Lupini, *Complexity classes of Polish subgroups* ([arXiv:2202.01965](https://arxiv.org/abs/2202.01965)) |
+| `Papers/NiemiecUniversalGroups260925151v1` | A. Codenotti and M. Lupini, *The universal valued Abelian groups of Niemiec are Lévy, strongly exotic, extremely amenable, and G<sub>r</sub>(0) is generically monothetic* ([arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1)) |
+| `Papers/PedersenFellMooreRanks` | A. Codenotti, M. Lupini and F. Milizia, *Pedersen and Fell ranks of Moore groups* ([Zenodo](https://doi.org/10.5281/zenodo.25120297)) |
+| `Papers/DixmierSpectra260926319v2` | M. Lupini, *Solution to Dixmier's problem about spectra of C\*-algebras* ([arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2)) |
+| `Papers/LiminaryCharacterization20261113` | M. Lupini, *A new characterization of (pre)liminary C\*-algebras* ([arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6)) |
+
+Some cited published results enter the formalisations as axioms or as hypotheses of the Lean statements, and some results are formalised only in part. The pages in [`modernmath/`](modernmath/README.md) state the results, with proofs, and link each formalised statement to its Lean declaration. They also cover the background the papers take from Mathlib and Tau Ceti, and say which results are formalised and through which axioms. The pages follow the conventions of [ModernMath](https://modernmath.com) but are not part of it.
+
+Build with `lake exe cache get` and then `lake build Toolkit Papers`. `Papers/PedersenFellMooreRanks/Helpers/External` vendors files from Tau Ceti and other Lean projects; their porting notes record the source commits.
+
+## Licence
+
+Apache License 2.0; see [`LICENSE`](LICENSE).

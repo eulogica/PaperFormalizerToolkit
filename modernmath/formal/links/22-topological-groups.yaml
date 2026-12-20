@@ -1,0 +1,2093 @@
+# Formal links of the entries of 22-topological-groups, in the format of ModernMath's formal/README.md.
+
+# 01-universal-valued-abelian-groups
+def:uvg-value:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.Value
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      An abbreviation for Mathlib's `AddGroupNorm`: a function to the reals, zero exactly at
+      zero, symmetric and subadditive (non-negativity follows). Lean marker
+      `-- @node: def:value`. A definition; no axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.Semivalue
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The semivalue, an abbreviation for Mathlib's `AddGroupSeminorm`. Unlabelled helper
+      with no `@node` marker. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.valueMetric
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The metric d_p on `WithValue G p` (the group G with the normed-group structure of p);
+      `valueMetric_dist` states dist x y = p (x - y). Lean marker
+      `-- @node: def:metric-from-value`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-completion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.valuedCompletion
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      `UniformSpace.Completion (WithValue G p)`, the Hausdorff completion of the metric
+      d_p, with Mathlib's extension of the group structure and of the norm. Lean marker
+      `-- @node: def:completion`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-class-o-zero:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.ClassOZero
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      p (n • x) / n tends to 0 as the natural number n tends to infinity, for every x.
+      Lean marker `-- @node: def:class-o-zero`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-classes:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassZero
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Membership in G_r(0): separable (`SeparableValuedAbelian`, marker
+      `-- @node: def:separable-valued-abelian-groups`), of class O_0, and p ≤ 1 when
+      r = 1. Lean marker `-- @node: def:valued-group-classes-zero`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassPositive
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Membership in G_r(N) for N ≥ 2: membership in G_r(0) and N • x = 0 for every x.
+      Lean marker `-- @node: def:valued-group-classes-positive`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.SeparableValuedAbelian
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The class of separable valued Abelian groups. Lean marker
+      `-- @node: def:separable-valued-abelian-groups`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.InValuedClass
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The class G_r(N) for any natural N: `ValuedGroupClassPositive` if 2 ≤ N and
+      `ValuedGroupClassZero` otherwise. Unlabelled helper with no `@node` marker, used by
+      every statement on G_r(N). No axioms.
+    checked: 2026-12-20
+
+lem:uvg-torsion-class-o-zero:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.torsion_classOZero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first assertion: a valued Abelian group in which every element has finite order
+      (`IsAddTorsion`) is of class O_0. Helper marker `-- @node: torsion_classOZero`. No
+      hypotheses beyond the statement; no axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.finiteValue_inClassZero
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The second assertion for N = 0: a finite valued group with p ≤ 1 when r = 1 is in
+      G_r(0) (separability is automatic and class O_0 is `finiteValue_classOZero`). For
+      N ≥ 2 one adds N • x = 0, and `finiteExponent_classOZero` gives class O_0 for any
+      group of exponent dividing N. Helper marker `-- @node: finiteValue_inClassZero`. No
+      axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.finiteExponent_classOZero
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      A valued Abelian group with N • x = 0 for all x, for some N > 0, is of class O_0
+      (in T10.lean). Helper marker `-- @node: finiteExponent_classOZero`. No axioms beyond
+      Lean's.
+    checked: 2026-12-20
+
+def:uvg-almost-isometry:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.AlmostIsometry
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The structure records 0 < ε < 1 together with the two inequalities. Injectivity is
+      required separately where it is used (`ApproximateExtensionProperty`). Lean marker
+      `-- @node: def:almost-isometry`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-admissible:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.AdmissibleValues
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Admissible sets, as subsets of the non-negative reals `ℝ≥0` (dense in `ℝ≥0`). Lean
+      marker `-- @node: def:admissible-set`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.QValued
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Q-valued groups, for any set Q (admissibility is assumed where it is needed). Lean
+      marker `-- @node: def:q-valued-group`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-niemiec-characterisation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed, as a hypothesis, by every theorem on
+      G_r(N); the formalisation does not prove it (Niemiec, Theorem 1.1, in the form of
+      the paper's Theorem 2.1). For valid r and N it asserts a valued group satisfying
+      `UniversalGroupSpecification` (the four conditions; condition (4), required at
+      N = 0 only, through `DenseFiniteOrderElements`, marker
+      `-- @node: ass:characterizing-niemiec-groups-dense-torsion`), isometrically
+      isomorphic to the family member `WithValue (U r N) (v r N)`, and isometrically
+      isomorphic to every group satisfying the specification. Finite groups in conditions
+      (2) are those of the universe u. Lean marker `-- @node: thm:niemiec-characterization`;
+      parameter predicates `-- @node: ass:niemiec-characterization-r` and
+      `-- @node: ass:niemiec-characterization-n`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The four conditions of the theorem for a valued group (G, p); condition (3) extends
+      an isometric homomorphism between finite subgroups to an isometric additive
+      automorphism. Unlabelled helper with no `@node` marker. No axioms.
+    checked: 2026-12-20
+
+def:uvg-niemiec-group:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.rootGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The valued group `WithValue (U r 0) (v r 0)`, the member of the family at N = 0,
+      given the hypothesis `niemiecCharacterization U v`; the members for N ≥ 2 are used
+      directly as `WithValue (U r N) (v r N)`. Lean marker
+      `-- @node: def:exact-halves-in-g-r-0-local-group`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-extension-property:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
+      not prove it (Niemiec, Theorem 1.2(a)). For (H, q) in the class, a subgroup K closed
+      in the metric of q (`ExtensionClosedSubgroup`, marker
+      `-- @node: ass:extension-property-for-g-r-n-closed-subgroup`) and a continuous
+      additive map with compact closure of its range (`ExtensionCompactRangeHom`, marker
+      `-- @node: ass:extension-property-for-g-r-n-homomorphism`), it gives
+      `ExtensionConclusion`: a continuous extension with the same kernel, and continuous
+      extensions that are topological embeddings or isometries when the map is
+      (`ExtensionEmbeddingCase`, marker
+      `-- @node: ass:extension-property-for-g-r-n-embedding-case`). Lean marker
+      `-- @node: thm:extension-property-for-g-r-n`. No axioms.
+    checked: 2026-12-20
+
+prop:uvg-approximate-criterion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
+      not prove it (Niemiec, Proposition 3.10(C)). Condition (1) is
+      `ApproximateExtensionProperty` (marker
+      `-- @node: ass:characterizing-niemiec-groups-approximate-extension`), which asks for
+      an injective ε-almost isometric homomorphism ψ with p (ψ k - φ k) ≤ ε on K; condition
+      (2) is `DenseFiniteOrderElements`. The conclusion is an isometric additive
+      equivalence between `valuedCompletion G p` and the family member. Lean marker
+      `-- @node: prop:characterizing-niemiec-groups-in-terms-of-approximate-extension-property`.
+      No axioms.
+    checked: 2026-12-20
+
+lem:uvg-amalgamation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
+      not prove it (Niemiec, Lemma 2.19). Its three clauses are the general amalgam, the
+      finite Q-valued amalgam (`AmalgamationFiniteValueCase`: 0 ∈ Q, Q dense, Q + Q ⊆ Q,
+      both groups finite and Q-valued; marker
+      `-- @node: ass:amalgamation-finite-q-valued-case`) and the finite amalgam; the
+      embeddings are isometric (`AmalgamationIsometricEmbeddings`, marker
+      `-- @node: ass:amalgamation-isometric-embeddings`). Lean marker
+      `-- @node: lem:amalgamation`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-extremely-amenable:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.Amenable
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every continuous action on a nonempty compact Hausdorff space (in a universe v),
+      with its Borel sets, has an invariant regular probability measure. Unlabelled helper
+      in Helpers/Dynamics.lean, with no `@node` marker. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.ExtremelyAmenable
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every continuous action on a nonempty compact Hausdorff space (in a universe v) has
+      a fixed point. Unlabelled helper in Helpers/Dynamics.lean, with no `@node` marker.
+      No axioms.
+    checked: 2026-12-20
+
+def:uvg-whirly-amenable:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Amenable, and every invariant regular Borel probability measure of a continuous
+      action on a compact Hausdorff space gives measure 1 to the set of fixed points. Lean
+      marker `-- @node: def:whirly-amenable-group`. No axioms.
+    checked: 2026-12-20
+
+lem:uvg-whirly-extremely-amenable:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The second conjunct states that every whirly amenable topological additive group is
+      extremely amenable. It is assumed as a hypothesis (of Corollary~\ref{cor:uvg-extremely-amenable-levy}
+      and Corollary~\ref{cor:uvg-extremely-amenable-exotic}) and not proved, although the
+      paper proves it in its text, as the entry does. Lean marker
+      `-- @node: ass:levy-whirly-extreme-amenability-implications`. No axioms.
+    checked: 2026-12-20
+
+lem:uvg-dense-torsion-amenable:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.amenable_of_denseFiniteOrder
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A first-countable commutative topological additive group whose elements of finite
+      order are dense is amenable; proved by averaging Dirac measures over finite subgroups
+      (`finiteSubgroup_invariantProbability`), compactness of the space of probability
+      measures, and density. Helper marker `-- @node: amenable_of_denseFiniteOrder`
+      (Helpers/TorsionAmenability.lean). No hypotheses beyond the statement; no axioms
+      beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-space-of-values:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.invariantValues
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The type of group norms on G, bounded by 1 when r = 1. Lean marker
+      `-- @node: def:invariant-value-spaces`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.invariantValueTopology
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The topology induced by evaluation into the product of copies of the reals indexed by
+      G, that is, pointwise convergence. Lean marker `-- @node: def:value-space-topology`.
+      No axioms.
+    checked: 2026-12-20
+
+lem:uvg-space-of-values-polish:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.invariantValues_polish
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For countable G the space of values is Polish. The Lean proof embeds it as a closed
+      subset of a countable product of real lines, using the reciprocals of the values at
+      non-zero elements, instead of the G-delta argument of the paper. Helper marker
+      `-- @node: invariantValues_polish`. No axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.invariantValues_nonempty
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Non-emptiness, witnessed by the value equal to 1 off 0. Helper marker
+      `-- @node: invariantValues_nonempty`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-bounded-exponent:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.BoundedExponent
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A structure whose one field is Mathlib's `AddMonoid.ExponentExists`: some positive
+      integer annihilates the group. Lean marker `-- @node: def:bounded-exponent`. No
+      axioms.
+    checked: 2026-12-20
+
+def:uvg-prufer-multiplicity:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pruferMultiplicity
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For p prime and n ≥ 1, the base-p logarithm of the order of the quotient of
+      G[p] ∩ p^(n-1)G by G[p] ∩ p^nG when it is finite, and ⊤ when it is infinite; 0 for
+      other p and n. This is the dimension of Definition~\ref{def:uvg-prufer-multiplicity},
+      defined for every Abelian group; the formalisation does not prove the identification
+      with the number of cyclic summands. Lean marker `-- @node: def:prufer-multiplicity`.
+      No axioms.
+    checked: 2026-12-20
+
+def:uvg-exponent-condition:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exponentCondition
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The condition, for every Abelian group (bounded exponent is required separately where
+      it is used). Lean marker `-- @node: def:eq-exponent-condition`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-melleray-tsankov:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
+      not prove it (Melleray and Tsankov, Theorem 6.4, in the completion form of the
+      paper's Theorem 2.5). For countable Abelian G (`CriterionCountableAbelian`, marker
+      `-- @node: ass:criterion-for-extreme-amenability-countable-abelian`) with no exponent,
+      or an exponent and the exponent condition (`CriterionExponentAlternative`, marker
+      `-- @node: ass:criterion-for-extreme-amenability-alternatives`), the set
+      `ExtremelyAmenableCompletionValues G ⊤` of values whose completion is extremely
+      amenable is dense and G-delta. Lean marker
+      `-- @node: thm:criterion-for-extreme-amenability`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-bounded-criterion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.genericBoundedCompletionExtremelyAmenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Dense and G-delta for `ExtremelyAmenableCompletionValues G 1`. The hypotheses on G
+      are `BoundedCompletionCountableAbelian` and `BoundedCompletionExponentAlternative`
+      (markers `-- @node: ass:generic-bounded-completion-countable-abelian` and
+      `-- @node: ass:generic-bounded-completion-alternatives`), and the declaration assumes
+      `genericExtremeAmenabilityCriterion` (Theorem~\ref{thm:uvg-melleray-tsankov}). The
+      G-delta part is a preimage under the inclusion of bounded values; density uses the
+      truncation min(1, μ). Lean marker
+      `-- @node: thm:generic-bounded-completion-is-extremely-amenable`. No axioms beyond
+      Lean's.
+    checked: 2026-12-20
+
+def:uvg-finite-classes:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.FiniteAbelianClass
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Finite, and annihilated by N when 2 ≤ N. Lean marker
+      `-- @node: def:finite-abelian-group-classes`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-gamma:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gammaDirectSum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      `ℕ →₀ AddCircle (1 : ℚ)` (that is, Q/Z) for N = 0 and `ℕ →₀ ZMod N` for N ≥ 1.
+      Lean marker `-- @node: def:gamma-n-direct-sums`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gammaFraisse
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      An abbreviation for `gammaDirectSum`: the paper's Fraïssé limit is taken to be the
+      direct sum, whose extension property is proved (Lemma~\ref{lem:uvg-gamma-properties}).
+      Lean marker `-- @node: def:gamma-n-fraisse-limit`. No axioms.
+    checked: 2026-12-20
+
+lem:uvg-gamma-properties:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gamma_relativeExtension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The extension property for the class of finite groups annihilated by N (any finite
+      group if N = 0). Proved through `finite_finsupp_relativeExtension`: extension of the
+      coordinates by divisibility of Q/Z and new coordinates carrying characters that
+      separate B/A. Helper marker `-- @node: gamma_relativeExtension`. No axioms beyond
+      Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gamma_countable
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Countability. Helper marker `-- @node: gamma_countable`. No axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gamma_locallyFinite
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Local finiteness, for valid N. Helper marker `-- @node: gamma_locallyFinite`. No
+      axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gamma_isAddTorsion
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Every element has finite order, for valid N. Helper marker
+      `-- @node: gamma_isAddTorsion`. No axioms beyond Lean's.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gamma_annihilates
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      N • x = 0 for N ≥ 2. Helper marker `-- @node: gamma_annihilates`. No axioms beyond
+      Lean's.
+    checked: 2026-12-20
+
+lem:uvg-gamma-criterion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.gammaExponentHypothesesAnchor
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Γ_0 has no exponent, and for N ≥ 2, Γ_N has bounded exponent and satisfies the
+      exponent condition. An alias of `gammaExponentHypotheses` (Helpers/AlgebraFacts.lean),
+      proved from `gammaProdEquiv` (Γ_N ≅ Γ_N × Γ_N) and
+      `pruferMultiplicity_zero_or_top_of_prodEquiv` (the multiplicities are then 0 or ⊤).
+      Lean marker `-- @node: lem:hypothesis-of-criterion-for-extreme-amenability-are-satisfied`.
+      No hypotheses; no axioms beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-codes:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.formalExpressions
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A code is a pair of a non-negative rational and a list of elements, repetitions
+      allowed; syntactic positivity is `PositiveCode`, and the conditions P_0 = 0 and
+      positivity off 0 are `ValidCodes`. Lean marker
+      `-- @node: def:generic-completion-formal-expressions`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.evaluateCode
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The evaluation λ(P). Lean marker `-- @node: def:generic-completion-code-evaluation`.
+      No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.evaluatedCodeFunction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The function q_λ on H, for codes satisfying `ValidCodes`. Lean marker
+      `-- @node: def:generic-completion-evaluated-value`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-coded-conditions:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.codedEmbeddingConditions
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The two strict inequalities, for an injective additive map ψ, a real ε and a real
+      function q_λ on H. Lean marker
+      `-- @node: def:generic-completion-coded-embedding-conditions`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-generic-completion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.genericCompletionIsNiemiec
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      `Dense (NiemiecCompletionValues U v r N)` and membership in the residual filter of
+      `invariantValues (gammaFraisse N) r`, where `NiemiecCompletionValues` is the set
+      F_{r,N} of values whose completion is isometrically additively equivalent to G_r(N).
+      Hypotheses: `niemiecCharacterization` (Theorem~\ref{thm:uvg-niemiec-characterisation}),
+      `niemiecApproximateCharacterization` (Proposition~\ref{prop:uvg-approximate-criterion})
+      and `valuedAmalgamation` (Lemma~\ref{lem:uvg-amalgamation}). Lean marker
+      `-- @node: thm:generic-metric-completion-is-isomorphic-to-niemiecs-universal-group`.
+      No axioms beyond Lean's.
+    checked: 2026-12-20
+
+thm:uvg-extremely-amenable:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtremelyAmenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypotheses: `niemiecCharacterization`, `niemiecApproximateCharacterization`,
+      `genericExtremeAmenabilityCriterion` (Theorem~\ref{thm:uvg-melleray-tsankov}) and
+      `valuedAmalgamation`. The proof intersects the residual sets of
+      Theorem~\ref{thm:uvg-generic-completion} and of Theorem~\ref{thm:uvg-melleray-tsankov}
+      or Theorem~\ref{thm:uvg-bounded-criterion}, after transporting Γ_N to the universe u.
+      Lean marker `-- @node: thm:extreme-amenability-of-g-r-n`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-concentration-function:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.concentrationFunction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For a Borel probability measure on a metric space and ε in `ℝ≥0`: 1/2 at 0, and
+      otherwise 1 minus the infimum of the measures of the open ε-neighbourhoods of
+      measurable sets of measure at least 1/2. Lean marker
+      `-- @node: def:concentration-function`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-levy-sequence:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevySequence
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The neighbourhood form of the definition. Of the equivalence with the concentration
+      form, only the implication from concentration functions tending to 0 is proved
+      (`levySequence_of_concentration_tendsto_zero`). Lean marker
+      `-- @node: def:levy-sequence`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-levy-group:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For an additive group with a metric: Polish, a topological group, the given metric
+      translation invariant, and a monotone sequence of compact subgroups with dense union
+      whose Haar probability measures satisfy the neighbourhood condition. The independence
+      of the metric is not formalised. Lean marker `-- @node: def:levy-group`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-talagrand:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Prop` and assumed as a hypothesis (of Theorem~\ref{thm:uvg-levy} and its
+      consequences); the formalisation does not prove it. For a countable X with all sets
+      measurable, a probability measure and product laws on the powers X^n with the
+      normalised Hamming metric, it states the bound 2 exp(-ε² n) on the concentration
+      function and the L\'evy property. Its docstring gives no source; the paper cites
+      Talagrand, Proposition 2.1.1, through Pestov and Schneider, Example 3.3. Lean marker
+      `-- @node: ass:discrete-product-concentration`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-levy-whirly:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The first conjunct states that every additive group with a metric that is a L\'evy
+      group is whirly amenable; assumed as a hypothesis, not proved (Glasner, Tsirelson and
+      Weiss, Remark 1.4). Lean marker
+      `-- @node: ass:levy-whirly-extreme-amenability-implications`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-levy:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecLevy
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      `LevyGroup (WithValue (U r N) (v r N))`. Hypotheses: `niemiecCharacterization`,
+      `niemiecExtensionProperty` (Theorem~\ref{thm:uvg-extension-property}) and
+      `DiscreteProductConcentration` (Theorem~\ref{thm:uvg-talagrand}). The chain of finite
+      subgroups is built by `exists_finite_levy_chain` (Helpers/LevyConstruction.lean) and
+      the estimate by `finiteUniform_hamming_gaussian` and
+      `levySequence_of_gaussian_bound`. Lean marker `-- @node: thm:niemiec-groups-are-levy`.
+      No axioms beyond Lean's.
+    checked: 2026-12-20
+
+cor:uvg-extremely-amenable-levy:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecWhirlyAndExtremelyAmenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Whirly amenable and extremely amenable. Hypotheses: those of
+      Theorem~\ref{thm:uvg-levy} and `LevyWhirlyExtremeImplications`, which contains both
+      Theorem~\ref{thm:uvg-levy-whirly} and Lemma~\ref{lem:uvg-whirly-extremely-amenable}.
+      Lean marker `-- @node: thm:extreme-amenable-through-levy`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-exotic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.Exotic
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every homomorphism to the unitary group (`H ≃ₗᵢ[ℂ] H`) of a complex Hilbert space in a
+      universe v, with continuous orbit maps, is trivial. Lean marker
+      `-- @node: def:exotic-group`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-strongly-exotic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.StronglyExotic
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every homomorphism to the invertible bounded operators (`H ≃L[ℂ] H`) of a complex
+      Hilbert space in a universe v, continuous for the weak operator topology (Mathlib's
+      `ContinuousLinearMapWOT`), is trivial. Lean marker
+      `-- @node: def:strongly-exotic-group`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-exotic-implications:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.ExoticWhirlyImplications
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Both implications, for topological additive groups; assumed as a hypothesis, not
+      proved (Schneider and Solecki, Remark 5.7, as cited by the paper; the first
+      implication is immediate from the definitions). Lean marker
+      `-- @node: ass:exotic-whirly-amenability-implications`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-submeasure:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.BooleanSubmeasure
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Submeasures with values in `ℝ≥0`: zero at the bottom element, monotone and
+      subadditive. Unlabelled helper with no `@node` marker. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.NonzeroPathologicalSubmeasure
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A countable Boolean algebra, φ(⊤) > 0, and every finitely additive ν ≤ φ is 0: the
+      three conditions in one predicate. Lean marker
+      `-- @node: ass:properties-of-g-n-pathological-submeasure`. No axioms.
+    checked: 2026-12-20
+
+def:uvg-l-zero:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.submeasureGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The completion of the separation quotient of the group of Boolean step functions on
+      the Stone points (lattice homomorphisms to `Bool`), with the seminorm φ(support).
+      Lean marker `-- @node: def:properties-of-g-n-construction`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-herer-christensen:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved (Herer and
+      Christensen, Corollary, p. 205; Schneider and Solecki, Corollary A.9). Lean marker
+      `-- @node: lem:pathological-submeasure-existence-herer-christensen`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-schneider-solecki:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved (Schneider and
+      Solecki, Theorem 5.5). It is stated for non-zero pathological submeasures on countable
+      Boolean algebras and N ≥ 2 (`SubmeasureExponentParameter`, marker
+      `-- @node: ass:properties-of-g-n-exponent`), the case used. Lean marker
+      `-- @node: lem:strong-exoticity-submeasure-groups-schneider-solecki`. No axioms.
+    checked: 2026-12-20
+
+prop:uvg-l-zero-properties:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.propertiesOfSubmeasureGroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The four properties, with (2) as a closed embedding `submeasureConstantMap` of
+      `ZMod N` and (4) as N • g = 0 and class O_0 for the norm of the completion. Parts (1),
+      (2) and (4) are proved; part (3) comes from the hypothesis
+      `submeasureGroupStrongExoticity` (Theorem~\ref{thm:uvg-schneider-solecki}); the
+      declaration also takes `pathologicalSubmeasureExists` as a hypothesis, unused in the
+      statement. Lean marker `-- @node: prop:properties-of-g-n`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+thm:uvg-strongly-exotic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecStronglyExotic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypotheses: `niemiecCharacterization`, `niemiecExtensionProperty`,
+      `pathologicalSubmeasureExists` (Theorem~\ref{thm:uvg-herer-christensen}) and
+      `submeasureGroupStrongExoticity` (Theorem~\ref{thm:uvg-schneider-solecki}). The
+      bounded value on L^0 is the truncation of its norm (`boundedNormValue_homeomorph`).
+      Lean marker `-- @node: thm:g-r-n-is-strongly-exotic`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+cor:uvg-extremely-amenable-exotic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExoticWhirlyAndExtremelyAmenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Exotic, whirly amenable and extremely amenable. Hypotheses: those of
+      Theorem~\ref{thm:uvg-strongly-exotic}, `ExoticWhirlyImplications`
+      (Theorem~\ref{thm:uvg-exotic-implications}) and `LevyWhirlyExtremeImplications`
+      (Lemma~\ref{lem:uvg-whirly-extremely-amenable}). Amenability is proved by
+      `amenable_of_denseFiniteOrder` (Lemma~\ref{lem:uvg-dense-torsion-amenable}). Lean
+      marker `-- @node: thm:extremely-amenable-through-strongly-exotic`. No axioms beyond
+      Lean's.
+    checked: 2026-12-20
+
+def:uvg-monothetic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.Monothetic
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Some element has dense integer multiples (`AddSubgroup.zmultiples`). Lean marker
+      `-- @node: def:monothetic-group`. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Gen(G); generic monotheticity is expressed in the theorems as membership in Mathlib's
+      `residual` filter. Lean marker `-- @node: def:topological-generators`. No axioms.
+    checked: 2026-12-20
+
+lem:uvg-exact-halves:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exactHalvesAnchor
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      An alias of `exactHalves` (Helpers/ExactHalves.lean), for r with
+      `ExactHalvesDiameterParameter r` (marker `-- @node: ass:exact-halves-in-g-r-0-r`).
+      Hypotheses: `niemiecCharacterization` and `niemiecExtensionProperty`. The value on the
+      extension by a half t of a is given by the explicit formula q(k) = p(k),
+      q(k + t) = p(a)/2 + min(p(k), p(k + a)) (`halfWordValue`), truncated at 1 when r = 1;
+      the proof in the entry uses the same formula. Lean marker
+      `-- @node: lem:exact-halves-in-g-r-0`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+cor:uvg-dyadic-roots:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.dyadicRoots
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for finite-order a in `rootGroup` and every n. Hypotheses:
+      `niemiecCharacterization` and `niemiecExtensionProperty`. Lean marker
+      `-- @node: thm:dyadic-roots`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+thm:uvg-generically-monothetic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecGenericallyMonothetic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      `topologicalGenerators (rootGroup ...) ∈ residual (rootGroup ...)`: the comeagerness
+      of Gen; the consequence that G_r(0) is monothetic is not a separate declaration (it is
+      drawn inside the proof of Corollary~\ref{cor:uvg-urysohn}). Hypotheses: `niemiecCharacterization` and
+      `niemiecExtensionProperty`. Lean marker
+      `-- @node: thm:g-r-0-is-generically-monothetic`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+def:uvg-urysohn:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For a family of metric spaces indexed by r: nonempty, complete, separable, of
+      diameter exactly 1 when r = 1, universal for separable metric spaces (bounded by 1
+      when r = 1) of the same universe, and ultrahomogeneous. The existence and uniqueness
+      of U_r are not formalised. Unlabelled helper with no `@node` marker. No axioms.
+    checked: 2026-12-20
+  - decl: Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The member at r of a family satisfying the specification at every valid r. Lean
+      marker `-- @node: def:group-structure-on-urysohn-sphere-spaces`. No axioms.
+    checked: 2026-12-20
+
+thm:uvg-niemiec-urysohn:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved. Only the
+      consequence for N = 0 is stated: for valid r, every metric space satisfying
+      `UrysohnSpecification` at r is isometric to G_r(0). This combines Niemiec's
+      Theorem 5.1 with the uniqueness of Urysohn spaces of a given diameter. Lean marker
+      `-- @node: lem:urysohn-isometry-niemiec-theorem-5-1`. No axioms.
+    checked: 2026-12-20
+
+cor:uvg-urysohn:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.urysohnMonotheticLevyStronglyExotic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For r with `ExactHalvesDiameterParameter r` (r = 1 or r = ⊤) and a metric space
+      satisfying `UrysohnSpecification` at r, there is an
+      `AddCommGroup` structure, so the group is moreover Abelian, making it a topological
+      group with invariant metric that is `Monothetic`, a `LevyGroup` and `StronglyExotic`.
+      Hypotheses: `niemiecCharacterization`, `niemiecExtensionProperty`,
+      `niemiecUrysohnIsometry` (Theorem~\ref{thm:uvg-niemiec-urysohn}),
+      `pathologicalSubmeasureExists`, `submeasureGroupStrongExoticity` and
+      `DiscreteProductConcentration`. Lean marker
+      `-- @node: thm:group-structure-on-urysohn-sphere`. No axioms beyond Lean's.
+    checked: 2026-12-20
+
+# 02-ranks-moore-groups
+def:fmr-unitary-dual:
+  - decl: Papers.PedersenFellMooreRanks.GroupUnitaryRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Strongly continuous unitary representations of a topological group on complex Hilbert spaces. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.UnitaryDual
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The unitary dual of a group, as unitary-equivalence classes of irreducible representations. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.AlgebraDual
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The dual of a C*-algebra, as unitary-equivalence classes of irreducible Hilbert-space representations. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:fmr-unitary-topologies:
+  - decl: Papers.PedersenFellMooreRanks.unitaryStrongOperatorTopology_eq_weakOperatorTopology
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved in Lean for the unitary group of a complex Hilbert space, rather than assumed. Lean marker `-- @node: lem:blackadar-unitary-operator-topologies`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:fmr-group-cstar-algebra:
+  - decl: Papers.PedersenFellMooreRanks.GroupAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The full group C*-algebra, built as a C*-completion of the Haar convolution algebra; the convolution algebra and the integrated forms are supplied by the axioms `blackadar_haarL1_group_algebra_exists` and `blackadar_integrated_l1_form_exists`, which are assumptions of the formalisation. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.groupAlgebraIdentification
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Sends a unitary representation to its integrated representation of the full group C*-algebra. Lean marker `-- @node: def:group-algebra-identification`.
+    checked: 2026-12-20
+lem:fmr-group-cstar-representations:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.blackadarFullGroupCStarRepresentationStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Density of the image of L^1, nondegeneracy of integrated forms and the bijection of representation classes. The formalisation assumes it through the axioms `blackadarFullGroupCStarAnalytic_source`, `blackadar_full_group_representation_classes_equiv_exists` and `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.2-4). Lean marker `-- @node: lem:blackadar-full-group-cstar-representation`.
+    checked: 2026-12-20
+def:fmr-weak-containment:
+  - decl: Papers.PedersenFellMooreRanks.weakContainmentData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Weak containment by kernels and the resulting closure operation on the dual; the topology on the group dual is generated by full-C*-kernel nonvanishing sets. Lean marker `-- @node: def:weak-containment`.
+    checked: 2026-12-20
+lem:fmr-coefficient-kernel:
+  - decl: Papers.PedersenFellMooreRanks.coefficientKernelWeakContainmentStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Coefficient weak containment in a family is equivalent to kernel containment. Lean marker `-- @node: lem:bekka-coefficient-kernel-weak-containment`. The formalisation assumes it: axiom `dixmier_coefficient_kernel_weakContainment_source` (Dixmier 18.1.3, 18.1.4 and 3.4.4). No result of the preprint uses it.
+    checked: 2026-12-20
+def:fmr-type-i-preliminary:
+  - decl: Papers.PedersenFellMooreRanks.IsTypeIAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Type I as: the image of every irreducible representation contains all compact operators. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.IsPreliminaryAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every irreducible representation is finite dimensional. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.IsMooreGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Every irreducible strongly continuous unitary representation is finite dimensional; stated directly for the group. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.IsTypeIGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The full group C*-algebra is Type I. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:fmr-preliminary-liminal:
+  - decl: Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated as: if every irreducible representation is finite dimensional, every irreducible image contains all compact operators. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3).
+    checked: 2026-12-20
+lem:fmr-type-i-kernels:
+  - decl: Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Both directions, the converse for separable algebras. The formalisation assumes it: axiom `blackadar_typeI_kernel_characterization_source` (Blackadar IV.1.3.6 and IV.1.5.7). No result of the preprint uses it; the identification of the dual with the primitive dual used below comes from `separableCStarDualTopology_source`. Lean marker `-- @node: lem:blackadar-type-i-kernel-characterization`.
+    checked: 2026-12-20
+lem:fmr-moore-structure:
+  - decl: Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Only the direction from Moore groups to projective limits is stated. The formalisation assumes it: axiom `moore_inverseLimit_finiteCentral_source` (Moore 1972, Theorems 2 and 3). No result of the preprint uses it. Lean marker `-- @node: lem:moore-inverse-limit-structure`.
+    checked: 2026-12-20
+def:fmr-fell-space:
+  - decl: Papers.PedersenFellMooreRanks.FellSpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      T0, second countable, locally compact and every closed subspace Baire. Lean marker `-- @node: def:definition-1`.
+    checked: 2026-12-20
+def:fmr-weight:
+  - decl: Papers.PedersenFellMooreRanks.Weight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Weights with values in the extended natural numbers; the sum over the limit set is a supremum of finite subsums. Lean marker `-- @node: def:weight`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.weightSupportData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Support, finiteness and full support of a weight. Lean marker `-- @node: def:weight-support`.
+    checked: 2026-12-20
+def:fmr-preliminary-space:
+  - decl: Papers.PedersenFellMooreRanks.PreliminarySpace
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A Fell space with a natural-number-valued weight that is everywhere positive. Lean marker `-- @node: def:preliminary`.
+    checked: 2026-12-20
+lem:fmr-locally-constant-polish:
+  - decl: Papers.PedersenFellMooreRanks.polish_of_locallyConstant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The proof follows the manuscript: unique limits, hence Hausdorff, hence Polish. Lean marker `-- @node: lem:polish`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:fmr-derivatives:
+  - decl: Papers.PedersenFellMooreRanks.localConstancyLocus
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The locus of local constancy of the restricted weight. Lean marker `-- @node: def:local-constancy-locus`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.weightDerivative
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Defined with Mathlib's greatest-fixed-point approximants `OrdinalApprox.gfpApprox` of the removal operator. Lean marker `-- @node: def:derivative`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.weightStratum
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Strata as differences of consecutive derivatives. Lean marker `-- @node: def:strata`.
+    checked: 2026-12-20
+lem:fmr-derivative-exhaustion:
+  - decl: Papers.PedersenFellMooreRanks.preliminary_derivative_exhausts
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Gives the countable stage at which the derivative is empty; closedness and nonemptiness of the local constancy locus are auxiliary lemmas of the same file. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.preliminary_stratum_polish
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Every stratum is Polish. Lean marker `-- @node: helper:preliminary-stratum-polish`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:fmr-order-rank:
+  - decl: Papers.PedersenFellMooreRanks.orderRankData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Collects point orders, point ranks, space order and space rank (`pointOrder`, `pointRank`, `spaceOrder`, `spaceRank`), with ordinals in a fixed universe. Lean marker `-- @node: def:definition-4`.
+    checked: 2026-12-20
+lem:fmr-rank-order-bounds:
+  - decl: Papers.PedersenFellMooreRanks.spaceRank_le_omega_order
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The successor case is a hypothesis that the order equals the successor of a given ordinal. Lean marker `-- @node: lem:r-oo`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-open-restriction:
+  - decl: Papers.PedersenFellMooreRanks.openRestriction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated with images of derivatives and strata of the open subspace. Lean marker `-- @node: lem:open-restriction`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-neighbourhood-realises:
+  - decl: Papers.PedersenFellMooreRanks.exists_open_rank_eq_pointRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:neigh-realizes`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-finite-weight:
+  - decl: Papers.PedersenFellMooreRanks.finiteWeight_rank_bounds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The values are given as a strictly increasing list of length N at least one. Lean marker `-- @node: lem:finite-weight`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-disjoint-open:
+  - decl: Papers.PedersenFellMooreRanks.disjointOpen_order_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:disjoint-open`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-primitive-dual-fell:
+  - decl: Papers.PedersenFellMooreRanks.primitiveDualFellSpaceStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      For separable algebras, with the Type I identification of the dual and the primitive dual. The formalisation assumes it through the axiom `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6; Lupini, Section 3). Lean marker `-- @node: lem:primitive-dual-fell-space`.
+    checked: 2026-12-20
+lem:fmr-weight-inequalities:
+  - decl: Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Part (a), for preliminary algebras. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Part (b), for separable Type I algebras and positive elements. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5).
+    checked: 2026-12-20
+def:fmr-pedersen-weight:
+  - decl: Papers.PedersenFellMooreRanks.pedersenWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Defined for separable preliminary algebras; that it is a weight is the axiom `naturalAlgebraDimension_weight_inequality`. Lean marker `-- @node: def:definition-5`.
+    checked: 2026-12-20
+def:fmr-pedersen-rank:
+  - decl: Papers.PedersenFellMooreRanks.algebraPedersenData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Order-rank data of the dual with the Pedersen weight. Lean marker `-- @node: def:definition-6`.
+    checked: 2026-12-20
+def:fmr-positive-element-weight:
+  - decl: Papers.PedersenFellMooreRanks.positiveElementWeight
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Dimension of the closed range of the image of a positive element, in the extended natural numbers; that it is a weight is the axiom `positiveElementWeight_weight_inequality`. Lean marker `-- @node: def:wa`.
+    checked: 2026-12-20
+def:fmr-positive-local-section:
+  - decl: Papers.PedersenFellMooreRanks.PositiveLocalSection
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Requires the algebra to be separable and Type I and records the open set, the positive element and the weight on the open set. Lean marker `-- @node: def:definition-8`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.localSectionOrderRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Order and rank data of a positive local section. Lean marker `-- @node: def:local-section-ranks`.
+    checked: 2026-12-20
+def:fmr-fell-rank:
+  - decl: Papers.PedersenFellMooreRanks.pointFellRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Infimum of section ranks in the ordinals with a top element, top when no section exists. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.algebraFellRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Top if some point has Fell rank top, otherwise the supremum of the pointwise ranks. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.fellRankData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Pairs the pointwise and the global Fell rank. Lean marker `-- @node: def:definition-9`.
+    checked: 2026-12-20
+def:fmr-group-ranks:
+  - decl: Papers.PedersenFellMooreRanks.groupPedersenData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Order-rank data of the unitary dual with the dimension weight (`groupPedersenRank`, `groupPedersenLength`). Lean marker `-- @node: def:group-pedersen`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.groupFellRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Fell rank of the full group C*-algebra, given its separability and Type I property. No paper-level marker (auxiliary declaration).
+    checked: 2026-12-20
+lem:fmr-fell-rank-at-point:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_eq_inf_pointSectionRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:frank-equivalent`. Its proof rests on the axioms `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6).
+    checked: 2026-12-20
+lem:fmr-hereditary-generated:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryGeneratedStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for the positive element of a positive local section. Lean marker `-- @node: lem:blackadar-hereditary-generated`. The formalisation assumes it: axiom `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2).
+    checked: 2026-12-20
+lem:fmr-hereditary-ideals:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryIdealCorrespondenceStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for the hereditary subalgebra generated by the positive element of a positive local section. The formalisation assumes it: axiom `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5). Lean marker `-- @node: lem:blackadar-hereditary-ideal-correspondence`.
+    checked: 2026-12-20
+lem:fmr-ideals-open-sets:
+  - decl: Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The axiom states the first sentence (every closed ideal is the intersection of the kernels containing it); the correspondence with open sets is derived in Lean. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3).
+    checked: 2026-12-20
+lem:fmr-hereditary-representation:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryRepresentationStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for the subalgebra of a positive local section. The formalisation assumes it: axiom `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2). Lean marker `-- @node: lem:murphy-hereditary-representation`.
+    checked: 2026-12-20
+lem:fmr-hereditary-dual:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryDualStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for the subalgebra of a positive local section. The formalisation assumes it: axiom `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5). Lean marker `-- @node: lem:murphy-hereditary-dual`.
+    checked: 2026-12-20
+lem:fmr-hereditary-section:
+  - decl: Papers.PedersenFellMooreRanks.sectionSubalgebra_weightedDual
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The subalgebra is `localSectionSubalgebra`; the homeomorphism matches representations by hereditary restriction. Lean marker `-- @node: lem:equivalent-subalgebra`. Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2).
+    checked: 2026-12-20
+lem:fmr-fell-homogeneous:
+  - decl: Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalFormStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated only for quotients of section subalgebras, as used in the proof of the rank-one reduction. The formalisation assumes it: axiom `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, as a local consequence rather than verbatim). Lean marker `-- @node: lem:fell-homogeneous-local-form`.
+    checked: 2026-12-20
+lem:fmr-strictly-positive:
+  - decl: Papers.PedersenFellMooreRanks.strictlyPositiveInIdeal_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Strict positivity is defined by the hereditary subalgebra generated by the element; the zero ideal is handled in Lean and nonzero ideals by the axiom. Lean marker `-- @node: lem:pedersen-strictly-positive-ideal`. Its proof rests on the axioms `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6).
+    checked: 2026-12-20
+lem:fmr-positive-lift:
+  - decl: Papers.PedersenFellMooreRanks.blackadarQuotientPositiveLift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved in Lean for quotients of section subalgebras, from surjectivity of the axiomatised quotient map. Lean marker `-- @node: lem:blackadar-quotient-positive-lift`. Its proof rests on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map).
+    checked: 2026-12-20
+lem:fmr-rank-one-reduction:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_le_omega_sectionOrder_add_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:frank-estimate`. Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map).
+    checked: 2026-12-20
+cor:fmr-fell-rank-form:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_eq_omega_mul_add_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypotheses: separable Type I algebra and existence of a positive local section at the point; the value lies in the ordinals with a top element. Lean marker `-- @node: thm:frank-form`. Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map).
+    checked: 2026-12-20
+thm:fmr-robertson:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The compact-target map is a continuous injective homomorphism. The formalisation assumes it: axiom `robertsonStatement` (Robertson 1969, Theorem 1). Lean marker `-- @node: thm:robertson`.
+    checked: 2026-12-20
+  - decl: Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Robertson's Theorem 1 proved in the Toolkit staging run `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson` (module `MooreGroups`), for locally compact Hausdorff groups, with the Takahashi condition written out as a continuous injective homomorphism into a compact Hausdorff group together with compact closure of the commutator subgroup; the Moore property is defined there directly (every irreducible strongly continuous unitary representation on a complex Hilbert space is finite dimensional). The paper's formalisation does not use it and assumes the theorem as the axiom `robertsonStatement`. The staging sources contain no `sorry` and no `axiom` command; the axioms of the compiled theorem have not been extracted.
+    checked: 2026-12-20
+lem:fmr-moore-finite-index:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.mooreFiniteIndexStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for the subgroup selected from Robertson's theorem; it rests on the axiom `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1), which states the lemma for every open subgroup of finite index. Lean marker `-- @node: lem:moore-type-i`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The general statement. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1).
+    checked: 2026-12-20
+thm:fmr-pahor:
+  - decl: Papers.PedersenFellMooreRanks.pahorFullC0Statement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Both the open partition into constant-dimension pieces (dimensions in the extended naturals) and the homogeneous c0-decomposition. The formalisation assumes it: axiom `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4). Lean marker `-- @node: thm:pahor`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.pahorStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The open-partition form used in the proofs, projected from the axiom; quoted marker `-- @quoted-node: thm:pahor`. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+lem:fmr-restriction-weak-containment:
+  - decl: Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for families of representations, a consequence of the cited proposition rather than its verbatim form. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form).
+    checked: 2026-12-20
+lem:fmr-restriction-closed:
+  - decl: Papers.PedersenFellMooreRanks.restrictionWeakContainment_isClosed
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:restriction-continuous`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+thm:fmr-pedersen-length-bound:
+  - decl: Papers.PedersenFellMooreRanks.pedersenLength_lt_omega
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-length-bound`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+thm:fmr-pedersen-rank-bound:
+  - decl: Papers.PedersenFellMooreRanks.pedersenRank_lt_omega_sq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-rank-bound`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+prop:fmr-fell-below-pedersen:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Hypotheses: separable preliminary algebra and its separable Type I structure. Lean marker `-- @node: prop:f-le-p`. Its proof rests on the axioms `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6).
+    checked: 2026-12-20
+lem:fmr-upper-multiplicity-states:
+  - decl: Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Upper multiplicity is defined from pure states as in Archbold's paper (`upperMultiplicity`). No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+    checked: 2026-12-20
+thm:fmr-upper-multiplicity:
+  - decl: Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The statement as in the preprint. Lean marker `-- @node: thm:mu-char`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The axiom is formulated with the conditions that pi(a) is nonzero and the ranks are at most k on the neighbourhood, from which the preprint's form is derived. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5).
+    checked: 2026-12-20
+prop:fmr-multiplicity-fell-bound:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_bound_of_upperMultiplicity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: prop:mu-rank`. Its proof rests on the axioms `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6).
+    checked: 2026-12-20
+cor:fmr-fell-rank-moore-form:
+  - decl: Papers.PedersenFellMooreRanks.groupFellRank_finite_form
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+def:fmr-fc-subgroup:
+  - decl: Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Elements with relatively compact conjugacy classes. Lean marker `-- @node: def:fell-constraint-fc-subgroup`.
+    checked: 2026-12-20
+lem:fmr-fc-subgroup-open:
+  - decl: Papers.PedersenFellMooreRanks.fcSubgroup_open_finiteIndex_of_isMoore
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved in Lean from Robertson's theorem. Lean marker `-- @node: lem:fc-subgroup-open-finite-index`. Its proof rests on the axioms `robertsonStatement` (Robertson 1969, Theorem 1).
+    checked: 2026-12-20
+lem:fmr-archbold-kaniuth:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.archboldKaniuthMultiplicityStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for second countable Moore groups in the form used in the proof of the Fell constraint, with induction from the open subgroup of finite index. The formalisation assumes it: axiom `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962), a composite rather than verbatim statement. Lean marker `-- @node: lem:archbold-kaniuth-upper-multiplicity`.
+    checked: 2026-12-20
+lem:fmr-frobenius-bound:
+  - decl: Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Only the bound is stated; proved in Lean from Mathlib's finite-index induction and Frobenius reciprocity, with no source axiom. Lean marker `-- @node: lem:moore-frobenius-multiplicity-bound`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+prop:fmr-fell-constraint:
+  - decl: Papers.PedersenFellMooreRanks.pedersenRank_lower_bound_of_fellRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: prop:fell-constraint`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+lem:fmr-product-duals:
+  - decl: Papers.PedersenFellMooreRanks.productDualIdentification
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Pairs the group algebra isomorphism with the homeomorphism of duals. Lean marker `-- @node: def:product-dual`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The isomorphism with the maximal tensor product, a formal transcription. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.choi_productDual_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The homeomorphism of duals when a factor is Type I. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1).
+    checked: 2026-12-20
+lem:fmr-product-fell:
+  - decl: Papers.PedersenFellMooreRanks.fellRank_product
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:product-f`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+lem:fmr-product-pedersen:
+  - decl: Papers.PedersenFellMooreRanks.pedersenPointOrder_product
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+       Lean marker `-- @node: lem:product-p`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+lem:fmr-compact-groups:
+  - decl: Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finite-dimensionality part (`compactIrreducibleFiniteDimensionalStatement`, marker `lem:folland-compact-irreducibles`), proved in Lean from Robertson's theorem. Lean marker `-- @node: helper:compact-irreducible-finite-dimensional`. Its proof rests on the axioms `robertsonStatement` (Robertson 1969, Theorem 1).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The discreteness part. Lean marker `-- @node: lem:folland-compact-dual-discrete`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.compactDual_discrete
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      The discreteness part, as used. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `compactDual_discrete` (Folland 1995, Proposition 7.4).
+    checked: 2026-12-20
+prop:fmr-compact-ranks:
+  - decl: Papers.PedersenFellMooreRanks.compactGroup_pedersenRank_le_omega
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The bound by omega. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `compactDual_discrete` (Folland 1995, Proposition 7.4); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.compactGroup_fellRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved through the discreteness of the dual rather than through the Fell constraint. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+def:fmr-gamma:
+  - decl: Papers.PedersenFellMooreRanks.gammaGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:gamma`.
+    checked: 2026-12-20
+prop:fmr-gamma-ranks:
+  - decl: Papers.PedersenFellMooreRanks.gamma_rankPair
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Proved from an irreducible representation of dimension k and the bound k on dimensions, rather than from the list of all dimensions. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+prop:fmr-su2-ranks:
+  - decl: Papers.PedersenFellMooreRanks.su2_rankPair
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Irreducible representations of every dimension come from the vendored Tau Ceti development. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+def:fmr-dihedral:
+  - decl: Papers.PedersenFellMooreRanks.infiniteDihedralGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Mathlib's `DihedralGroup 0` with the discrete topology. Lean marker `-- @node: def:dihedral`.
+    checked: 2026-12-20
+prop:fmr-dihedral-ranks:
+  - decl: Papers.PedersenFellMooreRanks.dihedral_pedersen_length_rank
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Pedersen length and rank. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.dihedral_rankPair
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+prop:fmr-fell-rank-one-products:
+  - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Adding n dihedral factors to a Moore group of Pedersen rank omega m + k gives omega (m+n) + k. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      Multiplying by SU(2) turns Pedersen rank omega n + k into omega (n+1), for realisations by products. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms).
+    checked: 2026-12-20
+def:fmr-lies-over:
+  - decl: Papers.PedersenFellMooreRanks.liesOver
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:definition-10`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.semidirectDualData
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The semidirect product and its character space. Lean marker `-- @node: def:semidirect-product`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.semidirectStabilizer
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:stabilizer`.
+    checked: 2026-12-20
+lem:fmr-semidirect-moore:
+  - decl: Papers.PedersenFellMooreRanks.semidirectGroup_moore
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Not derived from Moore's Proposition 2.1 in Lean. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `mooreFiniteAbelianSemidirectProduct_source`, whose docstring gives no source; it is an assumption of the formalisation.
+    checked: 2026-12-20
+def:fmr-little-group:
+  - decl: Papers.PedersenFellMooreRanks.littleGroupInduction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:induced-representation`.
+    checked: 2026-12-20
+lem:fmr-little-group-multiplicity:
+  - decl: Papers.PedersenFellMooreRanks.littleGroup_multiplicity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Carries as hypotheses the conventions that F is discrete, acts continuously, the semidirect product has the product topology, and stabilisers are the fixers. Lean marker `-- @node: lem:decomposition`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+lem:fmr-open-subgroup-embedding:
+  - decl: Papers.PedersenFellMooreRanks.CitedClaims.lee_openSubgroupCStarEmbedding_exists
+    source: paperformalizertoolkit
+    match: statement
+    note: >-
+      Stated for open embeddings of locally compact groups. The formalisation assumes it: axiom `lee_openSubgroupCStarEmbedding_exists` (Lee 1983, Theorem 2.9). Lean marker `-- @node: lem:lee-open-subgroup-cstar-embedding`.
+    checked: 2026-12-20
+lem:fmr-limits-lie-over:
+  - decl: Papers.PedersenFellMooreRanks.liesOver_clusterPoints
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      With the same convention hypotheses as Lemma 6.5 and that accumulation points are limits of subsequences. Not used by any later Lean result. Lean marker `-- @node: lem:1`. Its proof rests on the axioms `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `lee_openSubgroupCStarEmbedding_exists` (Lee 1983, Theorem 2.9); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+lem:fmr-lifting-limits:
+  - decl: Papers.PedersenFellMooreRanks.exists_convergent_liesOver_lifts
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      With the same convention hypotheses as Lemma 6.5. Lean marker `-- @node: lem:2`. Its proof rests on the axioms `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+def:fmr-linear-dual-action:
+  - decl: Papers.PedersenFellMooreRanks.linearDualAction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:linear-dual-action`.
+    checked: 2026-12-20
+def:fmr-first-family:
+  - decl: Papers.PedersenFellMooreRanks.firstFamilyParameters
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The parameters m, k, p and r with their conditions. Lean marker `-- @node: def:first-family`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.firstFamilyAction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The action of F on the complex coordinates. Lean marker `-- @node: def:first-family-action`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.firstFamilyGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The group A_{m,k}. Lean marker `-- @node: def:first-family-shape`.
+    checked: 2026-12-20
+lem:fmr-first-family-stabiliser:
+  - decl: Papers.PedersenFellMooreRanks.firstFamily_stabilizer_le_vectorGroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      States that stabilising elements have trivial cyclic component and commute. Lean marker `-- @node: lem:lemma-16`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-20
+def:fmr-first-family-codimension:
+  - decl: Papers.PedersenFellMooreRanks.firstFamilyStabilizerKernel
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:stabilizer-formula`.
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.firstFamilyCodimension
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:codimension`.
+    checked: 2026-12-20
+def:fmr-tau:
+  - decl: Papers.PedersenFellMooreRanks.distinguishedRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+       Lean marker `-- @node: def:tau`.
+    checked: 2026-12-20
+prop:fmr-first-family-pedersen:
+  - decl: Papers.PedersenFellMooreRanks.firstFamily_pedersenRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Carries the convention hypotheses pin_15, pin_18, pin_19, pin_20 and pin_21 (phase, topology, stabilisers, accumulation points), proved by the lemmas `pin_*_holds` and discharged in the classification. Lean marker `-- @node: prop:proposition-4`. Its proof rests on the axioms `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+prop:fmr-first-family-fell:
+  - decl: Papers.PedersenFellMooreRanks.firstFamily_fellRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Same convention hypotheses as Proposition 6.10. Lean marker `-- @node: prop:proposition-5`. Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+def:fmr-second-family:
+  - decl: Papers.PedersenFellMooreRanks.secondFamilyGroup
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Requires k prime with m < k. Lean marker `-- @node: def:second-family`.
+    checked: 2026-12-20
+prop:fmr-second-family:
+  - decl: Papers.PedersenFellMooreRanks.secondFamily_ranks
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      States the result for every prime k > m and admissible p and r, with the convention hypotheses for both families. Lean marker `-- @node: prop:proposition-6`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+prop:fmr-remaining-pairs:
+  - decl: Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Item 1. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+  - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+thm:fmr-classification:
+  - decl: Papers.PedersenFellMooreRanks.classification
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `blackadarClosedIdealHullKernelStatement` (Blackadar II.6.5.3); `blackadarFullGroupCStarAnalytic_source` (Blackadar II.10.2.2-4); `blackadarHereditaryGeneratedStatement` (Blackadar II.3.4.2); `blackadarHereditaryIdealCorrespondenceStatement` (Blackadar II.5.3.5); `blackadar_finiteIrreducibles_are_liminal` (Blackadar IV.1.3.3); `blackadar_full_group_representation_classes_equiv_exists` (Blackadar II.10.2.3-4); `blackadar_integrated_form_nondegenerate` (Blackadar II.10.2.4); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `compactDual_discrete` (Folland 1995, Proposition 7.4); `fellHomogeneousLocalFormStatement` (Fell 1961, Theorem 3.2, local form); `moore_openFiniteIndex_iff_source` (Moore 1972, Proposition 2.1); `murphyHereditaryDualStatement` (Murphy, Theorem 5.5.5); `murphyHereditaryRepresentationStatement` (Murphy, Theorem 5.5.2); `naturalAlgebraDimension_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `pedersenStrictlyPositiveInNonzeroIdealStatement` (Pedersen 3.10.5-3.10.6); `positiveElementWeight_weight_inequality` (Archbold and Somerset 1993, Theorem 2.4 and Corollary 2.5); `restrictionWeakContainment_preserved_by_family` (Bekka, de la Harpe and Valette, Proposition F.3.4, family form); `robertsonStatement` (Robertson 1969, Theorem 1); `separableCStarDualTopology_source` (Blackadar II.6.5.4, II.6.5.6-7, II.6.5.13-14 and IV.1.3.6); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1); and on the assumptions of the formalisation `ClosedStarIdeal.quotientCStarStructure` (axiomatised quotient C*-algebra); `ClosedStarIdeal.quotientMap` (axiomatised quotient map); `ClosedStarIdeal.quotientMap_spec` (axiomatised properties of the quotient map); `blackadar_haarL1_group_algebra_exists` (axiomatised Haar convolution algebra); `blackadar_integrated_l1_form_exists` (axiomatised integrated forms); `mooreFiniteAbelianSemidirectProduct_source` (unsourced: B semidirect F is Moore).
+    checked: 2026-12-20
+
+# 03-compact-groups-representations
+def:bgg-haar-measure:
+  - decl: [MeasureTheory.Measure.IsHaarMeasure, MeasureTheory.Measure.IsAddHaarMeasure]
+    source: mathlib
+    match: definition
+    note: >-
+      IsHaarMeasure μ bundles IsFiniteMeasureOnCompacts, IsMulLeftInvariant and
+      IsOpenPosMeasure, that is, conditions (a), (c) and (b) of the definition, for
+      a measure on a topological group with a Borel σ-algebra; IsAddHaarMeasure is
+      the additive version. Regularity is not part of the class, and no Hausdorff
+      or local compactness hypothesis is built in. Right Haar measures are not a
+      separate notion: right invariance is the class IsMulRightInvariant.
+    checked: 2026-12-20
+
+thm:bgg-haar-existence:
+  - decl: [MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.isHaarMeasure_haarMeasure, MeasureTheory.Measure.regular_haarMeasure, MeasureTheory.Measure.haar]
+    source: mathlib
+    match: same
+    note: >-
+      For a compact set K₀ with non-empty interior (a term of PositiveCompacts G),
+      haarMeasure K₀ is a regular Haar measure with haarMeasure K₀ K₀ = 1. Mathlib
+      assumes only a topological group with a Borel σ-algebra: the existence of K₀
+      takes the place of local compactness, and no Hausdorff hypothesis is needed.
+      haar is haarMeasure of an arbitrarily chosen K₀ on a locally compact group.
+    checked: 2026-12-20
+
+thm:bgg-haar-uniqueness:
+  - decl: [MeasureTheory.Measure.isMulLeftInvariant_eq_smul_of_regular, MeasureTheory.Measure.isMulLeftInvariant_eq_smul, MeasureTheory.Measure.haarMeasure_unique, MeasureTheory.Measure.sigmaFinite_haarMeasure]
+    source: mathlib
+    match: same
+    note: >-
+      isMulLeftInvariant_eq_smul_of_regular: on a locally compact group, a regular
+      left invariant measure μ' equals haarScalarFactor μ' μ • μ for a regular Haar
+      measure μ (finiteness on compact sets of μ' comes with regularity in Mathlib's
+      Regular class). isMulLeftInvariant_eq_smul: the same in a second countable
+      group for every left invariant μ' finite on compact sets, without regularity.
+      haarMeasure_unique: in a second countable group a σ-finite left invariant μ
+      equals μ K₀ • haarMeasure K₀, and sigmaFinite_haarMeasure gives σ-finiteness.
+    checked: 2026-12-20
+
+prop:bgg-haar-finite-compact:
+  - decl: [MeasureTheory.measure_univ_of_isMulLeftInvariant, MeasureTheory.Measure.IsHaarMeasure]
+    source: mathlib
+    match: same
+    note: >-
+      measure_univ_of_isMulLeftInvariant: on a weakly locally compact group that is
+      not compact, a left invariant measure positive on non-empty open sets has
+      infinite total mass. The converse is the finiteness on compact sets that
+      IsHaarMeasure includes, applied to the whole group.
+    checked: 2026-12-20
+
+thm:bgg-haar-probability:
+  - decl: [TauCeti.haarProb, TauCeti.isProbabilityMeasure_haarProb, TauCeti.isHaarMeasure_haarProb, TauCeti.isMulRightInvariant_haarProb, TauCeti.isInvInvariant_haarProb, MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure, MeasureTheory.Measure.isInvInvariant_of_isHaarMeasure_of_isFiniteMeasure]
+    source: tauceti
+    match: same
+    note: >-
+      haarProb G is Mathlib's haar rescaled to total mass 1 on a compact topological
+      group with a Borel σ-algebra, with instances stating that it is a Haar
+      probability measure, right invariant and invariant under inversion. The two
+      lemmas in MeasureTheory/Measure/Haar/Unique.lean prove right and inversion
+      invariance for every finite Haar measure on a locally compact group.
+    checked: 2026-12-20
+  - decl: [MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure, MeasureTheory.Measure.isMulInvariant_eq_smul_of_compactSpace]
+    source: mathlib
+    match: same
+    note: >-
+      Uniqueness: two Haar probability measures on a locally compact group coincide.
+      On a compact group every left invariant measure finite on compact sets is a
+      multiple of a given Haar measure, with no regularity assumption, so in Mathlib
+      the uniqueness holds among all left invariant Borel probability measures.
+    checked: 2026-12-20
+
+prop:bgg-haar-isomorphism:
+  - decl: [ContinuousMulEquiv.isHaarMeasure_map, MeasureTheory.Measure.isHaarMeasure_map]
+    source: mathlib
+    match: same
+    note: >-
+      ContinuousMulEquiv.isHaarMeasure_map: the image of a Haar measure under an
+      isomorphism of topological groups G ≃ₜ* H is a Haar measure.
+      isHaarMeasure_map generalises this to continuous surjective proper
+      homomorphisms.
+    checked: 2026-12-20
+  - decl: ContinuousMulEquiv.quasiMeasurePreserving_haar
+    source: tauceti
+    match: same
+    note: >-
+      For G ≃ₜ* H with H second countable and locally compact, the isomorphism is
+      quasi measure preserving between any Haar measures on G and H, which is the
+      statement on null sets.
+    checked: 2026-12-20
+
+def:bgg-modular-function:
+  - decl: [MeasureTheory.Measure.modularCharacter, MeasureTheory.Measure.modularCharacterFun, MeasureTheory.Measure.map_right_mul_eq_modularCharacterFun_smul]
+    source: mathlib
+    match: definition
+    note: >-
+      modularCharacterFun g is haarScalarFactor (map (· * g) haar) haar, and
+      modularCharacter is the resulting homomorphism G →* ℝ≥0. Since
+      (map (· * g) μ) A = μ (A g⁻¹), Mathlib's value at g is the value of the
+      modular function of the definition at g⁻¹, that is, its reciprocal.
+      map_right_mul_eq_modularCharacterFun_smul gives map (· * g) μ =
+      modularCharacterFun g • μ for inner regular Haar measures μ. Continuity of
+      the modular function is not among these declarations.
+    checked: 2026-12-20
+
+prop:bgg-unimodular:
+  - decl: MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure
+    source: tauceti
+    match: partial
+    note: >-
+      The compact case, stated as right invariance of every finite Haar measure on a
+      locally compact group (a finite Haar measure forces compactness). The abelian
+      case is not stated separately.
+    checked: 2026-12-20
+
+def:bgg-dual-group:
+  - decl: [PontryaginDual, ContinuousMonoidHom, Circle, PontryaginDual.map]
+    source: mathlib
+    match: definition
+    note: >-
+      PontryaginDual A is A →ₜ* Circle, the continuous monoid homomorphisms to the
+      unit circle with the compact-open topology, defined for every topological
+      monoid A; it is a commutative group under pointwise multiplication.
+      PontryaginDual.map is the induced map χ ↦ χ ∘ f.
+    checked: 2026-12-20
+
+prop:bgg-dual-group-properties:
+  - decl: [PontryaginDual, instLocallyCompactSpacePontryaginDual]
+    source: mathlib
+    match: general
+    note: >-
+      Mathlib derives T2Space and IsTopologicalGroup for PontryaginDual A for every
+      topological monoid A, an anonymous instance that the dual of a compact monoid
+      is discrete, and a derived instance that the dual of a discrete monoid is
+      compact; instLocallyCompactSpacePontryaginDual makes the dual of any locally
+      compact topological group locally compact. Commutativity of A is not
+      assumed.
+    checked: 2026-12-20
+
+ex:bgg-dual-groups:
+  - decl: TauCeti.circleEquivPontryaginDualInt
+    source: tauceti
+    match: partial
+    note: >-
+      Only the dual of ℤ: an isomorphism of topological groups Circle ≃ₜ*
+      PontryaginDual (Multiplicative ℤ) sending z to the character n ↦ zⁿ, whose
+      inverse evaluates at 1. The duals of the circle, of ℝ and of finite cyclic
+      groups are not among these declarations.
+    checked: 2026-12-20
+
+def:bgg-representation:
+  - decl: [Representation, Subrepresentation, Representation.IsIrreducible, Representation.IntertwiningMap, Representation.Equiv]
+    source: mathlib
+    match: definition
+    note: >-
+      Representation k G V is G →* (V →ₗ[k] V); Subrepresentation ρ is an invariant
+      submodule; Representation.IsIrreducible ρ is IsSimpleOrder (Subrepresentation ρ),
+      which includes V ≠ 0; IntertwiningMap and Equiv are intertwining maps and
+      equivalences. Mathlib allows monoids G and does not require invertibility.
+    checked: 2026-12-20
+
+def:bgg-unitary-representation:
+  - decl: [ContRepresentation, ContRepresentation.toRepresentation, ContIntertwiningMap]
+    source: mathlib
+    match: definition
+    note: >-
+      ContRepresentation R G V wraps a homomorphism G →* (V →L[R] V) into continuous
+      linear maps of a topological module. Continuity in the group variable is not
+      part of the structure; Tau Ceti states it as a separate hypothesis
+      Continuous π, for the operator norm topology, which agrees with strong
+      continuity only in finite dimension.
+    checked: 2026-12-20
+  - decl: ContRepresentation.IsUnitary
+    source: tauceti
+    match: definition
+    note: >-
+      IsUnitary π means that every π g preserves the inner product of the inner
+      product space V. Irreducibility is used through
+      Representation.IsIrreducible of the underlying algebraic representation, which
+      agrees with the topological notion only in finite dimension.
+    checked: 2026-12-20
+
+prop:bgg-unitary-characterisations:
+  - decl: [ContRepresentation.isUnitary_iff_norm_map, ContRepresentation.isUnitary_iff_isometry, ContRepresentation.isUnitary_iff_mem_unitary, ContRepresentation.IsUnitary.adjoint_eq_inv]
+    source: tauceti
+    match: same
+    note: >-
+      Equivalence of inner product preservation with norm preservation (for monoids
+      and any inner product space) and, for groups acting on complete spaces, with
+      every π g lying in unitary (V →L[𝕜] V); adjoint_eq_inv identifies the adjoint
+      of π g with π g⁻¹.
+    checked: 2026-12-20
+
+thm:bgg-schur:
+  - decl: [Representation.IsIrreducible.injective_or_eq_zero, Representation.IsIrreducible.bijective_or_eq_zero, Representation.IsIrreducible.finrank_intertwiningMap_self]
+    source: mathlib
+    match: same
+    note: >-
+      (a) injective_or_eq_zero for an irreducible source and bijective_or_eq_zero when
+      both are irreducible. (b) finrank_intertwiningMap_self: over an algebraically
+      closed field and in finite dimension the space of intertwining maps of an
+      irreducible representation to itself has dimension 1, so it consists of the
+      scalars.
+    checked: 2026-12-20
+
+cor:bgg-abelian-irreducible:
+  - decl: Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative
+    source: mathlib
+    match: same
+    note: >-
+      A finite-dimensional irreducible representation of a commutative monoid over
+      an algebraically closed field has dimension 1. The identification of
+      one-dimensional unitary representations with characters is not stated.
+    checked: 2026-12-20
+
+lem:bgg-transport:
+  - decl: [ContinuousLinearEquiv.congr, ContinuousLinearEquiv.continuous_congr, ContinuousLinearEquiv.isIrreducible_congr, ContRepresentation.IsUnitary.congr, Representation.isIrreducible_of_linearEquiv]
+    source: tauceti
+    match: same
+    note: >-
+      ContinuousLinearEquiv.congr e π is the representation g ↦ e ∘ π g ∘ e⁻¹ for a
+      continuous linear equivalence e of normed spaces; continuous_congr transports
+      operator norm continuity, isIrreducible_congr irreducibility of the underlying
+      algebraic representation, and IsUnitary.congr unitarity along a linear isometry
+      equivalence.
+    checked: 2026-12-20
+
+prop:bgg-haar-average:
+  - decl: [TauCeti.haarAverage, TauCeti.haarAverage_apply, TauCeti.norm_haarAverage_apply_le, TauCeti.haarAverage_const, TauCeti.haarAverage_comp_mulLeft, TauCeti.haarAverage_comp_mulRight, TauCeti.haarAverage_comp_inv, ContinuousLinearMap.haarAverage_comp_comm]
+    source: tauceti
+    match: same
+    note: >-
+      haarAverage G is the continuous linear map C(G, V) →L[𝕜] V given by the Bochner
+      integral against haarProb G, with operator norm at most 1. For an incomplete V
+      it is the junk value 0, and the lemmas on constants and on commuting with
+      continuous linear maps assume CompleteSpace V.
+    checked: 2026-12-20
+
+thm:bgg-unitarian-trick:
+  - decl: [ContRepresentation.isUnitarizable, ContRepresentation.gramOperator, ContRepresentation.inner_gramOperator, ContRepresentation.inner_gramOperator_map_map, ContRepresentation.exists_pos_mul_norm_le_norm_map]
+    source: tauceti
+    match: partial
+    note: >-
+      For a compact topological group with a Borel σ-algebra, a complete inner product
+      space V over ℝ or ℂ and a representation π continuous for the operator norm,
+      gramOperator π is the operator of the averaged form, and isUnitarizable gives
+      a self-adjoint S with re ⟪S v, v⟫ > 0 for v ≠ 0 and (π g)† ∘ S ∘ π g = S.
+      The theorem assumes only strong continuity, which is weaker in infinite
+      dimension; the lower bound c‖v‖² is stated through
+      exists_pos_mul_norm_le_norm_map rather than for the averaged form.
+    checked: 2026-12-20
+
+cor:bgg-unitary-model:
+  - decl: ContRepresentation.exists_isUnitary_congr
+    source: tauceti
+    match: same
+    note: >-
+      For a finite-dimensional inner product space V over ℝ or ℂ and a continuous
+      representation π of a compact topological group, there is e : V ≃L V with
+      ContinuousLinearEquiv.congr e π unitary; irreducibility is transported by
+      ContinuousLinearEquiv.isIrreducible_congr.
+    checked: 2026-12-20
+
+def:bgg-unitary-groups:
+  - decl: [Matrix.unitaryGroup, Matrix.specialUnitaryGroup, Matrix.mem_unitaryGroup_iff, Matrix.mem_specialUnitaryGroup_iff]
+    source: mathlib
+    match: definition
+    note: >-
+      unitaryGroup n α is the submonoid unitary (Matrix n n α), defined for any
+      commutative star ring α, and specialUnitaryGroup n α adds the condition
+      det = 1. The topology is the subspace topology of Matrix n n α.
+    checked: 2026-12-20
+  - decl: TauCeti.SU2
+    source: tauceti
+    match: definition
+    note: >-
+      TauCeti.SU2 is the abbreviation Matrix.specialUnitaryGroup (Fin 2) ℂ.
+    checked: 2026-12-20
+
+prop:bgg-unitary-groups-compact:
+  - decl: [TauCeti.Matrix.isCompact_unitaryGroup, TauCeti.Matrix.isCompact_specialUnitaryGroup, TauCeti.Matrix.isClosed_specialUnitaryGroup]
+    source: tauceti
+    match: same
+    note: >-
+      Over ℝ or ℂ the unitary and special unitary groups are compact subsets of the
+      matrices, with CompactSpace instances; the same file supplies anonymous
+      ContinuousInv and IsTopologicalGroup instances for specialUnitaryGroup.
+      Mathlib at the pinned commit has no compactness statement for these groups.
+    checked: 2026-12-20
+
+def:bgg-su2-torus:
+  - decl: [TauCeti.SU2.torusHom, TauCeti.SU2.torus, TauCeti.SU2.torusContinuousMulEquiv]
+    source: tauceti
+    match: definition
+    note: >-
+      torusHom : Circle →* SU2 sends z to diag(z, z⁻¹), torus is its range, and
+      torusContinuousMulEquiv is the isomorphism of topological groups from Circle
+      onto torus.
+    checked: 2026-12-20
+
+def:bgg-su2-symmetric-power:
+  - decl: [TauCeti.SU2.symPower, TauCeti.SU2.symPower_apply_tprod, TauCeti.SU2.finrank_symPower, TauCeti.SU2.weightBasis, TauCeti.symPowerRep, Representation.symmetricPower]
+    source: tauceti
+    match: definition
+    note: >-
+      symPower d is the representation of SU2 on Mathlib's symmetric power
+      Sym[ℂ]^d (Fin 2 → ℂ), the restriction to SU2 of the d-th symmetric power of the
+      standard representation of GL₂(ℂ); symPower_apply_tprod is the formula on pure
+      symmetric tensors, finrank_symPower gives dimension d + 1, and weightBasis is
+      the monomial basis indexed by Fin (d + 1). The identification with
+      polynomials is not formalised.
+    checked: 2026-12-20
+
+prop:bgg-su2-weights:
+  - decl: [TauCeti.SU2.symPower_torusHom_weightBasis, TauCeti.SU2.weight, TauCeti.SU2.weight_injective, TauCeti.SU2.character_symPower_torusHom]
+    source: tauceti
+    match: same
+    note: >-
+      weight d i = 2i − d; diag(z, z⁻¹) multiplies the i-th basis vector by
+      z^(2i − d); the weights are pairwise distinct; and the character on the torus is
+      written as the sum over i of zⁱ (z⁻¹)^(d − i).
+    checked: 2026-12-20
+
+thm:bgg-su2-irreducible:
+  - decl: [TauCeti.SU2.isIrreducible_symPower, TauCeti.SU2.nonempty_equiv_symPower_iff]
+    source: tauceti
+    match: same
+    note: >-
+      Irreducibility of symPower d as an algebraic representation, by the
+      highest-weight argument of the remark, and equivalence of symPower d and
+      symPower e exactly when d = e.
+    checked: 2026-12-20
+
+thm:bgg-su2-classification:
+  - decl: [TauCeti.SU2.exists_nonempty_equiv_symPower, TauCeti.SU2.existsUnique_nonempty_equiv_symPower]
+    source: tauceti
+    match: partial
+    note: >-
+      For a finite-dimensional complex normed space V and a representation π of SU2,
+      continuous for the operator norm, whose underlying algebraic representation is
+      irreducible, there is exactly one d with symPower d equivalent to π. These
+      declarations are in TauCeti/RepresentationTheory/SU2/Exhaustion.lean, of which
+      the toolkit vendors only the model part. The second sentence of the theorem,
+      on unitary representations, also needs
+      Theorem thm:bgg-compact-finite-dimensional, which is not formalised.
+    checked: 2026-12-20
+
+cor:bgg-su2-unitary-irreducibles:
+  - decl: [TauCeti.SU2.symPowerModel, TauCeti.SU2.continuous_symPowerModel, TauCeti.SU2.isIrreducible_symPowerModel, ContRepresentation.exists_isUnitary_congr]
+    source: tauceti
+    match: same
+    note: >-
+      symPowerModel d is symPower d carried to EuclideanSpace ℂ (Fin (d + 1)) by the
+      monomial basis, as a ContRepresentation; it is continuous and irreducible, and
+      exists_isUnitary_congr conjugates it to a unitary representation. The
+      standard inner product of the model is not invariant for d ≥ 2, which is why
+      the conjugation is needed.
+    checked: 2026-12-20
+
+def:bgg-semidirect-product:
+  - decl: [SemidirectProduct, SemidirectProduct.mul_def]
+    source: mathlib
+    match: definition
+    note: >-
+      SemidirectProduct N G φ, written N ⋊[φ] G, for φ : G →* MulAut N, with
+      multiplication ⟨n₁, g₁⟩ * ⟨n₂, g₂⟩ = ⟨n₁ * φ g₁ n₂, g₁ * g₂⟩. Mathlib's
+      semidirect product is purely algebraic; the topology is not formalised there.
+    checked: 2026-12-20
+
+prop:bgg-internal-semidirect:
+  - decl: SemidirectProduct.mulEquivSubgroup
+    source: mathlib
+    match: same
+    note: >-
+      For a normal subgroup H and a subgroup K with H.IsComplement' K, the
+      multiplication map is an isomorphism from H ⋊ K, with K acting on H by
+      conjugation, onto G.
+    checked: 2026-12-20
+
+def:bgg-dihedral:
+  - decl: [DihedralGroup, DihedralGroup.r_mul_r, DihedralGroup.r_mul_sr, DihedralGroup.sr_mul_r, DihedralGroup.sr_mul_sr]
+    source: mathlib
+    match: definition
+    note: >-
+      DihedralGroup n has elements r i and sr i for i : ZMod n with the
+      multiplication rules of the definition (s_i is sr i); DihedralGroup 0, with
+      ZMod 0 = ℤ, is the infinite dihedral group. The presentation of D∞ and its
+      discrete topology are not part of Mathlib's definition.
+    checked: 2026-12-20
+
+prop:bgg-dihedral-structure:
+  - decl: [TauCeti.dihedralRotations, TauCeti.dihedralRotations_normal, TauCeti.index_dihedralRotations, TauCeti.dihedralRotationsMulEquiv, TauCeti.isCyclic_dihedralRotations, TauCeti.conj_eq_inv_of_notMem_dihedralRotations, TauCeti.isComplement'_dihedralRotations_zpowers_sr]
+    source: tauceti-7550358
+    match: same
+    note: >-
+      dihedralRotations n is the kernel of the reflection parity homomorphism to
+      Multiplicative (ZMod 2); it is normal of index 2, isomorphic to
+      Multiplicative (ZMod n) and cyclic, reflections conjugate rotations to their
+      inverses, and Subgroup.zpowers (sr i) is a complement. Together with
+      SemidirectProduct.mulEquivSubgroup this gives the semidirect product
+      decomposition, for every n including n = 0.
+    checked: 2026-12-20
+
+def:bgg-group-norm:
+  - decl: [GroupSeminorm, GroupNorm, AddGroupSeminorm, AddGroupNorm]
+    source: mathlib
+    match: definition
+    note: >-
+      Structures with the axioms of the definition (map_one', mul_le', inv' and, for
+      norms, eq_one_of_map_eq_zero'); the additive versions are the second
+      preprint's semivalues and values.
+    checked: 2026-12-20
+
+prop:bgg-norm-metric:
+  - decl: [GroupNorm.toNormedGroup, GroupNorm.toNormedCommGroup, AddGroupNorm.toNormedAddCommGroup, dist_eq_norm_inv_mul, normGroupNorm, SeminormedCommGroup.toIsTopologicalGroup]
+    source: mathlib
+    match: same
+    note: >-
+      GroupNorm.toNormedGroup makes a group with a group norm a normed group, whose
+      distance is dist x y = f (x⁻¹ * y) (dist_eq_norm_inv_mul), so it is left
+      invariant; normGroupNorm is the norm of a normed group as a group norm. For
+      commutative groups SeminormedCommGroup.toIsTopologicalGroup gives the
+      topological group structure, and in additive notation dist x y = ‖x − y‖.
+    checked: 2026-12-20
+
+prop:bgg-completion:
+  - decl: UniformSpace.Completion.norm_coe
+    source: mathlib
+    match: same
+    note: >-
+      The file Mathlib/Analysis/Normed/Group/Completion.lean extends the norm of a
+      seminormed additive commutative group to its completion, with an anonymous
+      NormedAddCommGroup instance on UniformSpace.Completion E, and norm_coe says
+      that the extension agrees with the norm on E. The group structure of the
+      completion is Mathlib's completion of a uniform additive group.
+    checked: 2026-12-20
+
+def:bgg-foelner:
+  - decl: [IsFoelner, IsAddFoelner]
+    source: mathlib
+    match: definition
+    note: >-
+      IsFoelner G μ l F for a family F : ι → Set X and a filter l on ι: eventually
+      measurable with finite non-zero measure, and μ ((g • F i) ∆ F i) / μ (F i)
+      tends to 0 along l for every g. Sequences and nets are the cases l = atTop.
+    checked: 2026-12-20
+
+thm:bgg-foelner-amenable:
+  - decl: IsFoelner.amenable
+    source: mathlib
+    match: general
+    note: >-
+      For a measure invariant under the action (SMulInvariantMeasure) and a
+      non-trivial filter, there is m : Set X → ℝ≥0∞ defined on all subsets with
+      m univ = 1, additive on pairs of disjoint sets of which the second is
+      measurable, and invariant under G; it is the limit along an ultrafilter of the
+      densities in F i. Mathlib has no definition of amenable groups.
+    checked: 2026-12-20

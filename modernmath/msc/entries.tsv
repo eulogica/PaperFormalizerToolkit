@@ -1,0 +1,12 @@
+# The entries of modernmath/ in the tree of MSC2020, as in ModernMath's msc/entries.tsv: for each
+# entry, by its stem (its path under latex/entries/ without .tex), the MSC2020 subject it is placed
+# under (primary) and its other subjects (secondary, separated by spaces).
+stem	primary	secondary	note
+03-mathematical-logic/01-complexity-classes-polish-subgroups	03E15	54H05 22A05 54H11 46B99 46A04	
+22-topological-groups/01-universal-valued-abelian-groups	22A05	03E15 20K45 43A07 54E50 54H11	
+22-topological-groups/02-ranks-moore-groups	22D10	22D25 22D30 46L05	
+22-topological-groups/03-compact-groups-representations	22C05	22D10 28C10 43A05 43A40 22E46 43A07 20E22	
+46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
+46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
+46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	
+54-general-topology/01-polish-spaces-borel-sets	54H05	03E15 54E52 28A05 22A05 03E10	
