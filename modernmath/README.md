@@ -106,11 +106,17 @@ Each page's formalisation note lists the axioms through which cited results ente
    powershell -ExecutionPolicy Bypass -File modernmath\tools\axiom-check.ps1
    ```
 
+   A paper whose output is already there is skipped, so after an interruption the same command carries on where it stopped; add `-Again` to check every paper from scratch.
+
 3. `python3 modernmath/tools/axiom_compare.py` reads that output and writes `formal/axioms/REPORT.md`. For each page, it lists:
    * declarations that Lean could not check;
    * declarations that depend on `sorryAx` or on native computation;
    * axioms that linked declarations depend on but the page doesn't name;
-   * link notes that say "no axioms" for a declaration that depends on one.
+   * link notes that say "no axioms" for a declaration that depends on one;
+   * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
+   * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
+
+The output in `formal/axioms/output/` comes from a run of 27 December 2026 on toolkit commit `6f9bef5`, whose Lean sources are those of the commit `b128604` that the pages link to. Lean checked all 573 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

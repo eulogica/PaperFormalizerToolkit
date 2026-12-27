@@ -1205,10 +1205,10 @@ thm:fmr-robertson:
     checked: 2026-12-20
   - decl: Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex
     source: paperformalizertoolkit
-    match: same
+    match: related
     note: >-
-      Robertson's Theorem 1 proved in the Toolkit staging run `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson` (module `MooreGroups`), for locally compact Hausdorff groups, with the Takahashi condition written out as a continuous injective homomorphism into a compact Hausdorff group together with compact closure of the commutator subgroup; the Moore property is defined there directly (every irreducible strongly continuous unitary representation on a complex Hilbert space is finite dimensional). The paper's formalisation does not use it and assumes the theorem as the axiom `robertsonStatement`. The staging sources contain no `sorry` and no `axiom` command; the axioms of the compiled theorem have not been extracted.
-    checked: 2026-12-20
+      Robertson's Theorem 1 restated in the Toolkit staging run `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson` (module `MooreGroups`), for locally compact Hausdorff groups, with the Takahashi condition written out as a continuous injective homomorphism into a compact Hausdorff group together with compact closure of the commutator subgroup; the Moore property is defined there directly (every irreducible strongly continuous unitary representation on a complex Hilbert space is finite dimensional). It is not a proof of the theorem: Lean's `#print axioms` shows that it depends on the axiom `robertsonStatement`, which states the theorem and which the staging modules import from the paper's formalisation, and on the axioms `blackadarFullGroupCStarAnalytic_source`, `blackadar_haarL1_group_algebra_exists`, `blackadar_integrated_form_nondegenerate`, `blackadar_integrated_l1_form_exists`, `mooreFiniteAbelianSemidirectProduct_source` and `moore_openFiniteIndex_iff_source`. The paper's formalisation does not use it.
+    checked: 2026-12-27
 lem:fmr-moore-finite-index:
   - decl: Papers.PedersenFellMooreRanks.CitedClaims.mooreFiniteIndexStatement
     source: paperformalizertoolkit

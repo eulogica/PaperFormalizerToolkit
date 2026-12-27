@@ -8,6 +8,8 @@ formal/axioms/REPORT.md. For every page and every toolkit declaration it links t
 * axioms beyond Lean's standard three (propext, Classical.choice, Quot.sound) that a declaration
   depends on but that the page never names;
 * link notes in formal/links/ that say "no axioms" for a declaration that depends on one;
+* links of the categories `same`, `general` and `partial` whose declaration depends on an axiom
+  that states the result itself (or on an axiom behind the result's own `statement` link);
 * links of the category `statement` (assumed, not proved) whose declaration rests on no axiom,
   so that the cited result enters as a hypothesis (listed for review, not counted as a problem).
 
@@ -96,9 +98,11 @@ def pages():
 
 
 def names_in(text, name):
-    """Whether a page names the declaration `name`, in full or by its last component."""
+    """Whether a page names the declaration `name`, in full or by its last components
+    (`A.B.c` counts as named by `A.B.c`, `B.c` or `c`)."""
     plain = text.replace('\\_', '_')
-    for form in {name, name.split('.')[-1]}:
+    parts = name.split('.')
+    for form in {'.'.join(parts[i:]) for i in range(len(parts))}:
         if re.search(r'(?<![\w.])' + re.escape(form) + r'(?![\w\'])', plain):
             return True
     return False
@@ -131,7 +135,16 @@ def main():
         if not decls:
             continue
         unchecked, sorry, native, undisclosed, notes, not_axiom = [], [], [], collections.defaultdict(set), [], []
+        circular = []
         used = collections.Counter()
+        # For each label, the last name components of the declarations that assume its statement,
+        # and of the axioms those rest on: a proof of the statement must not use any of them.
+        assumed = collections.defaultdict(set)
+        for label, name, match, note in decls:
+            if match == 'statement':
+                assumed[label].add(name.split('.')[-1])
+                r = results.get(name) or {}
+                assumed[label] |= {a.split('.')[-1] for a in r.get('axioms', []) if a not in STANDARD}
         for label, name, match, note in decls:
             r = results.get(name)
             if r is None or 'error' in r:
@@ -151,10 +164,16 @@ def main():
                     undisclosed[a].add(label)
             if match != 'statement' and extra and NO_AXIOM_NOTE.search(note):
                 notes.append((label, name, extra))
-        n_problems = len(unchecked) + len(sorry) + len(native) + len(undisclosed) + len(notes)
+            if match in ('same', 'general', 'partial'):
+                own = sorted(a for a in extra if a.split('.')[-1] in assumed[label])
+                if own:
+                    circular.append((label, name, match, own))
+        n_problems = (len(unchecked) + len(sorry) + len(native) + len(undisclosed) + len(notes)
+                      + len(circular))
         problems += n_problems
         rows.append(f'| `{stem}` | {len(decls)} | {len(decls) - len(unchecked)} | {len(sorry)} | '
-                    f'{len(used)} | {len(undisclosed)} | {len(notes)} | {len(not_axiom)} |')
+                    f'{len(used)} | {len(undisclosed)} | {len(notes)} | {len(circular)} | '
+                    f'{len(not_axiom)} |')
         d = [f'\n## `{stem}`\n']
         if not n_problems and not not_axiom:
             d.append('No problems.\n')
@@ -178,6 +197,12 @@ def main():
             d.append('Link notes that say "no axioms" for a declaration that depends on one:\n')
             d += [f'* `{n}` ({l}): {", ".join(f"`{a}`" for a in ax)}' for l, n, ax in notes]
             d.append('')
+        if circular:
+            d.append('Links that present a declaration as a proof of the result although it depends '
+                     'on an axiom stating that result (or one the result\'s own statement rests on):\n')
+            d += [f'* `{n}` ({l}, match `{m}`): {", ".join(f"`{a}`" for a in ax)}'
+                  for l, n, m, ax in circular]
+            d.append('')
         if not_axiom:
             d.append('Links "assumed, not proved" whose declaration rests on no axiom, so that the '
                      'cited result enters as a hypothesis (the page should say so):\n')
@@ -189,8 +214,9 @@ def main():
             d += [f'* `{a}`: {k}' for a, k in sorted(used.items())]
         details.append('\n'.join(d))
     report.append('| page | linked | checked | with `sorryAx` | other axioms used | not named on '
-                  'the page | "no axioms" notes contradicted | assumed as hypotheses |')
-    report.append('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
+                  'the page | "no axioms" notes contradicted | proofs from their own statement | '
+                  'assumed as hypotheses |')
+    report.append('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
     report += rows
     report += details
     with open(os.path.join(AX, 'REPORT.md'), 'w', encoding='utf-8', newline='\n') as fh:
