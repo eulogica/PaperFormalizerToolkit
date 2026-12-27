@@ -1,0 +1,49 @@
+'Toolkit.Foundations.Algebra.Module.End.isSimpleRing_of_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.norm_add_eq_max_of_star_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsCompactOperator.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsSelfAdjoint.closure_range_mul_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.finiteDimensional_closure_range_of_isCompactOperator_mul_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.isCompactOperator_mem_of_rankOne_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.isCompactOperator_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32,
+ Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35,
+ Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39]
+'Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1]
+'Toolkit.Foundations.Topology.OnePoint.secondCountableTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
+ Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
+ Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
+ Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
+ Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
+ Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
+ Papers.PedersenFellMooreRanks.robertsonStatement]

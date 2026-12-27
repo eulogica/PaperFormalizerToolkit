@@ -1,0 +1,15 @@
+commit: 6f9bef5cf468745e4a2de31e6e73b8d4e6c6edf2
+lean: Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+date: 2026-12-27 19:02 UTC
+minutes: 19
+
+groups:
+  ComplexityPolishSubgroups20261115 : 158 of 158 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
+  LiminaryCharacterization20261113 : 107 of 107 printed together (lean exit code 0)
+  NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 121 of 121 printed together (lean exit code 0)
+  Toolkit : 14 of 14 printed together (lean exit code 0)
+
+failures:
+  axiom_compare.py did not run to the end (exit code 1)
