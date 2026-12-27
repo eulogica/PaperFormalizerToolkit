@@ -11,12 +11,16 @@ it builds the imported modules with `lake build`, then runs the file with `lake 
 saves Lean's output in modernmath\formal\axioms\output\<Group>.txt. If the modules of a group
 cannot be built or imported together, it checks them one module at a time, in
 output\<Group>\<Module>.lean and .txt. In the saved output, the path of the toolkit is replaced
-by "." and the path of the user folder by "~". output\run.txt records the commit, the Lean
-version, the time taken and what failed.
+by "." and the path of the user folder by "~". Each run records the commit, the Lean version,
+the time taken and what failed in output\run-<date>-<time>.txt.
+
+A group whose output is already there is skipped, so after an interrupted run the same command
+carries on where it stopped. To check every group again from scratch, add -Again.
 
 Commit modernmath\formal\axioms\output afterwards; tools/axiom_compare.py compares it with the
 pages and writes modernmath/formal/axioms/REPORT.md.
 #>
+param([switch]$Again)
 # Native tools write progress to stderr: let them, and check exit codes instead.
 $ErrorActionPreference = 'Continue'
 $onWindows = ($env:OS -eq 'Windows_NT')
@@ -29,7 +33,7 @@ $started = Get-Date
 $failures = New-Object System.Collections.Generic.List[string]
 $summary = New-Object System.Collections.Generic.List[string]
 
-if (Test-Path $outDir) { Remove-Item -Recurse -Force $outDir }
+if ($Again -and (Test-Path $outDir)) { Remove-Item -Recurse -Force $outDir }
 New-Item -ItemType Directory -Force $outDir | Out-Null
 
 function Write-Utf8([string]$path, [string[]]$lines) {
@@ -55,11 +59,15 @@ function Measure-Results([string]$path) {
 }
 
 # Run one check file with `lake env lean`, saving its output; returns Lean's exit code.
+# The output is written to <out>.part and renamed only when Lean has finished, so an interrupted
+# run leaves no output that looks complete.
 function Invoke-Check([string]$file, [string]$out) {
-    if ($onWindows) { cmd /c "lake env lean `"$file`" > `"$out`" 2>&1" }
-    else { sh -c "lake env lean '$file' > '$out' 2>&1" }
+    $part = "$out.part"
+    if ($onWindows) { cmd /c "lake env lean `"$file`" > `"$part`" 2>&1" }
+    else { sh -c "lake env lean '$file' > '$part' 2>&1" }
     $code = $LASTEXITCODE
-    Remove-LocalPaths $out
+    Remove-LocalPaths $part
+    Move-Item -Force $part $out
     return $code
 }
 
@@ -71,8 +79,15 @@ foreach ($c in $checks) {
     $lines = [System.IO.File]::ReadAllLines($c.FullName, $utf8)
     $modules = @($lines | Where-Object { $_.StartsWith('import ') } | ForEach-Object { $_.Substring(7).Trim() })
     $prints = @($lines | Where-Object { $_.StartsWith('#print axioms ') })
+    $sub = Join-Path $outDir $group
     Write-Host ""
     Write-Host "== $group : $($prints.Count) declarations in $($modules.Count) modules"
+    if ((Test-Path (Join-Path $outDir "$group.txt")) -or (Test-Path (Join-Path $sub 'done.txt'))) {
+        Write-Host "   already checked; skipped"
+        continue
+    }
+    Get-ChildItem -Path $outDir -Filter "$group.txt.part" -ErrorAction SilentlyContinue | Remove-Item -Force
+    if (Test-Path $sub) { Remove-Item -Recurse -Force $sub }
     Write-Host "   building the modules"
     & lake build @($modules | ForEach-Object { "+$_" })
     $together = $false
@@ -90,7 +105,6 @@ foreach ($c in $checks) {
     }
     if (-not $together) {
         Write-Host "   checking the modules of $group one at a time"
-        $sub = Join-Path $outDir $group
         New-Item -ItemType Directory -Force $sub | Out-Null
         $printed = 0
         foreach ($m in $modules) {
@@ -109,6 +123,7 @@ foreach ($c in $checks) {
             $printed += $n
             if ($n -lt $mine.Count) { $failures.Add("$m : $n of $($mine.Count) printed (lean exit code $code)") }
         }
+        Write-Utf8 (Join-Path $sub 'done.txt') @("$printed of $($prints.Count) declarations printed")
         Write-Host "   $printed of $($prints.Count) declarations printed, one module at a time"
         $summary.Add("$group : $printed of $($prints.Count) printed one module at a time")
     }
@@ -125,7 +140,7 @@ $run = @(
     '',
     'groups:'
 ) + @($summary | ForEach-Object { "  $_" }) + @('', 'failures:') + @($failures | ForEach-Object { "  $_" })
-Write-Utf8 (Join-Path $outDir 'run.txt') $run
+Write-Utf8 (Join-Path $outDir "run-$($started.ToUniversalTime().ToString('yyyyMMdd-HHmm')).txt") $run
 
 Write-Host ""
 Write-Host "Done in $minutes minutes. Lean's output is in modernmath\formal\axioms\output."

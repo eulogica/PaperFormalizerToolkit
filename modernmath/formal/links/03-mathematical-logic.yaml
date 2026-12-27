@@ -410,7 +410,7 @@ prop:cps-local-difference-criterion:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: prop:prop-local`. Proved with no axiom beyond Lean's. Proved at commit
+      Marker: `-- @node: prop:prop-local`. Depends, besides Lean's standard axioms, on the axioms `kechrisAutomaticContinuity`, which state published results. Proved at commit
       b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 lem:cps-pi4-neighbourhoods:
@@ -543,7 +543,7 @@ lem:cps-classwise-inverse-lift:
     note: >-
       The formalisation proves the lifting directly, by a Borel selection for the right-translation
       action of the intrinsic group, rather than invoking the cited corollary. Marker: `-- @node:
-      lem:classwise-inverse-lift`. Proved with no axiom beyond Lean's. Proved at commit
+      lem:classwise-inverse-lift`. Depends, besides Lean's standard axioms, on the axioms `kechrisAutomaticContinuity`, which state published results. Proved at commit
       b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 cor:cps-coset-bijection:
@@ -668,7 +668,7 @@ lem:cps-basic-sequence-classes:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: lem:lemma-complexity-sequences`. Proved with no axiom beyond Lean's.
+      Marker: `-- @node: lem:lemma-complexity-sequences`. Depends, besides Lean's standard axioms, on the axioms `gaoVaughtTransformBound` and `kechrisAutomaticContinuity`, which state published results.
       Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 cor:cps-terminal-relative-classes:
@@ -676,7 +676,7 @@ cor:cps-terminal-relative-classes:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: thm:corollary-basic-complexity`. Proved with no axiom beyond Lean's.
+      Marker: `-- @node: thm:corollary-basic-complexity`. Depends, besides Lean's standard axioms, on the axioms `gaoVaughtTransformBound` and `kechrisAutomaticContinuity`, which state published results.
       Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 thm:cps-sequence-group-classes:
@@ -742,7 +742,7 @@ thm:cps-nonarchimedean-realisation:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: thm:thm-nonarch-cli-realization`. Proved with no axiom beyond Lean's.
+      Marker: `-- @node: thm:thm-nonarch-cli-realization`. Depends, besides Lean's standard axioms, on the axioms `friedmanBoundedness`, `gaoPermOrbitSigmaCollapse`, `gaoPolishBorelAction`, `gaoVaughtTransformBound`, `kechrisAutomaticContinuity` and `soleckiFirstStage`, which state published results.
       Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 def:cps-classifiable-countable-structures:
@@ -837,8 +837,7 @@ lem:cps-frechet-convex-basis:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: lem:frechet-absolutely-convex-characterization`. Proved with no axiom
-      beyond Lean's. Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
+      Marker: `-- @node: lem:frechet-absolutely-convex-characterization`. Depends, besides Lean's standard axioms, on the axioms `kechrisAutomaticContinuity`, which state published results. Proved at commit b128604a809f33c44412d44776cdbf82f677a0aa of
       eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 lem:cps-frechet-first-stage:
@@ -881,7 +880,7 @@ thm:cps-frechet-realisation:
     match: same
     note: >-
       The realising spaces are indexed by the positive integers. Marker: `-- @node:
-      thm:theorem-complexity-frechetable`. Proved with no axiom beyond Lean's. Proved at commit
+      thm:theorem-complexity-frechetable`. Depends, besides Lean's standard axioms, on the axioms `gaoVaughtTransformBound`, `kechrisAutomaticContinuity` and `soleckiFirstStage`, which state published results. Proved at commit
       b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 prop:cps-banach-successor-stages:
@@ -1219,7 +1218,7 @@ prop:cps-terminal-difference:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Marker: `-- @node: prop:lim-prop-terminal`. Proved with no axiom beyond Lean's. Proved at
+      Marker: `-- @node: prop:lim-prop-terminal`. Depends, besides Lean's standard axioms, on the axioms `kechrisAutomaticContinuity` and `soleckiFirstStage`, which state published results. Proved at
       commit b128604a809f33c44412d44776cdbf82f677a0aa of eulogica/PaperFormalizerToolkit.
     checked: 2026-12-20
 thm:cps-limit-difference:

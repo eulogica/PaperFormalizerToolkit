@@ -719,13 +719,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20
@@ -734,13 +733,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20
@@ -749,13 +747,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20
@@ -764,13 +761,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20
@@ -779,13 +775,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20
@@ -794,13 +789,12 @@ prop:dsp-point-representations:
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility
-      of pi_x (no axioms), pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
+      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
       E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
       relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
       imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
       Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the pure-state declarations; in addition
+      (Murphy, Theorem 4.1.12) for the other declarations; in addition
       derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
       to F_B.
     checked: 2026-12-20

@@ -8,7 +8,8 @@ formal/axioms/REPORT.md. For every page and every toolkit declaration it links t
 * axioms beyond Lean's standard three (propext, Classical.choice, Quot.sound) that a declaration
   depends on but that the page never names;
 * link notes in formal/links/ that say "no axioms" for a declaration that depends on one;
-* links of the category `statement` (assumed, not proved) whose declaration is not an axiom.
+* links of the category `statement` (assumed, not proved) whose declaration rests on no axiom,
+  so that the cited result enters as a hypothesis (listed for review, not counted as a problem).
 
 Exits with status 1 if anything is found under the first four headings.
 Run:  python3 modernmath/tools/axiom_compare.py
@@ -54,12 +55,13 @@ def parse_outputs():
     results = {}
     pairs = []
     for txt in sorted(glob.glob(os.path.join(OUT, '*.txt'))):
-        if os.path.basename(txt) == 'run.txt':
+        if os.path.basename(txt).startswith('run'):
             continue
         group = os.path.splitext(os.path.basename(txt))[0]
         pairs.append((txt, os.path.join(AX, f'Check{group}.lean')))
     for txt in sorted(glob.glob(os.path.join(OUT, '*', '*.txt'))):
-        pairs.append((txt, txt[:-4] + '.lean'))
+        if os.path.basename(txt) != 'done.txt':
+            pairs.append((txt, txt[:-4] + '.lean'))
     for txt, lean in pairs:
         text = read(txt)
         lines = check_lines(lean) if os.path.exists(lean) else {}
@@ -106,7 +108,7 @@ def main():
     if not os.path.isdir(OUT):
         sys.exit(f'No Lean output in {OUT}: run tools/axiom-check.ps1 first.')
     results = parse_outputs()
-    run = read(os.path.join(OUT, 'run.txt')) if os.path.exists(os.path.join(OUT, 'run.txt')) else ''
+    run = '\n\n'.join(read(f).strip() for f in sorted(glob.glob(os.path.join(OUT, 'run*.txt'))))
     links = {}
     for f in sorted(glob.glob(os.path.join(MM, 'formal', 'links', '*.yaml'))):
         links.update(yaml.safe_load(read(f)) or {})
@@ -141,15 +143,13 @@ def main():
             for a in extra:
                 if a in NATIVE:
                     native.append((label, name, a))
-            if match == 'statement':
-                if extra != [name]:
-                    not_axiom.append((label, name))
-                continue
+            if match == 'statement' and not extra:
+                not_axiom.append((label, name))
             for a in extra:
                 used[a] += 1
                 if a != 'sorryAx' and not names_in(text, a):
                     undisclosed[a].add(label)
-            if extra and NO_AXIOM_NOTE.search(note):
+            if match != 'statement' and extra and NO_AXIOM_NOTE.search(note):
                 notes.append((label, name, extra))
         n_problems = len(unchecked) + len(sorry) + len(native) + len(undisclosed) + len(notes)
         problems += n_problems
@@ -179,8 +179,8 @@ def main():
             d += [f'* `{n}` ({l}): {", ".join(f"`{a}`" for a in ax)}' for l, n, ax in notes]
             d.append('')
         if not_axiom:
-            d.append('Links "assumed, not proved" whose declaration is not itself an axiom '
-                     '(fine if the result enters as a hypothesis):\n')
+            d.append('Links "assumed, not proved" whose declaration rests on no axiom, so that the '
+                     'cited result enters as a hypothesis (the page should say so):\n')
             d += [f'* `{n}` ({l})' for l, n in not_axiom]
             d.append('')
         if used:
@@ -189,7 +189,7 @@ def main():
             d += [f'* `{a}`: {k}' for a, k in sorted(used.items())]
         details.append('\n'.join(d))
     report.append('| page | linked | checked | with `sorryAx` | other axioms used | not named on '
-                  'the page | "no axioms" notes contradicted | assumed links not axioms |')
+                  'the page | "no axioms" notes contradicted | assumed as hypotheses |')
     report.append('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
     report += rows
     report += details
