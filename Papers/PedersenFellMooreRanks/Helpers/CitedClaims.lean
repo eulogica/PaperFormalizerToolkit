@@ -161,7 +161,7 @@ contained in its restriction have the following property: the upper multiplicity
 equals its multiplicity in the unitary Hilbert representation induced from the latter.
 
 R. J. Archbold and E. Kaniuth (1999), *Upper and lower multiplicity for irreducible
-representations of SIN-groups*, Theorem 2.1, p. 695, DOI 10.1215/ijm/1256044611;
+representations of SIN-groups*, Theorem 2.1, p. 695, DOI 10.1215/ijm/1256060687;
 handle `cite:archbold-kaniuth-1999-theorem-2-1`.
 The multiplicity is that of π in the actual unitary Hilbert induction of σ from the FC⁻ subgroup.
 Finite dimensionality of σ follows from its isometric inclusion in the Moore irreducible π;
