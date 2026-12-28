@@ -1,7 +1,9 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.DualTopology
+public import Papers.PedersenFellMooreRanks.Helpers.LiminaryDuals
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteWeights
 public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicity
+public import Papers.LiminaryCharacterization20261113.Helpers.PositiveLifts
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 
 /-!
@@ -53,15 +55,42 @@ Hilbert-space representation of it is finite-dimensional. -/
 def IsPreliminaryAlgebra : Prop :=
   ∀ π : IrreducibleHilbertRepresentation.{u, u} A, FiniteDimensional ℂ π.1.H
 
-/-- Blackadar, *Operator Algebras* (2006), IV.1.3.3(ii), DOI 10.1007/3-540-28517-2, states
-that if every irreducible representation of a C*-algebra is finite-dimensional, then the algebra
-is liminal. In this formalization that means each irreducible image contains every compact
-operator, as encoded by IsTypeIAlgebra. The pinned repository and bounded public search contain no
-Lean formalization of this cited representation-classification result; see
-lean-audit-blackadar-finite-irrep-liminal-2026-11-10 in the source-axiom ledger. -/
--- @source-axiom: helper:blackadar-finite-irreducibles-liminal
-axiom blackadar_finiteIrreducibles_are_liminal {A : Type u} [NonUnitalCStarAlgebra A]
-    (hA : IsPreliminaryAlgebra A) : IsTypeIAlgebra A
+variable {A} in
+/-- [The two papers have the same notion of a type I algebra](goal). -/
+lemma isTypeI_iff_isTypeIAlgebra :
+    LiminaryCharacterization20261113.IsTypeI A ↔ IsTypeIAlgebra A :=
+  ⟨fun h π ↦ h π.toLiminary, fun h π ↦ h (.ofLiminary π)⟩
+
+variable {A} in
+/-- [The dimension weight of the liminary paper is finite exactly when every irreducible
+representation is finite-dimensional](goal). -/
+lemma finiteWeight_iff_isPreliminaryAlgebra :
+    LiminaryCharacterization20261113.FiniteWeight
+      (LiminaryCharacterization20261113.dimensionWeight A) ↔
+      IsPreliminaryAlgebra A := by
+  constructor
+  · intro h π
+    by_contra hπ
+    refine h (Quotient.mk _ π.toLiminary) ?_
+    change LiminaryCharacterization20261113.Helpers.hilbertDimension π.1.H = ⊤
+    exact if_neg hπ
+  · intro h t
+    induction t using Quotient.inductionOn with
+    | h π =>
+      have := h (.ofLiminary π)
+      change LiminaryCharacterization20261113.Helpers.hilbertDimension π.H ≠ ⊤
+      rw [LiminaryCharacterization20261113.Helpers.hilbertDimension,
+        if_pos (show FiniteDimensional ℂ π.H from this)]
+      exact ENat.natCast_ne_top _
+
+/-- [A C*-algebra whose irreducible representations are all finite-dimensional](hyp:hA) [is of type
+I](goal): Blackadar, *Operator Algebras* (2006), IV.1.3.3(ii), DOI 10.1007/3-540-28517-2. A
+finite-dimensional irreducible representation is surjective onto the operators on its space. -/
+-- @node: helper:blackadar-finite-irreducibles-liminal
+theorem blackadar_finiteIrreducibles_are_liminal {A : Type u} [NonUnitalCStarAlgebra A]
+    (hA : IsPreliminaryAlgebra A) : IsTypeIAlgebra A :=
+  isTypeI_iff_isTypeIAlgebra.mp (LiminaryCharacterization20261113.isTypeI_of_finiteWeight
+    (finiteWeight_iff_isPreliminaryAlgebra.mpr hA))
 
 /-- For [a complex C-star algebra](hyp:A), the [separable Type I property](goal) means
 that [the algebra is separable](step:1) and [it is Type I](step:2). -/
@@ -212,28 +241,170 @@ lemma positiveElementWeight_eq (hA : Assumptions.pin_26 A)
     positiveElementWeight A hA a ha (Quotient.mk _ π) = π.1.closedRangeDimension a := by
   exact positiveElementRank_eq A a ha π
 
-/-- Archbold and Somerset, “Transition probabilities and trace functions for C*-algebras,”
-Mathematica Scandinavica 73 (1993), Theorem 2.4 and Corollary 2.5, DOI 10.7146/math.scand.a-12458.
-The draft's derivation at processed.tex:319 applies the dimension estimate to the unitary dual;
-this is precisely the sequence-limit weight inequality for the finite-dimensional representation
-dimension. No corresponding Lean formalization was found in the pinned repository or bounded public
-search; see lean-audit-archbold-somerset-weight-2026-11-10 in the source-axiom ledger. -/
-axiom naturalAlgebraDimension_weight_inequality (hA : IsPreliminaryAlgebra A) :
-    Assumptions.weight_inequality (AlgebraDual A)
-      (fun t ↦ (naturalAlgebraDimension A t : ℕ∞))
+variable {A} in
+/-- [The two papers have the same positive elements](goal). -/
+lemma isPositive_iff_positive (a : A) :
+    IsPositive A a ↔ LiminaryCharacterization20261113.Positive a := by
+  let := CStarAlgebra.spectralOrder A
+  have := CStarAlgebra.spectralOrderedRing A
+  exact (CStarAlgebra.nonneg_iff_eq_star_mul_self (a := a)).symm
 
-/-- R. J. Archbold and D. W. B. Somerset, “Transition probabilities and trace functions for
+variable {A} in
+/-- [The two papers assign the same dimension to a point of the dual](goal). -/
+lemma representationDimension_dualToLiminary (t : AlgebraDual.{u, u} A) :
+    LiminaryCharacterization20261113.dimensionWeight A (dualToLiminary A t) =
+      algebraDimension A t := by
+  induction t using Quotient.inductionOn with
+  | h π => exact (algebraDimension_eq A π).symm
+
+variable {A} in
+/-- For [a positive element](hyp:ha), [the two papers assign the same rank to a point of the
+dual](goal). -/
+lemma elementWeight_dualToLiminary (a : A) (ha : IsPositive A a) (t : AlgebraDual.{u, u} A) :
+    LiminaryCharacterization20261113.elementWeight a (dualToLiminary A t) =
+      positiveElementRank A a ha t := by
+  induction t using Quotient.inductionOn with
+  | h π => exact (positiveElementRank_eq A a ha π).symm
+
+variable {A} in
+/-- [A function that satisfies the weight inequality on the spectrum of the liminary
+paper](hyp:hw) [satisfies it on the dual of this paper](goal). -/
+lemma weight_inequality_of_liminary {w : LiminaryCharacterization20261113.Spectrum A → ℕ∞}
+    (hw : LiminaryCharacterization20261113.WeightInequality w) :
+    Assumptions.weight_inequality (AlgebraDual.{u, u} A) (w ∘ dualToLiminary A) := by
+  intro z
+  refine le_trans ?_ (hw (dualToLiminary A ∘ z))
+  refine iSup_le fun F ↦ ?_
+  let g : sequenceLimits (AlgebraDual.{u, u} A) z ↪
+      LiminaryCharacterization20261113.sequenceLimits (dualToLiminary A ∘ z) :=
+    ⟨fun t ↦ ⟨dualToLiminary A t.1,
+      ((dualHomeomorphLiminary A).continuous.tendsto t.1).comp t.2⟩,
+      fun s t h ↦ Subtype.ext ((dualToLiminary A).injective (congrArg Subtype.val h))⟩
+  refine le_iSup_of_le (F.map g) ?_
+  rw [Finset.sum_map]
+  rfl
+
+variable {A} in
+/-- For [finitely many points of the dual](hyp:F) [with finite-dimensional
+representations](hyp:hF), [some positive element has full rank at each of them](goal). -/
+lemma exists_full_rank_element (F : Finset (AlgebraDual.{u, u} A))
+    (hF : ∀ t ∈ F, FiniteDimensional ℂ (Quotient.out t).1.H) :
+    ∃ a : A, ∃ ha : IsPositive A a, ∀ t ∈ F,
+      positiveElementRank A a ha t = algebraDimension A t := by
+  classical
+  let := CStarAlgebra.spectralOrder A
+  have := CStarAlgebra.spectralOrderedRing A
+  have h1 (t : AlgebraDual.{u, u} A) : ∃ b : A, t ∈ F → (Quotient.out t).1.ρ b = 1 := by
+    by_cases ht : t ∈ F
+    · have := hF t ht
+      have : FiniteDimensional ℂ (Quotient.out t).toLiminary.H := hF t ht
+      obtain ⟨b, hb⟩ :=
+        LiminaryCharacterization20261113.finiteDimensional_representation_surjective
+          (Quotient.out t).toLiminary 1
+      exact ⟨b, fun _ ↦ hb⟩
+    · exact ⟨0, fun h ↦ absurd h ht⟩
+  choose b hb using h1
+  let a := ∑ t ∈ F, star (b t) * b t
+  have ha0 : 0 ≤ a := Finset.sum_nonneg fun t _ ↦ star_mul_self_nonneg (b t)
+  have ha : IsPositive A a := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp ha0
+  refine ⟨a, ha, fun t ht ↦ ?_⟩
+  have := hF t ht
+  let π := (Quotient.out t).1
+  have hinj : Function.Injective (π.ρ a) := by
+    rw [injective_iff_map_eq_zero]
+    intro x hx
+    have h2 : 0 ≤ ∑ s ∈ F.erase t, star (b s) * b s :=
+      Finset.sum_nonneg fun s _ ↦ star_mul_self_nonneg (b s)
+    have h3 : π.ρ a = 1 + ∑ s ∈ F.erase t, star (π.ρ (b s)) * π.ρ (b s) := by
+      rw [show a = star (b t) * b t + ∑ s ∈ F.erase t, star (b s) * b s from
+        (Finset.add_sum_erase F _ ht).symm, map_add, map_mul, map_star, hb t ht, map_sum]
+      simp only [star_one, mul_one, map_mul, map_star]
+    have h4 : (0 : ℝ) = ‖x‖ ^ 2 + ∑ s ∈ F.erase t, ‖π.ρ (b s) x‖ ^ 2 := by
+      have h5 : (inner ℂ x (π.ρ a x)).re = 0 := by rw [hx]; simp
+      rw [← h5, h3]
+      simp only [add_apply, one_apply_eq_self, inner_add_right,
+        sum_apply, inner_sum, mul_apply_eq_comp,
+        Complex.add_re, Complex.re_sum]
+      congr 1
+      · exact inner_self_eq_norm_sq (𝕜 := ℂ) x
+      · refine Finset.sum_congr rfl fun s _ ↦ ?_
+        rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
+        exact inner_self_eq_norm_sq (𝕜 := ℂ) _
+    have h6 : ‖x‖ ^ 2 ≤ 0 := by
+      rw [h4]
+      exact le_add_of_nonneg_right (Finset.sum_nonneg fun s _ ↦ by positivity)
+    exact norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (le_antisymm h6 (by positivity)))
+  have hsurj : LinearMap.range (π.ρ a).toLinearMap = ⊤ :=
+    LinearMap.range_eq_top.mpr (LinearMap.injective_iff_surjective.mp hinj)
+  change HilbertRepresentation.hilbertDimension _ = _
+  refine hilbertDimension_eq_of_linearEquiv ?_
+  exact (LinearEquiv.ofEq _ ⊤ (by
+    refine top_le_iff.mp ?_
+    rw [← hsurj]
+    exact Submodule.le_topologicalClosure _)).trans Submodule.topEquiv
+
+variable {A} in
+/-- [The rank of a positive element is at most the dimension of the representation](goal). -/
+lemma positiveElementRank_le_algebraDimension (a : A) (ha : IsPositive A a)
+    (t : AlgebraDual.{u, u} A) : positiveElementRank A a ha t ≤ algebraDimension A t := by
+  rw [← elementWeight_dualToLiminary a ha, ← representationDimension_dualToLiminary]
+  exact LiminaryCharacterization20261113.elementWeight_le_dimensionWeight _ _
+
+/-- If [every irreducible representation is finite-dimensional](hyp:hA), then [the dimension
+satisfies the weight inequality: for every sequence in the dual, the sum of the dimensions at its
+limits is at most the lower limit of the dimensions along the sequence](goal).
+
+Archbold and Somerset, “Transition probabilities and trace functions for C*-algebras,”
+Mathematica Scandinavica 73 (1993), Theorem 2.4 and Corollary 2.5, DOI 10.7146/math.scand.a-12458.
+For finitely many limits one positive element has full rank at all of them, and the inequality for
+the rank of that element gives the inequality for the dimension. -/
+theorem naturalAlgebraDimension_weight_inequality (hA : IsPreliminaryAlgebra A) :
+    Assumptions.weight_inequality (AlgebraDual A)
+      (fun t ↦ (naturalAlgebraDimension A t : ℕ∞)) := by
+  have hcast (t : AlgebraDual.{u, u} A) :
+      (naturalAlgebraDimension A t : ℕ∞) = algebraDimension A t := by
+    refine ENat.natCast_toNat ?_
+    have := hA (Quotient.out t)
+    change HilbertRepresentation.hilbertDimension _ ≠ ⊤
+    rw [HilbertRepresentation.hilbertDimension, if_pos this]
+    exact ENat.natCast_ne_top _
+  classical
+  intro z
+  refine iSup_le fun F ↦ ?_
+  obtain ⟨a, ha, h1⟩ := exists_full_rank_element (F.map (Function.Embedding.subtype _))
+    fun t _ ↦ hA (Quotient.out t)
+  have h2 := weight_inequality_of_liminary
+    (LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive
+      ((isPositive_iff_positive a).mp ha)) z
+  refine le_trans ?_ (h2.trans (Filter.liminf_le_liminf (.of_forall fun i ↦ ?_)))
+  · refine le_iSup_of_le F (Finset.sum_le_sum fun t ht ↦ ?_)
+    change (naturalAlgebraDimension A t.1 : ℕ∞) ≤
+      LiminaryCharacterization20261113.elementWeight a (dualToLiminary A t.1)
+    rw [hcast, ← h1 t.1 (Finset.mem_map_of_mem _ ht)]
+    exact (elementWeight_dualToLiminary a ha t.1).ge
+  · change LiminaryCharacterization20261113.elementWeight a (dualToLiminary A (z i)) ≤
+      (naturalAlgebraDimension A (z i) : ℕ∞)
+    rw [hcast, elementWeight_dualToLiminary a ha]
+    exact positiveElementRank_le_algebraDimension a ha (z i)
+
+/-- For [a separable type I algebra](hyp:hA) and [a positive element](hyp:ha), [the rank of the
+element satisfies the weight inequality: for every sequence in the dual, the sum of the ranks at
+its limits is at most the lower limit of the ranks along the sequence](goal).
+
+R. J. Archbold and D. W. B. Somerset, “Transition probabilities and trace functions for
 C*-algebras,” Mathematica Scandinavica 73 (1993), Theorem 2.4 and Corollary 2.5,
-DOI 10.7146/math.scand.a-12458. The paper’s derivation at processed.tex:338–344 applies
-Theorem 2.4 to the positive functional-calculus cutoffs of a and passes to the support
-projection; this is the cited rank-weight inequality for positive elements. No corresponding
-Lean development was found in the pinned repository or bounded public code search; see
-lean-audit-archbold-somerset-weight-2026-11-10 in the run source-axiom ledger. -/
-axiom positiveElementWeight_weight_inequality (hA : Assumptions.pin_26 A)
+DOI 10.7146/math.scand.a-12458. The trace estimate, applied to functional-calculus cutoffs of the
+element, is proved in `Papers.LiminaryCharacterization20261113.Helpers.TraceEstimate`. -/
+theorem positiveElementWeight_weight_inequality (hA : Assumptions.pin_26 A)
     (a : A) (ha : IsPositive A a) :
     Assumptions.weight_inequality (AlgebraDual.{u, u} A)
-      (positiveElementWeight A hA a ha)
-
+      (positiveElementWeight A hA a ha) := by
+  have h := weight_inequality_of_liminary
+    (LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive
+      ((isPositive_iff_positive a).mp ha))
+  convert h using 1
+  ext1 t
+  exact (elementWeight_dualToLiminary a ha t).symm
 
 
 end Papers.PedersenFellMooreRanks

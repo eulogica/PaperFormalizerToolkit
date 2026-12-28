@@ -353,16 +353,15 @@ def IsStrictlyPositiveInIdeal (J : ClosedStarIdeal A) (j : A) : Prop :=
 /-- G. K. Pedersen, *C*-Algebras and Their Automorphism Groups*, 2nd ed., §3.10.5,
 Proposition, and §3.10.6, printed p. 88 (PDF p. 98). A separable C*-algebra is σ-unital,
 and σ-unitality is equivalent to having a strictly positive element. Applied to a nonzero closed
-ideal J, this gives a positive j ∈ J with closure(jAj) = J. The source leaf is used in the proof
-of `prop:f-le-p` at processed.tex:528. No corresponding nonunital hereditary-support result is
-available in the pinned Lean repository; see repository audit
-`lean-audit-pedersen-strict-positive-2026-11-10`. -/
--- @source-axiom: lem:pedersen-strictly-positive-ideal
-axiom pedersenStrictlyPositiveInNonzeroIdealStatement :
+ideal J, this gives a positive j ∈ J with closure(jAj) = J. It is used in the proof
+of `prop:f-le-p` at processed.tex:528. -/
+-- @node: helper:pedersen-strictly-positive-nonzero-ideal
+theorem pedersenStrictlyPositiveInNonzeroIdealStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A] [TopologicalSpace.SeparableSpace A]
     (J : ClosedStarIdeal A), J.ideal ≠ ⊥ →
       ∃ j : A, j ∈ J.ideal ∧ IsPositive A j ∧
-        (hereditarySubalgebra A j : Set A) = (J.ideal : Set A)
+        (hereditarySubalgebra A j : Set A) = (J.ideal : Set A) :=
+  fun _ _ _ J _ ↦ exists_strictlyPositive_mem_ideal J
 
 -- @node: lem:pedersen-strictly-positive-ideal
 /-- If [the algebra is separable](hyp:hA), [every closed star ideal has a strictly positive

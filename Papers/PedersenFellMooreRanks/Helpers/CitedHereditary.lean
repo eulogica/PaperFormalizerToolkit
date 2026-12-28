@@ -1,9 +1,12 @@
 module
+public import Papers.PedersenFellMooreRanks.Helpers.HereditaryDual
 public import Papers.PedersenFellMooreRanks.Helpers.SectionSubalgebras
 public import Mathlib.Analysis.CStarAlgebra.ApproximateUnit
 
 /-!
-# Cited hereditary-algebra inputs
+# Hereditary-algebra results used by the paper
+
+The results are quoted in the paper from Blackadar and Murphy and are proved here.
 -/
 
 @[expose] public section
@@ -76,20 +79,23 @@ open Set
 /-- B. Blackadar (2006), Operator Algebras, §II.3.4.2, Proposition, printed p. 75
 (published-scan PDF p. 90);
 handle cite:blackadar-2006-ii-3-4-2. Only hereditary generation is borrowed. -/
--- @source-axiom: lem:blackadar-hereditary-generated
-axiom blackadarHereditaryGeneratedStatement :
+-- @node: lem:blackadar-hereditary-generated
+theorem blackadarHereditaryGeneratedStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A], Assumptions.equivalent_subalgebra_algebra A →
     ∀ (t : AlgebraDual.{u, u} A) (s : PositiveLocalSection A t),
     s.element ∈ hereditarySubalgebra A s.element ∧
       IsHereditary A (hereditarySubalgebra A s.element) ∧
       ∀ S : NonUnitalStarSubalgebra ℂ A, IsClosed (S : Set A) → IsHereditary A S →
-        s.element ∈ S → hereditarySubalgebra A s.element ≤ S
+        s.element ∈ S → hereditarySubalgebra A s.element ≤ S :=
+  fun _ _ _ _ s ↦ ⟨self_mem_hereditarySubalgebra s.isPositive_element,
+    isHereditary_hereditarySubalgebra s.isPositive_element,
+    fun _ hS hher hs ↦ hereditarySubalgebra_le s.isPositive_element hS hher hs⟩
 
 /-- B. Blackadar (2006), Operator Algebras, §II.5.3.5, Proposition, printed p. 90
 (published-scan PDF p. 105);
 handle cite:blackadar-2006-ii-5-3-5. The correspondence is intersection with closure(aAa). -/
--- @source-axiom: lem:blackadar-hereditary-ideal-correspondence
-axiom blackadarHereditaryIdealCorrespondenceStatement :
+-- @node: lem:blackadar-hereditary-ideal-correspondence
+theorem blackadarHereditaryIdealCorrespondenceStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A], Assumptions.equivalent_subalgebra_algebra A →
     ∀ (t : AlgebraDual.{u, u} A) (s : PositiveLocalSection A t),
     ∃ e : ClosedStarIdeal (hereditarySubalgebra A s.element) ≃
@@ -99,24 +105,26 @@ axiom blackadarHereditaryIdealCorrespondenceStatement :
       (∀ J, (e J).1.ideal =
         (generatedClosedIdeal A (Subtype.val '' (J.ideal :
           Set (hereditarySubalgebra A s.element)))).ideal) ∧
-      ∀ J K, J.ideal ≤ K.ideal ↔ (e J).1.ideal ≤ (e K).1.ideal
+      ∀ J K, J.ideal ≤ K.ideal ↔ (e J).1.ideal ≤ (e K).1.ideal :=
+  fun _ _ _ _ s ↦ exists_hereditaryIdealEquiv s.isPositive_element
 
 /-- Blackadar (2006), Operator Algebras, §II.6.5.3, published printed p. 112 (PDF p. 127):
 every closed ideal is the intersection of the primitive ideals containing it. This is recorded
-on the irreducible-representation dual. The axiom is the general hull-kernel statement only;
-the support inclusion for the section element is proved in Lean. -/
--- @source-axiom: helper:blackadar-closed-ideal-hull-kernel
-axiom blackadarClosedIdealHullKernelStatement :
+on the irreducible-representation dual. This is the general hull-kernel statement;
+the support inclusion for the section element is proved separately. -/
+-- @node: helper:blackadar-closed-ideal-hull-kernel
+theorem blackadarClosedIdealHullKernelStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A] (I : ClosedStarIdeal A) (a : A),
     a ∈ I.ideal ↔
       ∀ t : AlgebraDual.{u, u} A,
-        (I.ideal : Set A) ⊆ algebraKernel t → a ∈ algebraKernel t
+        (I.ideal : Set A) ⊆ algebraKernel t → a ∈ algebraKernel t :=
+  fun _ _ I a ↦ mem_closedStarIdeal_iff I a
 
 /-- G. J. Murphy (1990), C*-Algebras and Operator Theory, Theorem 5.5.5;
 handle cite:murphy-1990-theorem-5-5-5. Nonzero hereditary support and the generated ideal
 are host prerequisites. This claim does not assert any weight identity. -/
--- @source-axiom: lem:murphy-hereditary-dual
-axiom murphyHereditaryDualStatement :
+-- @node: lem:murphy-hereditary-dual
+theorem murphyHereditaryDualStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A], IsSeparableTypeIAlgebra A →
     ∀ (t : AlgebraDual.{u, u} A) (s : PositiveLocalSection A t),
     Nontrivial (localSectionSubalgebra A s) →
@@ -125,19 +133,30 @@ axiom murphyHereditaryDualStatement :
       (idealOfDualSet A s.U).ideal →
     ∃ e : AlgebraDual.{u, u} (localSectionSubalgebra A s) ≃ₜ s.U,
       ∀ q, HereditaryRestrictionCorresponds A (localSectionSubalgebra A s)
-        (Quotient.out (e q).1).1 (Quotient.out q).1
+        (Quotient.out (e q).1).1 (Quotient.out q).1 := by
+  intro A _ _ t s _ _ _
+  obtain ⟨hpre, e, he⟩ := exists_sectionDualHomeomorph s
+  exact ⟨e, fun q ↦ restrictionCorresponds_of_sectionDual s hpre he (Quotient.out_eq _)
+    (Quotient.out_eq q)⟩
 
 /-- G. J. Murphy (1990), C*-Algebras and Operator Theory, Theorem 5.5.2;
 handle cite:murphy-1990-theorem-5-5-2. The operator formula covers every b in B. -/
--- @source-axiom: lem:murphy-hereditary-representation
-axiom murphyHereditaryRepresentationStatement :
+-- @node: lem:murphy-hereditary-representation
+theorem murphyHereditaryRepresentationStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A], IsSeparableTypeIAlgebra A →
     ∀ (t : AlgebraDual.{u, u} A) (s : PositiveLocalSection A t),
     IsHereditary A (localSectionSubalgebra A s) →
     ∀ π : IrreducibleHilbertRepresentation.{u, u} A, Assumptions.pin_25 A s π →
       IsClosed (hereditaryAlgebraicSupport A (localSectionSubalgebra A s) π.1 : Set π.1.H) ∧
       ∃ σ : IrreducibleHilbertRepresentation.{u, u} (localSectionSubalgebra A s),
-        HereditaryRestrictionCorresponds A (localSectionSubalgebra A s) π.1 σ.1
+        HereditaryRestrictionCorresponds A (localSectionSubalgebra A s) π.1 σ.1 := by
+  intro A _ _ t s _ π hπ
+  refine ⟨isClosed_hereditaryAlgebraicSupport s π hπ, ?_⟩
+  obtain ⟨hpre, e, he⟩ := exists_sectionDualHomeomorph s
+  have h1 : Quotient.mk _ π = (e (e.symm ⟨Quotient.mk _ π, hπ⟩)).1 := by
+    rw [e.apply_symm_apply]
+  exact ⟨_, compressedRepresentation_corresponds π (localSectionSubalgebra_corner s)
+    (exists_ne_zero_of_sectionDual s he h1)⟩
 
 
 end Papers.PedersenFellMooreRanks

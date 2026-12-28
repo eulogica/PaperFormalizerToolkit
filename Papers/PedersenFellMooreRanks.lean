@@ -182,6 +182,10 @@ public import Papers.PedersenFellMooreRanks.Helpers.HaarFiberIntegral
 public import Papers.PedersenFellMooreRanks.Helpers.HaarOAIAlgebra
 public import Papers.PedersenFellMooreRanks.Helpers.HaarSplitCoordinates
 public import Papers.PedersenFellMooreRanks.Helpers.HaarUniversalCStarCompletion
+public import Papers.PedersenFellMooreRanks.Helpers.HereditaryDual
+public import Papers.PedersenFellMooreRanks.Helpers.HereditaryIdeals
+public import Papers.PedersenFellMooreRanks.Helpers.HereditaryRepresentations
+public import Papers.PedersenFellMooreRanks.Helpers.HomogeneousLocalForm
 public import Papers.PedersenFellMooreRanks.Helpers.IndependentIntertwinerEvaluation
 public import Papers.PedersenFellMooreRanks.Helpers.Induced
 public import Papers.PedersenFellMooreRanks.Helpers.InducedCore
@@ -192,6 +196,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.InductionIntegratedRankConti
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedIntertwiners
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorContinuity
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorNonvanishing
+public import Papers.PedersenFellMooreRanks.Helpers.LiminaryDuals
 public import Papers.PedersenFellMooreRanks.Helpers.LinearDualAction
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupExhaustion

@@ -1,5 +1,6 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.CitedHereditary
+public import Papers.PedersenFellMooreRanks.Helpers.HomogeneousLocalForm
 public import Mathlib.Analysis.CStarAlgebra.CStarMatrix
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
@@ -383,6 +384,7 @@ def IsSectionQuotientIdentification (A : Type u) [NonUnitalCStarAlgebra A]
     HereditaryRestrictionCorresponds A (localSectionSubalgebra A s)
       (Quotient.out (e (Quotient.mk _ π)).1.1).1 (quotientPullbackRepresentation J π.1)
 
+open scoped CStarAlgebra in
 /-- J. M. G. Fell (1961), The structure of algebras of operator fields, Theorem 3.2,
 printed p. 249 (published-scan PDF p. 17);
 handle cite:fell-1961-theorem-3-2, DOI 10.1007/BF02545788. The host establishes the quotient
@@ -391,8 +393,8 @@ representation dimension n, the supported ideal is locally a trivial matrix alge
 No positive lift, dimension/weight identity, or rank estimate is borrowed. This is the paper's
 cited local corollary of the global bundle statement, not a verbatim restatement of Theorem 3.2;
 the exact leaf is `lem:fell-homogeneous-local-form` at processed.tex:435. -/
--- @source-axiom: lem:fell-homogeneous-local-form
-axiom fellHomogeneousLocalFormStatement :
+-- @node: lem:fell-homogeneous-local-form
+theorem fellHomogeneousLocalFormStatement :
   ∀ (A : Type u) [NonUnitalCStarAlgebra A], IsSeparableTypeIAlgebra A →
     ∀ (t : AlgebraDual.{u, u} A) (s : PositiveLocalSection A t)
       (J : ClosedStarIdeal (localSectionSubalgebra A s)) -- @realizes J(closed ideal of B)
@@ -405,7 +407,14 @@ axiom fellHomogeneousLocalFormStatement :
       (K : ClosedStarIdeal (ClosedStarIdeal.CStarQuotient J)), -- @realizes K(closed ideal of B/J)
       IsOpen V ∧ q ∈ V ∧ V ⊆ W ∧ -- @realizes V(open neighborhood within the homogeneous set)
       V = {r | ¬ (K.ideal : Set _) ⊆ algebraKernel r} ∧ -- @realizes K(ideal supported on V)
-      Nonempty (idealAsSubalgebra K ≃⋆ₐ[ℂ] C₀(V, CStarMatrix (Fin n) (Fin n) ℂ))
+      Nonempty (idealAsSubalgebra K ≃⋆ₐ[ℂ] C₀(V, CStarMatrix (Fin n) (Fin n) ℂ)) := by
+  intro A _ hA t s J n hn q W hW hq hdim
+  have : TopologicalSpace.SeparableSpace A := hA.1
+  have : SecondCountableTopology A := UniformSpace.secondCountable_of_separable A
+  have h1 : TopologicalSpace.SeparableSpace (ClosedStarIdeal.CStarQuotient J) :=
+    (ClosedStarIdeal.quotientMap_surjective J).denseRange.separableSpace
+      (map_continuous (ClosedStarIdeal.quotientMap J))
+  exact exists_locallyTrivial_ideal h1 hn hW hq hdim
 
 
 end Papers.PedersenFellMooreRanks
