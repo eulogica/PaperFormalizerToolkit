@@ -8,14 +8,16 @@ groups:
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : run again later, see below
   NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
-  PedersenFellMooreRanks : 121 of 121 printed together (lean exit code 0)
-  Toolkit : 14 of 14 printed together (lean exit code 0)
+  PedersenFellMooreRanks : run again later, see below
+  Toolkit : run again later, see below
 
 failures:
   axiom_compare.py did not run to the end (exit code 1)
 
 run again, by hand:
-  LiminaryCharacterization20261113 : 126 of 126 printed together (lean exit code 0)
-  commit: aeea641d40c8e0bc547f60f873408d8722dc43b1
+  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 259 of 259 printed together (lean exit code 0)
+  Toolkit : 43 of 43 printed together (lean exit code 0)
+  commit: fdd2ef93c54e5afc60b4aab396a30083c38550fe
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-28 15:01 UTC
+  date: 2026-12-28 16:50 UTC

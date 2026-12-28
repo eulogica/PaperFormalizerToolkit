@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds eight encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Three present the background those formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds eighteen encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Ten, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -17,26 +17,50 @@ Every page ends with a formalisation note. It names the version of the paper tha
 
 ## The pages
 
+Results of the papers:
+
 | page | source | LaTeX / MyST stem | statements | proofs | linked |
 | --- | --- | --- | ---: | ---: | ---: |
 | Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 128 | 88 | 128 |
 | Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 18 | 55 |
-| Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 35 | 88 |
+| Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 51 | 88 |
 | Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 17 | 46 |
-| A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 39 | 69 |
-| Haar measure and representations of compact groups | background from Mathlib and Tau Ceti | `22-topological-groups/03-compact-groups-representations` | 47 | 19 | 37 |
-| C*-algebras and operators on Hilbert space | background from Mathlib and Tau Ceti | `46-functional-analysis/03-c-star-algebras-operators` | 46 | 17 | 44 |
+| A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 45 | 69 |
+
+Published results that the papers cite, with the proofs that the toolkit formalises:
+
+| page | used by the paper on | LaTeX / MyST stem | statements | proofs | linked |
+| --- | --- | --- | ---: | ---: | ---: |
+| Integrated forms and the full group C*-algebra | Moore groups | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 19 | 15 | 18 |
+| Weak containment and approximation of coefficients | Moore groups | `22-topological-groups/05-weak-containment-coefficients` | 9 | 8 | 8 |
+| Duals of compact groups and Schur's lemma | Moore groups | `22-topological-groups/06-duals-compact-groups` | 8 | 8 | 8 |
+| Open subgroups and induced representations | Moore groups | `22-topological-groups/07-open-subgroups-induced-representations` | 9 | 8 | 9 |
+| Moore groups and subgroups of finite index | Moore groups | `22-topological-groups/08-moore-groups-finite-index` | 9 | 7 | 8 |
+| Pure states, ideals and the primitive ideal space | Moore groups; liminary C*-algebras | `46-functional-analysis/04-primitive-ideal-space` | 16 | 15 | 15 |
+| Hereditary subalgebras and their representations | Moore groups; liminary C*-algebras | `46-functional-analysis/05-hereditary-subalgebras` | 13 | 10 | 12 |
+| Traces and ranks along convergent representations | Moore groups; liminary C*-algebras | `46-functional-analysis/06-trace-estimate-rank-functions` | 11 | 10 | 10 |
+| Homogeneous C*-algebras | Moore groups; liminary C*-algebras | `46-functional-analysis/07-homogeneous-c-star-algebras` | 4 | 4 | 4 |
+| Scattered C*-algebras | liminary C*-algebras | `46-functional-analysis/08-scattered-c-star-algebras` | 4 | 3 | 3 |
+
+Background from the libraries:
+
+| page | source | LaTeX / MyST stem | statements | proofs | linked |
+| --- | --- | --- | ---: | ---: | ---: |
+| Haar measure and representations of compact groups | background from Mathlib and Tau Ceti | `22-topological-groups/03-compact-groups-representations` | 47 | 21 | 39 |
+| C*-algebras and operators on Hilbert space | background from Mathlib and Tau Ceti | `46-functional-analysis/03-c-star-algebras-operators` | 46 | 18 | 45 |
 | Polish spaces and Borel sets | background from Mathlib | `54-general-topology/01-polish-spaces-borel-sets` | 42 | 11 | 39 |
+
+[`INDEX.md`](INDEX.md) lists every formalised result with its place on a page and its Lean declarations. It also says whether Lean proves the result outright, proves it from assumed results, proves a part of it, or assumes it.
 
 "Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
 
-Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisation of universal valued Abelian groups declares no axioms, but some cited results are hypotheses of its theorems. In the other three papers some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisation of universal valued Abelian groups declares no axioms, but some cited results are hypotheses of its theorems. The formalisation of the paper on Moore groups still assumes nine published results as axioms, and seven of them are used in its main theorem. In the other two papers some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
 
 ## Pinned commits
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `aeea641d40c8e0bc547f60f873408d8722dc43b1` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `fdd2ef93c54e5afc60b4aab396a30083c38550fe` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -48,6 +72,7 @@ Every linked declaration was located in a checkout of its commit, and its first 
 latex/entries/<area>/<NN-slug>.tex   the pages in LaTeX (the source)
 latex/pages.tex                      all pages as one LaTeX document
 myst/<area>/<NN-slug>.md             the pages in MyST, generated from the LaTeX
+INDEX.md                             every formalised result, its page and its Lean code (generated)
 formal/sources.yaml                  the Lean libraries and their pinned commits
 formal/links/<area>.yaml             statement label -> Lean declarations, with the match category
 formal/data/manual-locations.yaml    locations of declarations that have no name in the source
@@ -74,7 +99,11 @@ python3 modernmath/tools/tex2myst.py
 python3 modernmath/tools/check.py
 ```
 
-`lean_links.py` locates each declaration of `formal/links/` in its library and writes the link lines at the end of the statements. It exits with an error if a declaration cannot be found or a label does not exist. `tex2myst.py` writes the MyST twins. `check.py` checks a number of things:
+```bash
+python3 modernmath/tools/result_index.py
+```
+
+`lean_links.py` locates each declaration of `formal/links/` in its library and writes the link lines at the end of the statements. It exits with an error if a declaration cannot be found or a label does not exist. `tex2myst.py` writes the MyST twins. `result_index.py` writes `INDEX.md`. `check.py` checks a number of things:
 
 * the labels are unique;
 * every `\uses` and `\ref` target exists, and the dependencies have no cycles;
@@ -116,7 +145,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` for the paper on liminary and preliminary C*-algebras comes from a run of 28 December 2026 on the commit `aeea641` that the pages link to. The rest comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. The Lean sources of the other papers and of `Toolkit/` differ between the two commits only by a new file, `PrimitiveSpectrumBaire.lean`, and by docstrings of two staging files, `MooreGroups.lean` and `MooreFCWitness.lean` in `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/`, which change no declaration. Lean checked all 592 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` for the papers on Moore groups and on liminary and preliminary C*-algebras, and for `Toolkit/`, comes from a run of 28 December 2026 on the commit `fdd2ef9` that the pages link to. The output for the other three papers comes from a run of 27 December 2026 on toolkit commit `6f9bef5`, and their Lean sources are the same in both commits. Lean checked all 816 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

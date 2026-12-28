@@ -36,14 +36,75 @@
 'Toolkit.Foundations.Topology.OnePoint.secondCountableTopology' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.sq_infDist_closedIdeal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.norm_mk_closedIdealQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.smul_mem_closedTwoSidedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.star_mem_closedTwoSidedIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation.exists_unitaryIntertwiner_of_vectorFunctional_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_cyclicRepresentation_of_quasiState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_primitiveQuotientNorm_eq_infDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_isFellSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.unitaryDualKernel_isHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_isPureState_forall_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_baireSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.PrimitiveSpectrum.infPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_t0Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.isCompact_primitiveQuotientNorm_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_locallyCompactSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_secondCountableTopology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.isClosed_primitiveSpectrum_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.isOpen_primitiveQuotientNorm_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.isTopologicalBasis_primitiveQuotientNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_isPureState_eq_infDist_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.isExtreme_idealNormAttainingQuasiStates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.HilbertRepresentation.isIrreducible_of_isPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.IsPureState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.quasiStateSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation.kernel_infPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.HilbertRepresentation.norm_hom_eq_infDist_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.unitaryEquivalent_of_kernel_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
  Papers.PedersenFellMooreRanks.robertsonStatement]

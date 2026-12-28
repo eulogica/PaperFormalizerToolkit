@@ -197,12 +197,12 @@ def convert_text(t):
 def header(opt):
     """Title of a prf directive from the optional argument of a LaTeX statement."""
     opt = opt.strip()
-    m = re.fullmatch(r'(.*?)\s*\{?\\cite(?:\[(.*)\])?\{([^}]*)\}\}?', opt, re.S)
+    m = re.fullmatch(r'(.*?)\s*\{?\\cite(?:\[((?:(?!\\cite).)*)\])?\{([^}]*)\}\}?', opt, re.S)
     if m and not re.search(r'\\cite', m.group(1)):
         name, loc, keys = m.group(1).strip().rstrip(','), m.group(2), m.group(3)
         c = cite(loc, keys)
         return (convert_text(name) + ', ' + c) if name else c
-    return convert_text(opt)
+    return convert_text(re.sub(r'\{(\\cite(?:\[[^\]]*\])?\{[^}]*\})\}', r'\1', opt))
 
 
 def convert(tex):
@@ -276,7 +276,8 @@ def convert(tex):
         elif m.group(3):
             env = m.group(3)
             stack.pop()
-            buf.append('\n' if env in ('itemize', 'enumerate') else '\n:::\n')
+            # \x05 marks the end of a list, which the tidying below keeps apart from what follows
+            buf.append('\n\x05\n' if env in ('itemize', 'enumerate') else '\n:::\n')
             pos = m.end()
         else:  # \item
             j = m.end()
@@ -291,9 +292,10 @@ def convert(tex):
                 pos += 1
     body = ''.join(buf)
     # tidy: one blank line between blocks, list items on single logical lines
-    body = re.sub(r'\n{3,}', '\n\n', body).strip() + '\n'
+    body = re.sub(r'\n{3,}', '\n\n', body)
+    body = re.sub(r'\n(- |1\. )([^\n]*)\n\n(?=[^\n:#\x05-])', r'\n\1\2\n', body)
+    body = re.sub(r'\n*\x05\s*', '\n\n', body).strip() + '\n'
     body = re.sub(r'\n\n:::\n', '\n:::\n', body)
-    body = re.sub(r'\n(- |1\. )([^\n]*)\n\n(?=[^\n:#-])', r'\n\1\2\n', body)
     return title, body
 
 

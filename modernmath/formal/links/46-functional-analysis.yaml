@@ -2840,6 +2840,17 @@ prop:bgc-quotient-banach-space:
       M is, and the quotient map does not increase norms (`norm_mk_le`).
     checked: 2026-12-20
 
+thm:bgc-quotient-c-star-algebra:
+  - decl: [Toolkit.Tricks.Analysis.Normed.star_mem_closedTwoSidedIdeal, Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra, Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Closed ideals are self-adjoint, the quotient is a C*-algebra, and the quotient map is a
+      *-homomorphism; proved in the toolkit for closed two-sided ideals that need not be linear
+      subspaces. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
 def:bgc-positive-functional:
   - decl: PositiveLinearMap
     source: mathlib
@@ -2881,3 +2892,435 @@ thm:bgc-c-star-completion:
       Mathlib's Hausdorff completion of a uniform space is complete, and the image of the space is
       dense.
     checked: 2026-12-20
+
+# 04-primitive-ideal-space
+thm:prm-quotient:
+  - decl: [Toolkit.Tricks.Analysis.Normed.smul_mem_closedTwoSidedIdeal, Toolkit.Tricks.Analysis.Normed.star_mem_closedTwoSidedIdeal, Toolkit.Tricks.Analysis.Normed.sq_infDist_closedIdeal_le, Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra, Toolkit.Tricks.Analysis.Normed.norm_mk_closedIdealQuotient, Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap, Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_surjective, Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_ker, Papers.PedersenFellMooreRanks.ClosedStarIdeal.factorThroughQuotient]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stability of closed ideals under scalars and adjoints, the estimate that gives the
+      C*-identity, the quotient C*-algebra with its norm and quotient map, and the factorisation
+      of homomorphisms. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+def:prm-pure-state:
+  - decl: [Toolkit.Tricks.Analysis.Normed.quasiStateSpace, Toolkit.Tricks.Analysis.Normed.IsPureState, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Quasi-states with the weak* topology, pure states as nonzero extreme points, and vector
+      functionals.
+    checked: 2026-12-28
+
+lem:prm-peak-states:
+  - decl: Toolkit.Tricks.Analysis.Normed.exists_isPureState_forall_eq_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A pure state with value one at a sequence of elements of the unit ball. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-pure-states:
+  - decl: [Toolkit.Tricks.Analysis.Normed.exists_cyclicRepresentation_of_quasiState, Toolkit.Tricks.Analysis.Normed.HilbertRepresentation.isIrreducible_of_isPureState, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_extremePoints, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_vectorFunctional_ne_zero, Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation.exists_unitaryIntertwiner_of_vectorFunctional_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first two theorems give (a), the next two (b), and the last one (c); it does not state
+      that the intertwining unitary maps one vector to the other. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:prm-intertwiners:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_eq_smul_one_of_commute, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_inner_map_eq_mul_inner, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.eq_zero_of_intertwines]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Schur's lemma, and the statement that an operator intertwining two inequivalent irreducible
+      representations is zero. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-norm-attained:
+  - decl: [Toolkit.Tricks.Analysis.Normed.isExtreme_idealNormAttainingQuasiStates, Toolkit.Tricks.Analysis.Normed.exists_isPureState_eq_infDist_sq, Toolkit.Tricks.Analysis.Normed.exists_primitiveQuotientNorm_eq_infDist, Papers.LiminaryCharacterization20261113.Helpers.eq_zero_of_forall_out_eq_zero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The set of quasi-states attaining the quotient norm is an extreme set, it contains a pure
+      state, and some primitive ideal containing the given ideal attains the norm. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:prm-prime:
+  - decl: [Papers.PedersenFellMooreRanks.IrreducibleHilbertRepresentation.eq_zero_or_eq_zero, Toolkit.Tricks.Analysis.Normed.IrreducibleRepresentation.kernel_infPrime, Toolkit.Tricks.Analysis.Normed.PrimitiveSpectrum.infPrime]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement for two elements, and primeness of the kernel in the lattice of ideals. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-ideals-open-sets:
+  - decl: [Papers.PedersenFellMooreRanks.mem_closedStarIdeal_iff, Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement, Papers.LiminaryCharacterization20261113.isOpen_idealOpenSet, Papers.LiminaryCharacterization20261113.idealOfSet_idealOpenSet_eq, Papers.LiminaryCharacterization20261113.idealOpenSet_idealOfSet_eq, Toolkit.Tricks.Analysis.Normed.isClosed_primitiveSpectrum_iff, Toolkit.Tricks.Analysis.Normed.HilbertRepresentation.norm_hom_eq_infDist_kernel]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first two declarations are (a), the next four contain the correspondence (b), and the
+      last one is (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+prop:prm-norm-functions:
+  - decl: [Toolkit.Tricks.Analysis.Normed.isOpen_primitiveQuotientNorm_gt, Toolkit.Tricks.Analysis.Normed.isTopologicalBasis_primitiveQuotientNorm, Toolkit.Tricks.Analysis.Normed.isCompact_primitiveQuotientNorm_ge]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Openness, the base of the topology, and compactness. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-topology:
+  - decl: [Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_t0Space, Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_locallyCompactSpace, Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_secondCountableTopology]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The three properties; the last one assumes that the algebra is separable. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-baire:
+  - decl: [Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_baireSpace, Papers.LiminaryCharacterization20261113.spectrum_baireSpace, Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Baire property of the primitive ideal space and of the spectrum, for every C*-algebra.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+cor:prm-fell-space:
+  - decl: [Papers.LiminaryCharacterization20261113.closed_spectrum_subspace_baire, Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire, Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_isFellSpace, Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Closed subspaces of the spectrum are Baire spaces, and the primitive ideal space of a
+      separable C*-algebra is a Fell space. In `primitiveSpectrum_isFellSpace` the word Fell space
+      does not include the Baire property; the last theorem includes it. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:prm-inducing:
+  - decl: [Papers.PedersenFellMooreRanks.isOpenQuotientMap_of_isInducing, Papers.PedersenFellMooreRanks.fellSpace_of_isInducing, Papers.LiminaryCharacterization20261113.baireSpace_of_surjective_isInducing, Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0, Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernelHomeomorph_of_t0]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The map is open, and the properties of the domain pass to the target. The last statement is
+      proved for the kernel map of a C*-algebra only. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-type-one:
+  - decl: [Toolkit.Tricks.Analysis.Normed.unitaryEquivalent_of_kernel_eq, Toolkit.Tricks.Analysis.Normed.unitaryDualKernel_isHomeomorph, Papers.PedersenFellMooreRanks.eq_of_algebraKernel_eq, Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Equal kernels imply unitary equivalence, the kernel map is a homeomorphism, and the spectrum
+      of a separable C*-algebra of type I is a Fell space. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:prm-finite-dimensional:
+  - decl: [Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective, Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight, Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A finite-dimensional irreducible representation is surjective, and the consequence for type
+      I. The Lean proof uses the simplicity of the algebra of operators on a finite-dimensional
+      space. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+
+# 05-hereditary-subalgebras
+def:her-hereditary:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.IsHereditarySubalgebra, Papers.PedersenFellMooreRanks.IsHereditary]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The definition by the order, in the forms used in the two papers.
+    checked: 2026-12-28
+
+prop:her-corner:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.IsHereditaryInclusion.star_mul_mul_mem, Papers.LiminaryCharacterization20261113.Helpers.closed_corner_implies_positive_hereditary]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration is the forward implication, for an injective homomorphism with
+      hereditary range; the second is the converse. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-generated:
+  - decl: [Papers.PedersenFellMooreRanks.hereditarySubalgebra_eq_hereditaryAlgebra, Papers.PedersenFellMooreRanks.self_mem_hereditarySubalgebra, Papers.PedersenFellMooreRanks.isHereditary_hereditarySubalgebra, Papers.PedersenFellMooreRanks.hereditarySubalgebra_corner, Papers.PedersenFellMooreRanks.hereditarySubalgebra_le, Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The description as a closure, membership of the element, heredity and minimality. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:her-sequential-unit:
+  - decl: [Papers.PedersenFellMooreRanks.mem_closure_sandwich, Papers.PedersenFellMooreRanks.exists_sequential_approximateUnit]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-strictly-positive:
+  - decl: [Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists, Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists, Papers.PedersenFellMooreRanks.exists_strictlyPositive_mem_ideal]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first two declarations are (a), the last one is (b). No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+cor:her-strictly-positive-rank:
+  - decl: [Papers.LiminaryCharacterization20261113.blackadar_dense_sandwich_to_representationWeightsStrictPositive, Papers.LiminaryCharacterization20261113.elementWeight_eq_dimensionWeight_of_strictlyPositive]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Density of the range in every irreducible representation and the equality of the weights.
+      The Lean statements are for irreducible representations. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-ideals:
+  - decl: [Papers.PedersenFellMooreRanks.mem_generatedClosedIdeal_iff, Papers.PedersenFellMooreRanks.le_generatedClosedIdeal_inter, Papers.PedersenFellMooreRanks.exists_hereditaryIdealEquiv, Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The correspondence for the hereditary subalgebra generated by one positive element. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-restriction:
+  - decl: [Papers.PedersenFellMooreRanks.hereditarySupport_le_of_invariant, Papers.PedersenFellMooreRanks.compressedAction_nondegenerate, Papers.PedersenFellMooreRanks.compressedAction_irreducible, Papers.PedersenFellMooreRanks.compressedRepresentation, Papers.PedersenFellMooreRanks.mem_kernel_compressedRepresentation, Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The subalgebra is assumed to satisfy the condition b x c in B, which is equivalent to
+      heredity. The last theorem is the form used for Moore groups. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+rem:her-closed-span:
+  - decl: Papers.PedersenFellMooreRanks.isClosed_hereditaryAlgebraicSupport
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The finite-rank case: the vectors b v span a closed subspace. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-extension:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.exists_quasiState_extending_vector, Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The extension of vector functionals, and the theorem for a hereditary subalgebra that
+      generates the algebra as a closed ideal. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:her-dual:
+  - decl: [Papers.PedersenFellMooreRanks.exists_sectionDualHomeomorph, Papers.PedersenFellMooreRanks.restrictionCorresponds_of_sectionDual, Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For the subalgebra attached to an open set and a positive element of finite positive rank on
+      it, in a separable C*-algebra of type I. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+cor:her-section:
+  - decl: [Papers.LiminaryCharacterization20261113.hereditary_section, Papers.LiminaryCharacterization20261113.sectionHereditaryAlgebra_support_eq, Papers.PedersenFellMooreRanks.exists_sectionDualHomeomorph]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For a separable C*-algebra of type I and a positive element whose rank is finite and
+      positive on the open set; the first theorem also computes the weights of the strictly
+      positive elements of the subalgebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+
+# 06-trace-estimate-rank-functions
+lem:tre-milman:
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.mem_of_mem_extremePoints_of_mem_closure_convexHull
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Milman's partial converse of the Krein-Milman theorem. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:tre-lifting:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_closure, Papers.LiminaryCharacterization20261113.Helpers.eventually_exists_vectorFunctional_mem]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b); part (b) is stated for a filter on the spectrum converging to the point.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:tre-orthogonality:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.exists_operator_of_bounded_form, Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.tendsto_inner_orbits_zero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement for limits along an ultrafilter, which is equivalent to the statement for
+      nets. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:tre-gram:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.sum_norm_inner_sq_le_of_gram, Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_trace_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two inequalities. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+thm:tre-trace-estimate:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_tendsto, Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The estimate for finite orthonormal families, and the theorem for nets indexed by a nonempty
+      directed set, with the supremum over the finite sets of limits. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:tre-rank-cutoffs:
+  - decl: [Papers.LiminaryCharacterization20261113.rankCutoffElement, Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_monotone, Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_le_elementWeight, Papers.LiminaryCharacterization20261113.iSup_representationTrace_rankCutoffElement_eq_elementWeight]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The cut-offs of a positive element, monotonicity of the traces, and their supremum, for
+      irreducible representations. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:tre-ranks:
+  - decl: [Papers.LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive, Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The inequality for sequences, for every C*-algebra; the second theorem is the form used for
+      Moore groups. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+lem:tre-large-rank:
+  - decl: Papers.PedersenFellMooreRanks.exists_full_rank_element
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The case in which the representations at the points of the finite set are finite
+      dimensional: a positive element of full rank at all of them. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:tre-dimensions:
+  - decl: [Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable, Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The inequality for sequences, for separable C*-algebras and for C*-algebras with
+      finite-dimensional irreducible representations. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+cor:tre-weights:
+  - decl: [Papers.LiminaryCharacterization20261113.elementWeight_isWeight_of_separable, Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two families of weights on the spectrum of a separable C*-algebra. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+
+# 07-homogeneous-c-star-algebras
+thm:hom-hausdorff:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.t2Space_of_isHomogeneous, Papers.LiminaryCharacterization20261113.Helpers.continuous_norm_out, Papers.LiminaryCharacterization20261113.Helpers.isOpen_norm_out_gt, Papers.LiminaryCharacterization20261113.Helpers.isCompact_norm_out_ge]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The spectrum of a separable homogeneous C*-algebra is Hausdorff, and norm functions on a
+      Hausdorff spectrum are continuous with compact superlevel sets. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:hom-frame:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.exists_orthogonal_family, Papers.LiminaryCharacterization20261113.Helpers.exists_unit_vector_of_orthogonal_family, Papers.LiminaryCharacterization20261113.Helpers.exists_orthonormalBasis_of_orthogonal_family, Papers.LiminaryCharacterization20261113.Helpers.LocalFrame, Papers.LiminaryCharacterization20261113.Helpers.exists_localFrame]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The elements of the algebra, the unit vector and the orthonormal basis obtained from
+      orthogonal positive operators, and the local frame. Separability is not assumed. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:hom-local-triviality:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.continuous_matrix_apply, Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart, Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_apply, Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_injective, Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_surjective, Papers.LiminaryCharacterization20261113.Helpers.eq_top_of_separates, Papers.LiminaryCharacterization20261113.fellHomogeneousLocalTriviality]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The matrices of a local frame give an isomorphism onto the matrix-valued functions, by the
+      Stone-Weierstrass theorem; the last theorem is the local triviality of separable homogeneous
+      C*-algebras. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+cor:hom-open-set:
+  - decl: [Papers.PedersenFellMooreRanks.exists_locallyTrivial_ideal, Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      For separable C*-algebras. The second theorem is the form used for Moore groups. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+
+# 08-scattered-c-star-algebras
+lem:sct-projections:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.exists_idempotent_separating, Papers.LiminaryCharacterization20261113.Helpers.exists_isStarProjection_mem, Papers.LiminaryCharacterization20261113.Helpers.exists_isStarProjection_lt]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The separating idempotent function on a countable set, and parts (a) and (b). No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:sct-splitting:
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.exists_not_countable_quasispectrum_of_splitting
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The spectrum is the real quasispectrum. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:sct-criterion:
+  - decl: [Papers.LiminaryCharacterization20261113.Helpers.isScattered_of_countable_quasispectrum, Papers.LiminaryCharacterization20261113.Helpers.countable_quasispectrum_of_isScattered, Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_quasispectrum, Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_spectrum]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications, the criterion, and its version for unital C*-algebras, for C*-algebras
+      in the lowest universe. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-28

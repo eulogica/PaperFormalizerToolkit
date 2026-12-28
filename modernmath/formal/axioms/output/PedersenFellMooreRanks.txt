@@ -3,79 +3,50 @@
 'Papers.PedersenFellMooreRanks.algebraPedersenData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_full_rank_element' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.pedersenWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.positiveElementWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.CitedClaims.archboldKaniuthMultiplicityStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.robertsonStatement]
-'Papers.PedersenFellMooreRanks.CitedClaims.blackadarFullGroupCStarRepresentationStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
-'Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryGeneratedStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryIdealCorrespondenceStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.PedersenFellMooreRanks.CitedClaims.lee_openSubgroupCStarEmbedding_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
-'Papers.PedersenFellMooreRanks.CitedClaims.mooreFiniteIndexStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryDualStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryRepresentationStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.PedersenFellMooreRanks.compactDual_discrete' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.compactDual_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete]
-'Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.compactGroup_isMoore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.robertsonStatement]
-'Papers.PedersenFellMooreRanks.primitiveDualFellSpaceStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_sequential_approximateUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.fcSubgroup_open_finiteIndex_of_isMoore' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -83,64 +54,51 @@
 'Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.primitiveDualFellSpace_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.fellSpace_of_isInducing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isOpenQuotientMap_of_isInducing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.separableCStarDualTopology_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.groupFellRank_finite_form' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
-'Papers.PedersenFellMooreRanks.coefficientKernelWeakContainmentStatement' depends on axioms: [propext,
+ Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
+'Papers.PedersenFellMooreRanks.coefficientKernelWeakContainment_holds' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.dixmier_coefficient_kernel_weakContainment_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.average_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.average_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.inner_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.inner_average_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CompactAverage.integral_norm_inner_sq_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.compactGroup_discreteTopology_unitaryDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.localConstancyLocus' does not depend on any axioms
 'Papers.PedersenFellMooreRanks.orderRankData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.preliminary_derivative_exhausts' depends on axioms: [propext,
@@ -150,410 +108,424 @@
 'Papers.PedersenFellMooreRanks.weightDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.weightStratum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.weakContainmentData' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.compactGroup_fellRank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+'Papers.PedersenFellMooreRanks.compactGroup_fellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.compactGroup_pedersenRank_le_omega' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete]
-'Papers.PedersenFellMooreRanks.su2_rankPair' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.su2_rankPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.infiniteDihedralGroup' does not depend on any axioms
-'Papers.PedersenFellMooreRanks.dihedral_pedersen_length_rank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+'Papers.PedersenFellMooreRanks.dihedral_pedersen_length_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.dihedral_rankPair' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
 'Papers.PedersenFellMooreRanks.gammaGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.gamma_rankPair' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+'Papers.PedersenFellMooreRanks.gamma_rankPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalFormStatement' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalForm' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_add_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.FiniteIndexClifford.exists_minimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.FiniteIndexClifford.one_le_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isMooreGroup_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isMooreGroup_of_finiteIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.disjointOpen_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.finiteWeight_rank_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamilyAction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamilyGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamilyParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.GroupAlgebra' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadar_integrated_form_extension_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_group_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.integratedForm_intertwines_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.integratedForm_invariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.integratedForm_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.centralizer_integratedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.fullGroupCStar_existsUnique_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isIrreducible_integrated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.GroupAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.GroupUnitaryRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.IsMooreGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.IsTypeIGroup' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
+'Papers.PedersenFellMooreRanks.IsTypeIGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.UnitaryDual' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.groupAlgebraIdentification' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.groupAlgebraIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.groupFellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.groupPedersenData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarUniversal.norm_le_of_bounded' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
-'Papers.PedersenFellMooreRanks.groupFellRank' depends on axioms: [propext,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarUniversal.norm_le_seminorm' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
-'Papers.PedersenFellMooreRanks.groupPedersenData' depends on axioms: [propext,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_unitary_dominating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.unitaryOfContractive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.integratedForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.integratedForm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.integratedForm_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.integratedForm_leftTranslation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.norm_integratedForm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.convolution_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.convolution_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.isContractiveRepresentation_leftTranslation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.leftTranslation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.norm_convolution_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.ae_integrable_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.convolution_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.convolution_ae_of_compactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.lintegral_convolution_of_compactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.ext_of_integratedForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.intertwines_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.invariant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.tendsto_approximateUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.approximateUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.exists_disintegration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.exists_translationOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.tendsto_approximateUnit_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.continuous_modularCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.integrable_modularCharacter_smul_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.integral_modularCharacter_mul_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.integral_modularCharacter_mul_inv_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.integral_mul_right_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.lintegral_enorm_modularCharacter_smul_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarInversion.quasiMeasurePreserving_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.IsContractiveRepresentation.integratedForm_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.involution_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarConvolution.norm_involution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.eq_of_algebraKernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_sectionDualHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isClosed_hereditaryAlgebraicSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.restrictionCorresponds_of_sectionDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.IrreducibleHilbertRepresentation.eq_zero_or_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_hereditaryIdealEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.hereditarySubalgebra_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.hereditarySubalgebra_eq_hereditaryAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.hereditarySubalgebra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isHereditary_hereditarySubalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.le_generatedClosedIdeal_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_closedStarIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_closure_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_generatedClosedIdeal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.self_mem_hereditarySubalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.compressedAction_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.compressedAction_nondegenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.compressedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.hereditarySupport_le_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_kernel_compressedRepresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_locallyTrivial_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_strictlyPositive_mem_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.littleGroup_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.littleGroupInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_irreducible_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_pureState_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation_of_norm_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.integratedForm_eq_zero_of_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.kernel_le_iff_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_coefficient_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sub_sq_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sum_coefficient_sub_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.linearDualAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isMooreGroup_of_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.ClosedStarIdeal.factorThroughQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_ker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.openRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.pahorFullC0Statement' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_irreducible_isometry' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists]
-'Papers.PedersenFellMooreRanks.blackadarQuotientPositiveLift' depends on axioms: [propext,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_starHom' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.isometry_of_forall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.cosetCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_isometry_inducedUnitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.inducedOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.inducedUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isContractiveRepresentation_induced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isContractiveRepresentation_of_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.pahorFullC0Statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.blackadarQuotientPositiveLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernelHomeomorph_of_t0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.fellRank_product' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
 'Papers.PedersenFellMooreRanks.pedersenPointOrder_product' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.choi_productDual_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists]
 'Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
 'Papers.PedersenFellMooreRanks.productDualIdentification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
 'Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
 'Papers.PedersenFellMooreRanks.distinguishedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.AlgebraDual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.restrictionWeakContainment_isClosed' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.exists_eq_smul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one_of_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.unitaryEquivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_isSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.secondFamilyGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellRank_eq_inf_pointSectionRank' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.sectionSubalgebra_weightedDual' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.fellRank_le_omega_sectionOrder_add_one' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.strictlyPositiveInIdeal_exists' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.IsHereditary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.PositiveLocalSection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.algebraFellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellRankData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.localSectionOrderRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.pointFellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.liesOver' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.semidirectDualData' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.semidirectGroup_moore' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.semidirectDualData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.semidirectGroup_moore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.semidirectStabilizer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_convergent_liesOver_lifts' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source]
-'Papers.PedersenFellMooreRanks.liesOver_clusterPoints' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.liesOver_clusterPoints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamilyCodimension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamilyStabilizerKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamily_stabilizer_le_vectorGroup' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_irreducible_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_irreducible_unitary_norm_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_starHom_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.norm_le_of_forall_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -564,6 +536,11 @@
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+'Papers.PedersenFellMooreRanks.exists_sum_vectorFunctionals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.map_cutoff_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_closure_convexHull_vectorFunctionals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_open_rank_eq_pointRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.spaceRank_le_omega_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.FellSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -576,213 +553,56 @@
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
 'Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.choi_productDual_exists]
 'Papers.PedersenFellMooreRanks.classification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.compactDual_discrete,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
 'Papers.PedersenFellMooreRanks.pedersenRank_lower_bound_of_fellRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
  Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
-'Papers.PedersenFellMooreRanks.firstFamily_pedersenRank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
-'Papers.PedersenFellMooreRanks.firstFamily_fellRank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+'Papers.PedersenFellMooreRanks.firstFamily_pedersenRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.firstFamily_fellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.secondFamily_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
  Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
  Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
-'Papers.PedersenFellMooreRanks.fellRank_eq_omega_mul_add_one' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement,
- Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement,
- Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement,
- Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap,
- Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec]
+ Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+'Papers.PedersenFellMooreRanks.fellRank_eq_omega_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.pedersenRank_lt_omega_sq' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.pahorStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source]
 'Papers.PedersenFellMooreRanks.pedersenLength_lt_omega' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source,
- Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal,
- Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists,
- Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists,
- Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate,
- Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists,
- Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
-'Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality,
- Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
+'Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -793,6 +613,4 @@
 'Papers.PedersenFellMooreRanks.fellRank_bound_of_upperMultiplicity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality,
- Papers.PedersenFellMooreRanks.separableCStarDualTopology_source]
+ Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization]

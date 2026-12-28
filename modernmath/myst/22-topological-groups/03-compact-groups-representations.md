@@ -98,6 +98,7 @@ measure $\mu$ on $G$ such that
 - (b) $\mu(U)>0$ for every non-empty open set $U\subseteq G$;
 
 - (c) $\mu(gA)=\mu(A)$ for every $g\in G$ and every Borel set $A\subseteq G$.
+
 A *right Haar measure* satisfies $\mu(Ag)=\mu(A)$ in place of (c). The
 measure $\mu$ is *regular* if
 $\mu(A)=\inf\{\mu(U):U\supseteq A\text{ open}\}$ for every Borel set $A$ and
@@ -356,6 +357,7 @@ operators. The following are equivalent:
 - (b) $\|\pi(g)v\|=\|v\|$ for all $g\in G$ and $v\in H$;
 
 - (c) $\pi(g)$ is unitary for every $g\in G$.
+
 In this case $\pi(g)^*=\pi(g^{-1})$ for every $g\in G$.
 
 Formalised in Tau Ceti as [`ContRepresentation.isUnitary_iff_norm_map`](https://github.com/TauCetiProject/TauCeti/blob/a6027b1d24fcb935c53bd5b50d11b40991cda418/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean#L55-L61); Formalised in Tau Ceti as [`ContRepresentation.isUnitary_iff_isometry`](https://github.com/TauCetiProject/TauCeti/blob/a6027b1d24fcb935c53bd5b50d11b40991cda418/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean#L64-L67); Formalised in Tau Ceti as [`ContRepresentation.isUnitary_iff_mem_unitary`](https://github.com/TauCetiProject/TauCeti/blob/a6027b1d24fcb935c53bd5b50d11b40991cda418/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean#L151-L159); Formalised in Tau Ceti as [`ContRepresentation.IsUnitary.adjoint_eq_inv`](https://github.com/TauCetiProject/TauCeti/blob/a6027b1d24fcb935c53bd5b50d11b40991cda418/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean#L215-L219).
@@ -555,6 +557,35 @@ Equivalence and irreducibility follow from {prf:ref}`lem-bgg-transport`.
 Every irreducible unitary representation of a compact group is
 finite-dimensional, and every unitary representation of a compact group is the
 Hilbert direct sum of irreducible subrepresentations.
+
+Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdd2ef93c54e5afc60b4aab396a30083c38550fe/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54).
+:::
+
+:::{prf:proof}
+
+The first statement is {prf:ref}`thm-cpd-finite-dimensional`. For the second, let
+$\pi$ be a unitary representation of a compact group $G$ on a Hilbert space $H$. We show
+first that every nonzero closed invariant subspace $K$ of $H$ contains an irreducible
+one. Let $v\in K$ be a unit vector and let
+$A\xi=\int_G\langle\xi,\pi(x)v\rangle\,\pi(x)v\,dx$ for $\xi\in K$, with respect to the
+normalised Haar measure. By {prf:ref}`lem-cpd-average`, $A$ is a nonzero positive
+operator on $K$ that commutes with $\pi$. The operator
+$\xi\mapsto\langle\xi,\pi(x)v\rangle\,\pi(x)v$ has rank one and depends continuously on
+$x\in G$ in the operator norm, so $A$ is a norm limit of finite sums of such operators
+and is compact. Let $c=\|A\|>0$ and choose unit vectors $\xi_n\in K$ with
+$\langle A\xi_n,\xi_n\rangle\to c$. Then
+$\|A\xi_n-c\xi_n\|^2\leq2c^2-2c\langle A\xi_n,\xi_n\rangle\to0$. As $A$ is compact, a
+subsequence of $(A\xi_n)$ converges, so the corresponding subsequence of $(\xi_n)$
+converges to a unit vector $\xi$ with $A\xi=c\xi$. The eigenspace $\ker(A-c1)$ is
+therefore nonzero, and it is finite dimensional by
+{prf:ref}`thm-bgc-compact-identity`, because the compact operator $A$ acts on it as
+$c1$. It is invariant under $\pi$, and an invariant subspace of it of the smallest
+positive dimension is irreducible.
+
+By Zorn's lemma there is a maximal family of pairwise orthogonal irreducible invariant
+subspaces of $H$. The orthogonal complement of the closed linear span of the family is
+invariant, because $\pi$ is unitary. If it were not zero, it would contain an irreducible
+invariant subspace, against maximality. So $H$ is the Hilbert direct sum of the family.
 :::
 
 :::{prf:proposition} The dual of a compact group, Proposition 7.4 of {cite}`Folland1995`
@@ -562,6 +593,13 @@ Hilbert direct sum of irreducible subrepresentations.
 
 The unitary dual of a compact group, the set of equivalence classes of its
 irreducible unitary representations with the Fell topology, is discrete.
+
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdd2ef93c54e5afc60b4aab396a30083c38550fe/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`thm-cpd-discrete`.
 :::
 
 :::{prf:remark} Use in the first preprint
@@ -1037,8 +1075,10 @@ $L^1(G)$, the Fourier transform and the characters of a locally compact abelian
 group, and a lemma of `lean/OAI/Analysis/PlaneSpectrum/Basic.lean` on the
 continuous homomorphisms from $\mathbb{R}$ to $\mathbb{T}$, with which the first
 preprint's formalisation identifies $C^*(B)$ with $C_0(\widehat B)$ for abelian $B$.
-No declaration was located, in Mathlib or in Tau Ceti at these commits, for the
-Pontryagin duality theorem, for {prf:ref}`thm-bgg-compact-finite-dimensional` in
-the generality stated, for the discreteness of the dual of a compact group, which
-the formalisation of the first preprint assumes as an axiom, or for a definition
-of amenable groups, which Mathlib explicitly postpones.
+The finite dimension of the irreducible representations of a compact group and the
+discreteness of its dual are proved in the toolkit
+([](#sec-cpd-compact-duals)); the decomposition into irreducible
+subrepresentations in {prf:ref}`thm-bgg-compact-finite-dimensional` is not
+formalised there. No declaration was located, in Mathlib or in Tau Ceti at these
+commits, for that theorem in the generality stated, for the Pontryagin duality theorem,
+or for a definition of amenable groups, which Mathlib explicitly postpones.

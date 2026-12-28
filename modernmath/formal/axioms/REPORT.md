@@ -13,26 +13,40 @@ groups:
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : run again later, see below
   NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
-  PedersenFellMooreRanks : 121 of 121 printed together (lean exit code 0)
-  Toolkit : 14 of 14 printed together (lean exit code 0)
+  PedersenFellMooreRanks : run again later, see below
+  Toolkit : run again later, see below
 
 failures:
   axiom_compare.py did not run to the end (exit code 1)
 
 run again, by hand:
-  LiminaryCharacterization20261113 : 126 of 126 printed together (lean exit code 0)
-  commit: aeea641d40c8e0bc547f60f873408d8722dc43b1
+  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 259 of 259 printed together (lean exit code 0)
+  Toolkit : 43 of 43 printed together (lean exit code 0)
+  commit: fdd2ef93c54e5afc60b4aab396a30083c38550fe
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-28 15:01 UTC
+  date: 2026-12-28 16:50 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
-| `22-topological-groups/02-ranks-moore-groups` | 122 | 122 | 0 | 31 | 0 | 0 | 0 | 10 |
+| `22-topological-groups/02-ranks-moore-groups` | 130 | 130 | 0 | 7 | 0 | 0 | 0 | 5 |
+| `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/05-weak-containment-coefficients` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/06-duals-compact-groups` | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/07-open-subgroups-induced-representations` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/08-moore-groups-finite-index` | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 46 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/04-primitive-ideal-space` | 60 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/05-hereditary-subalgebras` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/06-trace-estimate-rank-functions` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/07-homogeneous-c-star-algebras` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/08-scattered-c-star-algebras` | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
 
@@ -80,50 +94,51 @@ Links "assumed, not proved" whose declaration rests on no axiom, so that the cit
 
 Links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis (the page should say so):
 
-* `Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryDualStatement` (lem:fmr-hereditary-dual)
-* `Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryGeneratedStatement` (lem:fmr-hereditary-generated)
-* `Papers.PedersenFellMooreRanks.CitedClaims.blackadarHereditaryIdealCorrespondenceStatement` (lem:fmr-hereditary-ideals)
-* `Papers.PedersenFellMooreRanks.CitedClaims.murphyHereditaryRepresentationStatement` (lem:fmr-hereditary-representation)
-* `Papers.PedersenFellMooreRanks.CitedClaims.mooreFiniteIndexStatement` (lem:fmr-moore-finite-index)
 * `Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement` (lem:fmr-moore-structure)
-* `Papers.PedersenFellMooreRanks.primitiveDualFellSpaceStatement` (lem:fmr-primitive-dual-fell)
 * `Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement` (lem:fmr-type-i-kernels)
+* `Papers.PedersenFellMooreRanks.pahorFullC0Statement` (thm:fmr-pahor)
 * `Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement` (thm:fmr-robertson)
 * `Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization` (thm:fmr-upper-multiplicity)
 
 Axioms beyond the standard ones, with the number of linked declarations that depend on each:
 
-* `Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientCStarStructure`: 17
-* `Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap`: 17
-* `Papers.PedersenFellMooreRanks.ClosedStarIdeal.quotientMap_spec`: 17
 * `Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement`: 7
 * `Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization`: 9
-* `Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement`: 17
-* `Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic_source`: 23
-* `Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement`: 16
-* `Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement`: 16
-* `Papers.PedersenFellMooreRanks.blackadar_finiteIrreducibles_are_liminal`: 21
-* `Papers.PedersenFellMooreRanks.blackadar_full_group_representation_classes_equiv_exists`: 23
-* `Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists`: 43
-* `Papers.PedersenFellMooreRanks.blackadar_integrated_form_nondegenerate`: 40
-* `Papers.PedersenFellMooreRanks.blackadar_integrated_l1_form_exists`: 43
 * `Papers.PedersenFellMooreRanks.choi_productDual_exists`: 11
 * `Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists`: 9
-* `Papers.PedersenFellMooreRanks.compactDual_discrete`: 10
-* `Papers.PedersenFellMooreRanks.fellHomogeneousLocalFormStatement`: 15
-* `Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists`: 1
-* `Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source`: 15
-* `Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source`: 7
-* `Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement`: 16
-* `Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement`: 16
-* `Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality`: 22
 * `Papers.PedersenFellMooreRanks.pahor_full_c0_source`: 6
-* `Papers.PedersenFellMooreRanks.pedersenStrictlyPositiveInNonzeroIdealStatement`: 18
-* `Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality`: 19
-* `Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family`: 7
-* `Papers.PedersenFellMooreRanks.robertsonStatement`: 19
-* `Papers.PedersenFellMooreRanks.separableCStarDualTopology_source`: 26
+* `Papers.PedersenFellMooreRanks.robertsonStatement`: 14
 * `Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary`: 8
+
+## `22-topological-groups/03-compact-groups-representations`
+
+No problems.
+
+
+## `22-topological-groups/04-integrated-forms-group-c-star-algebra`
+
+No problems.
+
+
+## `22-topological-groups/05-weak-containment-coefficients`
+
+No problems.
+
+
+## `22-topological-groups/06-duals-compact-groups`
+
+No problems.
+
+
+## `22-topological-groups/07-open-subgroups-induced-representations`
+
+No problems.
+
+
+## `22-topological-groups/08-moore-groups-finite-index`
+
+No problems.
+
 
 ## `46-functional-analysis/01-dixmier-problem-spectra`
 
@@ -179,5 +194,35 @@ Axioms beyond the standard ones, with the number of linked declarations that dep
 * `Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1`: 8
 
 ## `46-functional-analysis/02-liminary-c-star-algebras`
+
+No problems.
+
+
+## `46-functional-analysis/03-c-star-algebras-operators`
+
+No problems.
+
+
+## `46-functional-analysis/04-primitive-ideal-space`
+
+No problems.
+
+
+## `46-functional-analysis/05-hereditary-subalgebras`
+
+No problems.
+
+
+## `46-functional-analysis/06-trace-estimate-rank-functions`
+
+No problems.
+
+
+## `46-functional-analysis/07-homogeneous-c-star-algebras`
+
+No problems.
+
+
+## `46-functional-analysis/08-scattered-c-star-algebras`
 
 No problems.

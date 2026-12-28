@@ -34,3 +34,8 @@ jobs:
         run: |
           python3 modernmath/tools/axiom_compare.py
           git diff --exit-code -- modernmath/formal/axioms/REPORT.md
+
+      - name: Index of the formalised results is up to date
+        run: |
+          python3 modernmath/tools/result_index.py
+          git diff --exit-code -- modernmath/INDEX.md

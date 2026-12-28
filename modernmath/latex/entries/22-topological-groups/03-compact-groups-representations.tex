@@ -499,13 +499,49 @@ Equivalence and irreducibility follow from Lemma~\ref{lem:bgg-transport}.
 Every irreducible unitary representation of a compact group is
 finite-dimensional, and every unitary representation of a compact group is the
 Hilbert direct sum of irreducible subrepresentations.
+% lean-link
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdd2ef93c54e5afc60b4aab396a30083c38550fe/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54}{\texttt{Papers.PedersenFellMooreRanks.compactIrreducible\_finiteDimensional}}.
 \end{theorem}
+
+\begin{proof}
+\uses{thm:cpd-finite-dimensional, lem:cpd-average, thm:bgc-compact-identity}
+The first statement is Theorem~\ref{thm:cpd-finite-dimensional}. For the second, let
+$\pi$ be a unitary representation of a compact group $G$ on a Hilbert space $H$. We show
+first that every nonzero closed invariant subspace $K$ of $H$ contains an irreducible
+one. Let $v\in K$ be a unit vector and let
+$A\xi=\int_G\langle\xi,\pi(x)v\rangle\,\pi(x)v\,dx$ for $\xi\in K$, with respect to the
+normalised Haar measure. By Lemma~\ref{lem:cpd-average}, $A$ is a nonzero positive
+operator on $K$ that commutes with $\pi$. The operator
+$\xi\mapsto\langle\xi,\pi(x)v\rangle\,\pi(x)v$ has rank one and depends continuously on
+$x\in G$ in the operator norm, so $A$ is a norm limit of finite sums of such operators
+and is compact. Let $c=\|A\|>0$ and choose unit vectors $\xi_n\in K$ with
+$\langle A\xi_n,\xi_n\rangle\to c$. Then
+$\|A\xi_n-c\xi_n\|^2\leq2c^2-2c\langle A\xi_n,\xi_n\rangle\to0$. As $A$ is compact, a
+subsequence of $(A\xi_n)$ converges, so the corresponding subsequence of $(\xi_n)$
+converges to a unit vector $\xi$ with $A\xi=c\xi$. The eigenspace $\ker(A-c1)$ is
+therefore nonzero, and it is finite dimensional by
+Theorem~\ref{thm:bgc-compact-identity}, because the compact operator $A$ acts on it as
+$c1$. It is invariant under $\pi$, and an invariant subspace of it of the smallest
+positive dimension is irreducible.
+
+By Zorn's lemma there is a maximal family of pairwise orthogonal irreducible invariant
+subspaces of $H$. The orthogonal complement of the closed linear span of the family is
+invariant, because $\pi$ is unitary. If it were not zero, it would contain an irreducible
+invariant subspace, against maximality. So $H$ is the Hilbert direct sum of the family.
+\end{proof}
 
 \begin{proposition}[The dual of a compact group {\cite[Proposition~7.4]{Folland1995}}]\label{prop:bgg-compact-dual-discrete}
 \uses{thm:bgg-compact-finite-dimensional}
 The unitary dual of a compact group, the set of equivalence classes of its
 irreducible unitary representations with the Fell topology, is discrete.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdd2ef93c54e5afc60b4aab396a30083c38550fe/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107}{\texttt{Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement\_holds}}.
 \end{proposition}
+
+\begin{proof}
+\uses{thm:cpd-discrete}
+This is Theorem~\ref{thm:cpd-discrete}.
+\end{proof}
 
 \begin{remark}[Use in the first preprint]\label{rem:bgg-compact-ranks}
 \uses{prop:bgg-compact-dual-discrete, thm:bgg-compact-finite-dimensional}
@@ -939,8 +975,10 @@ $L^1(G)$, the Fourier transform and the characters of a locally compact abelian
 group, and a lemma of \texttt{lean/OAI/Analysis/PlaneSpectrum/Basic.lean} on the
 continuous homomorphisms from $\mathbb{R}$ to $\mathbb{T}$, with which the first
 preprint's formalisation identifies $C^*(B)$ with $C_0(\widehat B)$ for abelian $B$.
-No declaration was located, in Mathlib or in Tau Ceti at these commits, for the
-Pontryagin duality theorem, for Theorem~\ref{thm:bgg-compact-finite-dimensional} in
-the generality stated, for the discreteness of the dual of a compact group, which
-the formalisation of the first preprint assumes as an axiom, or for a definition
-of amenable groups, which Mathlib explicitly postpones.
+The finite dimension of the irreducible representations of a compact group and the
+discreteness of its dual are proved in the toolkit
+(Section~\ref{sec:cpd-compact-duals}); the decomposition into irreducible
+subrepresentations in Theorem~\ref{thm:bgg-compact-finite-dimensional} is not
+formalised there. No declaration was located, in Mathlib or in Tau Ceti at these
+commits, for that theorem in the generality stated, for the Pontryagin duality theorem,
+or for a definition of amenable groups, which Mathlib explicitly postpones.

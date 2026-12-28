@@ -37,10 +37,26 @@
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.c0Sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.blackadar_dense_sandwich_to_representationWeightsStrictPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.baireSpace_of_surjective_isInducing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.closed_spectrum_subspace_baire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.primitiveSpectrumBaire' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.spectrum_baireSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.compact_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,22 +85,96 @@
 'Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.IsHereditarySubalgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.closed_corner_implies_positive_hereditary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.sectionHereditaryAlgebra_support_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.IsHereditaryInclusion.star_mul_mul_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_quasiState_extending_vector' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.chart_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.fellHomogeneousLocalTriviality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.idealOpenSet_idealOfSet_eq' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.eq_zero_of_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_eq_smul_one_of_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_inner_map_eq_mul_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.exists_vectorFunctional_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_extremePoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.isTypeI_of_isLiminary' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.LocalFrame.continuous_matrix_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_localFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_orthogonal_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_orthonormalBasis_of_orthogonal_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_unit_vector_of_orthogonal_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.sums_and_amplification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_trace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.sum_norm_inner_sq_le_of_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.rankCutoffElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_monotone' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.unitization_spectrum' depends on axioms: [propext,
@@ -105,10 +195,37 @@
 'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.countable_quasispectrum_of_isScattered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_idempotent_separating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_isStarProjection_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_isStarProjection_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_not_countable_quasispectrum_of_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_quasispectrum' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.isScattered_of_countable_quasispectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.elementWeight_isWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.elementWeight_isWeight_of_separable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.elementWeight_rank_eq_hereditary' depends on axioms: [propext,
@@ -158,7 +275,55 @@
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.isOpen_idealOpenSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.spectrum_fellSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.continuous_norm_out' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.eq_top_of_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.eq_zero_of_forall_out_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.isCompact_norm_out_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.isOpen_norm_out_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.t2Space_of_isHomogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.elementWeight_eq_dimensionWeight_of_strictlyPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.iSup_representationTrace_rankCutoffElement_eq_elementWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_le_elementWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.tendsto_inner_orbits_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.exists_operator_of_bounded_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.eventually_exists_vectorFunctional_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.mem_of_mem_extremePoints_of_mem_closure_convexHull' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.fellSpace_of_isClosed' depends on axioms: [propext,
