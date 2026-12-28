@@ -1,3 +1,5 @@
+This plan records the state at round 5. The theorem has since been proved; see the last section of Verification.md.
+
 ## Done
 - Ground-truth entry audit: 10 modules, no sorries, but forbidden headline axiom and missing CyclicUnitary. Archived entry in Temp/RobertsonRound5Entry; restored genuine theorem assemblies without overwriting completed analytic helpers.
 - PositiveDefiniteKernel.exists_hilbertSpace_of_posSemidef_kernel, UnitaryKernelAction.exists_unitary_representation_of_invariant_gram, and both UnitaryContinuity lemmas are proved; restored exists_cyclic_unitary_of_normalized_positiveDefinite now compiles from them.

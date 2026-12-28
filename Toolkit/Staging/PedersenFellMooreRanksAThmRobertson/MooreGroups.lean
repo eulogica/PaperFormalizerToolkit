@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Papers.PedersenFellMooreRanks.Helpers.AbelianMooreBackground
 public import Papers.PedersenFellMooreRanks.Helpers.MooreFiniteIndexCharacterization
 
-public import Papers.PedersenFellMooreRanks.T4
+public import Papers.PedersenFellMooreRanks.Helpers.TakahashiMoore
 public import Papers.PedersenFellMooreRanks.Helpers.External.TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.GroupTheory.Commutator.Basic
@@ -28,7 +28,7 @@ public import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.RelativelyComp
 /-!
 # Structure of locally compact Moore groups
 
-This module states Robertson's structure theorem using strongly continuous unitary
+This module proves Robertson's structure theorem using strongly continuous unitary
 representations on complex Hilbert spaces. Irreducibility refers to closed invariant subspaces,
 not algebraic simplicity. Compact embeddability means a continuous injective homomorphism;
 it does not require the original topology to be induced by that homomorphism.
@@ -36,7 +36,10 @@ it does not require the original topology to be induced by that homomorphism.
 Reference: L. C. Robertson, *A note on the structure of Moore groups*, Bull. Amer. Math.
 Soc. 75 (1969), 594–599, Theorem 1 and the definition of [Tak], pp. 594–595,
 https://doi.org/10.1090/S0002-9904-1969-12252-4.
-The proof outline is on p. 596. Characteristic means invariant under homeomorphic group
+The proof here does not follow the outline on p. 596, which uses inverse limits of Lie groups. That
+the conditions are necessary is proved in `Papers.PedersenFellMooreRanks.Helpers`, modules
+`MooreConjugacyClasses` and `MooreCompactCommutator`, and that they are sufficient in
+`TakahashiMoore`. Characteristic means invariant under homeomorphic group
 automorphisms, consistently with the automorphism convention in section 5.3 on p. 597.
 
 All Hilbert spaces and compact targets are allowed in the universe of the group; no
@@ -296,115 +299,18 @@ theorem legacy_isMoore_iff_paper_isMoore :
     let π := legacyToPaperUnitary ρ hU
     exact h ⟨π, hI⟩
 
-private theorem compactCommutator_top_of_compactCommutator
-    [IsTopologicalGroup G] [T2Space G] (h : HasCompactCommutator G) :
-    HasCompactCommutator (⊤ : Subgroup G) := by
-  have hderived : commutator (⊤ : Subgroup G) ≤
-      (commutator G).comap (⊤ : Subgroup G).subtype := by
-    rw [commutator_def]
-    apply Subgroup.commutator_le.mpr
-    intro x _ y _
-    change ⁅(x : G), (y : G)⁆ ∈ commutator G
-    exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
-  have hpre : IsCompact
-      ((Subtype.val : (⊤ : Subgroup G) → G) ⁻¹' closure (commutator G : Set G)) := by
-    apply (Topology.IsEmbedding.subtypeVal
-      (p := fun x : G ↦ x ∈ (⊤ : Subgroup G))).isInducing.isCompact_preimage _ h
-    rw [Subtype.range_val_subtype]
-    exact isClosed_univ
-  apply hpre.of_isClosed_subset isClosed_closure
-  exact closure_minimal (fun x hx ↦ subset_closure (hderived hx))
-    (isClosed_closure.preimage continuous_subtype_val)
-
 /-- In [a locally compact Hausdorff topological group](hyp:G,hGroup,hTop,hG,hHaus,hLC)
 with [the Moore property](hyp:hMoore), [the subgroup of relatively compact conjugacy
 classes has finite index](goal).
 
-This is one structural obligation from Robertson's necessity argument on p. 596. It uses
-the inverse-limit characterization in Theorem 3A, not merely compactness of each conjugacy
-class. Do not identify algebraic characteristicity with topological characteristicity.
-
-The proof below does not carry out that argument: it takes the subgroup from the axiom
-`Papers.PedersenFellMooreRanks.robertsonStatement`, which is Robertson's Theorem 1 itself. -/
+The proof is in `Papers.PedersenFellMooreRanks.Helpers.MooreCompactCommutator`. Do not identify
+algebraic characteristicity with topological characteristicity. -/
 theorem finiteIndex_relativelyCompactConjugacySubgroup_of_isMoore
     [hG : IsTopologicalGroup G] [hHaus : T2Space G] [hLC : LocallyCompactSpace G]
-    (hMoore : IsMoore G) : (relativelyCompactConjugacySubgroup G).FiniteIndex := by
-  classical
-  obtain ⟨H, hchar, hindex, _, hcomm⟩ := (Papers.PedersenFellMooreRanks.robertsonStatement G).mp
+    (hMoore : IsMoore G) : (relativelyCompactConjugacySubgroup G).FiniteIndex :=
+  Papers.PedersenFellMooreRanks.finiteIndex_relativelyCompactConjugacySubgroup
     (legacy_isMoore_iff_paper_isMoore.mp hMoore)
-  have hchar' : Toolkit.Tricks.Topology.IsTopologicallyCharacteristic H := by
-    change IsTopologicallyCharacteristic H at hchar
-    exact hchar
-  have hHnormal : H.Normal :=
-    Toolkit.Tricks.Topology.IsTopologicallyCharacteristic.normal hchar'
-  let : H.Normal := hHnormal
-  let N : Subgroup G := H.topologicalClosure
-  have hNnormal : N.Normal := H.is_normal_topologicalClosure
-  let : N.Normal := hNnormal
-  let : H.FiniteIndex := hindex
-  have hNindexDirect : N.FiniteIndex := Subgroup.finiteIndex_of_le H.le_topologicalClosure
-  let : N.FiniteIndex := hNindexDirect
-  have hNopenIndex : IsOpen (N : Set G) ∧ N.FiniteIndex :=
-    ⟨N.isOpen_of_isClosed_of_finiteIndex H.isClosed_topologicalClosure, hNindexDirect⟩
-  have hNopen : IsOpen (N : Set G) := by
-    simpa [N] using hNopenIndex.1
-  have hNindex : N.FiniteIndex := by
-    simpa [N] using hNopenIndex.2
-  let : N.FiniteIndex := hNindex
-  have hNcomm : Toolkit.Tricks.Topology.HasCompactCommutator N := by
-    simpa [N, HasCompactCommutator] using
-      (Toolkit.Tricks.Topology.isCompact_commutator_closure_topologicalClosure H hcomm)
-  have hC : IsCompact (Subtype.val '' (closure (commutator N : Set N))) :=
-    hNcomm.image continuous_subtype_val
-  have hNle : N ≤ relativelyCompactConjugacySubgroup G := by
-    intro x hx
-    apply (Toolkit.Tricks.Topology.mem_relativelyCompactConjugacySubgroup_iff x).2
-    let C : Set G := Subtype.val '' (closure (commutator N : Set N))
-    have hCcompact : IsCompact C := by simpa [C] using hC
-    let Q := G ⧸ N
-    let rep : Q → G := fun q => Classical.choose (QuotientGroup.mk'_surjective N q)
-    have hrep (q : Q) : QuotientGroup.mk' N (rep q) = q :=
-      Classical.choose_spec (QuotientGroup.mk'_surjective N q)
-    let pieces : Q → Set G := fun q =>
-      (fun y : G => rep q * y * (rep q)⁻¹) '' (C * {x})
-    have hpiece (q : Q) : IsCompact (pieces q) := by
-      apply (hCcompact.mul isCompact_singleton).image
-      exact (continuous_const.mul continuous_id).mul continuous_const
-    have hcover : Set.range (fun g : G => g * x * g⁻¹) ⊆ ⋃ q : Q, pieces q := by
-      rintro y ⟨g, rfl⟩
-      let q : Q := QuotientGroup.mk' N g
-      obtain ⟨z, hzN, hzg⟩ :=
-        (QuotientGroup.mk'_eq_mk' N).1 (by simpa [q] using (hrep q))
-      have hxN : x ∈ N := hx
-      let c : G := ((⁅(⟨z, hzN⟩ : N), (⟨x, hxN⟩ : N)⁆ : N) : G)
-      have hc : c ∈ C := by
-        apply Set.mem_image_of_mem
-        exact subset_closure
-          (Subgroup.commutator_mem_commutator (by simp) (by simp))
-      have hconj : z * x * z⁻¹ = c * x := by
-        simp [c, commutatorElement_def, mul_assoc]
-      refine Set.mem_iUnion.mpr ⟨q, ?_⟩
-      change g * x * g⁻¹ ∈
-        (fun y : G => rep q * y * (rep q)⁻¹) '' (C * {x})
-      rw [← hzg]
-      change rep q * z * x * (rep q * z)⁻¹ ∈
-        (fun y : G => rep q * y * (rep q)⁻¹) '' (C * {x})
-      have hEq : rep q * z * x * (rep q * z)⁻¹ =
-          rep q * (z * x * z⁻¹) * (rep q)⁻¹ := by
-        rw [mul_inv_rev]
-        simp only [mul_assoc]
-      rw [hEq]
-      have hmul : z * x * z⁻¹ ∈ C * {x} :=
-        Set.mem_mul.mpr ⟨c, hc, x, by simp, hconj.symm⟩
-      exact Set.mem_image_of_mem _ hmul
-    have hcompact : IsCompact (⋃ q : Q, pieces q) :=
-      isCompact_iUnion hpiece
-    have hcl : closure (Set.range fun g : G => g * x * g⁻¹) ⊆ ⋃ q : Q, pieces q :=
-      closure_minimal hcover hcompact.isClosed
-    exact hcompact.of_isClosed_subset isClosed_closure hcl
-  have hfcIndex : (relativelyCompactConjugacySubgroup G).FiniteIndex :=
-    Subgroup.finiteIndex_of_le hNle
-  exact hfcIndex
+
 /-- In [a locally compact Hausdorff topological group](hyp:G,hGroup,hTop,hG,hHaus,hLC)
 with [the Moore property](hyp:hMoore), [the commutator subgroup of the subgroup of relatively
 compact conjugacy classes has compact closure in that subgroup's subspace topology](goal).
@@ -449,11 +355,9 @@ theorem hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore
 [contains a topologically characteristic subgroup of finite index whose commutator has compact
 closure in the subgroup](goal).
 
-This is the structural necessity, separated from maximal almost periodicity. Robertson's
-p. 596 outline uses the inverse-limit characterization of Moore groups (Theorem 3A) and
-the FC-minus subgroup. Its topological characteristicity is proved without a Moore
-assumption in the lower layer; finite index and compact commutator closure remain
-independent structural obligations. -/
+This is the structural necessity, separated from maximal almost periodicity. The subgroup is that
+of the elements with relatively compact conjugacy class, which is topologically characteristic in
+every topological group. -/
 theorem exists_characteristic_finiteIndex_hasCompactCommutator_of_isMoore
     [hG : IsTopologicalGroup G] [hHaus : T2Space G] [hLC : LocallyCompactSpace G]
     (hMoore : IsMoore G) :
@@ -484,36 +388,27 @@ theorem isOpen_finiteIndex_topologicalClosure [hG : IsTopologicalGroup G]
   have : H.topologicalClosure.FiniteIndex := Subgroup.finiteIndex_of_le H.le_topologicalClosure
   exact ⟨H.topologicalClosure.isOpen_of_isClosed_of_finiteIndex
     H.isClosed_topologicalClosure, inferInstance⟩
-/-- [A locally compact Hausdorff topological group](hyp:G,hGroup,hTop,hG,hHaus,hLC)
-with [the Takahashi property](hyp:hTak) has [the Moore property](goal).
+/-- [A topological group](hyp:G,hGroup,hTop,hG) with [the Takahashi property](hyp:hTak) has
+[the Moore property](goal).
 
 The reference reduces through discrete groups, Lie groups with abelian identity component,
-general Lie groups, and arbitrarily small compact normal subgroups with Lie quotients.
-Each reduction needs its own analytic or structural proof; this is not a definitional bridge.
-
-The proof below does not carry out these reductions: it applies the axiom
-`Papers.PedersenFellMooreRanks.robertsonStatement`, which is Robertson's Theorem 1 itself. -/
-theorem isMoore_of_isTakahashi [hG : IsTopologicalGroup G] [hHaus : T2Space G]
-    [hLC : LocallyCompactSpace G] (hTak : IsTakahashi G) : IsMoore G := by
-  apply legacy_isMoore_iff_paper_isMoore.mpr
-  apply (Papers.PedersenFellMooreRanks.robertsonStatement G).mpr
-  obtain ⟨K, hKGroup, hKTop, hKTopGroup, hKCompact, hKHaus, f, hf⟩ := hTak.1
-  let ftop : (⊤ : Subgroup G) →ₜ* K := f.comp
-    { (⊤ : Subgroup G).subtype with continuous_toFun := continuous_subtype_val }
-  refine ⟨⊤, ?_, inferInstance, ?_, compactCommutator_top_of_compactCommutator hTak.2⟩
-  · intro e g
-    simp
-  · exact ⟨K, hKGroup, hKTop, hKTopGroup, hKCompact, hKHaus, ftop,
-      hf.comp Subtype.val_injective⟩
+general Lie groups, and arbitrarily small compact normal subgroups with Lie quotients. The proof
+used here, in `Papers.PedersenFellMooreRanks.Helpers.TakahashiMoore`, compares an irreducible
+representation with the finite-dimensional ones of the compact group on the closure of the
+commutator subgroup. -/
+theorem isMoore_of_isTakahashi [hG : IsTopologicalGroup G] (hTak : IsTakahashi G) :
+    IsMoore G := by
+  obtain ⟨⟨K, hKGroup, hKTop, hKTopGroup, hKCompact, hKHaus, f, hf⟩, hcomm⟩ := hTak
+  exact legacy_isMoore_iff_paper_isMoore.mpr
+    (Papers.PedersenFellMooreRanks.isMooreGroup_of_compact_commutator_closure f hf hcomm)
 
 /-- If [a subgroup](hyp:H) of [a locally compact Hausdorff topological group](hyp:G,hGroup,
 hTop,hG,hHaus,hLC) has [finite index](hyp:hIndex) and [the Takahashi property](hyp:hTak),
 then [the ambient group has the Moore property](goal).
 
-There is deliberately no assumption that H is closed, open, or locally compact. The
-elementary closure and compact commutator steps are isolated above. Passing maximal almost
-periodicity to this closure and the analytic finite-extension argument still require
-proofs. Algebraic finite-index induction alone does not establish strong continuity. -/
+There is deliberately no assumption that H is closed, open, or locally compact. The proof passes
+to the closure of H, which has the Takahashi property as well, and then to the ambient group, of
+which this closure is an open subgroup of finite index. -/
 theorem isMoore_of_finiteIndex_isTakahashi [hG : IsTopologicalGroup G]
     [hHaus : T2Space G] [hLC : LocallyCompactSpace G] (H : Subgroup G)
     (hIndex : H.FiniteIndex) (hTak : IsTakahashi H) : IsMoore G := by
@@ -567,11 +462,8 @@ homeomorphic group automorphism, admitting a continuous injective homomorphism i
 Hausdorff group and having compact closure of its commutator subgroup in its subspace
 topology](goal).
 
-This restates Robertson's structure theorem for Moore groups, Theorem 1, with the Takahashi
-condition expanded into its two defining requirements. It is not a proof of that theorem:
-both directions rest on the axiom `Papers.PedersenFellMooreRanks.robertsonStatement`, which
-states it, and the result depends on further axioms of `Papers.PedersenFellMooreRanks`;
-see `Verification.md`. -/
+This is Robertson's structure theorem for Moore groups, Theorem 1, with the Takahashi condition
+expanded into its two defining requirements. -/
 theorem isMoore_iff_exists_characteristic_finiteIndex (G : Type u) [hGroup : Group G]
     [hTop : TopologicalSpace G] [hG : IsTopologicalGroup G] [hHaus : T2Space G]
     [hLC : LocallyCompactSpace G] :

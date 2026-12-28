@@ -1,5 +1,5 @@
 module
-public import Papers.PedersenFellMooreRanks.T4
+public import Papers.PedersenFellMooreRanks.Helpers.MooreCompactCommutator
 public import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.CompactCommutatorClosure
 public import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.RelativelyCompactConjugacy
 public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
@@ -7,8 +7,9 @@ public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 /-!
 # A compact-derived finite-index witness inside the actual FC-minus subgroup
 
-This is a proved consequence of the already registered existential Robertson source.
-Its conclusion records the concrete finite-coset compact-cover argument.
+The subgroup comes from `Papers.PedersenFellMooreRanks.Helpers.MooreCompactCommutator`. A
+finite cover by compact sets, one for each coset, shows that its elements have relatively compact
+conjugacy classes.
 -/
 
 @[expose] public section
@@ -17,11 +18,9 @@ namespace Toolkit.Tricks.Topology.StructuralSupport
 open scoped commutatorElement Pointwise
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- A locally compact Hausdorff Moore group has a closed, open, normal subgroup of finite index whose commutator has
-compact closure and which consists of elements with relatively compact conjugacy classes.
-
-The subgroup is taken from the axiom `Papers.PedersenFellMooreRanks.robertsonStatement`,
-which is Robertson's Theorem 1 itself; this is not a proof from first principles. -/
+/-- [A locally compact Hausdorff Moore group](hyp:hMoore) [has a closed, open, normal subgroup of
+finite index whose commutator subgroup has compact closure and which consists of elements with
+relatively compact conjugacy classes](goal). -/
 theorem exists_closed_normal_finiteIndex_compactDerived_le_fc
     [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]
     (hMoore : Papers.PedersenFellMooreRanks.IsMooreGroup G) :
@@ -29,34 +28,9 @@ theorem exists_closed_normal_finiteIndex_compactDerived_le_fc
       N.FiniteIndex ∧ IsCompact (closure (commutator N : Set N)) ∧
       N ≤ relativelyCompactConjugacySubgroup G := by
   classical
-  obtain ⟨H, hchar, hindex, _, hcomm⟩ := (Papers.PedersenFellMooreRanks.robertsonStatement G).mp
-    hMoore
-  have hHnormal : H.Normal := by
-    refine ⟨fun n hn g ↦ ?_⟩
-    let e : G ≃ₜ* G :=
-      { MulAut.conj g with
-        continuous_toFun := IsTopologicalGroup.continuous_conj g
-        continuous_invFun := by
-          change Continuous (fun h : G ↦ g⁻¹ * h * g)
-          exact (continuous_const.mul continuous_id).mul continuous_const }
-    exact (hchar e n).mpr hn
-  let : H.Normal := hHnormal
-  let N : Subgroup G := H.topologicalClosure
-  have hNnormal : N.Normal := H.is_normal_topologicalClosure
-  let : N.Normal := hNnormal
-  let : H.FiniteIndex := hindex
-  have hNindexDirect : N.FiniteIndex := Subgroup.finiteIndex_of_le H.le_topologicalClosure
-  let : N.FiniteIndex := hNindexDirect
-  have hNopenIndex : IsOpen (N : Set G) ∧ N.FiniteIndex :=
-    ⟨N.isOpen_of_isClosed_of_finiteIndex H.isClosed_topologicalClosure, hNindexDirect⟩
-  have hNopen : IsOpen (N : Set G) := by
-    simpa [N] using hNopenIndex.1
-  have hNindex : N.FiniteIndex := by
-    simpa [N] using hNopenIndex.2
-  let : N.FiniteIndex := hNindex
-  have hNcomm : IsCompact (closure (commutator N : Set N)) := by
-    simpa [N] using
-      (Toolkit.Tricks.Topology.isCompact_commutator_closure_topologicalClosure H hcomm)
+  obtain ⟨N, hNclosed, hNnormal, hNindex, hNcomm⟩ :=
+    Papers.PedersenFellMooreRanks.exists_closed_normal_finiteIndex_isCompact_commutator hMoore
+  have hNopen : IsOpen (N : Set G) := N.isOpen_of_isClosed_of_finiteIndex hNclosed
   have hC : IsCompact (Subtype.val '' (closure (commutator N : Set N))) :=
     hNcomm.image continuous_subtype_val
   have hNle : N ≤ relativelyCompactConjugacySubgroup G := by
@@ -105,6 +79,6 @@ theorem exists_closed_normal_finiteIndex_compactDerived_le_fc
     have hcl : closure (Set.range fun g : G => g * x * g⁻¹) ⊆ ⋃ q : Q, pieces q :=
       closure_minimal hcover hcompact.isClosed
     exact hcompact.of_isClosed_subset isClosed_closure hcl
-  exact ⟨N, H.isClosed_topologicalClosure, hNopen, hNnormal, hNindex, hNcomm, hNle⟩
+  exact ⟨N, hNclosed, hNopen, hNnormal, hNindex, hNcomm, hNle⟩
 
 end Toolkit.Tricks.Topology.StructuralSupport

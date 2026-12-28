@@ -8,8 +8,10 @@ public import Papers.PedersenFellMooreRanks.Helpers.AbelianMooreBackground
 public import Papers.PedersenFellMooreRanks.Helpers.AbelianUnitaryDual
 public import Papers.PedersenFellMooreRanks.Helpers.AlgebraWeights
 public import Papers.PedersenFellMooreRanks.Helpers.AlternatingOperatorProducts
+public import Papers.PedersenFellMooreRanks.Helpers.ApproximateUnitaryEquivalence
 public import Papers.PedersenFellMooreRanks.Helpers.ArchboldKaniuth
 public import Papers.PedersenFellMooreRanks.Helpers.BackgroundAssemblies
+public import Papers.PedersenFellMooreRanks.Helpers.BoundedCommutators
 public import Papers.PedersenFellMooreRanks.Helpers.CStarPowerBounds
 public import Papers.PedersenFellMooreRanks.Helpers.CStarSurjectiveDual
 public import Papers.PedersenFellMooreRanks.Helpers.CharacterAnnihilator
@@ -36,6 +38,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.ClassificationSufficiency
 public import Papers.PedersenFellMooreRanks.Helpers.CoefficientKernelWeakContainment
 public import Papers.PedersenFellMooreRanks.Helpers.CoefficientTests
 public import Papers.PedersenFellMooreRanks.Helpers.CommonEigencharacters
+public import Papers.PedersenFellMooreRanks.Helpers.CommutatorRigidity
 public import Papers.PedersenFellMooreRanks.Helpers.CompactGroupRepresentations
 public import Papers.PedersenFellMooreRanks.Helpers.CompactOverlap
 public import Papers.PedersenFellMooreRanks.Helpers.CompactRestrictionDimension
@@ -186,6 +189,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.GenericTwist
 public import Papers.PedersenFellMooreRanks.Helpers.GroupAlgebras
 public import Papers.PedersenFellMooreRanks.Helpers.GroupCyclicSubrepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.GroupDualConvergence
+public import Papers.PedersenFellMooreRanks.Helpers.GroupMultipliers
 public import Papers.PedersenFellMooreRanks.Helpers.GroupProductRankTails
 public import Papers.PedersenFellMooreRanks.Helpers.GroupRanks
 public import Papers.PedersenFellMooreRanks.Helpers.GroupRepresentationDisintegration
@@ -231,7 +235,11 @@ public import Papers.PedersenFellMooreRanks.Helpers.MaximalCStarTensorProduct
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorFactorization
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorSlice
 public import Papers.PedersenFellMooreRanks.Helpers.MinimalProjection
+public import Papers.PedersenFellMooreRanks.Helpers.MooreCompactCommutator
+public import Papers.PedersenFellMooreRanks.Helpers.MooreConjugacyClasses
+public import Papers.PedersenFellMooreRanks.Helpers.MooreConjugacyCounting
 public import Papers.PedersenFellMooreRanks.Helpers.MooreFiniteIndexCharacterization
+public import Papers.PedersenFellMooreRanks.Helpers.MooreFrame
 public import Papers.PedersenFellMooreRanks.Helpers.MooreInverseLimitStructure
 public import Papers.PedersenFellMooreRanks.Helpers.MultiplicityIntegratedRank
 public import Papers.PedersenFellMooreRanks.Helpers.MultiplicityUpperBound
@@ -267,6 +275,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.RankTransport
 public import Papers.PedersenFellMooreRanks.Helpers.ReadingProofs
 public import Papers.PedersenFellMooreRanks.Helpers.RealizationRankTable
 public import Papers.PedersenFellMooreRanks.Helpers.RealizationRepresentations
+public import Papers.PedersenFellMooreRanks.Helpers.RegularRepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.Representations
 public import Papers.PedersenFellMooreRanks.Helpers.Restriction
 public import Papers.PedersenFellMooreRanks.Helpers.SchurLemma
@@ -294,6 +303,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.SeminormCompletionMaps
 public import Papers.PedersenFellMooreRanks.Helpers.SmallPedersenFellRank
 public import Papers.PedersenFellMooreRanks.Helpers.Stabilizers
 public import Papers.PedersenFellMooreRanks.Helpers.StarHomFamily
+public import Papers.PedersenFellMooreRanks.Helpers.TakahashiMoore
 public import Papers.PedersenFellMooreRanks.Helpers.TensorIrreducible
 public import Papers.PedersenFellMooreRanks.Helpers.TensorOperatorRanks
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiber

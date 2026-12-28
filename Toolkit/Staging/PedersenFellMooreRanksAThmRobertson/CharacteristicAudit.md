@@ -1,5 +1,7 @@
 # Topological characteristicity and trust boundary - round 5
 
+This note records the state at round 5. The theorem has since been proved; see the last section of Verification.md.
+
 No new axiom is authorized. The headline is a theorem assembled from explicit obligations, with twelve sorry proof bodies remaining in its import closure. This is an unfinished scaffold, not a proved Robertson theorem. See Verification.md for fresh build and executable axiom-audit results; older axiom-authorization claims are invalid for this task.
 
 IsTopologicallyCharacteristic quantifies over homeomorphic group automorphisms, with membership preserved in both directions. Inner conjugations give its proved normality lemma. Invariance of the relatively compact conjugacy subgroup is proved independently of Robertson. Abstract Subgroup.Characteristic is not used.

@@ -36,11 +36,13 @@ public import Papers.PedersenFellMooreRanks.Helpers.Restriction
 public import Papers.PedersenFellMooreRanks.Helpers.SecondFamily
 public import Papers.PedersenFellMooreRanks.Helpers.SectionComparison
 public import Papers.PedersenFellMooreRanks.Helpers.SectionEstimate
+public import Papers.PedersenFellMooreRanks.Helpers.MooreCompactCommutator
 public import Papers.PedersenFellMooreRanks.Helpers.SectionSubalgebras
 public import Papers.PedersenFellMooreRanks.Helpers.Sections
 public import Papers.PedersenFellMooreRanks.Helpers.Semidirect
 public import Papers.PedersenFellMooreRanks.Helpers.SemidirectConvergence
 public import Papers.PedersenFellMooreRanks.Helpers.Stabilizers
+public import Papers.PedersenFellMooreRanks.Helpers.TakahashiMoore
 public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicity
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedRanks
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedSpaces
