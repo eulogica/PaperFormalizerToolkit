@@ -1236,18 +1236,22 @@ lem:fmr-moore-finite-index:
       `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-28
 thm:fmr-pahor:
-  - decl: Papers.PedersenFellMooreRanks.pahorFullC0Statement
+  - decl: [Papers.PedersenFellMooreRanks.pahorFullC0Statement_holds, Papers.PedersenFellMooreRanks.pahor_c0_iff_open_partition]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Both the open partition into constant-dimension pieces (dimensions in the extended naturals) and the homogeneous c0-decomposition. The formalisation assumes it: axiom `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4). Lean marker `-- @node: thm:pahor`.
-    checked: 2026-12-20
+      Both the open partition into sets of constant dimension (dimensions in the extended naturals)
+      and the homogeneous c0-decomposition, and their equivalence. Lean marker
+      `-- @quoted-node: thm:pahor`. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
   - decl: Papers.PedersenFellMooreRanks.pahorStatement
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The open-partition form used in the proofs, projected from the axiom; quoted marker `-- @quoted-node: thm:pahor`. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4).
-    checked: 2026-12-20
+      The open partition alone, as it is used in the proofs. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
 lem:fmr-restriction-weak-containment:
   - decl: Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family
     source: paperformalizertoolkit
@@ -1268,14 +1272,14 @@ thm:fmr-pedersen-length-bound:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-length-bound`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-length-bound`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 thm:fmr-pedersen-rank-bound:
   - decl: Papers.PedersenFellMooreRanks.pedersenRank_lt_omega_sq
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-rank-bound`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-rank-bound`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 prop:fmr-fell-below-pedersen:
   - decl: Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank
@@ -1315,7 +1319,7 @@ cor:fmr-fell-rank-moore-form:
     source: paperformalizertoolkit
     match: same
     note: >-
-       No paper-level marker (auxiliary declaration). Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+       No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 def:fmr-fc-subgroup:
   - decl: Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup
@@ -1389,7 +1393,7 @@ lem:fmr-product-pedersen:
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: lem:product-p`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+       Lean marker `-- @node: lem:product-p`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 lem:fmr-compact-groups:
   - decl: [Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional, Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds]
@@ -1641,7 +1645,7 @@ thm:fmr-classification:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 
 # 03-compact-groups-representations
@@ -2972,5 +2976,94 @@ thm:pdp-dual:
     note: >-
       The declaration states the homeomorphism from the dual of the product onto the product
       of the duals. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+def:cba-alternating:
+  - decl: [Papers.PedersenFellMooreRanks.alternatingProduct, Papers.PedersenFellMooreRanks.alternatingProduct_apply]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      As an alternating multilinear map, with the formula as a lemma; the number of factors may be
+      0. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:cba-alternating-finite:
+  - decl: Papers.PedersenFellMooreRanks.alternatingProduct_eq_zero_of_finrank_lt
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:cba-alternating-infinite:
+  - decl: Papers.PedersenFellMooreRanks.alternatingProduct_shiftUnit_ne_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For the operators of the proof, given by an orthonormal sequence. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-criterion:
+  - decl: Papers.PedersenFellMooreRanks.finiteDimensional_of_alternatingProduct
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-finite-dimensional:
+  - decl: Papers.PedersenFellMooreRanks.finiteDimensional_of_restriction_intertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The hypothesis on K is that it contains all commutators. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-equal-dimension:
+  - decl: Papers.PedersenFellMooreRanks.hilbertDimension_eq_of_restriction_intertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Dimensions in the extended naturals. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:cba-neighbourhood:
+  - decl: Papers.PedersenFellMooreRanks.exists_element_restriction_intertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-locally-constant:
+  - decl: Papers.PedersenFellMooreRanks.isOpen_groupDimension_fiber
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Without countability or a type I hypothesis. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-decomposition:
+  - decl: Papers.PedersenFellMooreRanks.nonempty_homogeneousC0Decomposition
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The summands in the proof are the ideals of the open sets; the statement gives them as
+      C*-algebras of type I with constant dimension. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:cba-pahor:
+  - decl: [Papers.PedersenFellMooreRanks.pahor_full_c0_source, Papers.PedersenFellMooreRanks.pahorHomogeneousDimensionRealization_of_pahor]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second declaration also matches the irreducible representations of the summands with those
+      of the group. No `sorry` and no axioms other than `propext`, `Classical.choice` and
       `Quot.sound`.
     checked: 2026-12-28
