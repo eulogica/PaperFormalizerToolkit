@@ -36,7 +36,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `b128604a809f33c44412d44776cdbf82f677a0aa` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `815b71c42de34c2f6aff67c797b0c2a31eacd620` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -116,7 +116,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 27 December 2026 on toolkit commit `6f9bef5`, whose Lean sources are those of the commit `b128604` that the pages link to. Lean checked all 573 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. Its Lean sources differ from those of the commit `815b71c` that the pages link to only in docstrings of two staging files, `MooreGroups.lean` and `MooreFCWitness.lean` in `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/`, which change no declaration. Lean checked all 573 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

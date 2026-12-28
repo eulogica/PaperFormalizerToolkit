@@ -109,7 +109,7 @@ Jacobson topology, whose open sets are the sets $\{P:J\not\subseteq P\}$ for ide
 of $A$; the spectrum carries the inverse-image topology of the kernel map
 $[\pi]\mapsto\ker\pi$. For $t\in\widehat A$ we write $\pi_t$ for a representative of $t$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Representations.lean#L34-L46); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.AlgebraDual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Representations.lean#L125-L126); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L24-L25); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PrimitiveSpectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L28-L29); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrumTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L35-L37).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Representations.lean#L34-L46); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.AlgebraDual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Representations.lean#L125-L126); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L24-L25); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PrimitiveSpectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L28-L29); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrumTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L35-L37).
 :::
 
 :::{prf:definition} Type I, liminary and preliminary algebras
@@ -137,7 +137,7 @@ uses the terminology of (IV.1.3–IV.1.4 of {cite}`Blackadar2006`). If $A$ is of
 kernel map $\widehat A\to\operatorname{Prim}(A)$ is a homeomorphism
 (IV.1.3.6 of {cite}`Blackadar2006`), and we identify the two spaces.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsTypeI`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L56-L58); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L75-L76); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsPreliminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L95-L95); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsHomogeneous`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L99-L100).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsTypeI`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L56-L58); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L75-L76); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsPreliminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L95-L95); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsHomogeneous`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L99-L100).
 :::
 
 :::{prf:definition} Dimension function and element weights
@@ -151,7 +151,7 @@ $w_A([\pi])=\dim\pi$, and the *element weight* of $a\in A$ is
 $w_a\colon\widehat A\to\mathbb N\cup\{\infty\}$, $w_a([\pi])=\operatorname{rank}\pi(a)$.
 Both are independent of the choice of representative.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L80-L82); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L87-L91); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.representationDimension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RepresentationDimensions.lean#L122-L128); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.elementRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RepresentationDimensions.lean#L133-L138).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L80-L82); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L87-L91); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.representationDimension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RepresentationDimensions.lean#L122-L128); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.elementRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RepresentationDimensions.lean#L133-L138).
 :::
 
 :::{prf:definition} Ideals of open sets and hereditary subalgebras
@@ -166,7 +166,7 @@ $a$. A positive element $h$ of $A$ is *strictly positive* if
 $\operatorname{Her}(h)=A$. For an open set $U\subseteq\widehat A$ and $a\in A_+$ we
 consider the C*-subalgebra $I_U\cap\operatorname{Her}(a)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.idealOfSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L143-L144); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.idealOpenSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L132-L133); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.hereditaryAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L112-L114); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsStrictlyPositiveCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L126-L127); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionHereditaryAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L166-L169).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.idealOfSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L143-L144); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.idealOpenSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L132-L133); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.hereditaryAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L112-L114); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsStrictlyPositiveCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L126-L127); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionHereditaryAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L166-L169).
 :::
 
 :::{prf:definition} Constructions, AF and scattered algebras
@@ -186,7 +186,7 @@ finite-dimensional C*-subalgebras (II.8.3.24 of {cite}`Blackadar2006`). A C*-alg
 *scattered* if every nonzero C*-subalgebra $B$ of $A$ contains a nonzero projection
 $p$ with $pBp=\mathbb Cp$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.c0Sum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/AlgebraConstructions.lean#L78-L84); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.matrixAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L48-L53); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsAF`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L195-L198); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsScattered`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L212-L215).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.c0Sum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/AlgebraConstructions.lean#L78-L84); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.matrixAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L48-L53); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsAF`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L195-L198); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsScattered`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L212-L215).
 :::
 
 The following facts about operators are standard. They enter the arguments below when
@@ -198,7 +198,7 @@ the representations of hereditary subalgebras, ideals and liminary algebras are 
 Let $T$ be a compact operator on a complex Hilbert space $H$. Then its adjoint $T^*$ is
 compact.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsCompactOperator.star`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CompactOperators.lean#L171-L210).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsCompactOperator.star`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CompactOperators.lean#L171-L210).
 :::
 
 :::{prf:proof}
@@ -224,7 +224,7 @@ Let $x$ and $y$ be vectors in a complex Hilbert space $H$, with inner products l
 the first variable. The rank-one operator $\theta_{x,y}(z)=\langle z,y\rangle x$ on $H$ is
 compact.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isCompactOperator_rankOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CompactOperators.lean#L326-L333).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isCompactOperator_rankOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CompactOperators.lean#L326-L333).
 :::
 
 :::{prf:proof}
@@ -242,7 +242,7 @@ Let $H$ be a complex Hilbert space and let $R$ be a norm-closed $*$-subalgebra o
 that contains every rank-one operator $\theta_{x,y}$. Then $R$ contains every compact
 operator on $H$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isCompactOperator_mem_of_rankOne_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CompactOperators.lean#L225-L270).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isCompactOperator_mem_of_rankOne_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CompactOperators.lean#L225-L270).
 :::
 
 :::{prf:proof}
@@ -262,7 +262,7 @@ Let $H$ be a complex inner product space, not necessarily complete, and let $K$ 
 be bounded operators on $H$ with $K$ compact and $KF=F$. Then the closure of the range of
 $F$ is finite-dimensional.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.finiteDimensional_closure_range_of_isCompactOperator_mul_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CompactOperators.lean#L286-L312).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.finiteDimensional_closure_range_of_isCompactOperator_mul_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CompactOperators.lean#L286-L312).
 :::
 
 :::{prf:proof}
@@ -280,7 +280,7 @@ is compact, and $V$ is finite-dimensional by Riesz's theorem.
 Let $T$ be a self-adjoint bounded operator on a complex Hilbert space $H$. Then
 $\overline{T^2H}=\overline{TH}$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsSelfAdjoint.closure_range_mul_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CompactOperators.lean#L347-L364).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsSelfAdjoint.closure_range_mul_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CompactOperators.lean#L347-L364).
 :::
 
 :::{prf:proof}
@@ -297,7 +297,7 @@ the claim.
 Let $a$ and $b$ be elements of a C*-algebra with $a^*b=0$ and $ab^*=0$. Then
 $\|a+b\|=\max\{\|a\|,\|b\|\}$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.norm_add_eq_max_of_star_mul_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Operator/CStarAlgebraBasics.lean#L60-L88).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.norm_add_eq_max_of_star_mul_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Operator/CStarAlgebraBasics.lean#L60-L88).
 :::
 
 :::{prf:proof}
@@ -314,7 +314,7 @@ therefore gives $\|a+b\|^2=\max\{\|a\|^2,\|b\|^2\}$.
 Let $H$ be a nonzero finite-dimensional complex vector space. The ring of linear
 operators on $H$ is simple: its only two-sided ideals are $0$ and the whole ring.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.Module.End.isSimpleRing_of_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Algebra/SimpleRings.lean#L59-L66).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.Module.End.isSimpleRing_of_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Algebra/SimpleRings.lean#L59-L66).
 :::
 
 :::{prf:proof}
@@ -330,7 +330,7 @@ two-sided ideals of the coefficient ring, and $\mathbb C$ has only $0$ and $\mat
 Let $X$ be a locally compact, second countable Hausdorff space. Then its one-point
 compactification $X\cup\{\infty\}$ is second countable.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.OnePoint.secondCountableTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Toolkit/Foundations/Topology/LocallyCompact.lean#L48-L86).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.OnePoint.secondCountableTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Toolkit/Foundations/Topology/LocallyCompact.lean#L48-L86).
 :::
 
 :::{prf:proof}
@@ -358,7 +358,7 @@ rank-one operator and then applying {prf:ref}`lem-lim-compacts-from-rank-one`; f
 ideals, the rank-one operators are first seen to be compact
 ({prf:ref}`lem-lim-rank-one-compact`), hence in the image of the ambient algebra.
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L168-L176); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L129-L162); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.preliminary_isLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T10.lean#L20-L27); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_of_isLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/LiminaryTypeI.lean#L167-L168); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/IdealTypeI.lean#L96-L107).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L168-L176); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L129-L162); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.preliminary_isLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T10.lean#L20-L27); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_of_isLiminary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/LiminaryTypeI.lean#L167-L168); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/IdealTypeI.lean#L96-L107).
 :::
 
 (sec-lim-cited)=
@@ -373,7 +373,7 @@ in the formalisation.
 For every C*-algebra $A$, the primitive ideal space $\operatorname{Prim}(A)$ with the
 Jacobson topology is a Baire space.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/ClosedSpectrumBaire.lean#L127-L128); Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L441-L444).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/ClosedSpectrumBaire.lean#L127-L128); Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L441-L444).
 :::
 
 :::{prf:theorem} II.4.2.4 of {cite}`Blackadar2006`
@@ -382,7 +382,7 @@ Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacte
 Every separable C*-algebra $A$ contains a positive element $h$ such that $hAh$ is dense
 in $A$. In particular $\operatorname{Her}(h)=A$, so $h$ is strictly positive.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/BlackadarStrictPositive.lean#L30-L32); Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/BlackadarStrictPositive.lean#L59-L62).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/BlackadarStrictPositive.lean#L30-L32); Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/BlackadarStrictPositive.lean#L59-L62).
 :::
 
 :::{prf:theorem} Archbold–Somerset, Theorem 2.4, p. 89 of {cite}`ArchboldSomerset1993`
@@ -399,7 +399,7 @@ $$
 
 where the supremum is over the finite subsets $F$ of $L$.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L471-L484).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L471-L484).
 :::
 
 :::{prf:theorem} II.7.6.13 of {cite}`Blackadar2006`
@@ -411,7 +411,7 @@ $\sigma$ of $B$ there are an irreducible representation $\pi$ of $I$ and an isom
 of $H_\sigma$ onto the essential space $\overline{\operatorname{span}}\,\pi(B)H_\pi$ such
 that $U\sigma(b)=\pi(b)U$ for all $b\in B$.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/BlackadarHereditaryInduction.lean#L85-L93).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/BlackadarHereditaryInduction.lean#L85-L93).
 :::
 
 :::{prf:theorem} Fell, Theorem 3.2, p. 249 of {cite}`Fell1961`
@@ -421,7 +421,7 @@ Let $B$ be a separable $n$-homogeneous C*-algebra, $n\geq1$. For every $t\in\wid
 and every open set $U\ni t$ there is an open set $V$ with $t\in V\subseteq U$ such that
 the ideal $I_V$ is isomorphic to $C_0(V,M_n)$.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L497-L505).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/CitedSources.lean#L497-L505).
 :::
 
 :::{prf:theorem} Hida–Koszmider, Theorem 2.2, (iii) and (vii) of {cite}`HidaKoszmider2020`
@@ -430,7 +430,7 @@ Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacte
 A C*-algebra is scattered if and only if every self-adjoint element of it has countable
 spectrum.
 
-Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L226-L230).
+Assumed, not proved, in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L226-L230).
 :::
 
 (sec-lim-weighted)=
@@ -460,7 +460,7 @@ takes values in $\mathbb N$, and *fully supported* if it is positive everywhere;
 *support* is $X_w=\{x\in X:w(x)>0\}$. A *preliminary space* $(X,w)$ is a Fell
 space $X$ with a fully supported finite weight $w$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.FellSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L65-L69); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.LocallyCompactSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L31-L31); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L186-L189); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsFiniteWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L195-L199); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsFullySupportedWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L205-L209); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightSupport`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L231-L232); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PreliminarySpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L217-L225).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.FellSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L65-L69); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.LocallyCompactSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L31-L31); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L186-L189); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsFiniteWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L195-L199); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.IsFullySupportedWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L205-L209); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightSupport`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L231-L232); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.PreliminarySpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L217-L225).
 :::
 
 :::{prf:remark}
@@ -472,7 +472,7 @@ particular its support $X_w$ is open. The restriction of a weight to any subspac
 weight, and open subspaces and closed subspaces of a Fell space are Fell spaces
 (Section 2 of {cite}`LupiniPreliminary2026`).
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isOpen_support_of_isWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L236-L256).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.isOpen_support_of_isWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L236-L256).
 :::
 
 :::{prf:definition} Derivatives and strata, Section 2, equation (2) of {cite}`LupiniPreliminary2026`
@@ -492,7 +492,7 @@ for ordinals $\alpha$ and limit ordinals $\lambda$, and the *strata* are
 $\sigma_\alpha(X,w)=\partial_\alpha(X,w)\setminus\partial_{\alpha+1}(X,w)$. When $w$ is
 understood we write $\partial_\alpha X$ and $\sigma_\alpha X$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.localConstancyLocus`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L27-L31); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightDerivative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L44-L46); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightStratum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L51-L53).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.localConstancyLocus`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L27-L31); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightDerivative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L44-L46); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.weightStratum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L51-L53).
 :::
 
 Each set $Y_{\mathrm{lc}}$ is open in $Y$, so the derivatives form a decreasing family of
@@ -503,7 +503,7 @@ closed subsets of $X$.
 
 A preliminary space whose weight is locally constant is a locally compact Polish space.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.polish_of_locallyConstant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L143-L176).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.polish_of_locallyConstant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L143-L176).
 :::
 
 :::{prf:proof}
@@ -524,7 +524,7 @@ Let $(X,w)$ be a preliminary space. Then $\partial_\alpha(X,w)=\varnothing$ for 
 countable ordinal $\alpha$, and every stratum $\sigma_\alpha(X,w)$ is a locally compact
 Polish space on which $w$ is locally constant.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.derivative_exhausts`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L630-L646).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.derivative_exhausts`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L630-L646).
 :::
 
 :::{prf:proof}
@@ -571,7 +571,7 @@ both are $0$ for the empty space. For a finite weight $w$ on a Fell space $X$ th
 fully supported, these invariants are computed on the support, that is, on the
 preliminary space $(X_w,w|_{X_w})$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L59-L61); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L67-L69); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L74-L76); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L81-L83); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.omegaOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L135-L136); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.canonicalOrdinalConventions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L121-L131).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L59-L61); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L67-L69); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L74-L76); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L81-L83); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.omegaOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L135-L136); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.canonicalOrdinalConventions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedSpaces.lean#L121-L131).
 :::
 
 :::{prf:lemma} Last-stratum formula, Section 2, equation (3) of {cite}`LupiniPreliminary2026`
@@ -583,7 +583,7 @@ $$
 \operatorname{rk}(X,w)=\omega\beta+\sup\{w(x):x\in\sigma_\beta(X,w)\}.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceRank_eq_lastStratumRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L133-L191); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.lastStratumRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L91-L93).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spaceRank_eq_lastStratumRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L133-L191); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.lastStratumRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Derivatives.lean#L91-L93).
 :::
 
 :::{prf:proof}
@@ -623,7 +623,7 @@ restrictions of those of $X$. If $Y\subseteq X$ is a Fell space with the restric
 weight, then $\partial_\alpha Y\subseteq Y\cap\partial_\alpha X$ for every $\alpha$;
 hence $o(Y)\leq o(X)$ and $\operatorname{rk}(Y)\leq\operatorname{rk}(X)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.open_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L48-L94).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.open_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L48-L94).
 :::
 
 :::{prf:proof}
@@ -642,7 +642,7 @@ weights stay the same, and the inequalities follow.
 Let $(X,w)$ be a preliminary space. Every point $x\in X$ has an open neighbourhood $U$
 with $\operatorname{rk}(U,w|_U)=\operatorname{rk}_w(x)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.exists_open_rank_eq_pointRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L199-L242).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.exists_open_rank_eq_pointRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L199-L242).
 :::
 
 :::{prf:proof}
@@ -668,7 +668,7 @@ $$
 For $n\geq1$, $\operatorname{rk}(X,w)\leq n$ if and only if $w$ is locally constant and
 bounded by $n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finite_range_bounds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L333-L410).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finite_range_bounds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/WeightedLocality.lean#L333-L410).
 :::
 
 :::{prf:proof}
@@ -711,7 +711,7 @@ ideal $I$ of $A$, the set $\widehat I$ is open, $I=I_{\widehat I}$, the spectrum
 is homeomorphic to $\widehat I$ and the spectrum of $A/I$ to
 $\widehat A\setminus\widehat I$, compatibly with the dimension functions.
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_preliminarySpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FiniteRanks.lean#L40-L46); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_secondCountable_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/SpectrumCountability.lean#L129-L134); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_locallyCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/SpectrumLocalCompact.lean#L69-L75); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/ClosedSpectrumBaire.lean#L174-L177); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrumKernelMap_isHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L63-L71); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.idealDualHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/IdealSpectrumCorrespondence.lean#L284-L288); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.quotientDualHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/IdealSpectrumCorrespondence.lean#L494-L498).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_preliminarySpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FiniteRanks.lean#L40-L46); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_secondCountable_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/SpectrumCountability.lean#L129-L134); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_locallyCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/SpectrumLocalCompact.lean#L69-L75); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/ClosedSpectrumBaire.lean#L174-L177); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.spectrumKernelMap_isHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L63-L71); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.idealDualHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/IdealSpectrumCorrespondence.lean#L284-L288); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.quotientDualHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/IdealSpectrumCorrespondence.lean#L494-L498).
 :::
 
 :::{prf:proof}
@@ -737,7 +737,7 @@ Let $A$ be a separable C*-algebra of type I and $a\in A_+$. Then the element wei
 is a weight on $\widehat A$. If $h\in A$ is strictly positive, then $w_h=w_A$; in
 particular the dimension function $w_A$ is a weight.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_isWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L55-L68).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_isWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L55-L68).
 :::
 
 :::{prf:proof}
@@ -780,7 +780,7 @@ $$
 \operatorname{rk}(U,a)=\operatorname{rk}(U,w_a|_U),\qquad o(U,a)=o(U,w_a|_U).
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.LocalSection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L212-L216); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L222-L225); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L230-L231).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.LocalSection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L212-L216); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L222-L225); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sectionLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L230-L231).
 :::
 
 The next lemma replaces a local section by an element with prescribed support. It
@@ -801,7 +801,7 @@ $$
 w_b|_U=w_a|_U,\qquad w_b|_{\widehat A\setminus U}=0.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.hereditary_section`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L92-L107).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.hereditary_section`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L92-L107).
 :::
 
 :::{prf:proof}
@@ -854,7 +854,7 @@ $$
 
 The derivatives of $(\widehat A,w_A)$ form the *Pedersen derivative* of $A$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersenRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L236-L237); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersenLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L242-L243); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointPedersenOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L248-L249); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointPedersenRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L255-L256).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersenRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L236-L237); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersenLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L242-L243); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointPedersenOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L248-L249); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointPedersenRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L255-L256).
 :::
 
 The Pedersen invariants use the dimension function itself, not a supremum over the
@@ -873,7 +873,7 @@ $$
 
 computed on the open support $X_{w_a}$ of $w_a$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeightRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L262-L262); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeightLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L267-L267).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeightRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L262-L262); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeightLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L267-L267).
 :::
 
 :::{prf:proposition} Proposition 4.2 of {cite}`LupiniPreliminary2026`
@@ -890,7 +890,7 @@ $$
 If $A$ is preliminary and $h\in A$ is strictly positive, then
 $\operatorname{rk}(w_h)=\operatorname{rk}_P(A)$ and $o(w_h)=\ell_P(A)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_rank_eq_hereditary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L118-L146).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_rank_eq_hereditary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L118-L146).
 :::
 
 :::{prf:proof}
@@ -917,7 +917,7 @@ $$
 \operatorname{rk}_P(I),\ \operatorname{rk}_P(A/I)\leq\operatorname{rk}_P(A).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersen_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L157-L185).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pedersen_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L157-L185).
 :::
 
 :::{prf:proof}
@@ -939,7 +939,7 @@ $I_{\alpha+1}/I_\alpha$ is $\sigma_\alpha(X,w_A)$, with the same dimensions, and
 $I_{\alpha+1}/I_\alpha$ is a $c_0$-direct sum of countably many homogeneous algebras.
 Furthermore, $\ell_P(A)=1$ if and only if $A\neq0$ and $w_A$ is locally constant.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.homogeneous_filtration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L198-L340).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.homogeneous_filtration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L198-L340).
 :::
 
 :::{prf:proof}
@@ -979,7 +979,7 @@ An empty infimum is $\infty$, a symbol larger than every ordinal, and any suprem
 involving $\infty$ is $\infty$. The Fell rank of the zero algebra is $0$. Since section
 ranks are ordinals, nonempty infima are attained.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L281-L283); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointFellRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L273-L276).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L281-L283); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.pointFellRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L273-L276).
 :::
 
 :::{prf:definition} Fell ordinal forms, Theorem 1.3 of {cite}`LupiniPreliminary2026`
@@ -992,7 +992,7 @@ $$
 \{\omega\lambda:0<\lambda<\omega_1,\ \lambda\text{ a limit ordinal}\}.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellOrdinalForms`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L235-L237).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellOrdinalForms`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L235-L237).
 :::
 
 :::{prf:remark} Fell's condition, Section 4.2 of {cite}`LupiniPreliminary2026`
@@ -1025,7 +1025,7 @@ $$
 \operatorname{rk}_F(A)\leq\operatorname{rk}_P(A).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FellLocality.lean#L318-L336).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_locality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FellLocality.lean#L318-L336).
 :::
 
 :::{prf:proof}
@@ -1050,7 +1050,7 @@ $t$. Taking the supremum over $t$ gives the global bound.
 Let $A$ be a separable C*-algebra of type I, let $(U,a)$ be a local section at $t$, and
 let $\alpha=o_{w_a|_U}(t)$. Then $\operatorname{rk}_F(t,A)\leq\omega\alpha+1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.rank_one_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FellLocality.lean#L389-L471).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.rank_one_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FellLocality.lean#L389-L471).
 :::
 
 :::{prf:proof}
@@ -1096,7 +1096,7 @@ $\operatorname{rk}_F(t,A)$ that is an ordinal equals $\omega\alpha+1$ for some
 $\alpha<\omega_1$. Every nonzero countable global Fell rank $\operatorname{rk}_F(A)$ lies
 in $\mathcal F$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_point_form`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T4.lean#L120-L139).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_point_form`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T4.lean#L120-L139).
 :::
 
 :::{prf:proof}
@@ -1128,7 +1128,7 @@ Let $A$ be a separable C*-algebra of type I and $\gamma<\omega_1$. Put
 $F_\gamma(A)=\{t\in\widehat A:\operatorname{rk}_F(t,A)\leq\gamma\}$ and
 $I_\gamma(A)=I_{F_\gamma(A)}$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellLevelSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L289-L293); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellLevelIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L298-L301).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellLevelSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L289-L293); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fellLevelIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Spectra.lean#L298-L301).
 :::
 
 :::{prf:theorem} Theorem 5.1 of {cite}`LupiniPreliminary2026`
@@ -1141,7 +1141,7 @@ For a separable C*-algebra $A$ of type I the following are equivalent:
 - (2) every point of $\widehat A$ admits a local section;
 
 - (3) $\operatorname{rk}_F(A)<\omega_1$.
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.ccr_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T5.lean#L24-L35).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.ccr_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T5.lean#L24-L35).
 :::
 
 :::{prf:proof}
@@ -1179,7 +1179,7 @@ by the definition of the Fell rank.
 A separable C*-algebra $A$ of type I is liminary if and only if $\operatorname{rk}_F(A)$
 is a countable ordinal.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_ccr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T1.lean#L21-L32).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_ccr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T1.lean#L21-L32).
 :::
 
 :::{prf:proof}
@@ -1213,7 +1213,7 @@ $$
 \ell_P(A)=\min\{\delta<\omega_1:\text{a filtration as in (2) exists}\}.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.preliminary_iff_filtration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T6.lean#L461-L496).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.preliminary_iff_filtration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T6.lean#L461-L496).
 :::
 
 :::{prf:proof}
@@ -1283,7 +1283,7 @@ $\beta$.
 
 In particular, these conclusions hold for nonzero separable unital C*-algebras.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.compact_spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/CompactSpectrum.lean#L182-L215).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.compact_spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/CompactSpectrum.lean#L182-L215).
 :::
 
 :::{prf:proof}
@@ -1319,7 +1319,7 @@ is the closed ideal generated by the positive elements $b$ with finite weight $w
 $\operatorname{rk}(w_b)\leq\gamma$. The closed ideal generated by all $I_\gamma(A)$,
 $\gamma<\omega_1$, is the largest liminary ideal of $A$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_ideals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/CompactSpectrum.lean#L456-L514).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_ideals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/CompactSpectrum.lean#L456-L514).
 :::
 
 :::{prf:proof}
@@ -1367,7 +1367,7 @@ $$
 \ell_P(A)\leq n,\qquad\operatorname{rk}_P(A)\leq\omega(n-1)+1.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finite_pedersen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FiniteRanks.lean#L356-L398).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.finite_pedersen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FiniteRanks.lean#L356-L398).
 :::
 
 :::{prf:proof}
@@ -1392,7 +1392,7 @@ Let $A$ be a nonzero separable preliminary C*-algebra and $n\geq1$. Then
 $\operatorname{rk}_P(A)\leq n$ if and only if the dimension function $w_A$ is locally
 constant and bounded by $n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T2.lean#L22-L37).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T2.lean#L22-L37).
 :::
 
 :::{prf:proof}
@@ -1482,7 +1482,7 @@ $$
 \operatorname{rk}_P(M_d(A))=\omega\alpha+dm .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sums_and_amplification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/NonunitalMatrixSpectrum.lean#L638-L690).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.sums_and_amplification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/NonunitalMatrixSpectrum.lean#L638-L690).
 :::
 
 :::{prf:proof}
@@ -1517,7 +1517,7 @@ $$
 For $\alpha>0$ let $\infty_\alpha$ be the quotient character of $A_\alpha$, and let
 $\infty_0$ be the unique character of $A_0=\mathbb C$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.realizationAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L101-L104); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.CofinalChoice`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L73-L79); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.distinguishedPoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L186-L189).
+Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.realizationAlgebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L101-L104); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.CofinalChoice`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L73-L79); Defined in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.distinguishedPoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/RealizationCore.lean#L186-L189).
 :::
 
 :::{prf:lemma} Lemma 7.2 of {cite}`LupiniPreliminary2026`
@@ -1535,7 +1535,7 @@ with the quotient character corresponding to $\infty$. The dimension at $\infty$
 on $X_n$ it is the dimension function of $D_n$, and every neighbourhood of $\infty$
 contains all but finitely many of the sets $X_n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.unitization_spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/Realization.lean#L23-L71).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.unitization_spectrum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/Realization.lean#L23-L71).
 :::
 
 :::{prf:proof}
@@ -1566,7 +1566,7 @@ Moreover $\partial_\alpha(\widehat{A_\alpha},w_{A_\alpha})=\{\infty_\alpha\}$; t
 distinguished character $\infty_\alpha$ has point Pedersen order $\alpha$ and Fell rank
 $\omega\alpha+1$. These algebras are scattered.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.successor_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T7.lean#L30-L158).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.successor_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T7.lean#L30-L158).
 :::
 
 :::{prf:proof}
@@ -1629,7 +1629,7 @@ algebra with countable Hausdorff spectrum. Every nonzero countable successor ord
 also the Pedersen length of a unital such algebra, and every nonzero countable limit
 ordinal is the Pedersen length of a countable direct sum of such algebras.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.all_pedersen_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T8.lean#L23-L38).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.all_pedersen_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T8.lean#L23-L38).
 :::
 
 :::{prf:proof}
@@ -1650,7 +1650,7 @@ The nonzero countable Fell ranks of separable C*-algebras of type I are exactly 
 elements of $\mathcal F$, and each of them is the Fell rank of a separable preliminary AF
 algebra with countable Hausdorff spectrum.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.all_fell_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T9.lean#L109-L129).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.all_fell_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T9.lean#L109-L129).
 :::
 
 :::{prf:proof}
@@ -1671,7 +1671,7 @@ nonzero separable unital liminary C*-algebras, the possible Fell ranks are exact
 ordinals $\omega\alpha+1$ with $\alpha<\omega_1$. Every one of these values is realised by
 a unital preliminary AF algebra with countable compact Hausdorff spectrum.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.unital_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T10.lean#L42-L119).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.unital_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T10.lean#L42-L119).
 :::
 
 :::{prf:proof}
@@ -1701,7 +1701,7 @@ and all of them occur on separable preliminary AF algebras with countable Hausdo
 spectrum. For every $\alpha<\omega_1$ there is a unital such algebra $A$ with
 $\ell_P(A)=\alpha+1$ and $\operatorname{rk}_P(A)=\operatorname{rk}_F(A)=\omega\alpha+1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T3.lean#L67-L95).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.intro_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T3.lean#L67-L95).
 :::
 
 :::{prf:proof}
@@ -1728,7 +1728,7 @@ operators on $\ell^2$. There is a preliminary hereditary C*-subalgebra $B$ of
 $C_0(X,\mathcal K)$ with spectrum homeomorphic to $X$, dimension function $w$ and Fell
 rank one. If $X$ is zero-dimensional, that is, has a base of clopen sets, then $B$ is AF.
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_one_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/Helpers/FellOneRealization.lean#L340-L359).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.fell_one_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/Helpers/FellOneRealization.lean#L340-L359).
 :::
 
 :::{prf:proof}
@@ -1792,7 +1792,7 @@ Every nonzero countable ordinal is the Pedersen rank of a separable preliminary 
 algebra of Fell rank one. These algebras can be chosen with countable Hausdorff
 spectrum.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.independent_pedersen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113/T11.lean#L27-L102).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.independent_pedersen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113/T11.lean#L27-L102).
 :::
 
 :::{prf:proof}
@@ -1821,7 +1821,7 @@ algebras, and their finite levels retain the local constancy conditions of
 % formalisation-note
 The formalisation is in the directory
 `Papers/LiminaryCharacterization20261113/` of the PaperFormalizer toolkit
-([commit b128604](https://github.com/eulogica/PaperFormalizerToolkit/tree/b128604a809f33c44412d44776cdbf82f677a0aa/Papers/LiminaryCharacterization20261113)),
+([commit 815b71c](https://github.com/eulogica/PaperFormalizerToolkit/tree/815b71c42de34c2f6aff67c797b0c2a31eacd620/Papers/LiminaryCharacterization20261113)),
 built with Lean 4.33.0 and Mathlib, and follows version 6 of the arXiv paper
 {cite}`LupiniPreliminary2026`, last revised on 13 November 2026. All numbered definitions,
 lemmas, propositions, theorems and corollaries of the paper are formalised; Example 6.2,
