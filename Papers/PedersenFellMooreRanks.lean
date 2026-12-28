@@ -205,6 +205,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.IntegratedIntertwiners
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorContinuity
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorNonvanishing
 public import Papers.PedersenFellMooreRanks.Helpers.IrreducibleDilation
+public import Papers.PedersenFellMooreRanks.Helpers.KernelCoefficientApproximation
 public import Papers.PedersenFellMooreRanks.Helpers.LiminaryDuals
 public import Papers.PedersenFellMooreRanks.Helpers.LinearDualAction
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupDimensions
@@ -287,6 +288,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.UnitaryOperatorTopologies
 public import Papers.PedersenFellMooreRanks.Helpers.UnitarySchur
 public import Papers.PedersenFellMooreRanks.Helpers.UniversalCStarCompletion
 public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicity
+public import Papers.PedersenFellMooreRanks.Helpers.VectorFunctionalApproximation
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedDoubleIntervalQuotient
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedProducts
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedPullbacks

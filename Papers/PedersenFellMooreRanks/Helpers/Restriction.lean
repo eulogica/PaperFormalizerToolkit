@@ -2,6 +2,7 @@ module
 public import Papers.PedersenFellMooreRanks.Helpers.Induced
 public import Papers.PedersenFellMooreRanks.Helpers.CitedGroupAlgebras
 public import Papers.PedersenFellMooreRanks.Helpers.SectionEstimate
+public import Papers.PedersenFellMooreRanks.Helpers.KernelCoefficientApproximation
 
 /-!
 # Restriction and weak containment
@@ -153,12 +154,12 @@ lemma groupWeaklyContained_iff_mem_closure
     ((weaklyContained_iff_mem_closure (A := GroupAlgebra G) (e q) (e '' X)).trans
       (homeomorph_mem_closure_image e X q).symm)
 
-/-- The family form used in the draft. Proposition F.3.4 states preservation of
-weak containment for a pair of representations; the family consequence follows by passing to
-the Hilbert direct sum of the family and using the kernel characterization in Theorem F.4.4.
-The family consequence is recorded as the source leaf because the direct-sum bridge is not
-formalized here; the closedness result below is proved locally. -/
-axiom restrictionWeakContainment_preserved_by_family
+/-- If a unitary representation π of G is weakly contained in a family of classes, then [its
+restriction to a closed subgroup H is weakly contained in the family of restrictions](goal)
+(Bekka, de la Harpe and Valette 2008, Proposition F.3.4, for a pair of representations). By
+`CoefficientApproximation.kernel_le_iff_approximation`, weak containment is approximation of
+diagonal coefficients on compact sets, and a compact set of H is compact in G. -/
+theorem restrictionWeakContainment_preserved_by_family
     (H : Subgroup G) (hH : IsClosed (H : Set G))
     (π : GroupUnitaryRepresentation G) (S : Set (UnitaryDual G)) :
     letI : LocallyCompactSpace H := closedSubgroup_locallyCompact G H hH
@@ -168,7 +169,24 @@ axiom restrictionWeakContainment_preserved_by_family
         (restrictUnitary π H.subtype continuous_subtype_val))
       ((fun σ : UnitaryDual G ↦
         groupIntegratedRepresentation H
-          (restrictUnitary (Quotient.out σ).1 H.subtype continuous_subtype_val)) '' S)
+          (restrictUnitary (Quotient.out σ).1 H.subtype continuous_subtype_val)) '' S) := by
+  let : LocallyCompactSpace H := closedSubgroup_locallyCompact G H hH
+  let : MeasurableSpace G := borel G
+  have : BorelSpace G := ⟨rfl⟩
+  let : MeasurableSpace H := borel H
+  have : BorelSpace H := ⟨rfl⟩
+  intro h1
+  let τ (i : S) : GroupUnitaryRepresentation G := (Quotient.out i.1).1
+  have h2 := (CoefficientApproximation.kernel_le_iff_approximation τ π).mp fun a ha ↦
+    h1 a (by
+      rintro _ ⟨σ, hσ, rfl⟩
+      exact ha ⟨σ, hσ⟩)
+  refine fun a ha ↦ (CoefficientApproximation.kernel_le_iff_approximation
+    (fun i : S ↦ restrictUnitary (τ i) H.subtype continuous_subtype_val)
+      (restrictUnitary π H.subtype continuous_subtype_val)).mpr (fun ξ Q hQ ε hε ↦ ?_) a
+        fun i ↦ ha _ ⟨i.1, i.2, rfl⟩
+  obtain ⟨n, i, η, hη⟩ := h2 ξ (Subtype.val '' Q) (hQ.image continuous_subtype_val) ε hε
+  exact ⟨n, i, η, fun g hg ↦ hη g (mem_image_of_mem _ hg)⟩
 
 -- @node: lem:restriction-continuous
 /-- For a subgroup [satisfying the restriction continuity assumption, meaning that it is

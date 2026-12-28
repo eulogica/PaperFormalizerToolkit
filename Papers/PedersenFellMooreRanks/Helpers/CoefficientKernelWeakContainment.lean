@@ -49,12 +49,28 @@ def groupKernelWeaklyContainedInFamily (π : GroupUnitaryRepresentation G)
 /-- Dixmier (1977), 18.1.3 and Proposition 18.1.4, printed p.353, with Theorem 3.4.4,
 printed p.77, explicitly states this equivalence for an arbitrary representation and a set
 of representations. Bekka–de la Harpe–Valette F.1.1 and F.4.4 give the corresponding
-coefficient definition and pairwise kernel theorem. Source/repository evidence accompanies
-this proposed leaf; no direct-sum consequence is substituted for the published family theorem. -/
--- @source-axiom: lem:bekka-coefficient-kernel-weak-containment
-axiom dixmier_coefficient_kernel_weakContainment_source
+coefficient definition and pairwise kernel theorem. The proof is
+`CoefficientApproximation.kernel_le_iff_approximation`: [the coefficient and the kernel forms of
+weak containment of a unitary representation in a family agree](goal). -/
+-- @node: helper:dixmier-coefficient-kernel-weak-containment
+theorem dixmier_coefficient_kernel_weakContainment_source
     (π : GroupUnitaryRepresentation G) (S : Set (GroupUnitaryRepresentation G)) :
-    groupCoefficientWeaklyContainedInFamily G π S ↔ groupKernelWeaklyContainedInFamily G π S
+    groupCoefficientWeaklyContainedInFamily G π S ↔
+      groupKernelWeaklyContainedInFamily G π S := by
+  let : MeasurableSpace G := borel G
+  have : BorelSpace G := ⟨rfl⟩
+  let τ (i : S) : GroupUnitaryRepresentation G := i.1
+  have h1 := CoefficientApproximation.kernel_le_iff_approximation τ π
+  constructor
+  · intro h a ha
+    refine h1.mpr (fun ξ Q hQ ε hε ↦ ?_) a fun i ↦ ha _ ⟨i.1, i.2, rfl⟩
+    obtain ⟨n, σ, hσ, η, hη⟩ := h ξ Q hQ ε hε
+    exact ⟨n, fun j ↦ ⟨σ j, hσ j⟩, η, hη⟩
+  · intro h ξ Q hQ ε hε
+    obtain ⟨n, i, η, hη⟩ := h1.mp (fun a ha ↦ h a (by
+      rintro _ ⟨σ, hσ, rfl⟩
+      exact ha ⟨σ, hσ⟩)) ξ Q hQ ε hε
+    exact ⟨n, fun j ↦ (i j).1, fun j ↦ (i j).2, η, hη⟩
 
 -- keep: Preserve groupWeaklyContained_iff_coefficientApproximation as a public construction or compatibility law of the actual CoefficientKernelWeakContainment background counterpart; these independently checked source-facing interfaces remain part of the full draft certificate.
 /-- [A unitary representation π of G is weakly contained in a set X of irreducible
