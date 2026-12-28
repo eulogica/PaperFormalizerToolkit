@@ -1,5 +1,6 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.GroupRanks
+public import Papers.PedersenFellMooreRanks.Helpers.FiniteIndexMoore
 public import Mathlib.GroupTheory.SemidirectProduct
 public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Bases
@@ -276,11 +277,11 @@ def pin_34 : Prop := pin_19 B F φ
 end Assumptions
 
 /-!
-Moore's finite-index result (Proposition 2.1, printed pp. 403–404), together with the
-following paragraph on printed p. 403 (PDF lines 142–146), gives this finite-by-abelian
-semidirect-product consequence: an abelian locally compact group has only
-one-dimensional irreducible unitary representations, and finite-index inheritance then
-makes every irreducible representation of the semidirect product finite-dimensional.
+An abelian group has only one-dimensional irreducible unitary representations, by Schur's lemma,
+and a group with a finite-index Moore subgroup is a Moore group, by
+`isMooreGroup_of_finiteIndex` (one half of Proposition 2.1 of C. C. Moore, 1972, printed
+pp. 403–404). Hence every irreducible unitary representation of the semidirect product is
+finite-dimensional.
 The paper cites Proposition 2.1 at node `lem:moore-type-i`. The statement is used at
 `prop:proposition-5` and `prop:proposition-6`.
 -/
@@ -289,13 +290,24 @@ The paper cites Proposition 2.1 at node `lem:moore-type-i`. The statement is use
 [the semidirect product is a topological group](hyp:hGtop), [it is locally compact](hyp:hGLC),
 and [it is Hausdorff](hyp:hGT2), then [every irreducible unitary representation of the
 semidirect product is finite dimensional](goal). -/
-axiom mooreFiniteAbelianSemidirectProduct_source
+theorem mooreFiniteAbelianSemidirectProduct_source
     (hBtop : IsTopologicalGroup B) (hBLC : LocallyCompactSpace B) (hBT2 : T2Space B)
     (hFdisc : DiscreteTopology F) (hFfin : Finite F)
     (hGtop : IsTopologicalGroup (SemidirectGroup B F φ))
     (hGLC : LocallyCompactSpace (SemidirectGroup B F φ))
     (hGT2 : T2Space (SemidirectGroup B F φ)) :
-  IsMooreGroup (SemidirectGroup B F φ)
+    IsMooreGroup (SemidirectGroup B F φ) := by
+  let p : SemidirectGroup B F φ →* F := SemidirectProduct.rightHom
+  have h1 : p.ker.FiniteIndex := Subgroup.finiteIndex_ker p
+  refine isMooreGroup_of_finiteIndex _ p.ker h1 (isMooreGroup_of_commute _ ?_)
+  rintro ⟨x, hx⟩ ⟨y, hy⟩
+  have hx' : x.right = 1 := hx
+  have hy' : y.right = 1 := hy
+  refine Subtype.ext (SemidirectProduct.ext ?_ ?_)
+  · change x.left * φ.1 x.right y.left = y.left * φ.1 y.right x.left
+    rw [hx', hy', map_one, MulAut.one_apply, MulAut.one_apply, mul_comm]
+  · change x.right * y.right = y.right * x.right
+    rw [hx', hy']
 
 /-- [Every irreducible unitary representation of the semidirect product is finite dimensional](goal). -/
 lemma semidirectGroup_moore : IsMooreGroup (SemidirectGroup B F φ) := by

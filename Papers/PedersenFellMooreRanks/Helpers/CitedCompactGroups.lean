@@ -1,28 +1,17 @@
 module
 
-public import Papers.PedersenFellMooreRanks.T4
+public import Papers.PedersenFellMooreRanks.Helpers.CompactGroupRepresentations
 
 /-!
-# Compact group representation inputs from Folland (1995)
+# Representations of compact groups (Folland 1995)
 
-These two published representation-theoretic results have new formalization-support citations,
-absent from the original manuscript bibliography. The compact finite-dimensionality result is
-proved from the existing Robertson structural theorem; only full-dual discreteness is assumed.
-The supplemental bibliography, precise source locations, hypotheses, and cited nodes passed
-supported V1/V1.5 review before installation (2026-11-11, 117 OK, 1 bookkeeping, 0 unclear).
+Two published results on compact groups, absent from the original manuscript bibliography:
+irreducible unitary representations are finite-dimensional, and the unitary dual is discrete. Both
+are proved in `CompactGroupRepresentations.lean` by averaging rank-one operators.
 
 Source: Gerald B. Folland, A Course in Abstract Harmonic Analysis, first edition,
 Studies in Advanced Mathematics, CRC Press, 1995, ISBN 0-8493-8490-7.
 Theorem numbering and printed page numbers below are for this 1995 edition.
-
-The independent source/repository audit is preserved at
-runs/pedersen_fell_moore_ranks/reviews/source-audit-2026-11-11/source-audit.md,
-with original-source attachment hash and exact rendered pages in
-source-evidence/Folland-source.json.
-The documented search found no completed matching repository theorem for the Fell topology on
-the full nonabelian unitary dual. The finite-dimensionality theorem below uses an existing
-source-backed theorem instead of a new axiom. Finite-model irreducibility and the
-character/Pontryagin dual have different target statements.
 
 The manuscript anchor is processed.tex line642, compact group paragraph, source SHA-256
 74E048F8A730DDCBCAF600FF923E559CBA19E358EA15E4A3FA8592DBC6989804.
@@ -43,18 +32,9 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 /-- For a compact Hausdorff topological group, [every irreducible continuous unitary
 representation is finite dimensional](goal). -/
 lemma compactGroup_isMoore : IsMooreGroup G := by
-  apply (robertsonStatement G).2
-  refine ⟨⊤, ?_, inferInstance, ?_, ?_⟩
-  · intro e g
-    simp
-  · let f : (⊤ : Subgroup G) →ₜ* G :=
-      { (⊤ : Subgroup G).subtype with continuous_toFun := continuous_subtype_val }
-    refine ⟨G, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, f, ?_⟩
-    exact Subtype.val_injective
-  · have htop : IsCompact ((⊤ : Subgroup G) : Set G) := by
-      simpa only [Subgroup.coe_top] using (isCompact_univ : IsCompact (Set.univ : Set G))
-    have : CompactSpace (⊤ : Subgroup G) := isCompact_iff_compactSpace.mp htop
-    exact isClosed_closure.isCompact
+  let : MeasurableSpace G := borel G
+  have : BorelSpace G := ⟨rfl⟩
+  exact fun π ↦ CompactAverage.finiteDimensional π.2
 
 /-- For a compact Hausdorff topological group, [every irreducible continuous unitary
 representation acts on a finite-dimensional complex Hilbert space](goal).
@@ -64,21 +44,17 @@ Folland (1995), Theorem(5.2), printed p.126, physical DjVu p.134.
 Source conventions: groups are Hausdorff by §2.1, printed p.33; representations are strongly
 continuous unitary representations on nonzero Hilbert spaces by §3.1, printed p.67; irreducibility
 is absence of proper nonzero closed invariant subspaces, printed pp.69–70. These match
-GroupIrreducibleRepresentation. Only the finite-dimensional conclusion is included here; it is
-proved from the existing
-Robertson structural theorem, rather than postulated as a new axiom. The
+GroupIrreducibleRepresentation. Only the finite-dimensional conclusion is included here; the
 source's direct-sum conclusion is unused. No second-countability or separability premise occurs.
 
-New formalization-support theorem, tied to the compact paragraph at processed.tex:642.
-The proof uses Robertson's criterion; Folland independently supports the same conclusion.
-Repository-search evidence and source renderings are in the independent source audit above. -/
+New formalization-support theorem, tied to the compact paragraph at processed.tex:642. -/
 -- @node: helper:compact-irreducible-finite-dimensional
 theorem compactIrreducible_finiteDimensional :
     ∀ π : GroupIrreducibleRepresentation G, FiniteDimensional ℂ π.1.H :=
   compactGroup_isMoore G
 
-/-- Folland (1995), Proposition(7.4), printed p.204, physical DjVu p.212: the full unitary dual
-of a compact group has discrete Fell topology.
+/-- [The full unitary dual of a compact group has discrete Fell topology](goal)
+(Folland 1995, Proposition(7.4), printed p.204, physical DjVu p.212).
 
 The topology is defined immediately before Proposition(7.4) as the pullback of the hull–kernel
 topology on Prim(C*(G)) along the representation-kernel map. This matches groupDualTopology,
@@ -86,12 +62,12 @@ generated by full-C*-kernel nonvanishing sets on the unitary-equivalence quotien
 The statement concerns the full unitary dual, with no restriction to pre-finite models.
 The Hausdorff and representation conventions are the same as for Theorem(5.2).
 
-New formalization-support source leaf, tied to the compact paragraph at processed.tex:642.
-Repository-search evidence and source renderings are in the independent source audit above. -/
--- @source-axiom: helper:folland-compact-dual-discrete-source
-axiom compactDual_discrete (G : Type u) [Group G] [TopologicalSpace G]
+New formalization-support theorem, tied to the compact paragraph at processed.tex:642. -/
+-- @node: helper:folland-compact-dual-discrete-source
+theorem compactDual_discrete (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [CompactSpace G] :
-    DiscreteTopology (UnitaryDual G)
+    DiscreteTopology (UnitaryDual G) :=
+  compactGroup_discreteTopology_unitaryDual G
 
 /-- The [compact-group finite-dimensionality assertion](goal) says that every irreducible
 continuous unitary representation of any compact Hausdorff topological group acts on a
@@ -118,6 +94,17 @@ def compactFullDualDiscreteStatement : Sort 0 :=
   ∀ (K : Type u) [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
     [CompactSpace K] [T2Space K], -- @realizes G(arbitrary compact Hausdorff group)
     DiscreteTopology (UnitaryDual K)
+
+/-- [Every irreducible continuous unitary representation of every compact Hausdorff topological
+group is finite-dimensional](goal). -/
+-- @node: helper:compact-irreducible-finite-dimensional-statement-holds
+theorem compactIrreducibleFiniteDimensionalStatement_holds :
+    compactIrreducibleFiniteDimensionalStatement.{u} := fun K ↦ compactGroup_isMoore K
+
+/-- [The unitary dual of every compact Hausdorff topological group is discrete](goal). -/
+-- @node: helper:compact-full-dual-discrete-statement-holds
+theorem compactFullDualDiscreteStatement_holds :
+    compactFullDualDiscreteStatement.{u} := fun K ↦ compactDual_discrete K
 
 end Papers.PedersenFellMooreRanks
 

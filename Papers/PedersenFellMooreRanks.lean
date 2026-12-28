@@ -31,6 +31,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.ClassificationProducts
 public import Papers.PedersenFellMooreRanks.Helpers.ClassificationSufficiency
 public import Papers.PedersenFellMooreRanks.Helpers.CoefficientKernelWeakContainment
 public import Papers.PedersenFellMooreRanks.Helpers.CommonEigencharacters
+public import Papers.PedersenFellMooreRanks.Helpers.CompactGroupRepresentations
 public import Papers.PedersenFellMooreRanks.Helpers.ComplexCharacterCoordinates
 public import Papers.PedersenFellMooreRanks.Helpers.CyclicQuotientDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.Derivatives
@@ -131,6 +132,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.FiniteExtensionExamples
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteFiltrationRanks
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteGroupDual
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteIndexFrobenius
+public import Papers.PedersenFellMooreRanks.Helpers.FiniteIndexMoore
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteMultiplicityRankBound
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteNaturalRankProfiles
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteOrderHaarAutomorphism
@@ -202,6 +204,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.InductionIntegratedRankConti
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedIntertwiners
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorContinuity
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorNonvanishing
+public import Papers.PedersenFellMooreRanks.Helpers.IrreducibleDilation
 public import Papers.PedersenFellMooreRanks.Helpers.LiminaryDuals
 public import Papers.PedersenFellMooreRanks.Helpers.LinearDualAction
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupDimensions
@@ -222,6 +225,8 @@ public import Papers.PedersenFellMooreRanks.Helpers.NonUnitalTensorModel
 public import Papers.PedersenFellMooreRanks.Helpers.NormalRestrictionCliffordOrbit
 public import Papers.PedersenFellMooreRanks.Helpers.OpenFiniteIndexHilbertInduction
 public import Papers.PedersenFellMooreRanks.Helpers.OpenRestriction
+public import Papers.PedersenFellMooreRanks.Helpers.OpenSubgroupCStarEmbedding
+public import Papers.PedersenFellMooreRanks.Helpers.OpenSubgroupInduction
 public import Papers.PedersenFellMooreRanks.Helpers.OperatorRankLowerSemicontinuity
 public import Papers.PedersenFellMooreRanks.Helpers.OwnerReadings
 public import Papers.PedersenFellMooreRanks.Helpers.PahorC0Decomposition
@@ -244,6 +249,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.RealizationRankTable
 public import Papers.PedersenFellMooreRanks.Helpers.RealizationRepresentations
 public import Papers.PedersenFellMooreRanks.Helpers.Representations
 public import Papers.PedersenFellMooreRanks.Helpers.Restriction
+public import Papers.PedersenFellMooreRanks.Helpers.SchurLemma
 public import Papers.PedersenFellMooreRanks.Helpers.SecondFamily
 public import Papers.PedersenFellMooreRanks.Helpers.SecondFamilyCStarQuotient
 public import Papers.PedersenFellMooreRanks.Helpers.SecondFamilyDimensions
@@ -267,6 +273,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.SemidirectWeightSpaces
 public import Papers.PedersenFellMooreRanks.Helpers.SeminormCompletionMaps
 public import Papers.PedersenFellMooreRanks.Helpers.SmallPedersenFellRank
 public import Papers.PedersenFellMooreRanks.Helpers.Stabilizers
+public import Papers.PedersenFellMooreRanks.Helpers.StarHomFamily
 public import Papers.PedersenFellMooreRanks.Helpers.TensorOperatorRanks
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiber
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiberHomeomorph
