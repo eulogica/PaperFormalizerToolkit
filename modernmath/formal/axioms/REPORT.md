@@ -22,18 +22,23 @@ failures:
 run again, by hand:
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
-  PedersenFellMooreRanks : 302 of 302 printed together (lean exit code 0)
-  Toolkit : 71 of 71 printed together (lean exit code 0)
   commit: 4cbfaacc03059f44491469cf17c9873f4bbe3fee
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
   date: 2026-12-28 21:51 UTC
+
+run again, by hand:
+  PedersenFellMooreRanks : 327 of 327 printed together (lean exit code 0)
+  Toolkit : 71 of 71 printed together (lean exit code 0)
+  commit: 8cc5c4d67c00a09d2de60cd282eb7c8e17212de3
+  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+  date: 2026-12-28 22:29 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
-| `22-topological-groups/02-ranks-moore-groups` | 131 | 131 | 0 | 4 | 0 | 0 | 0 | 4 |
+| `22-topological-groups/02-ranks-moore-groups` | 131 | 131 | 0 | 2 | 0 | 0 | 0 | 4 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/05-weak-containment-coefficients` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -41,6 +46,7 @@ run again, by hand:
 | `22-topological-groups/07-open-subgroups-induced-representations` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/08-moore-groups-finite-index` | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/09-archbold-kaniuth-formula` | 28 | 28 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/10-duals-direct-products` | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 45 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -105,8 +111,6 @@ Links "assumed, not proved" whose declaration rests on no axiom, so that the cit
 
 Axioms beyond the standard ones, with the number of linked declarations that depend on each:
 
-* `Papers.PedersenFellMooreRanks.choi_productDual_exists`: 11
-* `Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists`: 9
 * `Papers.PedersenFellMooreRanks.pahor_full_c0_source`: 6
 * `Papers.PedersenFellMooreRanks.robertsonStatement`: 15
 
@@ -147,6 +151,11 @@ No problems.
 Axioms beyond the standard ones, with the number of linked declarations that depend on each:
 
 * `Papers.PedersenFellMooreRanks.robertsonStatement`: 3
+
+## `22-topological-groups/10-duals-direct-products`
+
+No problems.
+
 
 ## `46-functional-analysis/01-dixmier-problem-spectra`
 

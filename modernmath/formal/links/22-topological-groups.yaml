@@ -1359,35 +1359,37 @@ prop:fmr-fell-constraint:
 lem:fmr-product-duals:
   - decl: Papers.PedersenFellMooreRanks.productDualIdentification
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Pairs the group algebra isomorphism with the homeomorphism of duals. Lean marker `-- @node: def:product-dual`.
-    checked: 2026-12-20
+      Pairs the group algebra isomorphism with the homeomorphism of duals. Lean marker `-- @node: def:product-dual`. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
   - decl: Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The isomorphism with the maximal tensor product, a formal transcription. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3).
-    checked: 2026-12-20
+      The isomorphism with the maximal tensor product, for all locally compact Hausdorff
+      groups. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
   - decl: Papers.PedersenFellMooreRanks.choi_productDual_exists
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The homeomorphism of duals when a factor is Type I. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1).
-    checked: 2026-12-20
+      The homeomorphism of duals, when one factor is a Moore group or is second countable and
+      of type I. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
 lem:fmr-product-fell:
   - decl: Papers.PedersenFellMooreRanks.fellRank_product
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: lem:product-f`. Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3).
+       Lean marker `-- @node: lem:product-f`. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-20
 lem:fmr-product-pedersen:
   - decl: Papers.PedersenFellMooreRanks.pedersenPointOrder_product
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: lem:product-p`. Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+       Lean marker `-- @node: lem:product-p`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 lem:fmr-compact-groups:
   - decl: [Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional, Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds]
@@ -1456,19 +1458,19 @@ prop:fmr-fell-rank-one-products:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Adding n dihedral factors to a Moore group of Pedersen rank omega m + k gives omega (m+n) + k. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1).
+      Adding n dihedral factors to a Moore group of Pedersen rank omega m + k gives omega (m+n) + k. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2
     source: paperformalizertoolkit
     match: related
     note: >-
-      Multiplying by SU(2) turns Pedersen rank omega n + k into omega (n+1), for realisations by products. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3).
+      Multiplying by SU(2) turns Pedersen rank omega n + k into omega (n+1), for realisations by products. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-20
 def:fmr-lies-over:
   - decl: Papers.PedersenFellMooreRanks.liesOver
@@ -1620,26 +1622,26 @@ prop:fmr-remaining-pairs:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 1. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3).
+      Item 1. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 thm:fmr-classification:
   - decl: Papers.PedersenFellMooreRanks.classification
     source: paperformalizertoolkit
     match: same
     note: >-
-      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
+      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 
 # 03-compact-groups-representations
@@ -2807,4 +2809,168 @@ thm:akm-formula:
       The first declaration measures the multiplicity by coinduction and the second by the
       Hilbert space of the induced representation. Its proof rests on the axiom
       `robertsonStatement` (Robertson 1969, Theorem 1).
+    checked: 2026-12-28
+
+lem:pdp-fubini:
+  - decl: Papers.PedersenFellMooreRanks.HaarProduct.exists_iterated_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The product is any locally compact group P with a topological isomorphism from G x L
+      onto P, with its own Borel structure. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-product-functions:
+  - decl: Papers.PedersenFellMooreRanks.exists_sum_products_near
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-maximal-tensor:
+  - decl: [Papers.PedersenFellMooreRanks.maximalCStarTensorProductData, Papers.PedersenFellMooreRanks.maximalCStarTensorProduct_universal]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The algebra with property (a), and property (b). The algebra is constructed as the
+      closed span of the elementary tensors in the maximal tensor product of the unitisations.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:pdp-factors:
+  - decl: Papers.PedersenFellMooreRanks.exists_commuting_factors
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The proof extends the representation from an ideal of the maximal tensor product of the
+      unitisations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-elementary:
+  - decl: Papers.PedersenFellMooreRanks.exists_integratedForm_mul
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Haar measure of the product is not normalised, so a constant c appears in the
+      formula. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-commuting:
+  - decl: Papers.PedersenFellMooreRanks.exists_product_of_commuting
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-group-algebra:
+  - decl: Papers.PedersenFellMooreRanks.exists_productGroupAlgebra_equiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The declaration states the formula for the inverse e of J. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+def:pdp-tensor:
+  - decl: Papers.PedersenFellMooreRanks.tensorGroupRepresentation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The representation on the completed tensor product of the Hilbert spaces. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:pdp-tensor-value:
+  - decl: [Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists, Papers.PedersenFellMooreRanks.leftForm_mul_rightForm]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration combines the formula with the isomorphism of the group C*-algebra;
+      the second is the formula for the product of the two restrictions. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-tensor-irreducible:
+  - decl: [Papers.PedersenFellMooreRanks.tensorGroupRepresentation_isIrreducible, Papers.PedersenFellMooreRanks.isIrreducible_of_tensor, Papers.PedersenFellMooreRanks.tensorGroupRepresentation_equivalent, Papers.PedersenFellMooreRanks.equivalent_of_tensor_equivalent]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two directions of (a), then the two directions of (b). No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:pdp-recognition:
+  - decl: Papers.PedersenFellMooreRanks.exists_tensor_equivalent_of_projection
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-hull:
+  - decl: [Papers.PedersenFellMooreRanks.isClosed_kernelHull, Papers.PedersenFellMooreRanks.algebraDual_baireSpace, Papers.PedersenFellMooreRanks.apply_eq_zero_iff_kernelHull, Papers.PedersenFellMooreRanks.isPreirreducible_kernelHull]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The four statements of the lemma, in order; the Baire property is proved for every
+      closed subset of the spectrum. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-prime-primitive:
+  - decl: Papers.PedersenFellMooreRanks.exists_irreducible_kernel_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-minimal-projection:
+  - decl: [Papers.PedersenFellMooreRanks.exists_minimalProjection_of_finite, Papers.PedersenFellMooreRanks.exists_minimalProjection_of_separable]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Under condition (a) and under condition (b). No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:pdp-prime:
+  - decl: Papers.PedersenFellMooreRanks.leftForm_prime
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-factorisation:
+  - decl: Papers.PedersenFellMooreRanks.exists_tensor_equivalent
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:pdp-states:
+  - decl: Papers.PedersenFellMooreRanks.image_mem_nhds_of_mem_pointedNhds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The topology of pointwise convergence of the vector states on the pairs of a
+      representation and a unit vector replaces F and epsilon. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:pdp-dual:
+  - decl: Papers.PedersenFellMooreRanks.choi_productDual_exists
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The declaration states the homeomorphism from the dual of the product onto the product
+      of the duals. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
     checked: 2026-12-28

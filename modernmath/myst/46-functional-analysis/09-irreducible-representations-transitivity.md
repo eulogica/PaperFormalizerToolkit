@@ -34,7 +34,7 @@ We begin with a form of irreducibility that does not mention nondegeneracy, sinc
 
 A representation $\rho\colon A\to B(H)$ of a C*-algebra $A$ is *irreducible* if $\rho\neq0$ and the only closed subspaces of $H$ invariant under $\rho(A)$ are $0$ and $H$.
 
-Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L34-L36).
+Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L34-L36).
 :::
 
 This is the notion of {prf:ref}`def-lim-spectrum`. Indeed, if $\rho\neq0$, then the closed span of the vectors $\rho(a)\xi$ is a nonzero closed invariant subspace, so it is $H$ if $\rho$ is irreducible; and a nondegenerate representation on a nonzero space is not zero.
@@ -44,7 +44,7 @@ This is the notion of {prf:ref}`def-lim-spectrum`. Indeed, if $\rho\neq0$, then 
 
 Let $\rho$ be an irreducible representation of $A$ on $H$. Then $H\neq0$, and if $\xi\in H$ satisfies $\rho(a)\xi=0$ for every $a\in A$, then $\xi=0$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.nontrivial`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L41-L45); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L49-L66).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.nontrivial`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L41-L45); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L49-L66).
 :::
 
 :::{prf:proof}
@@ -57,7 +57,7 @@ The first claim holds because $\rho\neq0$. The set of all $\xi$ with $\rho(a)\xi
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$, $S$ a bounded operator on $H$, $v_1,\dots,v_n\in H$ and $\varepsilon>0$. There is $a\in A$ with $\|\rho(a)v_i-Sv_i\|<\varepsilon$ for $i=1,\dots,n$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L95-L189).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L95-L189).
 :::
 
 :::{prf:proof}
@@ -76,7 +76,7 @@ If $S$ is self-adjoint, one would like to choose $a$ self-adjoint. Replacing $a$
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$, $S$ a self-adjoint bounded operator on $H$, $v_1,\dots,v_n\in H$ and $\varepsilon>0$. There is a self-adjoint $a\in A$ with $\|\rho(a)v_i-Sv_i\|<\varepsilon$ for $i=1,\dots,n$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_norm_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L194-L278).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_norm_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/IrreducibleDensity.lean#L194-L278).
 :::
 
 :::{prf:proof}
@@ -120,7 +120,7 @@ Let $H$ be a Hilbert space.
 
 - (b) If $S$ is a self-adjoint bounded operator on $H$ and $y\in H$, then there is $q\in H$ with $q+S^2q=y$ and $\|q\|\leq\|y\|$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_isSelfAdjoint_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L33-L62); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_add_apply_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L66-L81).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_isSelfAdjoint_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L33-L62); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_add_apply_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L66-L81).
 :::
 
 :::{prf:proof}
@@ -139,7 +139,7 @@ Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$, $y\in H$
 
 - (b) In general there is a self-adjoint $a\in A$ with $\|a\|\leq4\|w\|$ and $\|\rho(a)y-w\|\leq\frac12\|w\|$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_one_apply_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L118-L197); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_apply_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L202-L225).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_one_apply_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L118-L197); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_apply_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L202-L225).
 :::
 
 :::{prf:proof}
@@ -172,7 +172,7 @@ $$
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$, let $y\in H$ be a unit vector and let $w\in H$ be such that $\langle w,y\rangle$ is real. Then there is a self-adjoint element $a\in A$ with $\rho(a)y=w$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L230-L271).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L230-L271).
 :::
 
 :::{prf:proof}
@@ -187,7 +187,7 @@ Kadison's theorem prescribes the values of $\rho(a)$ on finitely many linearly i
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$ and $y\in H$ a nonzero vector. For every $w\in H$ there is $a\in A$ with $\rho(a)y=w$. In particular $0$ and $H$ are the only subspaces of $H$ invariant under $\rho(A)$, closed or not.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L275-L296).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L275-L296).
 :::
 
 :::{prf:proof}
@@ -205,7 +205,7 @@ A self-adjoint element $a$ of a unital C*-algebra gives a unitary element, its C
 
 Let $a$ be a self-adjoint element of a unital C*-algebra $B$. There is a unitary $u\in B$ with $u(1-ia)=1+ia$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_mul_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L302-L348).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_mul_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L302-L348).
 :::
 
 :::{prf:proof}
@@ -222,7 +222,7 @@ Let $\xi,\eta\in H$ be unit vectors.
 
 - (b) If $\rho$ is an irreducible representation of a C*-algebra $A$ on $H$, then there is a unitary $u$ in the unitisation $\widetilde A$ with $\widetilde\rho(u)\xi=\eta$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L395-L405); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_unitization_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L410-L423).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L395-L405); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_unitization_apply_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L410-L423).
 :::
 
 :::{prf:proof}
@@ -259,7 +259,7 @@ $$
 \langle\rho(b)\widetilde\rho(u)\xi,\widetilde\rho(u)\xi\rangle=\langle\rho(u^*bu)\xi,\xi\rangle\qquad\text{and}\qquad\langle\widetilde\rho(u)\xi,\widetilde\rho(u)\eta\rangle=\langle\xi,\eta\rangle .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.conjugateByUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L433-L434); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.coe_conjugateByUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L437-L441); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.inner_starLift_apply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L445-L453); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.inner_starLift_starLift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L457-L462).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.conjugateByUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L433-L434); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.coe_conjugateByUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L437-L441); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.inner_starLift_apply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L445-L453); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.inner_starLift_starLift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/KadisonTransitivity.lean#L457-L462).
 :::
 
 :::{prf:proof}
@@ -281,7 +281,7 @@ Let $h$ be a self-adjoint element of $\widetilde A$, $\delta$ a real number and 
 
 - (b) If $\widetilde\sigma(a)=0$, then $\delta\|v\|^2\leq\langle\widetilde\sigma(h)v,v\rangle$ for every $v\in H$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.re_inner_le_of_mem_closure_range`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L48-L95); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.le_re_inner_of_starLift_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L99-L120).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.re_inner_le_of_mem_closure_range`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L48-L95); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.le_re_inner_of_starLift_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L99-L120).
 :::
 
 :::{prf:proof}
@@ -306,7 +306,7 @@ $$
 \langle\widetilde\sigma(h)v,v\rangle=\|v-\sigma(p)v\|^2+\sum_{x\in F}\|\sigma(p)\sigma(x)v-\varphi(x)\sigma(p)v\|^2 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L125-L127); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isSelfAdjoint_excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L129-L131); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.re_inner_excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L135-L148).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L125-L127); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isSelfAdjoint_excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L129-L131); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.re_inner_excisionElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L135-L148).
 :::
 
 :::{prf:proof}
@@ -323,7 +323,7 @@ $$
 |\langle\rho(x)\xi,\xi\rangle-\langle\sigma(x)v,v\rangle|<\varepsilon\qquad(x\in F).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_excision`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator/PureStateExcision.lean#L159-L319).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_excision`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator/PureStateExcision.lean#L159-L319).
 :::
 
 :::{prf:proof}
@@ -362,4 +362,4 @@ Let $A=C_0(X)$ for a locally compact Hausdorff space $X$ and $\rho(f)=f(x_0)$ fo
 :::
 
 % formalisation-note
-Every theorem, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Toolkit/Foundations/Operator) (commit `4cbfaac`, Lean 4.33.0 with Mathlib), in the files `IrreducibleDensity`, `KadisonTransitivity` and `PureStateExcision` of `Toolkit/Foundations/Operator`; {prf:ref}`ex-kte-commutative` is not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable. Of Kadison's transitivity theorem only the case of one vector is proved, here and in Lean. The theorem on unitary elements replaces an axiom of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where it is {prf:ref}`thm-dsp-glimm-kadison-transitivity`. Excision and {prf:ref}`thm-kte-unitary-transitivity` are used for the results on upper multiplicity in [](#sec-upm-upper-multiplicity).
+Every theorem, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Toolkit/Foundations/Operator) (commit `8cc5c4d`, Lean 4.33.0 with Mathlib), in the files `IrreducibleDensity`, `KadisonTransitivity` and `PureStateExcision` of `Toolkit/Foundations/Operator`; {prf:ref}`ex-kte-commutative` is not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable. Of Kadison's transitivity theorem only the case of one vector is proved, here and in Lean. The theorem on unitary elements replaces an axiom of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where it is {prf:ref}`thm-dsp-glimm-kadison-transitivity`. Excision and {prf:ref}`thm-kte-unitary-transitivity` are used for the results on upper multiplicity in [](#sec-upm-upper-multiplicity).

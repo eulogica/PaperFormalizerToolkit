@@ -12,6 +12,7 @@ stem	primary	secondary	note
 22-topological-groups/07-open-subgroups-induced-representations	22D30	22D25	
 22-topological-groups/08-moore-groups-finite-index	22D10	22D30	
 22-topological-groups/09-archbold-kaniuth-formula	22D10	22D25 22D30 46L05	
+22-topological-groups/10-duals-direct-products	22D10	22D25 46L06	
 46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
 46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
 46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	

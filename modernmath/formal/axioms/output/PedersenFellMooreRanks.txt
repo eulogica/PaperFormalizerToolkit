@@ -103,9 +103,7 @@
  Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.coefficientKernelWeakContainment_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -343,6 +341,9 @@
 'Papers.PedersenFellMooreRanks.HaarConvolution.norm_involution' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.HaarProduct.exists_iterated_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.eq_of_algebraKernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_sectionDualHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.isClosed_hereditaryAlgebraicSupport' depends on axioms: [propext,
@@ -415,6 +416,22 @@
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.linearDualAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.maximalCStarTensorProductData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.maximalCStarTensorProduct_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_commuting_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.algebraDual_baireSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.apply_eq_zero_iff_kernelHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_irreducible_kernel_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_minimalProjection_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_minimalProjection_of_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isClosed_kernelHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isPreirreducible_kernelHull' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.isMooreGroup_of_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source' depends on axioms: [propext,
  Classical.choice,
@@ -465,46 +482,38 @@
 'Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.PedersenFellMooreRanks.fellRank_product' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.exists_tensor_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.leftForm_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.choi_productDual_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.image_mem_nhds_of_mem_pointedNhds' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.fellRank_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_integratedForm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_productGroupAlgebra_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_product_of_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_sum_products_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.leftForm_mul_rightForm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.pedersenPointOrder_product' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
  Papers.PedersenFellMooreRanks.robertsonStatement]
-'Papers.PedersenFellMooreRanks.choi_productDual_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists]
-'Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
-'Papers.PedersenFellMooreRanks.productDualIdentification' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
-'Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists]
+'Papers.PedersenFellMooreRanks.tensorGroupRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.productDualIdentification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
  Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
  Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.distinguishedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.AlgebraDual' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -571,6 +580,19 @@
  Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_starHom_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.norm_le_of_forall_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.equivalent_of_tensor_equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_tensor_equivalent_of_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isIrreducible_of_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.tensorGroupRepresentation_equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.tensorGroupRepresentation_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -637,18 +659,13 @@
 'Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
  Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists]
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.classification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.choi_productDual_exists,
- Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
  Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.pedersenRank_lower_bound_of_fellRank' depends on axioms: [propext,

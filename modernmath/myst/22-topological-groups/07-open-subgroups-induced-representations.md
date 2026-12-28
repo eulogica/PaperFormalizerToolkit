@@ -36,7 +36,7 @@ $$
 ((\operatorname{Ind}\sigma)(g)\zeta)_x=\sigma(c(g,x))\,\zeta_{g^{-1}x}.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.cosetCocycle`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L70-L75); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.inducedOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L113-L129); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.inducedUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L211-L215).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.cosetCocycle`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L70-L75); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.inducedOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L113-L129); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.inducedUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L211-L215).
 :::
 
 :::{prf:lemma} A criterion for continuity
@@ -44,7 +44,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.cosetC
 
 Let $\rho$ be a homomorphism from a topological group $G$ to the invertible contractions of a normed space $E$, and $D\subseteq E$ a set with dense linear span such that $\rho(g)\xi\to\xi$ as $g\to1$ for every $\xi\in D$. Then all orbit maps $g\mapsto\rho(g)\xi$, $\xi\in E$, are continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isContractiveRepresentation_of_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L29-L61).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isContractiveRepresentation_of_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L29-L61).
 :::
 
 :::{prf:proof}
@@ -57,7 +57,7 @@ The set of vectors $\xi$ with $\rho(g)\xi\to\xi$ as $g\to1$ is a linear subspace
 
 Let $H$ be an open subgroup of a topological group $G$ and $\sigma$ a unitary representation of $H$. Then $\operatorname{Ind}\sigma$ is a unitary representation of $G$, and $\sigma$ is contained in $(\operatorname{Ind}\sigma)|_H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isContractiveRepresentation_induced`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L168-L207); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isometry_inducedUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L255-L258).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isContractiveRepresentation_induced`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L168-L207); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isometry_inducedUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupInduction.lean#L255-L258).
 :::
 
 :::{prf:proof}
@@ -83,7 +83,7 @@ A homomorphism into $C^*(G)$ can be prescribed by its compositions with the unit
 
 Let $A$, $B$ and $K_i$, $i\in I$, be C*-algebras, and let $\pi_i\colon B\to K_i$ and $\sigma_i\colon A\to K_i$ be $*$-homomorphisms such that $\|b\|=\sup_i\|\pi_i(b)\|$ for every $b\in B$. Suppose that for every $a$ in a dense subset of $A$ there is $b\in B$ with $\pi_i(b)=\sigma_i(a)$ for all $i$. Then there is a unique $*$-homomorphism $J\colon A\to B$ with $\pi_i\circ J=\sigma_i$ for all $i$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_starHom_of_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L51-L85).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_starHom_of_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L51-L85).
 :::
 
 :::{prf:proof}
@@ -96,7 +96,7 @@ An element of $B$ is determined by its images under the $\pi_i$, which gives uni
 
 Let $H$ be an open subgroup of a locally compact group $G$. There is an isometric $*$-homomorphism $J\colon C^*(H)\to C^*(G)$ such that $\pi\circ J=\pi|_H$ for every unitary representation $\pi$ of $G$, where $\pi$ and $\pi|_H$ also denote the representations of $C^*(G)$ and $C^*(H)$. If the Haar measure of $H$ is the restriction of that of $G$, then $J$ extends the inclusion $L^1(H)\subseteq L^1(G)$ by zero.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/CitedOpenSubgroup.lean#L31-L47); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_starHom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L94-L110); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.isometry_of_forall`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L139-L157).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/CitedOpenSubgroup.lean#L31-L47); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_starHom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L94-L110); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.isometry_of_forall`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L139-L157).
 :::
 
 :::{prf:proof}
@@ -122,7 +122,7 @@ An induced representation of an irreducible representation need not be irreducib
 
 Let $J\colon A\to B$ be a $*$-homomorphism of C*-algebras, $\varphi$ a pure state of $A$ and suppose that $\varphi=F\circ J$ for some quasi-state $F$ of $B$. Then $\varphi=\Phi\circ J$ for some pure state $\Phi$ of $B$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_pureState_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/IrreducibleDilation.lean#L59-L85).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_pureState_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/IrreducibleDilation.lean#L59-L85).
 :::
 
 :::{prf:proof}
@@ -135,7 +135,7 @@ The set $\mathcal{E}$ of quasi-states $F$ of $B$ with $F\circ J=\varphi$ is conv
 
 Let $J\colon A\to B$ be a $*$-homomorphism of C*-algebras and $\sigma$ an irreducible representation of $A$ that is contained in $\rho\circ J$ for some representation $\rho$ of $B$. Then $\sigma$ is contained in $\pi\circ J$ for some irreducible representation $\pi$ of $B$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_dilation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/IrreducibleDilation.lean#L166-L189).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_dilation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/IrreducibleDilation.lean#L166-L189).
 :::
 
 :::{prf:proof}
@@ -154,7 +154,7 @@ so $\sigma(a)\xi\mapsto\pi(J(a))\eta$ is a well-defined isometry on the subspace
 
 Let $H$ be an open subgroup of a locally compact group $G$. Every irreducible unitary representation of $H$ is contained in the restriction to $H$ of an irreducible unitary representation of $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_irreducible_isometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L161-L185).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.OpenSubgroupEmbedding.exists_irreducible_isometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/OpenSubgroupCStarEmbedding.lean#L161-L185).
 :::
 
 :::{prf:proof}
@@ -167,7 +167,7 @@ Let $\sigma$ be an irreducible unitary representation of $H$. By {prf:ref}`thm-o
 
 For every nonzero element $b$ of a C*-algebra $B$ there is an irreducible representation $\pi$ of $B$ with $\|\pi(b)\|=\|b\|$. In particular, for every locally compact group $G$ and $a\in C^*(G)$, $\|a\|$ is the supremum of $\|\pi(a)\|$ over the irreducible unitary representations $\pi$ of $G$, and it is attained if $a\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L25-L45); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_unitary_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L94-L104); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.norm_le_of_forall_irreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L108-L115).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L25-L45); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_unitary_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L94-L104); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.norm_le_of_forall_irreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers/StarHomFamily.lean#L108-L115).
 :::
 
 :::{prf:proof}
@@ -176,4 +176,4 @@ The set of quasi-states $F$ of $B$ with $F(b^*b)=\|b\|^2$ is nonempty, convex an
 :::
 
 % formalisation-note
-Every result of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4cbfaacc03059f44491469cf17c9873f4bbe3fee/Papers/PedersenFellMooreRanks/Helpers) (commit `4cbfaac`, Lean 4.33.0 with Mathlib), in the files `OpenSubgroupInduction`, `OpenSubgroupCStarEmbedding`, `IrreducibleDilation`, `StarHomFamily` and `CitedOpenSubgroup` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The formal theorem replaces the inclusion of an open subgroup by an open embedding $\iota\colon B\to G$ of locally compact Hausdorff groups with independently chosen Haar measures; the extension of a function by zero is then multiplied by the ratio of the two measures, and the last sentence of {prf:ref}`thm-osi-lee` appears only inside the proof. In the formalisation of {cite}`CodenottiLupiniMilizia2026` the embedding theorem was an axiom in an earlier version; it is {prf:ref}`lem-fmr-open-subgroup-embedding`, and {prf:ref}`cor-osi-irreducible-extension` is used for Moore groups in [](#sec-mfi-moore-finite-index).
+Every result of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/8cc5c4d67c00a09d2de60cd282eb7c8e17212de3/Papers/PedersenFellMooreRanks/Helpers) (commit `8cc5c4d`, Lean 4.33.0 with Mathlib), in the files `OpenSubgroupInduction`, `OpenSubgroupCStarEmbedding`, `IrreducibleDilation`, `StarHomFamily` and `CitedOpenSubgroup` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The formal theorem replaces the inclusion of an open subgroup by an open embedding $\iota\colon B\to G$ of locally compact Hausdorff groups with independently chosen Haar measures; the extension of a function by zero is then multiplied by the ratio of the two measures, and the last sentence of {prf:ref}`thm-osi-lee` appears only inside the proof. In the formalisation of {cite}`CodenottiLupiniMilizia2026` the embedding theorem was an axiom in an earlier version; it is {prf:ref}`lem-fmr-open-subgroup-embedding`, and {prf:ref}`cor-osi-irreducible-extension` is used for Moore groups in [](#sec-mfi-moore-finite-index).
