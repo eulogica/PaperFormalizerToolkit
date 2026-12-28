@@ -124,21 +124,6 @@ lemma pahorHomogeneousDimensionRealization_exists
         surjectiveDualPullback_dimension (D.coordinate i) (D.coordinate_surjective i) t
       _ = D.dimension i := D.homogeneous i t
 
-/-- If [H is second countable and Type I, K is compact, and H modulo K is
-abelian](hyp:h), then [its full group C*-algebra has a homogeneous c₀ decomposition
-with an integrated-form dual identification preserving dimensions and matching each
-summand's representation dimensions with the corresponding group dimensions](goal).
-
-The dimension reading above does not depend on this corollary or make Pahor's theorem
-conditional on itself. -/
--- @node: helper:pahor-realized-decomposition-from-source
-lemma pahorHomogeneousDimensionRealization_of_pahor (K : Subgroup H) [K.Normal]
-    (h : Assumptions.pahor_group H K) :
-    ∃ D : HomogeneousC0Decomposition (GroupAlgebra H),
-      Nonempty (PahorHomogeneousDimensionRealization H D) := by
-  obtain ⟨D⟩ := pahor_homogeneous_c0 H K h
-  exact ⟨D, pahorHomogeneousDimensionRealization_exists H D⟩
-
 end DimensionBridge
 
 namespace Assumptions
@@ -160,8 +145,8 @@ Hausdorff group admits an integrated-form dual identification that preserves dim
 identifies raw representation dimensions with class dimensions, and matches each
 summand's prescribed dimension with the corresponding group dimensions](goal).
 
-This follows from the proved integrated-form and coordinate bridges; it does not use
-Pahor's source axiom or add a premise to the cited theorem. -/
+This follows from the integrated-form and coordinate bridges; it does not use Pahor's
+theorem. -/
 -- @node: helper:pahor-homogeneous-reading-proof
 theorem pahorHomogeneousDimensionReading_holds :
     Assumptions.pahorHomogeneousDimensionReading.{u} := by

@@ -68,4 +68,5 @@ public import Papers.PedersenFellMooreRanks.Helpers.CoefficientKernelWeakContain
 public import Papers.PedersenFellMooreRanks.Helpers.AbelianUnitaryDual
 public import Papers.PedersenFellMooreRanks.Helpers.PahorC0Decomposition
 public import Papers.PedersenFellMooreRanks.Helpers.PahorHomogeneousDimensionReading
+public import Papers.PedersenFellMooreRanks.Helpers.PahorTheorem
 public import Papers.PedersenFellMooreRanks.Helpers.FellHomogeneousDerivativeReading

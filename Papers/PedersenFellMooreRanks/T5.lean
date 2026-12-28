@@ -1,5 +1,5 @@
 module
-public import Papers.PedersenFellMooreRanks.Helpers.PahorC0Decomposition
+public import Papers.PedersenFellMooreRanks.Helpers.PahorTheorem
 
 /-!
 # Pahor homogeneous decomposition gate

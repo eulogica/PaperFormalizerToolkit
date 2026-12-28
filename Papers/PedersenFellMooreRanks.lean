@@ -7,6 +7,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.AbelianGroupFourier
 public import Papers.PedersenFellMooreRanks.Helpers.AbelianMooreBackground
 public import Papers.PedersenFellMooreRanks.Helpers.AbelianUnitaryDual
 public import Papers.PedersenFellMooreRanks.Helpers.AlgebraWeights
+public import Papers.PedersenFellMooreRanks.Helpers.AlternatingOperatorProducts
 public import Papers.PedersenFellMooreRanks.Helpers.ArchboldKaniuth
 public import Papers.PedersenFellMooreRanks.Helpers.BackgroundAssemblies
 public import Papers.PedersenFellMooreRanks.Helpers.CStarPowerBounds
@@ -37,6 +38,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.CoefficientTests
 public import Papers.PedersenFellMooreRanks.Helpers.CommonEigencharacters
 public import Papers.PedersenFellMooreRanks.Helpers.CompactGroupRepresentations
 public import Papers.PedersenFellMooreRanks.Helpers.CompactOverlap
+public import Papers.PedersenFellMooreRanks.Helpers.CompactRestrictionDimension
 public import Papers.PedersenFellMooreRanks.Helpers.ComplexCharacterCoordinates
 public import Papers.PedersenFellMooreRanks.Helpers.CyclicQuotientDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.Derivatives
@@ -224,6 +226,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupIrreducibility
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupModels
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupMultiplicity
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupToRepresentation
+public import Papers.PedersenFellMooreRanks.Helpers.LocallyConstantDimension
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalCStarTensorProduct
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorFactorization
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorSlice
@@ -243,6 +246,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.OperatorRankLowerSemicontinu
 public import Papers.PedersenFellMooreRanks.Helpers.OwnerReadings
 public import Papers.PedersenFellMooreRanks.Helpers.PahorC0Decomposition
 public import Papers.PedersenFellMooreRanks.Helpers.PahorHomogeneousDimensionReading
+public import Papers.PedersenFellMooreRanks.Helpers.PahorTheorem
 public import Papers.PedersenFellMooreRanks.Helpers.PositiveLifts
 public import Papers.PedersenFellMooreRanks.Helpers.PreliminarySeparation
 public import Papers.PedersenFellMooreRanks.Helpers.PrimitiveKernelTopology

@@ -7,7 +7,8 @@ public import Mathlib.Topology.Algebra.NonUnitalStarAlgebra
 # Genuine c0 direct sums and Pahor's homogeneous decomposition
 
 The direct sum is the norm closure of finitely supported families in the bounded
-product of C*-algebras. It carries its inherited actual C*-algebra structure.
+product of C*-algebras. It carries its inherited actual C*-algebra structure. This file states
+Pahor's theorem; it is proved in `PahorTheorem`.
 -/
 
 @[expose] public section
@@ -277,7 +278,7 @@ into constant-dimension pieces for every second-countable Type I locally compact
 group with a compact normal subgroup and abelian quotient](step:1) with [a homogeneous
 c₀ decomposition of the full group C*-algebra for every group under the same hypotheses](step:2).
 
-This definition alone asserts no source theorem. -/
+This definition alone asserts nothing; the assertion is proved as `pahor_full_c0_source`. -/
 -- @node: thm:pahor
 def pahorFullC0Statement : Sort 0 :=
   CitedClaims.pahorStatement.{u} ∧
@@ -285,50 +286,5 @@ def pahorFullC0Statement : Sort 0 :=
       [LocallyCompactSpace H] [T2Space H] (K : Subgroup H) [K.Normal],
       Assumptions.pahor_group H K →
         Nonempty (HomogeneousC0Decomposition (GroupAlgebra H))
-
-/-- The exact published payload: Pahor (1993), Lemma1 and Theorem2 pp171–172,
-Corollary4 and its proof p173. The published analytic result remains an explicit input;
-the local c0 construction and projection proofs do not reprove Pahor's analysis. -/
--- @source-axiom: thm:pahor
-axiom pahor_full_c0_source : pahorFullC0Statement.{u}
-
-/-- [Every second-countable Type I locally compact Hausdorff group with a compact
-normal subgroup and abelian quotient has a unitary dual partitioned into disjoint
-open sets of constant representation dimension, possibly infinite](goal). -/
-theorem pahor_open_partition_projection : CitedClaims.pahorStatement.{u} :=
-  pahor_full_c0_source.1
-
-/-- [The full Pahor assertion holds: every second-countable Type I locally compact
-Hausdorff group with a compact normal subgroup and abelian quotient has both an open
-constant-dimension partition of its unitary dual and a homogeneous c₀ decomposition
-of its full group C*-algebra](goal).
-
-This uses the explicit published input. -/
--- @node: helper:cited-pahor-full-proof
--- @quoted-node: thm:pahor
-theorem pahorFullC0Statement_holds : pahorFullC0Statement.{u} := pahor_full_c0_source
-
-/-- If [H is second countable and Type I, K is compact, and H modulo K is
-abelian](hyp:h), then [the full group C*-algebra of H admits a homogeneous
-c₀ decomposition](goal). -/
-theorem pahor_homogeneous_c0 (H : Type u) [Group H] [TopologicalSpace H]
-    [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
-    (K : Subgroup H) [K.Normal] (h : Assumptions.pahor_group H K) :
-    Nonempty (HomogeneousC0Decomposition (GroupAlgebra H)) :=
-  pahor_full_c0_source.2 H K h
-
-/-- If [H is second countable and Type I, K is compact, and H modulo K is
-abelian](hyp:h), then [existence of a homogeneous c₀ decomposition of its full
-group C*-algebra is equivalent to existence of a disjoint open partition of its
-unitary dual into sets of constant representation dimension](goal).
-
-This uses the two published conclusions; it makes no claim to reprove the general duality
-dictionary for arbitrary C*-algebra direct sums outside these hypotheses. -/
--- @node: helper:pahor-algebraic-spectral-equivalence
-theorem pahor_c0_iff_open_partition (H : Type u) [Group H] [TopologicalSpace H]
-    [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
-    (K : Subgroup H) [K.Normal] (h : Assumptions.pahor_group H K) :
-    Nonempty (HomogeneousC0Decomposition (GroupAlgebra H)) ↔ PahorOpenDimensionPartition H :=
-  ⟨fun _ ↦ pahor_open_partition_projection H K h, fun _ ↦ pahor_homogeneous_c0 H K h⟩
 
 end Papers.PedersenFellMooreRanks
