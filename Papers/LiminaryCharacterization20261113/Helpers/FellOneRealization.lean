@@ -1,6 +1,7 @@
 module
 
 public import Papers.LiminaryCharacterization20261113.Helpers.DiagonalHereditarySeparable
+public import Papers.LiminaryCharacterization20261113.Helpers.FellRankBounds
 public import Papers.LiminaryCharacterization20261113.Helpers.FiberElementWeights
 public import Papers.LiminaryCharacterization20261113.Helpers.SandwichApproximation
 public import Papers.LiminaryCharacterization20261113.Helpers.RankOneCornerAmbientClassification
@@ -48,32 +49,6 @@ lemma diagonalHereditary_spectrum_of_evaluation_surjective
     rw [he]
     exact ENat.natCast_ne_top _
   exact ⟨⟨isTypeI_of_finiteWeight hf, hf⟩, e.symm, he⟩
-
-/-- If [a is a local section at t on U](hyp:hs), then [its section rank on U is at least
-one](goal). -/
--- @node: one_le_sectionRank
-lemma one_le_sectionRank {A : Type} [NonUnitalCStarAlgebra A]
-    {t : Spectrum A} {U : Set (Spectrum A)} {a : A} (hs : LocalSection A t U a) :
-    1 ≤ sectionRank U a := by
-  let w : U → ℕ∞ := fun s ↦ elementWeight a s.1
-  let s : U := ⟨t, hs.neighborhood.2⟩
-  have hpos : ∀ s : U, 0 < w s := fun s ↦ (hs.finiteSupport s.1 s.2).1
-  have hn : 1 ≤ (w s).toNat := Nat.one_le_iff_ne_zero.mpr
-    (ne_of_gt (ENat.toNat_pos (ne_of_gt (hpos s))
-      (ne_of_lt (hs.finiteSupport t hs.neighborhood.2).2)))
-  have hnat : (1 : Ordinal.{1}) ≤ ((w s).toNat : Ordinal.{1}) := by exact_mod_cast hn
-  change 1 ≤ spaceRank w
-  rw [spaceRank_eq_iSup_of_positive w hpos]
-  exact (hnat.trans (show ((w s).toNat : Ordinal.{1}) ≤ pointRank w s from
-    le_add_left le_rfl)).trans (Ordinal.le_iSup (fun z : U ↦ pointRank w z) s)
-
-/-- If [the algebra is type I](hyp:hA), then [its Fell point rank at every spectral point
-t is at least one](goal). -/
--- @node: one_le_pointFellRank
-lemma one_le_pointFellRank {A : Type} [NonUnitalCStarAlgebra A]
-    (hA : IsTypeI A) (t : Spectrum A) : 1 ≤ pointFellRank hA t := by
-  refine le_iInf fun U ↦ le_iInf fun a ↦ le_iInf fun hs ↦ ?_
-  exact WithTop.coe_le_coe.mpr (one_le_sectionRank hs)
 
 /-- Suppose [X is nonempty, locally compact, second countable, and Hausdorff](hyp:hX),
 [w is lower semicontinuous and at least one everywhere](hyp:hw), [a is positive](hyp:ha),

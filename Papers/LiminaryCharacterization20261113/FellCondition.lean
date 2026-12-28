@@ -260,15 +260,7 @@ theorem fellCondition_iff_fellRank_eq_one (hne : Nontrivial A) (hA : IsTypeI A) 
   rw [fellCondition_iff_fellRank_le_one hA]
   refine ⟨fun h ↦ le_antisymm h ?_, fun h ↦ h.le⟩
   obtain ⟨t⟩ := nonempty_spectrum_of_nontrivial hne
-  refine le_trans ?_ (le_iSup (fun s : Spectrum A ↦ pointFellRank hA s) t)
-  refine le_iInf fun U ↦ le_iInf fun a ↦ le_iInf fun hs ↦ WithTop.coe_le_coe.mpr ?_
-  change 1 ≤ spaceRank fun s : U ↦ elementWeight a s.1
-  rw [spaceRank_eq_iSup_of_positive _ fun s : U ↦ (hs.finiteSupport s.1 s.2).1]
-  refine le_trans ?_ (Ordinal.le_iSup.{u + 1, u + 1}
-    (fun s : U ↦ pointRank (fun q : U ↦ elementWeight a q.1) s) ⟨t, hs.neighborhood.2⟩)
-  refine le_trans ?_ le_add_self
-  have h1 := hs.finiteSupport t hs.neighborhood.2
-  exact_mod_cast Nat.one_le_iff_ne_zero.mpr (ENat.toNat_pos h1.1.ne' h1.2.ne).ne'
+  exact (one_le_pointFellRank hA t).trans (le_iSup (fun s : Spectrum A ↦ pointFellRank hA s) t)
 
 section ExtendedPedersen
 
