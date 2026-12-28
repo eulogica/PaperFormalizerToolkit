@@ -1,45 +1,50 @@
+'Papers.LiminaryCharacterization20261113.dimensionWeight_scalarLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.elementWeight_sequenceDiagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.exists_rank_mul_gt_min' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.scalarLimitSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.scalarLimit_fellRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.scalarLimit_pedersen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.sequenceDiagonal_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.sequenceMatrices_ranks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.FellCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.extendedPedersenLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.extendedPedersenRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.extendedPedersen_countable_iff_preliminary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.fellCondition_iff_fellRank_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.fellCondition_iff_fellRank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.c0Sum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction]
-'Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
 'Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate' depends on axioms: [propext,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.primitiveSpectrumBaire' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire]
-'Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire]
-'Papers.LiminaryCharacterization20261113.compact_spectrum' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.fell_ideals' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+'Papers.LiminaryCharacterization20261113.compact_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.fell_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.derivative_exhausts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.lastStratumRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.localConstancyLocus' depends on axioms: [propext, Quot.sound]
@@ -52,40 +57,25 @@
 'Papers.LiminaryCharacterization20261113.spaceRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.weightDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.weightStratum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.fell_locality' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.rank_one_reduction' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+'Papers.LiminaryCharacterization20261113.fell_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.rank_one_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.fell_one_realization' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction]
-'Papers.LiminaryCharacterization20261113.dimensionWeight_preliminarySpace' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire]
-'Papers.LiminaryCharacterization20261113.finite_pedersen' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.finite_pedersen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.LiminaryCharacterization20261113.Helpers.idealDualHomeomorph' depends on axioms: [propext,
+'Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.LiminaryCharacterization20261113.Helpers.quotientDualHomeomorph' depends on axioms: [propext,
+'Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.fellHomogeneousLocalTriviality' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra' depends on axioms: [propext,
@@ -96,17 +86,11 @@
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.sums_and_amplification' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.unitization_spectrum' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.CofinalChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.LiminaryCharacterization20261113.IsAF' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.IsScattered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.distinguishedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -121,27 +105,20 @@
 'Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_quasispectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.elementWeight_isWeight' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.elementWeight_rank_eq_hereditary' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction]
-'Papers.LiminaryCharacterization20261113.hereditary_section' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction]
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.hereditary_section' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.homogeneous_filtration' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.pedersen_locality' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.pedersen_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.IsHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.IsLiminary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.IsPreliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -172,14 +149,39 @@
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.sectionLength' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.sectionRank' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.spectrumKernelMap_isHomeomorph' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.LiminaryCharacterization20261113.spectrumTopology' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.spectrum_secondCountable_of_separable' depends on axioms: [propext,
+'Papers.LiminaryCharacterization20261113.idealOfSet_idealOpenSet_eq' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.LiminaryCharacterization20261113.spectrum_locallyCompact' depends on axioms: [propext,
+'Papers.LiminaryCharacterization20261113.ideal_quotient_spectra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.isOpen_idealOpenSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.spectrum_fellSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.fellSpace_of_isClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.fellSpace_of_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.isWeight_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.length_rank_pos_and_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.lowerSemicontinuous_of_isWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.spaceRank_bounds_of_length_eq_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.spaceRank_eq_omegaMul_of_isSuccLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.spaceRank_le_omegaMul_spaceLength' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.weight_rank_not_monotone' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.exists_open_rank_eq_pointRank' depends on axioms: [propext,
@@ -204,70 +206,23 @@
  Quot.sound]
 'Papers.LiminaryCharacterization20261113.omegaOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.weightSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.LiminaryCharacterization20261113.intro_ccr' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+'Papers.LiminaryCharacterization20261113.intro_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.preliminary_isLiminary' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.LiminaryCharacterization20261113.unital_realizations' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+'Papers.LiminaryCharacterization20261113.unital_realizations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.independent_pedersen' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.intro_finite' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.intro_realization' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.fell_point_form' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.ccr_iff' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.intro_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.intro_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.fell_point_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.ccr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.LiminaryCharacterization20261113.preliminary_iff_filtration' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
 'Papers.LiminaryCharacterization20261113.successor_realization' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.all_pedersen_ranks' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
-'Papers.LiminaryCharacterization20261113.all_fell_ranks' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction,
- Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire,
- Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists]
+ Quot.sound]
+'Papers.LiminaryCharacterization20261113.all_pedersen_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.LiminaryCharacterization20261113.all_fell_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]

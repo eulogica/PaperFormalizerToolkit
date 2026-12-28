@@ -1685,88 +1685,82 @@ lem:lim-one-point-second-countable:
 rem:lim-class-inclusions:
   - decl: Papers.LiminaryCharacterization20261113.isTypeI_of_finiteWeight
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
       An algebra with finite dimension function is of type I. No paper-level marker. Its proof uses Lemma~\ref{lem:lim-matrix-simple} and no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
   - decl: Papers.LiminaryCharacterization20261113.finiteDimensional_representation_surjective
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
       A finite-dimensional irreducible representation is surjective onto the operators on its space. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
   - decl: Papers.LiminaryCharacterization20261113.preliminary_isLiminary
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
       Preliminary algebras are liminary, for algebras in Type. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
   - decl: Papers.LiminaryCharacterization20261113.isTypeI_of_isLiminary
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
       Liminary algebras are of type I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
   - decl: Papers.LiminaryCharacterization20261113.isTypeI_idealSubalgebra
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
       Closed ideals of algebras of type I are of type I, via Lemmas~\ref{lem:lim-rank-one-compact} and~\ref{lem:lim-compacts-from-rank-one}. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
 thm:lim-prim-baire:
-  - decl: Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire
+  - decl: Papers.LiminaryCharacterization20261113.primitiveSpectrumBaire
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom of the formalisation stating Blackadar II.6.5.14 for the primitive ideal space built from representations with carriers one universe up (which gives every primitive ideal). It is used, through `spectrum_fellHereditarilyBaire`, to show that spectra are hereditarily Baire.
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire
-    source: paperformalizertoolkit
-    match: statement
-    note: >-
-      The same assertion, quantified over all C*-algebras of a universe, as a proposition that Proposition~\ref{prop:lim-pedersen-locality} takes as the hypothesis `h_baire_of_gate`. Lean marker `-- @node: lem:primitive-spectrum-baire`.
-    checked: 2026-12-20
+      The primitive ideal space of every C*-algebra of a universe is a Baire space. The primitive ideals are the kernels of the representations with carriers one universe up, which gives every primitive ideal. Lean marker `-- @node: primitiveSpectrumBaire`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-strictly-positive:
   - decl: Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom of the formalisation stating Blackadar II.4.2.4 in the form used here: a separable C*-algebra has a positive h with hAh dense.
-    checked: 2026-12-20
+      A separable C*-algebra has a positive h with hAh dense. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
   - decl: Papers.LiminaryCharacterization20261113.blackadar_separable_strictly_positive_exists
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Derives a strictly positive element in the sense used for element weights. No paper-level marker. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      Derives a strictly positive element in the sense used for element weights. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-trace-estimate:
-  - decl: Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate
+  - decl: Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Archbold and Somerset 1993, Theorem 2.4, stated as a proposition for all C*-algebras of a universe and all nets indexed by nonempty directed preorders of a universe, with the trace defined as a supremum over finite orthonormal families. It is not proved: every result that needs it takes it as the hypothesis `h_trace_of_gate`. Lean marker `-- @node: lem:trace-estimate`.
-    checked: 2026-12-20
+      For all C*-algebras of a universe and all nets indexed by nonempty directed preorders of a universe, with the trace defined as a supremum over finite orthonormal families. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-hereditary-induction:
   - decl: Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom of the formalisation stating Blackadar II.7.6.13 for a full hereditary inclusion, with the induced representation in the larger of the two carrier universes.
-    checked: 2026-12-20
+      For a full hereditary inclusion, with the induced representation in the larger of the two carrier universes. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-fell-local-triviality:
-  - decl: Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality
+  - decl: Papers.LiminaryCharacterization20261113.fellHomogeneousLocalTriviality
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Fell 1961, Theorem 3.2, in the local form of the entry, stated as a proposition for all separable n-homogeneous algebras of a universe. It is not proved: the results that need it take it as the hypothesis `h_homogeneous_of_gate`. Lean marker `-- @node: lem:homogeneous-local-structure`.
-    checked: 2026-12-20
+      For all separable n-homogeneous algebras of a universe. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-scattered-criterion:
-  - decl: Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion
+  - decl: Papers.LiminaryCharacterization20261113.Helpers.isScattered_iff_countable_quasispectrum
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Hida and Koszmider 2020, Theorem 2.2 (iii) and (vii), stated only for the realisation algebras A_alpha of Definition~\ref{def:lim-realisation-algebras} and a fixed choice of sequences. It is not proved: the results of Section 7 take it as the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: lem:scattered-spectral-criterion`.
-    checked: 2026-12-20
+      For algebras in Type (the lowest universe). Scatteredness is the condition that every nonzero C*-subalgebra has a minimal projection, item (iii) of the cited theorem; the spectrum is the quasispectrum, which for an algebra without unit is the spectrum in the unitisation. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-fell-space:
   - decl: Papers.LiminaryCharacterization20261113.FellSpace
     source: paperformalizertoolkit
@@ -1811,12 +1805,36 @@ def:lim-fell-space:
       A Fell space with a fully supported finite weight. Lean marker `-- @node: def:preliminary-space`.
     checked: 2026-12-20
 rem:lim-weight-basics:
+  - decl: Papers.LiminaryCharacterization20261113.lowerSemicontinuous_of_isWeight
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A weight is lower semicontinuous. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
   - decl: Papers.LiminaryCharacterization20261113.isOpen_support_of_isWeight
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Openness of the support of a weight on a second countable space; the other observations of the remark are not stated separately. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      The support of a weight on a second countable space is open. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.isWeight_restrict
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The restriction of a weight to any subspace is a weight. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.fellSpace_of_isOpen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Open subspaces of a Fell space are Fell spaces. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.fellSpace_of_isClosed
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Closed subspaces of a Fell space are Fell spaces. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-derivative:
   - decl: Papers.LiminaryCharacterization20261113.localConstancyLocus
     source: paperformalizertoolkit
@@ -1900,6 +1918,38 @@ lem:lim-last-stratum:
     note: >-
       omega beta plus the supremum of the weights on the stratum of index beta. Lean marker `-- @node: def:last-stratum`.
     checked: 2026-12-20
+rem:lim-length-bounds:
+  - decl: Papers.LiminaryCharacterization20261113.length_rank_pos_and_countable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a nonempty space, the length and the rank are nonzero countable ordinals. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.spaceRank_eq_omegaMul_of_isSuccLimit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The case in which the length is a limit ordinal. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.spaceRank_le_omegaMul_spaceLength
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The upper bound for every length. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.spaceRank_bounds_of_length_eq_succ
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two bounds when the length is a successor. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+rem:lim-no-monotonicity:
+  - decl: Papers.LiminaryCharacterization20261113.weight_rank_not_monotone
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two weights are taken on the one-point compactification of the natural numbers, which `convergentSequence_homeomorph` identifies with the subspace of the real line in the entry. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 lem:lim-locality:
   - decl: Papers.LiminaryCharacterization20261113.open_locality
     source: paperformalizertoolkit
@@ -1922,55 +1972,37 @@ prop:lim-finite-range:
       The values are given as a strictly increasing list v of natural numbers containing the range. Lean marker `-- @node: prop:finite-range`. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
 lem:lim-spectrum-fell-space:
-  - decl: Papers.LiminaryCharacterization20261113.dimensionWeight_preliminarySpace
+  - decl: Papers.LiminaryCharacterization20261113.spectrum_fellSpace
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      For a preliminary algebra whose dimension function is a weight, the spectrum with w_A is a preliminary space. No paper-level marker. Its proof rests on the axiom `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}).
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.spectrum_secondCountable_of_separable
+      The spectrum of a separable algebra of type I is a Fell space. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.isOpen_idealOpenSet
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Second countability of the spectrum of a separable algebra. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.spectrum_locallyCompact
+      The set of points that do not annihilate an ideal is open. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.idealOfSet_idealOpenSet_eq
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Local compactness of the spectrum (for any C*-algebra). No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.spectrum_fellHereditarilyBaire
+      A closed ideal is recovered from its open set. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.ideal_quotient_spectra
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The spectrum is hereditarily Baire (for any C*-algebra). No paper-level marker. Its proof rests on the axiom `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}).
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.spectrumKernelMap_isHomeomorph
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      For an algebra of type I the kernel map onto the primitive ideal space is a homeomorphism, which gives the T_0 property. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.Helpers.idealDualHomeomorph
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      The spectrum of a closed ideal I is homeomorphic to the open set of points not annihilating I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
-  - decl: Papers.LiminaryCharacterization20261113.Helpers.quotientDualHomeomorph
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      The spectrum of A/I is homeomorphic to the hull of I. No paper-level marker. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      The homeomorphisms of the spectrum of an ideal onto its open set and of the spectrum of the quotient onto the complement, both preserving the dimension functions; for any C*-algebra. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-representation-weights:
   - decl: Papers.LiminaryCharacterization20261113.elementWeight_isWeight
     source: paperformalizertoolkit
     match: same
     note: >-
-      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:representation-weights`. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:representation-weights`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-local-section:
   - decl: Papers.LiminaryCharacterization20261113.LocalSection
     source: paperformalizertoolkit
@@ -1995,8 +2027,8 @@ lem:lim-hereditary-realisation:
     source: paperformalizertoolkit
     match: same
     note: >-
-      For a separable algebra of type I and a local section; the homeomorphism of the spectrum of B onto U respects kernels and dimension functions. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:hereditary-section`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      For a separable algebra of type I and a local section; the homeomorphism of the spectrum of B onto U respects kernels and dimension functions. Lean marker `-- @node: lem:hereditary-section`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-pedersen:
   - decl: Papers.LiminaryCharacterization20261113.pedersenRank
     source: paperformalizertoolkit
@@ -2022,6 +2054,25 @@ def:lim-pedersen:
     note: >-
       The point Pedersen rank. No paper-level marker (auxiliary declaration).
     checked: 2026-12-20
+rem:lim-pedersen-infinity:
+  - decl: Papers.LiminaryCharacterization20261113.extendedPedersenLength
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The Pedersen length with the value infinity when some irreducible representation is infinite-dimensional.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.extendedPedersenRank
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The Pedersen rank with the value infinity when some irreducible representation is infinite-dimensional.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.extendedPedersen_countable_iff_preliminary
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a separable algebra of type I, each of the two extended invariants is countable exactly when the algebra is preliminary. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-element-weight-rank:
   - decl: Papers.LiminaryCharacterization20261113.elementWeightRank
     source: paperformalizertoolkit
@@ -2040,22 +2091,73 @@ prop:lim-element-hereditary:
     source: paperformalizertoolkit
     match: same
     note: >-
-      The second part is stated for a strictly positive h in a preliminary algebra. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:element-hereditary`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      The second part is stated for a strictly positive h in a preliminary algebra. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:element-hereditary`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+ex:lim-diagonal-element:
+  - decl: Papers.LiminaryCharacterization20261113.sequenceMatrices_ranks
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Pedersen length, Pedersen rank and Fell rank of A. The convergent sequence is the one-point compactification of the natural numbers. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.elementWeight_sequenceDiagonal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The values of the weight of the element a. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.sequenceDiagonal_ranks
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The length and the rank of the weight of a, and the Pedersen length and rank of the hereditary algebra that a generates. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+ex:lim-scalar-drop:
+  - decl: Papers.LiminaryCharacterization20261113.scalarLimitSpectrum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The homeomorphism of the convergent sequence onto the spectrum of B. The convergent sequence is the one-point compactification of the natural numbers. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.dimensionWeight_scalarLimit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The dimensions of the irreducible representations of B. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.scalarLimit_pedersen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Pedersen length and rank of B. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.scalarLimit_fellRank
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Fell rank of B, and the value one of the point Fell rank at every isolated point. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+rem:lim-product:
+  - decl: Papers.LiminaryCharacterization20261113.exists_rank_mul_gt_min
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Existence of such b and c in the algebra of the example; the proof takes b = a and c = 1. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-pedersen-locality:
   - decl: Papers.LiminaryCharacterization20261113.pedersen_locality
     source: paperformalizertoolkit
     match: same
     note: >-
-      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Baire property of primitive ideal spaces (Theorem~\ref{thm:lim-prim-baire}) is the hypothesis `h_baire_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:pedersen-locality`. Its proof rests on the axiom `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:pedersen-locality`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-homogeneous-filtration:
   - decl: Papers.LiminaryCharacterization20261113.homogeneous_filtration
     source: paperformalizertoolkit
     match: same
     note: >-
-      The filtration is the canonical one given by the Pedersen derivative; the identification of each successive quotient is stated for alpha < delta (the hypothesis `PinSuccessiveQuotients`). The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:homogeneous-filtration`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      The filtration is the canonical one given by the Pedersen derivative; the identification of each successive quotient is stated for alpha < delta (the hypothesis `PinSuccessiveQuotients`). For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:homogeneous-filtration`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-fell-rank:
   - decl: Papers.LiminaryCharacterization20261113.fellRank
     source: paperformalizertoolkit
@@ -2069,6 +2171,25 @@ def:lim-fell-rank:
     note: >-
       The infimum of section ranks over local sections at t, with value top if there is none. No paper-level marker (auxiliary declaration).
     checked: 2026-12-20
+rem:lim-fell-condition:
+  - decl: Papers.LiminaryCharacterization20261113.FellCondition
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Fell's condition as in the entry, with neighbourhoods and positive elements quantified over the spectrum.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.fellCondition_iff_fellRank_le_one
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For every algebra of type I, without separability. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
+  - decl: Papers.LiminaryCharacterization20261113.fellCondition_iff_fellRank_eq_one
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For every nonzero algebra of type I, without separability. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-fell-forms:
   - decl: Papers.LiminaryCharacterization20261113.fellOrdinalForms
     source: paperformalizertoolkit
@@ -2081,22 +2202,22 @@ prop:lim-fell-locality:
     source: paperformalizertoolkit
     match: same
     note: >-
-      The type I property of the ideal is part of the conclusion. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:fell-locality`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      The type I property of the ideal is part of the conclusion. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:fell-locality`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 lem:lim-rank-one-reduction:
   - decl: Papers.LiminaryCharacterization20261113.rank_one_reduction
     source: paperformalizertoolkit
     match: same
     note: >-
-      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: lem:rank-one-reduction`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: lem:rank-one-reduction`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 cor:lim-fell-point-form:
   - decl: Papers.LiminaryCharacterization20261113.fell_point_form
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: thm:fell-point-form`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:fell-point-form`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-fell-level-sets:
   - decl: Papers.LiminaryCharacterization20261113.fellLevelSet
     source: paperformalizertoolkit
@@ -2115,57 +2236,57 @@ thm:lim-liminary-tfae:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated as a list of equivalent propositions for a separable algebra of type I. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:ccr`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated as a list of equivalent propositions for a separable algebra of type I. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:ccr`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-liminary-countable-fell:
   - decl: Papers.LiminaryCharacterization20261113.intro_ccr
     source: paperformalizertoolkit
     match: same
     note: >-
-      Countability is expressed as equality with an ordinal below omega_1. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-ccr`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Countability is expressed as equality with an ordinal below omega_1. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-ccr`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-preliminary-filtration:
   - decl: Papers.LiminaryCharacterization20261113.preliminary_iff_filtration
     source: paperformalizertoolkit
     match: same
     note: >-
-      Lean's `IsPreliminary` includes type I, which follows from finiteness of the dimensions by `isTypeI_of_finiteWeight`; the second part states that the Pedersen filtration is a homogeneous filtration of the least length. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:preliminary`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      Lean's `IsPreliminary` includes type I, which follows from finiteness of the dimensions by `isTypeI_of_finiteWeight`; the second part states that the Pedersen filtration is a homogeneous filtration of the least length. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:preliminary`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-compact-spectrum:
   - decl: Papers.LiminaryCharacterization20261113.compact_spectrum
     source: paperformalizertoolkit
     match: same
     note: >-
-      Compactness is assumed for the primitive ideal space, as in the entry, and a second part restates the conclusions for unital algebras. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: prop:compact-spectrum`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Compactness is assumed for the primitive ideal space, as in the entry, and a second part restates the conclusions for unital algebras. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: prop:compact-spectrum`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-fell-ideals:
   - decl: Papers.LiminaryCharacterization20261113.fell_ideals
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: prop:fell-ideals`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: prop:fell-ideals`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-finite-pedersen:
   - decl: Papers.LiminaryCharacterization20261113.finite_pedersen
     source: paperformalizertoolkit
     match: same
     note: >-
-      The decomposition is stated as an isomorphism onto the product of the ideals of points of dimension d, each zero or d-homogeneous; the commutative case and the bounds for bounded dimension are included. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:finite-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      The decomposition is stated as an isomorphism onto the product of the ideals of points of dimension d, each zero or d-homogeneous; the commutative case and the bounds for bounded dimension are included. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: prop:finite-pedersen`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-finite-pedersen-intro:
   - decl: Papers.LiminaryCharacterization20261113.intro_finite
     source: paperformalizertoolkit
     match: same
     note: >-
-      The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-finite`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}) and `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}).
-    checked: 2026-12-20
+      For A : Type u the ordinals lie in Ordinal.{u+1}. Lean marker `-- @node: thm:intro-finite`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 lem:lim-sums-amplification:
   - decl: Papers.LiminaryCharacterization20261113.sums_and_amplification
     source: paperformalizertoolkit
     match: same
     note: >-
-      The type I property of the sum is part of the conclusion, and the matrix part also identifies the derivatives. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:sums`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      The type I property of the sum is part of the conclusion, and the matrix part also identifies the derivatives. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: lem:sums`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 def:lim-realisation-algebras:
   - decl: Papers.LiminaryCharacterization20261113.realizationAlgebra
     source: paperformalizertoolkit
@@ -2190,57 +2311,57 @@ lem:lim-unitisation-spectrum:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Uses Mathlib's `Unitization` and `OnePoint`, and states the dimension at infinity and on each X_n and the convergence of X_n to infinity. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Lean marker `-- @node: lem:unitization-spectrum`. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      Uses Mathlib's `Unitization` and `OnePoint`, and states the dimension at infinity and on each X_n and the convergence of X_n to infinity. Lean marker `-- @node: lem:unitization-spectrum`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-successor-realisation:
   - decl: Papers.LiminaryCharacterization20261113.successor_realization
     source: paperformalizertoolkit
     match: same
     note: >-
-      For each fixed choice of sequences. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:successor-realization`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      For each fixed choice of sequences. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:successor-realization`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 cor:lim-all-pedersen:
   - decl: Papers.LiminaryCharacterization20261113.all_pedersen_ranks
     source: paperformalizertoolkit
     match: same
     note: >-
-      The limit case is realised by the c_0-sum of A_(a_n) with sup (a_n + 1) equal to the given ordinal. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:all-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      The limit case is realised by the c_0-sum of A_(a_n) with sup (a_n + 1) equal to the given ordinal. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:all-pedersen`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 cor:lim-all-fell:
   - decl: Papers.LiminaryCharacterization20261113.all_fell_ranks
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:all-fell`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:all-fell`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 cor:lim-unital-realisations:
   - decl: Papers.LiminaryCharacterization20261113.unital_realizations
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:unital-realizations`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:unital-realizations`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 thm:lim-realisation-intro:
   - decl: Papers.LiminaryCharacterization20261113.intro_realization
     source: paperformalizertoolkit
     match: same
     note: >-
-      Also records the unital algebras of Theorem~\ref{thm:lim-successor-realisation}. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, Fell's local triviality theorem (Theorem~\ref{thm:lim-fell-local-triviality}) is the hypothesis `h_homogeneous_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}) is assumed for the realisation algebras of every choice of sequences. Lean marker `-- @node: thm:intro-realization`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Also records the unital algebras of Theorem~\ref{thm:lim-successor-realisation}. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:intro-realization`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 prop:lim-fell-one-realisation:
   - decl: Papers.LiminaryCharacterization20261113.fell_one_realization
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Assumes in addition that the algebra C_0(X, K) of compact-operator fields is separable (the hypothesis `hSep`), which holds for second countable X but is not proved here; the Lean proof of Corollary~\ref{cor:lim-independent-pedersen} uses the same construction directly, without this hypothesis. The hypothesis `hRep : RepresentationsNondegenerate` repeats the convention that irreducible representations are nonzero and nondegenerate; it holds for every algebra, being discharged from the fields of `HilbertRepresentation`. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: prop:fell-one-realization`. Its proof rests on the axiom `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      The hereditary algebra is also shown to be separable. Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: prop:fell-one-realization`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 cor:lim-independent-pedersen:
   - decl: Papers.LiminaryCharacterization20261113.independent_pedersen
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. The Archbold-Somerset trace estimate (Theorem~\ref{thm:lim-trace-estimate}) is the hypothesis `h_trace_of_gate`, and the Hida-Koszmider criterion (Theorem~\ref{thm:lim-scattered-criterion}), specialised to the algebras A_alpha, is the hypothesis `h_scattered_of_gate`. Lean marker `-- @node: thm:independent-pedersen`. Its proof rests on the axioms `blackadar_primitive_spectrum_baire` (Blackadar II.6.5.14, Theorem~\ref{thm:lim-prim-baire}), `blackadar_separable_dense_sandwich_exists` (Blackadar II.4.2.4, Theorem~\ref{thm:lim-strictly-positive}) and `blackadar_full_hereditary_representation_induction` (Blackadar II.7.6.13, Theorem~\ref{thm:lim-hereditary-induction}).
-    checked: 2026-12-20
+      Stated for algebras in Type (the lowest universe), with ordinals in Ordinal.{1}. Lean marker `-- @node: thm:independent-pedersen`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-28
 
 # 03-c-star-algebras-operators
 def:bgc-hilbert-space:

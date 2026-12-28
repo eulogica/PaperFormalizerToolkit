@@ -11,13 +11,19 @@ minutes: 19
 groups:
   ComplexityPolishSubgroups20261115 : 158 of 158 printed together (lean exit code 0)
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
-  LiminaryCharacterization20261113 : 107 of 107 printed together (lean exit code 0)
+  LiminaryCharacterization20261113 : run again later, see below
   NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
   PedersenFellMooreRanks : 121 of 121 printed together (lean exit code 0)
   Toolkit : 14 of 14 printed together (lean exit code 0)
 
 failures:
   axiom_compare.py did not run to the end (exit code 1)
+
+run again, by hand:
+  LiminaryCharacterization20261113 : 126 of 126 printed together (lean exit code 0)
+  commit: aeea641d40c8e0bc547f60f873408d8722dc43b1
+  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+  date: 2026-12-28 15:01 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -26,7 +32,7 @@ failures:
 | `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
 | `22-topological-groups/02-ranks-moore-groups` | 122 | 122 | 0 | 31 | 0 | 0 | 0 | 10 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 46 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/02-liminary-c-star-algebras` | 115 | 115 | 0 | 3 | 0 | 0 | 0 | 4 |
+| `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
 
@@ -174,15 +180,4 @@ Axioms beyond the standard ones, with the number of linked declarations that dep
 
 ## `46-functional-analysis/02-liminary-c-star-algebras`
 
-Links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis (the page should say so):
-
-* `Papers.LiminaryCharacterization20261113.FellHomogeneousLocalTriviality` (thm:lim-fell-local-triviality)
-* `Papers.LiminaryCharacterization20261113.PrimitiveSpectrumBaire` (thm:lim-prim-baire)
-* `Papers.LiminaryCharacterization20261113.HidaKoszmiderScatteredCriterion` (thm:lim-scattered-criterion)
-* `Papers.LiminaryCharacterization20261113.ArchboldSomersetTraceEstimate` (thm:lim-trace-estimate)
-
-Axioms beyond the standard ones, with the number of linked declarations that depend on each:
-
-* `Papers.LiminaryCharacterization20261113.blackadar_full_hereditary_representation_induction`: 17
-* `Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire`: 21
-* `Papers.LiminaryCharacterization20261113.blackadar_separable_dense_sandwich_exists`: 22
+No problems.

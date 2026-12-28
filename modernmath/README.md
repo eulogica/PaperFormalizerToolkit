@@ -6,7 +6,7 @@ Each page has a LaTeX version and a MyST version with the same wording, statemen
 
 | wording of the link | the declaration… |
 | --- | --- |
-| Formalised in … as | proves the statement as given |
+| Formalised in … as | proves the statement as given; where a statement has several such links, the declarations prove it together |
 | Formalised in …, in a more general form, as | proves a more general statement |
 | Formalised in part in … as | proves part of the statement |
 | Defined in … as | is the definition |
@@ -23,20 +23,20 @@ Every page ends with a formalisation note. It names the version of the paper tha
 | Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 18 | 55 |
 | Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 35 | 88 |
 | Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 17 | 46 |
-| A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 39 | 62 |
+| A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 39 | 69 |
 | Haar measure and representations of compact groups | background from Mathlib and Tau Ceti | `22-topological-groups/03-compact-groups-representations` | 47 | 19 | 37 |
 | C*-algebras and operators on Hilbert space | background from Mathlib and Tau Ceti | `46-functional-analysis/03-c-star-algebras-operators` | 46 | 17 | 44 |
 | Polish spaces and Borel sets | background from Mathlib | `54-general-topology/01-polish-spaces-borel-sets` | 42 | 11 | 39 |
 
 "Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
 
-Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The page on universal valued Abelian groups declares no axioms. On the other pages, some cited results enter as axioms; each page's formalisation note lists them, and flags any that are not published results.
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisation of universal valued Abelian groups declares no axioms, but some cited results are hypotheses of its theorems. In the other three papers some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
 
 ## Pinned commits
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `815b71c42de34c2f6aff67c797b0c2a31eacd620` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `aeea641d40c8e0bc547f60f873408d8722dc43b1` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -116,7 +116,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. Its Lean sources differ from those of the commit `815b71c` that the pages link to only in docstrings of two staging files, `MooreGroups.lean` and `MooreFCWitness.lean` in `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/`, which change no declaration. Lean checked all 573 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` for the paper on liminary and preliminary C*-algebras comes from a run of 28 December 2026 on the commit `aeea641` that the pages link to. The rest comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. The Lean sources of the other papers and of `Toolkit/` differ between the two commits only by a new file, `PrimitiveSpectrumBaire.lean`, and by docstrings of two staging files, `MooreGroups.lean` and `MooreFCWitness.lean` in `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/`, which change no declaration. Lean checked all 592 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 
