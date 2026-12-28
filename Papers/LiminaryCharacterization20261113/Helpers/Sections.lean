@@ -148,16 +148,14 @@ lemma elementWeight_rank_eq_hereditary
 -- @node: prop:pedersen-locality
 /-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
 carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I with finite-dimensional irreducible representations and I is closed](hyp:hI),
-[the Archbold–Somerset bound on sums of limiting traces holds](hyp:h_trace_of_gate), and
-[primitive spectra of C-star algebras are Baire spaces](hyp:h_baire_of_gate). Then
+[A is type I with finite-dimensional irreducible representations and I is closed](hyp:hI), and
+[the Archbold–Somerset bound on sums of limiting traces holds](hyp:h_trace_of_gate). Then
 [the canonical identification of the spectrum of I with its open subset of the spectrum
 of A preserves pointwise Pedersen order and rank, and the Pedersen lengths and ranks of
 both I and the quotient by I are bounded above by those of A](goal). -/
 lemma pedersen_locality (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
     (I : TwoSidedIdeal A) (hI : PedersenLocalityIdeal I)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1})
-    (h_baire_of_gate : PrimitiveSpectrumBaire.{u}) :
+    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
     (∀ t : Spectrum (idealSubalgebra I hI.2),
       pointPedersenOrder t = pointPedersenOrder (idealDualHomeomorph I hI.2 t).1 ∧
       pointPedersenRank t = pointPedersenRank (idealDualHomeomorph I hI.2 t).1) ∧
@@ -182,7 +180,7 @@ lemma pedersen_locality (hSep : Separability A) (hRep : RepresentationsNondegene
         hw.domain, hw.inequality, hI.1.2, dimensionWeight_pos⟩
     obtain ⟨α, _, hα⟩ := weightDerivative_exhausts_countable (dimensionWeight A) hX
     exact ⟨α, hα⟩
-  exact hereditarilyBaire_spectrum h_baire_of_gate
+  exact spectrum_fellHereditarilyBaire
 
 -- @node: prop:homogeneous-filtration
 /-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero

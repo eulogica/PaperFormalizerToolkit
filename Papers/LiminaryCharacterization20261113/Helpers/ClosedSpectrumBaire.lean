@@ -4,10 +4,12 @@ public import Papers.LiminaryCharacterization20261113.Helpers.SpectrumLocalCompa
 public import Papers.LiminaryCharacterization20261113.Helpers.IdealSpectrumCorrespondence
 public import Papers.LiminaryCharacterization20261113.Helpers.CitedSources
 public import Mathlib.Topology.Baire.Lemmas
+public import Toolkit.Staging.PedersenFellMooreRanksALemPrimitiveDualFellSpace.PrimitiveSpectrumBaire
 
 /-! # Baire regularity of closed representation spectra
 
-Blackadar II.6.5.14 states that the primitive spectrum of every C*-algebra is Baire.
+Blackadar II.6.5.14 states that the primitive spectrum of every C*-algebra is Baire; it is
+proved in `Toolkit.Staging.PedersenFellMooreRanksALemPrimitiveDualFellSpace.PrimitiveSpectrumBaire`.
 The paper's dual topology is the initial topology of the primitive-kernel map. A
 surjective inducing map pulls Baire regularity back. Each closed dual subspace is the
 actual quotient dual corresponding to the complementary ideal hull.
@@ -121,32 +123,55 @@ noncomputable def primitiveSpectrum_universe_homeomorph {A : Type u}
     change IsOpen (primitiveKernelOpen (A := A) a)
     exact isOpen_generateFrom_of_mem ⟨a, rfl⟩
 
-/-- Blackadar, *Operator Algebras*, II.6.5.14 (printed p.115, PDF p.130):
-for every C*-algebra, its primitive spectrum is Baire. -/
--- @source-axiom: lem:primitive-spectrum-baire
-axiom blackadar_primitive_spectrum_baire {A : Type u} [NonUnitalCStarAlgebra A] :
-    BaireSpace (Helpers.PrimitiveSpectrum.{u, u + 1} A)
+/-- If [f is surjective](hyp:hf) and [induces the topology of its domain](hyp:hi) and [its domain
+is a Baire space](hyp:hX), then [its target is a Baire space](goal). -/
+-- @node: baireSpace_of_surjective_isInducing_domain
+lemma baireSpace_of_surjective_isInducing_domain {X : Type v} {Y : Type w}
+    [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
+    (hf : Function.Surjective f) (hi : IsInducing f) (hX : BaireSpace X) : BaireSpace Y := by
+  refine ⟨fun U hU hUdense ↦ ?_⟩
+  have hpre (n : ℕ) : Dense (f ⁻¹' U n) := by
+    refine dense_iff_inter_open.mpr fun W hW hWne ↦ ?_
+    obtain ⟨V, hV, rfl⟩ := hi.isOpen_iff.mp hW
+    obtain ⟨x, hx⟩ := hWne
+    obtain ⟨y, hyV, hyU⟩ := (hUdense n).inter_open_nonempty V hV ⟨f x, hx⟩
+    obtain ⟨z, rfl⟩ := hf y
+    exact ⟨z, hyV, hyU⟩
+  have h := hX.baire_property (fun n ↦ f ⁻¹' U n) (fun n ↦ (hU n).preimage hi.continuous) hpre
+  rw [← preimage_iInter] at h
+  refine (hf.denseRange.dense_image hi.continuous h).mono ?_
+  exact image_preimage_subset f _
 
-/-- If [the primitive spectrum of a complex C*-algebra is a Baire space](hyp:hBaire),
-[its space of irreducible representation classes is also a Baire space](goal). -/
--- @node: spectrum_baire_of_primitive_baire
-lemma spectrum_baire_of_primitive_baire {A : Type u} [NonUnitalCStarAlgebra A]
-    (hBaire : BaireSpace (Helpers.PrimitiveSpectrum.{u, u + 1} A)) :
-    BaireSpace (Spectrum A) := by
-  letI : BaireSpace (Helpers.PrimitiveSpectrum.{u, u + 1} A) := hBaire
+/-- [The space of irreducible representation classes of every complex C*-algebra is a Baire
+space](goal). -/
+-- @node: spectrum_baireSpace
+theorem spectrum_baireSpace {A : Type u} [NonUnitalCStarAlgebra A] : BaireSpace (Spectrum A) :=
+  baireSpace_of_surjective_isInducing (spectrumToolkitKernel (A := A))
+    spectrumToolkitKernel_surjective spectrumToolkitKernel_isInducing
+    Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_baireSpace
+
+/-- [The primitive spectrum of every complex C*-algebra is a Baire space](goal): Blackadar,
+*Operator Algebras*, II.6.5.14 (printed p. 115). -/
+-- @node: blackadar_primitive_spectrum_baire
+theorem blackadar_primitive_spectrum_baire {A : Type u} [NonUnitalCStarAlgebra A] :
+    BaireSpace (Helpers.PrimitiveSpectrum.{u, u + 1} A) := by
   have hSmall : BaireSpace (Helpers.PrimitiveSpectrum.{u, u} A) :=
-    (primitiveSpectrum_universe_homeomorph.{u, u + 1, u} (A := A)).baireSpace
-  exact baireSpace_of_surjective_isInducing (primitiveKernelMap (A := A))
-    (primitiveKernelMap_surjective (A := A))
-    (primitiveKernelMap_isInducing (A := A)) hSmall
+    baireSpace_of_surjective_isInducing_domain (primitiveKernelMap (A := A))
+      (primitiveKernelMap_surjective (A := A)) (primitiveKernelMap_isInducing (A := A))
+      spectrum_baireSpace
+  exact (primitiveSpectrum_universe_homeomorph.{u, u + 1, u} (A := A)).symm.baireSpace
+
+/-- [The primitive-spectrum Baire assertion holds](goal). -/
+-- @node: primitiveSpectrumBaire
+theorem primitiveSpectrumBaire : PrimitiveSpectrumBaire.{u} :=
+  fun _ _ ↦ blackadar_primitive_spectrum_baire
 
 /-- If [a subset of the representation spectrum is closed](hyp:hC),
 [it is a Baire space with its subspace topology](goal).
 
 For
 I = idealOfSet C complement, the existing quotient-dual homeomorphism identifies C
-with the dual of A/I; apply Blackadar's primitive-spectrum Baire theorem to that
-quotient and pull it back along its inducing primitive-kernel map. -/
+with the dual of A/I, which is a Baire space. -/
 -- @node: closed_spectrum_subspace_baire
 lemma closed_spectrum_subspace_baire {A : Type u} [NonUnitalCStarAlgebra A]
     (C : Set (Spectrum A)) (hC : IsClosed C) : BaireSpace C := by
@@ -162,8 +187,7 @@ lemma closed_spectrum_subspace_baire {A : Type u} [NonUnitalCStarAlgebra A]
       exact not_not.symm
     rw [hComplement, hIopen, compl_compl]
   let Q := ClosedIdealQuotient I hI
-  have hQ : BaireSpace (Spectrum Q) :=
-    spectrum_baire_of_primitive_baire (blackadar_primitive_spectrum_baire (A := Q))
+  have hQ : BaireSpace (Spectrum Q) := spectrum_baireSpace
   let e : Spectrum Q ≃ₜ dualIdealHull I := quotientDualHomeomorph I hI
   letI : BaireSpace (Spectrum Q) := hQ
   exact (e.trans (Homeomorph.setCongr hHull)).baireSpace
@@ -194,24 +218,5 @@ noncomputable def spectrum_quotient_homeomorph_closed {A : Type u}
     rw [hComplement, idealOpenSet_idealOfSet_eq hC.isOpen_compl, compl_compl]
   exact (quotientDualHomeomorph (idealOfSet Cᶜ) (idealOfSet_isClosed Cᶜ)).trans
     (Homeomorph.setCongr hHull)
-
-/-- If [the primitive spectrum of every complex C*-algebra is a Baire space](hyp:h_baire_of_gate),
-[every closed subset of the representation spectrum of a complex C*-algebra is a Baire
-space with its subspace topology](goal). -/
-lemma hereditarilyBaire_spectrum {A : Type u} [NonUnitalCStarAlgebra A]
-    (h_baire_of_gate : PrimitiveSpectrumBaire.{u}) :
-    FellHereditarilyBaire (Spectrum A) := by
-  intro C hC
-  let Q := ClosedIdealQuotient (idealOfSet Cᶜ) (idealOfSet_isClosed Cᶜ)
-  have hPrimitive : BaireSpace (PrimitiveSpectrum Q) := by
-    have : BaireSpace (Helpers.PrimitiveSpectrum.{u, u + 1} Q) :=
-      h_baire_of_gate Q inferInstance
-    exact (primitiveSpectrum_universe_homeomorph.{u, u + 1, u} (A := Q)).baireSpace
-  have hQ : BaireSpace (Spectrum Q) :=
-    baireSpace_of_surjective_isInducing (primitiveKernelMap (A := Q))
-      (primitiveKernelMap_surjective (A := Q))
-      (primitiveKernelMap_isInducing (A := Q)) hPrimitive
-  have : BaireSpace (Spectrum Q) := hQ
-  exact (spectrum_quotient_homeomorph_closed C hC).baireSpace
 
 end Papers.LiminaryCharacterization20261113
