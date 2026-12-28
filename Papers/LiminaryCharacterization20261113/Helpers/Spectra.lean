@@ -51,6 +51,13 @@ def RepresentationsNondegenerate : Prop :=
     -- @realizes \pi(nonzero nondegenerate irreducible representation)
     -- @realizes H_\pi(complete complex inner product space of the representation)
 
+/-- [Every irreducible Hilbert-space representation of a complex C*-algebra has a nonzero carrier
+and a dense linear span of represented operators applied to vectors](goal); both properties belong
+to the definition of a representation used here. -/
+-- @node: representationsNondegenerate
+lemma representationsNondegenerate : RepresentationsNondegenerate A :=
+  fun π ↦ ⟨π.nontrivial, π.nondegenerate⟩
+
 /-- For [a complex C*-algebra](hyp:A), the [type I property](goal) means that every compact
 operator on the carrier of every irreducible representation is the image of an algebra element. -/
 def IsTypeI : Prop :=

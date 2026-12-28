@@ -1,5 +1,6 @@
 module
 
+public import Papers.LiminaryCharacterization20261113.Helpers.CofinalChoices
 public import Papers.LiminaryCharacterization20261113.Helpers.IndependentPedersen
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Data.Countable.Small
@@ -12,27 +13,18 @@ namespace Papers.LiminaryCharacterization20261113
 
 open Set TopologicalSpace
 
--- @env: S3
-variable (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-
 set_option maxHeartbeats 1000000 in
 -- @node: thm:independent-pedersen
-/-- Given ordinal sequences for the recursive construction with
-nondecreasing terms below each positive countable stage and successor heights cofinal
-in that stage, assume [the Archbold–Somerset trace estimate](hyp:h_trace_of_gate)
-and [the Hida–Koszmider scatteredness criterion for this construction](hyp:h_scattered_of_gate).
-Then [every positive countable ordinal is the Pedersen rank of a nonzero separable,
-approximately finite-dimensional C*-algebra of type I with finite-dimensional irreducible
-representations and countable Hausdorff spectrum, whose Fell rank is one](goal). -/
-theorem independent_pedersen
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_scattered_of_gate : HidaKoszmiderScatteredCriterion β hβ) :
+/-- [Every positive countable ordinal is the Pedersen rank of a nonzero separable, approximately
+finite-dimensional C*-algebra of type I with finite-dimensional irreducible representations and
+countable Hausdorff spectrum, whose Fell rank is one](goal). -/
+theorem independent_pedersen :
     ∀ η : Ordinal.{1}, 0 < η → η < omegaOne →
       ∃ B : BundledCStar.{0}, ∃ hg : GoodRealization B.1,
         fellRank hg.2.2.1.1 = 1 ∧ pedersenRank B.1 = η := by
   intro η hpos hcount
-  obtain ⟨A, hg, hη⟩ := (all_pedersen_ranks β hβ h_trace_of_gate
-    h_scattered_of_gate).1 η hpos hcount
+  obtain ⟨β, hβ⟩ := exists_cofinalChoice
+  obtain ⟨A, hg, hη⟩ := (all_pedersen_ranks β hβ).1 η hpos hcount
   have : Countable (Spectrum A.1) := hg.2.2.2.2.1
   have : T2Space (Spectrum A.1) := hg.2.2.2.2.2
   have : LocallyCompactSpace (Spectrum A.1) := spectrum_locallyCompact
@@ -63,7 +55,7 @@ theorem independent_pedersen
       intro n
       exact (derivative_weight_sublevel_isClosed (dimensionWeight A.1)
         (dimensionWeight_preliminarySpace hg.2.2.1
-          (dimensionWeight_isWeight_of_separable hg.2.1 h_trace_of_gate)) n).preimage
+          (dimensionWeight_isWeight_of_separable hg.2.1)) n).preimage
             es.continuous
   obtain ⟨a, ha, hdiag, _, hAF⟩ :=
     fellOne_positive_diagonal_field_prescribed_rank_isAF w hX hw

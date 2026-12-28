@@ -2,6 +2,7 @@ module
 
 public import Papers.LiminaryCharacterization20261113.T4
 public import Papers.LiminaryCharacterization20261113.T7
+public import Papers.LiminaryCharacterization20261113.Helpers.CofinalChoices
 public import Papers.LiminaryCharacterization20261113.Helpers.PedersenRealizationLengths
 
 /-! # Classification and realization of the nonzero countable Fell ranks -/
@@ -64,24 +65,20 @@ lemma fellOrdinalForms_positive_countable {η : Ordinal.{1}} (hη : η ∈ fellO
   · exact ⟨mul_pos Ordinal.omega0_pos hpos, hmul hcount⟩
 
 -- @node: fellOrdinalForms_goodRealization
-/-- Assuming [nondecreasing sequences of smaller ordinals with cofinal successor heights
-at every positive countable stage](hyp:hβ), [the Archbold–Somerset trace estimate](hyp:htrace),
-and [the Hida–Koszmider scatteredness criterion for the recursive family](hyp:hscattered),
-if [η is either ωα + 1 for countable α or ωλ for positive countable limit λ](hyp:hη),
-then [there is a nonzero separable preliminary AF algebra with countable Hausdorff spectrum
-and Fell rank η](goal). -/
+/-- Assuming [nondecreasing sequences of smaller ordinals with cofinal successor heights at every
+positive countable stage](hyp:hβ), if [η is either ωα + 1 for countable α or ωλ for positive
+countable limit λ](hyp:hη), then [there is a nonzero separable preliminary AF algebra with countable
+Hausdorff spectrum and Fell rank η](goal). -/
 lemma fellOrdinalForms_goodRealization
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (η : Ordinal.{1}) (hη : η ∈ fellOrdinalForms) :
     ∃ B : BundledCStar.{0}, ∃ hg : GoodRealization B.1,
       fellRank hg.2.2.1.1 = (η : WithTop Ordinal) := by
   rcases hη with ⟨α, hα, rfl⟩ | ⟨lam, hpos, hcount, hlimit, rfl⟩
-  · obtain ⟨hg, _, _, hfell, _⟩ := successor_realization β hβ htrace hscattered α hα
+  · obtain ⟨hg, _, _, hfell, _⟩ := successor_realization β hβ α hα
     exact ⟨⟨(realizationAlgebra β hβ α).1, inferInstance⟩, hg.1, hfell⟩
   · have hcof := hβ lam hpos hcount
-    have hstage (n : ℕ) := successor_realization β hβ htrace hscattered (β lam n)
+    have hstage (n : ℕ) := successor_realization β hβ (β lam n)
       (lt_trans (hcof.2.1 n) hcount)
     let D : ℕ → BundledUnitalCStar := fun n ↦ realizationAlgebra β hβ (β lam n)
     have hg : GoodRealization (c0Sum (fun n ↦ (D n).1)) :=
@@ -95,34 +92,23 @@ lemma fellOrdinalForms_goodRealization
     rw [← WithTop.coe_iSup _ (Ordinal.bddAbove_of_small),
       cofinalChoice_fell_iSup β hβ hpos hcount hlimit]
 
--- @env: S3
-variable (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-
 -- @node: thm:all-fell
-/-- Assuming nondecreasing sequences of smaller ordinals with cofinal successor heights
-at every positive countable stage, [the Archbold–Somerset trace estimate](hyp:h_trace_of_gate),
-[Fell homogeneous local triviality](hyp:h_homogeneous_of_gate), and [the Hida–Koszmider
-scatteredness criterion for the recursive family](hyp:h_scattered_of_gate), [the positive
-countable Fell ranks of separable type I algebras are exactly ωα + 1 for countable α and
-ωλ for positive countable limit λ, and each is realized by a nonzero separable preliminary
-AF algebra with countable Hausdorff spectrum](goal). -/
-theorem all_fell_ranks
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_homogeneous_of_gate : FellHomogeneousLocalTriviality.{0})
-    (h_scattered_of_gate : HidaKoszmiderScatteredCriterion β hβ) :
+/-- [The positive countable Fell ranks of separable type I algebras are exactly ωα + 1 for
+countable α and ωλ for positive countable limit λ, and each is realized by a nonzero separable
+preliminary AF algebra with countable Hausdorff spectrum](goal). -/
+theorem all_fell_ranks :
     {η : Ordinal.{1} | ∃ B : BundledCStar.{0}, Separability B.1 ∧
       ∃ hB : IsTypeI B.1, 0 < η ∧ η < omegaOne ∧
         fellRank hB = (η : WithTop Ordinal)} = fellOrdinalForms ∧
     (∀ η ∈ fellOrdinalForms, ∃ B : BundledCStar.{0}, ∃ hg : GoodRealization B.1,
       fellRank hg.2.2.1.1 = (η : WithTop Ordinal)) := by
-  have hreal := fellOrdinalForms_goodRealization β hβ h_trace_of_gate h_scattered_of_gate
+  obtain ⟨β, hβ⟩ := exists_cofinalChoice
+  have hreal := fellOrdinalForms_goodRealization β hβ
   refine ⟨?_, hreal⟩
   ext η
   constructor
   · rintro ⟨B, hSep, hB, hpos, hcount, hrank⟩
-    have hRep : RepresentationsNondegenerate B.1 := fun π ↦ ⟨π.nontrivial, π.nondegenerate⟩
-    exact (fell_point_form hSep hRep hB h_trace_of_gate h_homogeneous_of_gate).2
-      η hpos hcount hrank
+    exact (fell_point_form hSep hB).2 η hpos hcount hrank
   · intro hη
     obtain ⟨B, hg, hrank⟩ := hreal η hη
     obtain ⟨hpos, hcount⟩ := fellOrdinalForms_positive_countable hη

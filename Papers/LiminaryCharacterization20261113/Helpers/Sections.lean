@@ -34,65 +34,53 @@ open scoped NNReal
 -- @env: S2
 variable {A : Type u} [NonUnitalCStarAlgebra A]
 
-/-- If [A is separable](hyp:hSep), [a is positive](hyp:ha), and
-[the Archbold–Somerset estimate bounds sums of traces at limits by the lower limiting
-trace along a convergent net](hyp:htrace), then [the element weight of a is a weight:
-its spectrum is second countable and its sum over sequence limits is bounded by the
-lower limit of its values along the sequence](goal). -/
+/-- If [A is separable](hyp:hSep) and [a is positive](hyp:ha), then [the element weight of a is a
+weight: its spectrum is second countable and its sum over sequence limits is bounded by the lower
+limit of its values along the sequence](goal). -/
 -- @node: elementWeight_isWeight_of_separable
-lemma elementWeight_isWeight_of_separable (hSep : Separability A) {a : A} (ha : Positive a)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) : IsWeight (elementWeight a) := by
+lemma elementWeight_isWeight_of_separable (hSep : Separability A) {a : A} (ha : Positive a) :
+    IsWeight (elementWeight a) := by
   have : SecondCountableTopology (Spectrum A) := spectrum_secondCountable_of_separable hSep
-  exact elementWeight_isWeight_of_positive ha htrace
+  exact elementWeight_isWeight_of_positive ha
 
 -- @node: prop:representation-weights
-/-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
-carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I and a is positive](hyp:ha), and [the Archbold–Somerset bound on sums of
-limiting traces holds](hyp:h_trace_of_gate). Then [the element weight of a is a weight,
-every strictly positive element has element weight equal to the dimension weight of A,
-and that dimension weight is also a weight](goal). -/
-lemma elementWeight_isWeight (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (a : A) (ha : RepresentationWeightsDomain a)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- Suppose [A is separable](hyp:hSep) and [A is type I and a is positive](hyp:ha). Then [the
+element weight of a is a weight, every strictly positive element has element weight equal to the
+dimension weight of A, and that dimension weight is also a weight](goal). -/
+lemma elementWeight_isWeight (hSep : Separability A)
+    (a : A) (ha : RepresentationWeightsDomain a) :
     IsWeight (elementWeight a) ∧
       (∀ h : A, RepresentationWeightsStrictPositive h →
         elementWeight h = dimensionWeight A) ∧ IsWeight (dimensionWeight A) := by
-  refine ⟨elementWeight_isWeight_of_separable hSep ha.2 h_trace_of_gate,
+  refine ⟨elementWeight_isWeight_of_separable hSep ha.2,
     fun _ hh ↦ elementWeight_eq_dimensionWeight_of_strictlyPositive hh, ?_⟩
   -- The remaining obligation is existence of a strictly positive element.
   suffices hremaining : ∃ h : A, RepresentationWeightsStrictPositive h by
     obtain ⟨h, hh⟩ := hremaining
     rw [← elementWeight_eq_dimensionWeight_of_strictlyPositive hh]
-    exact elementWeight_isWeight_of_separable hSep hh.1 h_trace_of_gate
+    exact elementWeight_isWeight_of_separable hSep hh.1
   exact blackadar_separable_strictly_positive_exists hSep
 
-/-- If [A is separable](hyp:hSep) and [the Archbold–Somerset bound on sums of limiting
-traces holds](hyp:htrace), then [the dimension weight of A is a weight: its spectrum is
-second countable and its sum over sequence limits is bounded by the lower limit of its
-values along the sequence](goal). -/
+/-- If [A is separable](hyp:hSep), then [the dimension weight of A is a weight: its spectrum is
+second countable and its sum over sequence limits is bounded by the lower limit of its values along
+the sequence](goal). -/
 -- @node: dimensionWeight_isWeight_of_separable
-lemma dimensionWeight_isWeight_of_separable (hSep : Separability A)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+lemma dimensionWeight_isWeight_of_separable (hSep : Separability A) :
     IsWeight (dimensionWeight A) := by
   obtain ⟨h, hh⟩ := blackadar_separable_strictly_positive_exists hSep
   rw [← elementWeight_eq_dimensionWeight_of_strictlyPositive hh]
-  exact elementWeight_isWeight_of_separable hSep hh.1 htrace
+  exact elementWeight_isWeight_of_separable hSep hh.1
 
 -- @node: lem:hereditary-section
-/-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
-carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I](hyp:hA), [U is an open neighborhood of t and a is positive with positive
-finite element weight throughout U](hyp:hs), and [the Archbold–Somerset bound on sums of
-limiting traces holds](hyp:h_trace_of_gate). Then [the section hereditary algebra is
-type I with finite-dimensional irreducible representations, and its spectrum is
-homeomorphic to U in a way that preserves representation kernels and identifies its
-dimension weight with the element weight of a; every strictly positive section element
-has the same element weight as a on U and weight zero outside U](goal). -/
-lemma hereditary_section (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
+/-- Suppose [A is separable](hyp:hSep), [A is type I](hyp:hA), and [U is an open neighborhood of t
+and a is positive with positive finite element weight throughout U](hyp:hs). Then [the section
+hereditary algebra is type I with finite-dimensional irreducible representations, and its spectrum
+is homeomorphic to U in a way that preserves representation kernels and identifies its dimension
+weight with the element weight of a; every strictly positive section element has the same element
+weight as a on U and weight zero outside U](goal). -/
+lemma hereditary_section (hSep : Separability A)
     (hA : IsTypeI A) {t : Spectrum A} {U : Set (Spectrum A)} {a : A}
-    (hs : LocalSection A t U a)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hs : LocalSection A t U a) :
     IsPreliminary (sectionHereditaryAlgebra U a) ∧
       ∃ e : Spectrum (sectionHereditaryAlgebra U a) ≃ₜ U,
         (∀ (s : U) (b : sectionHereditaryAlgebra U a),
@@ -103,22 +91,18 @@ lemma hereditary_section (hSep : Separability A) (hRep : RepresentationsNondegen
           (∀ s ∈ U, elementWeight (b : A) s = elementWeight a s) ∧
           (∀ s ∉ U, elementWeight (b : A) s = 0) := by
   have hw : IsWeight (elementWeight a) :=
-    elementWeight_isWeight_of_separable hSep hs.positive h_trace_of_gate
+    elementWeight_isWeight_of_separable hSep hs.positive
   exact sectionHereditary_fullCorrespondence hs hw
 
 -- @node: prop:element-hereditary
-/-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
-carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I and a is positive with finite element weight everywhere](hyp:ha), and
-[the Archbold–Somerset bound on sums of limiting traces holds](hyp:h_trace_of_gate).
-Then [the rank and length of the element weight of a equal the Pedersen rank and length
-of its hereditary algebra; moreover, every strictly positive element of A, when A is
-type I with finite-dimensional irreducible representations, has element-weight rank and
-length equal to the Pedersen rank and length of A](goal). -/
+/-- Suppose [A is separable](hyp:hSep) and [A is type I and a is positive with finite element weight
+everywhere](hyp:ha). Then [the rank and length of the element weight of a equal the Pedersen rank
+and length of its hereditary algebra; moreover, every strictly positive element of A, when A is type
+I with finite-dimensional irreducible representations, has element-weight rank and length equal to
+the Pedersen rank and length of A](goal). -/
 lemma elementWeight_rank_eq_hereditary
-    (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (a : A) (ha : ElementHereditaryDomain a)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hSep : Separability A)
+    (a : A) (ha : ElementHereditaryDomain a) :
     (elementWeightRank a = pedersenRank (hereditaryAlgebra a) ∧
       elementWeightLength a = pedersenLength (hereditaryAlgebra a)) ∧
       ∀ h : A, ElementHereditaryStrictPositive h →
@@ -136,7 +120,7 @@ lemma elementWeight_rank_eq_hereditary
         (dimensionWeight (hereditaryAlgebra a)) e he |>.symm,
         spaceLength_eq_of_support_homeomorph (elementWeight a)
         (dimensionWeight (hereditaryAlgebra a)) e he |>.symm⟩
-    have hw := elementWeight_isWeight_of_separable hSep ha.2.1 h_trace_of_gate
+    have hw := elementWeight_isWeight_of_separable hSep ha.2.1
     obtain ⟨e, he⟩ := hereditary_support_homeomorph ha.2.1 hw ha.2.2
     have hsupport : Function.support (dimensionWeight (hereditaryAlgebra a)) = Set.univ := by
       ext q
@@ -146,16 +130,13 @@ lemma elementWeight_rank_eq_hereditary
     exact ⟨j.trans e, fun q ↦ he q.1⟩
 
 -- @node: prop:pedersen-locality
-/-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
-carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I with finite-dimensional irreducible representations and I is closed](hyp:hI), and
-[the Archbold–Somerset bound on sums of limiting traces holds](hyp:h_trace_of_gate). Then
-[the canonical identification of the spectrum of I with its open subset of the spectrum
-of A preserves pointwise Pedersen order and rank, and the Pedersen lengths and ranks of
-both I and the quotient by I are bounded above by those of A](goal). -/
-lemma pedersen_locality (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (I : TwoSidedIdeal A) (hI : PedersenLocalityIdeal I)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- Suppose [A is separable](hyp:hSep) and [A is type I with finite-dimensional irreducible
+representations and I is closed](hyp:hI). Then [the canonical identification of the spectrum of
+I with its open subset of the spectrum of A preserves pointwise Pedersen order and rank, and the
+Pedersen lengths and ranks of both I and the quotient by I are bounded above by those of
+A](goal). -/
+lemma pedersen_locality (hSep : Separability A)
+    (I : TwoSidedIdeal A) (hI : PedersenLocalityIdeal I) :
     (∀ t : Spectrum (idealSubalgebra I hI.2),
       pointPedersenOrder t = pointPedersenOrder (idealDualHomeomorph I hI.2 t).1 ∧
       pointPedersenRank t = pointPedersenRank (idealDualHomeomorph I hI.2 t).1) ∧
@@ -169,7 +150,7 @@ lemma pedersen_locality (hSep : Separability A) (hRep : RepresentationsNondegene
     have hideal := pedersen_ideal_global_bounds_of_exhaustion I hI.2 hex
     have hquot := pedersen_quotient_global_bounds_of_exhaustion I hI.2 hex
     exact ⟨hideal.1, hquot.1, hideal.2, hquot.2⟩
-  have hw := dimensionWeight_isWeight_of_separable hSep h_trace_of_gate
+  have hw := dimensionWeight_isWeight_of_separable hSep
   have : T1Space (Spectrum A) := spectrum_t1_of_finite_dimensionWeight hw hI.1.2
   -- Compact neighborhoods and finite-weight separation are now available.
   -- The remaining topological input is the Baire property of closed dual subspaces.
@@ -183,19 +164,15 @@ lemma pedersen_locality (hSep : Separability A) (hRep : RepresentationsNondegene
   exact spectrum_fellHereditarilyBaire
 
 -- @node: prop:homogeneous-filtration
-/-- Suppose [A is separable](hyp:hSep), [its irreducible representations have nonzero
-carriers and densely span their carriers through the algebra action](hyp:hRep),
-[A is type I with finite-dimensional irreducible representations](hyp:hA), and
-[the Archbold–Somerset bound on sums of limiting traces holds](hyp:h_trace_of_gate).
-Then [the canonical Pedersen ideals form a homogeneous filtration of length equal to
-the Pedersen length of A; each successive quotient below that length has a spectrum
-homeomorphic to the corresponding dimension-weight stratum, agreeing with the canonical
-relative quotient-hull identification and preserving dimension weights, and admits a
-homogeneous decomposition; the Pedersen length is one exactly when A is nonzero and its
-dimension weight is locally constant](goal). -/
-lemma homogeneous_filtration (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hA : HomogeneousFiltrationDomain A)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- Suppose [A is separable](hyp:hSep) and [A is type I with finite-dimensional irreducible
+representations](hyp:hA). Then [the canonical Pedersen ideals form a homogeneous filtration of
+length equal to the Pedersen length of A; each successive quotient below that length has a spectrum
+homeomorphic to the corresponding dimension-weight stratum, agreeing with the canonical relative
+quotient-hull identification and preserving dimension weights, and admits a homogeneous
+decomposition; the Pedersen length is one exactly when A is nonzero and its dimension weight is
+locally constant](goal). -/
+lemma homogeneous_filtration (hSep : Separability A)
+    (hA : HomogeneousFiltrationDomain A) :
     IsHomogeneousFiltration (pedersenLength A) (canonicalPedersenIdeal (A := A)) ∧
       (∀ α, PinSuccessiveQuotients (pedersenLength A) α →
         ∃ e : Spectrum (successiveQuotient (canonicalPedersenIdeal (A := A)) α) ≃ₜ
@@ -210,7 +187,7 @@ lemma homogeneous_filtration (hSep : Separability A) (hRep : RepresentationsNond
         HasHomogeneousDecomposition (successiveQuotient (canonicalPedersenIdeal (A := A)) α)) ∧
       (pedersenLength A = 1 ↔ Nontrivial A ∧ IsLocallyConstant (dimensionWeight A)) := by
   have hlength := pedersenLength_eq_one_iff hA
-    (dimensionWeight_isWeight_of_separable hSep h_trace_of_gate)
+    (dimensionWeight_isWeight_of_separable hSep)
   suffices hchain :
       IsHomogeneousFiltration (pedersenLength A) (canonicalPedersenIdeal (A := A)) ∧
         (∀ α, PinSuccessiveQuotients (pedersenLength A) α →
@@ -228,7 +205,7 @@ lemma homogeneous_filtration (hSep : Separability A) (hRep : RepresentationsNond
     exact ⟨hchain.1, hchain.2, hlength⟩
   classical
   let w := dimensionWeight A
-  have hw : IsWeight w := dimensionWeight_isWeight_of_separable hSep h_trace_of_gate
+  have hw : IsWeight w := dimensionWeight_isWeight_of_separable hSep
   have hsupp : Function.support w = Set.univ := by
     ext t
     exact iff_of_true (ne_of_gt (dimensionWeight_pos t)) (Set.mem_univ t)

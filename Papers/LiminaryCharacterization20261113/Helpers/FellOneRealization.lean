@@ -1,5 +1,6 @@
 module
 
+public import Papers.LiminaryCharacterization20261113.Helpers.DiagonalHereditarySeparable
 public import Papers.LiminaryCharacterization20261113.Helpers.FiberElementWeights
 public import Papers.LiminaryCharacterization20261113.Helpers.SandwichApproximation
 public import Papers.LiminaryCharacterization20261113.Helpers.RankOneCornerAmbientClassification
@@ -329,31 +330,28 @@ variable (X)
 
 set_option maxHeartbeats 1000000 in
 -- @node: prop:fell-one-realization
-/-- Suppose [X is nonempty, locally compact, second countable, and Hausdorff](hyp:hX),
-[w is lower semicontinuous and at least one everywhere](hyp:hw), [the compact-operator
-field algebra is separable](hyp:hSep), and [all its irreducible representations are
-nonzero and nondegenerate](hyp:hRep). Then [there is a positive diagonal field a with prescribed
-dimension weight w whose hereditary algebra is type I with finite-dimensional irreducible
-representations, has spectrum homeomorphic to X with representation dimensions given by w,
-has global Fell rank one, and is approximately finite dimensional whenever X has a basis
-of sets that are both open and closed](goal). -/
-lemma fell_one_realization (w : X → ℕ) (hX : FellOneSpace X) (hw : FellOneFunction X w)
-    (hSep : Separability (CompactOperatorFields X))
-    (hRep : RepresentationsNondegenerate (CompactOperatorFields X)) :
+/-- Suppose [X is nonempty, locally compact, second countable, and Hausdorff](hyp:hX) and [w is
+lower semicontinuous and at least one everywhere](hyp:hw). Then [there is a positive diagonal field
+a with prescribed dimension weight w whose hereditary algebra is separable and type I with
+finite-dimensional irreducible representations, has spectrum homeomorphic to X with representation
+dimensions given by w, has global Fell rank one, and is approximately finite dimensional whenever X
+has a basis of sets that are both open and closed](goal). -/
+lemma fell_one_realization (w : X → ℕ) (hX : FellOneSpace X) (hw : FellOneFunction X w) :
     ∃ a : CompactOperatorFields X, Positive a ∧ IsDiagonalField X w a ∧
-      IsPreliminary (hereditaryAlgebra a) ∧
+      Separability (hereditaryAlgebra a) ∧ IsPreliminary (hereditaryAlgebra a) ∧
       ∃ hB : IsTypeI (hereditaryAlgebra a),
         (∃ e : Spectrum (hereditaryAlgebra a) ≃ₜ X,
           ∀ t, dimensionWeight (hereditaryAlgebra a) t = (w (e t) : ℕ∞)) ∧
         fellRank hB = 1 ∧ (FellOneZeroDimensional X → IsAF (hereditaryAlgebra a)) := by
   have : T2Space X := hX.2.2.2
   have : LocallyCompactSpace X := hX.2.1
+  have : SecondCountableTopology X := hX.2.2.1
   obtain ⟨a, ha, hdiag, _, hAF⟩ :=
     fellOne_positive_diagonal_field_prescribed_rank_isAF w hX hw
   suffices hsurj : Function.Surjective (diagonalHereditary_fiberPoint w ha hdiag hw) by
     obtain ⟨hpre, e, he⟩ :=
       diagonalHereditary_spectrum_of_evaluation_surjective w ha hdiag hw hsurj
-    exact ⟨a, ha, hdiag, hpre, hpre.1, ⟨e, he⟩,
+    exact ⟨a, ha, hdiag, diagonalHereditary_separability w hdiag ha, hpre, hpre.1, ⟨e, he⟩,
       diagonalHereditary_fellRank_of_evaluation_surjective w hX hw ha hdiag hpre.1 hsurj,
       hAF⟩
   exact diagonalHereditary_fiberPoint_surjective w ha hdiag hw

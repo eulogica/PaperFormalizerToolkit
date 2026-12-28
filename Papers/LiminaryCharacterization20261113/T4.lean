@@ -13,14 +13,9 @@ open Set Helpers
 variable {A : Type} [NonUnitalCStarAlgebra A]
 
 -- @node: pointFellRank_ordinal_form
-/-- If [the algebra is separable](hyp:hSep), [its representations are nondegenerate](hyp:hRep),
-[it is type I](hyp:hA), [the Archbold–Somerset trace estimate holds](hyp:htrace),
-[Fell homogeneous local triviality holds](hyp:hhom), and [the pointwise Fell rank at t
-equals the ordinal η](hyp:ht), then [η equals ωα + 1 for some countable ordinal α](goal). -/
-lemma pointFellRank_ordinal_form (hSep : Separability A)
-    (hRep : RepresentationsNondegenerate A) (hA : IsTypeI A)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hhom : FellHomogeneousLocalTriviality.{0})
+/-- If [the algebra is separable](hyp:hSep), [it is type I](hyp:hA), and [the pointwise Fell rank at
+t equals the ordinal η](hyp:ht), then [η equals ωα + 1 for some countable ordinal α](goal). -/
+lemma pointFellRank_ordinal_form (hSep : Separability A) (hA : IsTypeI A)
     (t : Spectrum A) (η : Ordinal.{1})
     (ht : pointFellRank hA t = (η : WithTop Ordinal)) :
     ∃ α < omegaOne, η = omegaMul α + 1 := by
@@ -39,14 +34,14 @@ lemma pointFellRank_ordinal_form (hSep : Separability A)
       _ ≤ (spaceRank w : Ordinal.{1}) := by
         rw [spaceRank_eq_iSup_of_positive w hpos]
         exact Ordinal.le_iSup (fun z : U ↦ (pointRank w z : Ordinal.{1})) x
-  have hreduce := rank_one_reduction hSep hRep hA hs α rfl htrace hhom
+  have hreduce := rank_one_reduction hSep hA hs α rfl
   rw [ht] at hreduce
   have heq : η = omegaMul α + 1 :=
     le_antisymm (WithTop.coe_le_coe.mp hreduce) (hpoint.trans hr)
   refine ⟨α, ?_, heq⟩
   exact ((Ordinal.le_mul_right α Ordinal.omega0_pos).trans
     ((show omegaMul α ≤ omegaMul α + 1 from le_self_add).trans hpoint)).trans_lt
-      (sectionRank_lt_omegaOne hSep hRep hA hs htrace)
+      (sectionRank_lt_omegaOne hSep hA hs)
 
 -- @node: fellRank_ordinal_form_of_point_forms
 /-- For [a type I algebra](hyp:hA), suppose [every pointwise Fell rank is ωα + 1 for
@@ -112,19 +107,16 @@ lemma fellRank_ordinal_form_of_point_forms (hA : IsTypeI A)
         (show omegaMul (f t) ≤ omegaMul (f t) + 1 from le_self_add).trans (hbound t)
 
 -- @node: thm:fell-point-form
-/-- If [the algebra is separable](hyp:hSep), [its representations are nondegenerate](hyp:hRep),
-[it is type I](hyp:hA), [the Archbold–Somerset trace estimate holds](hyp:h_trace_of_gate),
-and [Fell homogeneous local triviality holds](hyp:h_homogeneous_of_gate), then [every
-ordinal-valued pointwise Fell rank is ωα + 1 for a countable α, and every positive countable
-global Fell rank is either of that form or ωλ for a positive countable limit λ](goal). -/
-theorem fell_point_form (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hA : IsTypeI A) (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_homogeneous_of_gate : FellHomogeneousLocalTriviality.{0}) :
+/-- If [the algebra is separable](hyp:hSep) and [it is type I](hyp:hA), then [every ordinal-valued
+pointwise Fell rank is ωα + 1 for a countable α, and every positive countable global Fell rank is
+either of that form or ωλ for a positive countable limit λ](goal). -/
+theorem fell_point_form (hSep : Separability A)
+    (hA : IsTypeI A) :
     (∀ (t : Spectrum A) (η : Ordinal.{1}), pointFellRank hA t = (η : WithTop Ordinal) →
       ∃ α < omegaOne, η = omegaMul α + 1) ∧
     (∀ η : Ordinal.{1}, 0 < η → η < omegaOne →
       fellRank hA = (η : WithTop Ordinal) → η ∈ fellOrdinalForms) := by
-  have hp := pointFellRank_ordinal_form hSep hRep hA h_trace_of_gate h_homogeneous_of_gate
+  have hp := pointFellRank_ordinal_form hSep hA
   refine ⟨hp, ?_⟩
   intro η hpos hη hrank
   apply fellRank_ordinal_form_of_point_forms hA ?_ η hpos hη hrank

@@ -1,6 +1,7 @@
 module
 
 public import Papers.LiminaryCharacterization20261113.Helpers.Sections
+public import Papers.LiminaryCharacterization20261113.Helpers.HomogeneousLocalTriviality
 
 /-! # Homogeneous neighborhoods in a dimension-derivative quotient
 
@@ -106,17 +107,15 @@ lemma homogeneous_quotient_ideal_at_stratum (α : Ordinal.{u + 1})
       (weightDerivative_isClosed _ α)]
     exact (hconstant _ ⟨hsW, (e _).2⟩).trans hn
 
-/-- Suppose [A is separable](hyp:hSep), [the closed ideal J acts nontrivially at
-t](hyp:ht), [n is at least one](hyp:hn), [J is n-homogeneous](hyp:hhom), and
-[Fell's homogeneous local triviality property holds](hyp:hgate). Then [there are
-a spectrum point z of J corresponding to t and an open neighborhood V of z such
-that the ideal associated with V is isomorphic, as a complex star algebra, to the
-continuous n-by-n matrix-valued functions on V that vanish at infinity](goal). -/
+/-- Suppose [A is separable](hyp:hSep), [the closed ideal J acts nontrivially at t](hyp:ht), [n is
+at least one](hyp:hn), and [J is n-homogeneous](hyp:hhom). Then [there are a spectrum point z of J
+corresponding to t and an open neighborhood V of z such that the ideal associated with V is
+isomorphic, as a complex star algebra, to the continuous n-by-n matrix-valued functions on V that
+vanish at infinity](goal). -/
 -- @node: homogeneous_ideal_local_matrix_patch
 lemma homogeneous_ideal_local_matrix_patch (hSep : Separability A)
     (J : ClosedIdeal A) {t : Spectrum A} (ht : t ∈ idealOpenSet J.1)
-    (n : ℕ) (hn : 1 ≤ n) (hhom : IsHomogeneous (closedIdealAlgebra J) n)
-    (hgate : FellHomogeneousLocalTriviality.{u}) :
+    (n : ℕ) (hn : 1 ≤ n) (hhom : IsHomogeneous (closedIdealAlgebra J) n) :
     ∃ (z : Spectrum (closedIdealAlgebra J)) (V : Set (Spectrum (closedIdealAlgebra J))),
       (idealDualHomeomorph J.1 J.2 z).1 = t ∧ IsOpen V ∧ z ∈ V ∧
         Nonempty ((idealSubalgebra (idealOfSet V) (idealOfSet_isClosed V)) ≃⋆ₐ[ℂ]
@@ -127,7 +126,8 @@ lemma homogeneous_ideal_local_matrix_patch (hSep : Separability A)
     (inferInstance : TopologicalSpace.SeparableSpace (closedIdealAlgebra J))
   let z := (idealDualHomeomorph J.1 J.2).symm ⟨t, ht⟩
   obtain ⟨V, hV, hzV, _, hchart⟩ :=
-    hgate (closedIdealAlgebra J) inferInstance hSepJ n hn hhom z univ isOpen_univ (mem_univ z)
+    fellHomogeneousLocalTriviality (closedIdealAlgebra J) inferInstance hSepJ n hn hhom z univ
+      isOpen_univ (mem_univ z)
   exact ⟨z, V, congrArg Subtype.val ((idealDualHomeomorph J.1 J.2).apply_symm_apply _),
     hV, hzV, hchart⟩
 

@@ -9,6 +9,7 @@ public import Papers.LiminaryCharacterization20261113.Helpers.MatrixDerivativeBo
 public import Papers.LiminaryCharacterization20261113.Helpers.MatrixCornerInclusion
 public import Papers.LiminaryCharacterization20261113.Helpers.CompactSpectrum
 public import Papers.LiminaryCharacterization20261113.Helpers.SpectralEigenvalues
+public import Papers.LiminaryCharacterization20261113.Helpers.ScatteredCriterion
 
 /-! # The successor-height recursive realization family -/
 
@@ -20,16 +21,12 @@ namespace Papers.LiminaryCharacterization20261113
 variable (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
 
 -- @node: thm:successor-realization
-/-- Given nondecreasing sequences of smaller ordinals whose successor heights are cofinal
-at every positive countable stage, [the Archbold–Somerset trace estimate](hyp:h_trace_of_gate),
-and [the Hida–Koszmider scatteredness criterion for this recursive family](hyp:h_scattered_of_gate),
-[at every countable stage α the recursive algebra is nonzero, unital, separable, preliminary,
-AF, and scattered, with countable compact Hausdorff spectrum, Pedersen length α + 1, and
-Pedersen and Fell ranks ωα + 1; its α-th dimension derivative is the singleton distinguished
-point, whose Pedersen order is α and whose pointwise Fell rank is ωα + 1](goal). -/
-theorem successor_realization
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_scattered_of_gate : HidaKoszmiderScatteredCriterion β hβ) :
+/-- Given nondecreasing sequences of smaller ordinals whose successor heights are cofinal at every
+positive countable stage, [at every countable stage α the recursive algebra is nonzero, unital,
+separable, preliminary, AF, and scattered, with countable compact Hausdorff spectrum, Pedersen
+length α + 1, and Pedersen and Fell ranks ωα + 1; its α-th dimension derivative is the singleton
+distinguished point, whose Pedersen order is α and whose pointwise Fell rank is ωα + 1](goal). -/
+theorem successor_realization :
     ∀ α < omegaOne, ∃ hg : GoodUnitalRealization (realizationAlgebra β hβ α),
       pedersenLength (realizationAlgebra β hβ α).1 = α + 1 ∧
       pedersenRank (realizationAlgebra β hβ α).1 = omegaMul α + 1 ∧
@@ -46,7 +43,7 @@ theorem successor_realization
     intro hα
     by_cases hz : α = 0
     · subst α
-      exact successor_realization_zero β hβ h_trace_of_gate
+      exact successor_realization_zero β hβ
     · have hAF := realizationAlgebra_isAF β hβ α hα
       have hN := realizationAlgebra_nontrivial β hβ α
       have hSep := realizationAlgebra_separability β hβ α hα
@@ -98,7 +95,7 @@ theorem successor_realization
           realization_positive_spectrum β hβ hpos hα hdomain (fun n ↦ (hc n).1)
         have : Countable (Spectrum (realizationAlgebra β hβ α).1) := hC
         have hScattered : IsScattered (realizationAlgebra β hβ α).1 :=
-          (h_scattered_of_gate α hα).2 fun h hh ↦
+          (hidaKoszmiderScatteredCriterion β hβ α hα).2 fun h hh ↦
             selfadjoint_spectrum_countable_of_countable_dual hp h hh
         have hinfty : dimensionWeight _ (e.symm OnePoint.infty) = 1 := by
           rw [← he, e.symm_apply_apply]
@@ -137,7 +134,7 @@ theorem successor_realization
             pointFellRank hp.1 (distinguishedPoint hβ α) := by
           simpa only [hpointRank] using
             realization_pointPedersenRank_le_pointFellRank β hβ hpos hα hp.1
-        have hbounds := preliminary_fell_rank_bounds hSep hp h_trace_of_gate
+        have hbounds := preliminary_fell_rank_bounds hSep hp
         have hpointFell : pointFellRank hp.1 (distinguishedPoint hβ α) =
             ((omegaMul α + 1 : Ordinal) : WithTop Ordinal) := by
           apply le_antisymm _ hFellLower

@@ -103,17 +103,16 @@ lemma scalar_dimensionWeight_locallyConstant : IsLocallyConstant (dimensionWeigh
   rw [heq]
   exact IsLocallyConstant.const 1
 
-/-- Assuming [the Archbold–Somerset trace estimate](hyp:htrace), [the scalar algebra has
-Pedersen length and rank one and Fell rank one; every spectrum point has Pedersen
-order zero and Fell rank one](goal). -/
+/-- [The scalar algebra has Pedersen length and rank one and Fell rank one; every spectrum point has
+Pedersen order zero and Fell rank one](goal). -/
 -- @node: scalar_realization_ranks
-lemma scalar_realization_ranks (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+lemma scalar_realization_ranks :
     pedersenLength ℂ = 1 ∧ pedersenRank ℂ = 1 ∧
       (∀ t : Spectrum ℂ, pointPedersenOrder t = 0) ∧
       fellRank scalar_isPreliminary.1 = 1 ∧
       ∀ t : Spectrum ℂ, pointFellRank scalar_isPreliminary.1 t = 1 := by
   have hsep : Separability ℂ := inferInstanceAs (TopologicalSpace.SeparableSpace ℂ)
-  have hw := dimensionWeight_isWeight_of_separable hsep htrace
+  have hw := dimensionWeight_isWeight_of_separable hsep
   have hlen : pedersenLength ℂ = 1 :=
     (pedersenLength_eq_one_iff scalar_isPreliminary hw).mpr
       ⟨inferInstance, scalar_dimensionWeight_locallyConstant⟩
@@ -127,7 +126,7 @@ lemma scalar_realization_ranks (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
     change omegaMul (pointPedersenOrder t) + ((dimensionWeight ℂ t).toNat : Ordinal) = 1
     rw [horder t, scalar_dimensionWeight t]
     simp [omegaMul]
-  have hb := preliminary_fell_rank_bounds hsep scalar_isPreliminary htrace
+  have hb := preliminary_fell_rank_bounds hsep scalar_isPreliminary
   have hlocal (t : Spectrum ℂ) : pointFellRank scalar_isPreliminary.1 t = 1 := by
     apply le_antisymm
     · simpa only [hpoint, WithTop.coe_one] using hb.1 t
@@ -147,14 +146,13 @@ lemma pointedRealization_zero (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : 
   simp only [not_lt_zero, ↓reduceDIte]
   rfl
 
-/-- Given [a cofinal choice of earlier stages](hyp:hβ) and [the Archbold–Somerset trace
-estimate](hyp:htrace), [the zero-stage algebra is a good unital realization and is
-scattered, has Pedersen length, Pedersen rank, and Fell rank one, and has its
-distinguished point as its entire zeroth derivative, with Pedersen order zero and
-point Fell rank one](goal). -/
+/-- Given [a cofinal choice of earlier stages](hyp:hβ), [the zero-stage algebra is a good unital
+realization and is scattered, has Pedersen length, Pedersen rank, and Fell rank one, and has its
+distinguished point as its entire zeroth derivative, with Pedersen order zero and point Fell rank
+one](goal). -/
 -- @node: successor_realization_zero
 lemma successor_realization_zero (β : Ordinal.{1} → ℕ → Ordinal.{1})
-    (hβ : CofinalChoice β) (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+    (hβ : CofinalChoice β) :
     ∃ hg : GoodUnitalRealization (realizationAlgebra β hβ 0),
       pedersenLength (realizationAlgebra β hβ 0).1 = 0 + 1 ∧
       pedersenRank (realizationAlgebra β hβ 0).1 = omegaMul 0 + 1 ∧
@@ -178,7 +176,7 @@ lemma successor_realization_zero (β : Ordinal.{1} → ℕ → Ordinal.{1})
   change P (pointedRealization β hβ 0)
   rw [pointedRealization_zero β hβ]
   dsimp only [P]
-  obtain ⟨hlen, hrank, horder, hfell, hpoint⟩ := scalar_realization_ranks htrace
+  obtain ⟨hlen, hrank, horder, hfell, hpoint⟩ := scalar_realization_ranks
   refine ⟨scalar_goodUnitalRealization, ?_, ?_, ?_, ?_, ?_, ?_, scalar_isScattered⟩
   · simpa only [zero_add] using hlen
   · simpa only [omegaMul, mul_zero, zero_add] using hrank

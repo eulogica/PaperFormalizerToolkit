@@ -38,21 +38,16 @@ lemma matrixUnital_goodRealization (B : BundledUnitalCStar)
     e.symm.compactSpace⟩
 
 -- @node: amplified_recursive_pedersen_rank
-/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages,
-and have successor heights cofinal in each positive countable stage](hyp:hβ),
-[the Archbold–Somerset trace estimate holds](hyp:htrace), and [the Hida–Koszmider
-scatteredness criterion holds for the recursive family](hyp:hscattered). At [a countable
-ordinal stage](hyp:hα) and [a positive matrix size](hyp:hd), [the Pedersen rank of the
-matrix amplification of the recursive algebra equals omega times the stage plus the matrix
-size](goal). -/
+/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages, and have
+successor heights cofinal in each positive countable stage](hyp:hβ). At [a countable ordinal
+stage](hyp:hα) and [a positive matrix size](hyp:hd), [the Pedersen rank of the matrix amplification
+of the recursive algebra equals omega times the stage plus the matrix size](goal). -/
 lemma amplified_recursive_pedersen_rank
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (α : Ordinal.{1}) (hα : α < omegaOne) (d : ℕ) (hd : 0 < d) :
     pedersenRank (matrixUnitalAlgebra (realizationAlgebra β hβ α) d).1 =
       omegaMul α + (d : Ordinal.{1}) := by
-  obtain ⟨hg, _, _, _, hlast, _⟩ := successor_realization β hβ htrace hscattered α hα
+  obtain ⟨hg, _, _, _, hlast, _⟩ := successor_realization β hβ α hα
   have hne := matrixUnital_weightDerivative_nonempty hg.1.2.2.1 ⟨0, hd⟩ α
     (hlast ▸ Set.singleton_nonempty _)
   obtain ⟨q, hq, hcorner⟩ := matrixUnital_weightDerivative_singleton_of_nonempty
@@ -86,37 +81,29 @@ lemma countable_successor_omega_decomposition (η : Ordinal.{1})
   rw [Nat.cast_add, Nat.cast_one, ← add_assoc, hdecomp]
 
 -- @node: successor_pedersen_rank_realization
-/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages,
-and have successor heights cofinal in each positive countable stage](hyp:hβ),
-[the Archbold–Somerset trace estimate holds](hyp:htrace), and [the Hida–Koszmider
-scatteredness criterion holds for the recursive family](hyp:hscattered). For [a nonzero
-countable successor ordinal](hyp:hη), [there is a nonzero separable unital approximately
-finite-dimensional type I algebra with finite-dimensional irreducible representations and
-countable compact Hausdorff spectrum whose Pedersen rank is that ordinal](goal). -/
+/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages, and have
+successor heights cofinal in each positive countable stage](hyp:hβ). For [a nonzero countable
+successor ordinal](hyp:hη), [there is a nonzero separable unital approximately finite-dimensional
+type I algebra with finite-dimensional irreducible representations and countable compact Hausdorff
+spectrum whose Pedersen rank is that ordinal](goal). -/
 lemma successor_pedersen_rank_realization
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (η : Ordinal.{1}) (hη : η ∈ nonzeroCountableSuccessors) :
     ∃ B : BundledUnitalCStar, GoodUnitalRealization B ∧ pedersenRank B.1 = η := by
   obtain ⟨α, hα, d, hd, rfl⟩ := countable_successor_omega_decomposition η hη
-  obtain ⟨hg, _⟩ := successor_realization β hβ htrace hscattered α hα
+  obtain ⟨hg, _⟩ := successor_realization β hβ α hα
   exact ⟨matrixUnitalAlgebra (realizationAlgebra β hβ α) d,
     matrixUnital_goodRealization _ hg d hd,
-    amplified_recursive_pedersen_rank β hβ htrace hscattered α hα d hd⟩
+    amplified_recursive_pedersen_rank β hβ α hα d hd⟩
 
 -- @node: countable_pedersen_rank_realization
-/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages,
-and have successor heights cofinal in each positive countable stage](hyp:hβ),
-[the Archbold–Somerset trace estimate holds](hyp:htrace), and [the Hida–Koszmider
-scatteredness criterion holds for the recursive family](hyp:hscattered). For an ordinal
-that is [positive](hyp:hpos) and [countable](hyp:hcount), [there is a nonzero separable
-approximately finite-dimensional type I C*-algebra with finite-dimensional irreducible
-representations and countable Hausdorff spectrum whose Pedersen rank is that ordinal](goal). -/
+/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages, and have
+successor heights cofinal in each positive countable stage](hyp:hβ). For an ordinal that is
+[positive](hyp:hpos) and [countable](hyp:hcount), [there is a nonzero separable approximately
+finite-dimensional type I C*-algebra with finite-dimensional irreducible representations and
+countable Hausdorff spectrum whose Pedersen rank is that ordinal](goal). -/
 lemma countable_pedersen_rank_realization
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (η : Ordinal.{1}) (hpos : 0 < η) (hcount : η < omegaOne) :
     ∃ B : BundledCStar.{0}, GoodRealization B.1 ∧ pedersenRank B.1 = η := by
   have hcof := hβ η hpos hcount
@@ -124,7 +111,7 @@ lemma countable_pedersen_rank_realization
     refine ⟨lt_of_le_of_lt (show (0 : Ordinal.{1}) ≤ β η n from zero_le)
       (lt_add_one _), ?_, β η n, rfl⟩
     exact lt_of_le_of_lt (Order.add_one_le_of_lt (hcof.2.1 n)) hcount
-  have hex (n : ℕ) := successor_pedersen_rank_realization β hβ htrace hscattered
+  have hex (n : ℕ) := successor_pedersen_rank_realization β hβ
     (β η n + 1) (hsuccessor n)
   choose D hD hrank using hex
   refine ⟨⟨c0Sum (fun n ↦ (D n).1), inferInstance⟩,

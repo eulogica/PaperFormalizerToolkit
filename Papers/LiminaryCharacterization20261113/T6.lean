@@ -98,13 +98,12 @@ lemma locallyConstant_dimensionWeight_of_homogeneousDecomposition
       exact hτ.trans hπ.symm
 
 -- @node: pedersenLength_lt_omegaOne
-/-- If [the algebra is separable](hyp:hSep), [it is type I and all its irreducible
-representations are finite-dimensional](hyp:hA), and [the Archbold–Somerset trace estimate
-holds](hyp:htrace), then [its Pedersen length is a countable ordinal](goal). -/
-lemma pedersenLength_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- If [the algebra is separable](hyp:hSep) and [it is type I and all its irreducible
+representations are finite-dimensional](hyp:hA), then [its Pedersen length is a countable
+ordinal](goal). -/
+lemma pedersenLength_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A) :
     pedersenLength A < omegaOne := by
-  have hw := dimensionWeight_isWeight_of_separable hSep htrace
+  have hw := dimensionWeight_isWeight_of_separable hSep
   have : T1Space (Spectrum A) := spectrum_t1_of_finite_dimensionWeight hw hA.2
   have hX : PreliminarySpace (Spectrum A) (dimensionWeight A) :=
     ⟨hw.toSecondCountableTopology, spectrum_locallyCompact,
@@ -123,13 +122,12 @@ lemma pedersenLength_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A)
   exact hle.trans_lt hα
 
 -- @node: pedersenRank_lt_omegaOne
-/-- If [the algebra is separable](hyp:hSep), [it is type I and all its irreducible
-representations are finite-dimensional](hyp:hA), and [the Archbold–Somerset trace estimate
-holds](hyp:htrace), then [its Pedersen rank is a countable ordinal](goal). -/
-lemma pedersenRank_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- If [the algebra is separable](hyp:hSep) and [it is type I and all its irreducible
+representations are finite-dimensional](hyp:hA), then [its Pedersen rank is a countable
+ordinal](goal). -/
+lemma pedersenRank_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A) :
     pedersenRank A < omegaOne := by
-  have hw := dimensionWeight_isWeight_of_separable hSep htrace
+  have hw := dimensionWeight_isWeight_of_separable hSep
   have : T1Space (Spectrum A) := spectrum_t1_of_finite_dimensionWeight hw hA.2
   have hX : PreliminarySpace (Spectrum A) (dimensionWeight A) :=
     ⟨hw.toSecondCountableTopology, spectrum_locallyCompact,
@@ -161,17 +159,16 @@ lemma pedersenRank_lt_omegaOne (hSep : Separability A) (hA : IsPreliminary A)
     _ = Cardinal.aleph0 := Cardinal.aleph0_mul_eq le_rfl
 
 -- @node: preliminary_has_countable_canonical_filtration
-/-- If [the algebra is separable](hyp:hSep), [its representations are nondegenerate](hyp:hRep),
-[it is type I with only finite-dimensional irreducible representations](hyp:hA), and
-[the Archbold–Somerset trace estimate holds](hyp:htrace), then [its Pedersen length is
-countable and its canonical Pedersen ideals form a homogeneous filtration of that length](goal). -/
+/-- If [the algebra is separable](hyp:hSep) and [it is type I with only finite-dimensional
+irreducible representations](hyp:hA), then [its Pedersen length is countable and its canonical
+Pedersen ideals form a homogeneous filtration of that length](goal). -/
 lemma preliminary_has_countable_canonical_filtration
-    (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hA : IsPreliminary A) (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hSep : Separability A)
+    (hA : IsPreliminary A) :
     pedersenLength A < omegaOne ∧
       IsHomogeneousFiltration (pedersenLength A) (canonicalPedersenIdeal (A := A)) := by
-  exact ⟨pedersenLength_lt_omegaOne hSep hA htrace,
-    (homogeneous_filtration hSep hRep hA htrace).1⟩
+  exact ⟨pedersenLength_lt_omegaOne hSep hA,
+    (homogeneous_filtration hSep hA).1⟩
 
 -- @node: filtration_limit_kernel
 /-- For [a homogeneous ideal filtration of length δ](hyp:hI), if [λ is at most δ](hyp:hle),
@@ -452,16 +449,13 @@ lemma pedersenLength_le_homogeneousFiltration {δ : Ordinal.{u + 1}}
   exact locallyConstant_dimensionWeight_of_homogeneousDecomposition (hI.2.2.2.2 α hα)
 
 -- @node: thm:preliminary
-/-- If [the algebra is separable](hyp:hSep), [its representations are nondegenerate](hyp:hRep),
-[it has a countable dense subset](hyp:hA), and [the Archbold–Somerset
-trace estimate holds](hyp:h_trace_of_gate), then [the algebra is preliminary exactly when
-it admits a countable homogeneous ideal filtration; when it is preliminary, its Pedersen
-length and rank are countable, and its canonical Pedersen filtration has the least length
-among all countable homogeneous ideal filtrations](goal). -/
+/-- If [the algebra is separable](hyp:hSep) and [it has a countable dense subset](hyp:hA), then [the
+algebra is preliminary exactly when it admits a countable homogeneous ideal filtration; when it is
+preliminary, its Pedersen length and rank are countable, and its canonical Pedersen filtration has
+the least length among all countable homogeneous ideal filtrations](goal). -/
 theorem preliminary_iff_filtration
-    (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hA : PreliminaryDomain A)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hSep : Separability A)
+    (hA : PreliminaryDomain A) :
     (IsPreliminary A ↔ ∃ δ < omegaOne,
       ∃ I : Ordinal.{u + 1} → ClosedIdeal A, IsHomogeneousFiltration δ I) ∧
     (IsPreliminary A → pedersenLength A < omegaOne ∧ pedersenRank A < omegaOne ∧
@@ -469,8 +463,7 @@ theorem preliminary_iff_filtration
       IsLeast {δ : Ordinal.{u + 1} | δ < omegaOne ∧
         ∃ I : Ordinal.{u + 1} → ClosedIdeal A, IsHomogeneousFiltration δ I}
         (pedersenLength A)) := by
-  have hforward := preliminary_has_countable_canonical_filtration hSep hRep
-    (htrace := h_trace_of_gate)
+  have hforward := preliminary_has_countable_canonical_filtration hSep
   suffices hremaining :
       (∀ δ < omegaOne, ∀ I : Ordinal.{u + 1} → ClosedIdeal A,
         IsHomogeneousFiltration δ I → IsTypeI A) ∧
@@ -485,7 +478,7 @@ theorem preliminary_iff_filtration
     · rintro ⟨δ, hδ, I, hI⟩
       exact ⟨hremaining.1 δ hδ I hI, finiteWeight_of_homogeneousFiltration hI⟩
     · intro hp
-      exact ⟨(hforward hp).1, pedersenRank_lt_omegaOne hSep hp h_trace_of_gate,
+      exact ⟨(hforward hp).1, pedersenRank_lt_omegaOne hSep hp,
         (hforward hp).2, hremaining.2 hp⟩
   refine ⟨?_, ?_⟩
   · intro δ _ I hI

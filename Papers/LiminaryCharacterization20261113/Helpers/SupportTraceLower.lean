@@ -123,21 +123,19 @@ lemma iSup_representationTrace_rankCutoffElement_eq_top_of_elementWeight_eq_top
   rw [hinf] at h
   exact top_le_iff.mp h
 
-/-- For an algebra whose spectrum has a countable base, suppose [an element is positive](hyp:ha),
-[at every spectrum point each rank cutoff has trace at most the element weight there](hyp:hupper),
-and [the Archbold–Somerset estimate bounds finite sums of traces at limits of a convergent
-net by the lower limit of traces along that net](hyp:htrace). Then [the element weight is
-a weight on the spectrum: for every sequence, each finite sum of weights at distinct limits
-of the whole sequence is bounded by the lower limit of weights along the sequence](goal). -/
+/-- For an algebra whose spectrum has a countable base, suppose [an element is positive](hyp:ha) and
+[at every spectrum point each rank cutoff has trace at most the element weight there](hyp:hupper).
+Then [the element weight is a weight on the spectrum: for every sequence, each finite sum of weights
+at distinct limits of the whole sequence is bounded by the lower limit of weights along the
+sequence](goal). -/
 -- @node: elementWeight_isWeight_of_rankCutoff_trace_le
 lemma elementWeight_isWeight_of_rankCutoff_trace_le
     {A : Type u} [NonUnitalCStarAlgebra A] [SecondCountableTopology (Spectrum A)]
     {a : A} (ha : Positive a)
     (hupper : ∀ m (t : Spectrum A), representationTrace (rankCutoffElement a m) t ≤
-      (elementWeight a t).toENNReal)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+      (elementWeight a t).toENNReal) :
     IsWeight (elementWeight a) := by
-  apply elementWeight_isWeight_of_rankCutoff_sup a _ htrace
+  apply elementWeight_isWeight_of_rankCutoff_sup a _
   intro t
   exact le_antisymm (iSup_le fun m ↦ hupper m t)
     (elementWeight_le_iSup_representationTrace_rankCutoffElement ha t)

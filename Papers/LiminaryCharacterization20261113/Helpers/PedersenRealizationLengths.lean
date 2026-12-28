@@ -82,39 +82,30 @@ lemma c0Sum_goodRealization (D : ℕ → BundledUnitalCStar)
     c0Sum_isAF D (fun n ↦ (hD n).2.2.2.1), e.surjective.countable, e.t2Space⟩
 
 -- @node: successor_pedersen_length_realization
-/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages,
-and have successor heights cofinal in each positive countable stage](hyp:hβ),
-[the Archbold–Somerset trace estimate holds](hyp:htrace), and [the Hida–Koszmider
-criterion equating scatteredness with countable self-adjoint spectra holds for the recursive
-family](hyp:hscattered). For [a nonzero countable successor ordinal](hyp:hη),
-[there is a nonzero separable unital approximately finite-dimensional type I algebra
-with finite-dimensional irreducible representations and countable compact Hausdorff spectrum
-whose Pedersen length is that ordinal](goal). -/
+/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages, and have
+successor heights cofinal in each positive countable stage](hyp:hβ). For [a nonzero countable
+successor ordinal](hyp:hη), [there is a nonzero separable unital approximately finite-dimensional
+type I algebra with finite-dimensional irreducible representations and countable compact Hausdorff
+spectrum whose Pedersen length is that ordinal](goal). -/
 lemma successor_pedersen_length_realization
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (η : Ordinal.{1}) (hη : η ∈ nonzeroCountableSuccessors) :
     ∃ B : BundledUnitalCStar, GoodUnitalRealization B ∧ pedersenLength B.1 = η := by
   obtain ⟨_, hcount, α, rfl⟩ := hη
   have hα : α < omegaOne := lt_trans (lt_add_one α) hcount
-  obtain ⟨hg, hlen, _⟩ := successor_realization β hβ htrace hscattered α hα
+  obtain ⟨hg, hlen, _⟩ := successor_realization β hβ α hα
   exact ⟨realizationAlgebra β hβ α, hg, hlen⟩
 
 -- @node: limit_pedersen_length_realization
-/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages,
-and have successor heights cofinal in each positive countable stage](hyp:hβ),
-[the Archbold–Somerset trace estimate holds](hyp:htrace), and [the Hida–Koszmider
-scatteredness criterion holds for the recursive family](hyp:hscattered). If the target ordinal
-is [positive](hyp:hpos), [countable](hyp:hcount), and [a limit ordinal](hyp:_hlimit),
-[there is a sequence of countable ordinals below it whose successor heights have that
-supremum, such that the direct sum of the corresponding recursive algebras is nonzero,
-separable, approximately finite-dimensional and type I with finite-dimensional irreducible
-representations, has countable Hausdorff spectrum, and has the target Pedersen length](goal). -/
+/-- Assume [the chosen ordinal sequences are nondecreasing, lie below their stages, and have
+successor heights cofinal in each positive countable stage](hyp:hβ). If the target ordinal is
+[positive](hyp:hpos), [countable](hyp:hcount), and [a limit ordinal](hyp:_hlimit), [there is a
+sequence of countable ordinals below it whose successor heights have that supremum, such that the
+direct sum of the corresponding recursive algebras is nonzero, separable, approximately
+finite-dimensional and type I with finite-dimensional irreducible representations, has countable
+Hausdorff spectrum, and has the target Pedersen length](goal). -/
 lemma limit_pedersen_length_realization
     (β : Ordinal.{1} → ℕ → Ordinal.{1}) (hβ : CofinalChoice β)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hscattered : HidaKoszmiderScatteredCriterion β hβ)
     (η : Ordinal.{1}) (hpos : 0 < η) (hcount : η < omegaOne)
     (_hlimit : Order.IsSuccLimit η) :
     ∃ a : ℕ → Ordinal.{1}, (∀ n, a n < η ∧ a n < omegaOne) ∧
@@ -122,7 +113,7 @@ lemma limit_pedersen_length_realization
       GoodRealization (c0Sum (fun n ↦ (realizationAlgebra β hβ (a n)).1)) ∧
       pedersenLength (c0Sum (fun n ↦ (realizationAlgebra β hβ (a n)).1)) = η := by
   have hcof := hβ η hpos hcount
-  have hstage (n : ℕ) := successor_realization β hβ htrace hscattered (β η n)
+  have hstage (n : ℕ) := successor_realization β hβ (β η n)
     (lt_trans (hcof.2.1 n) hcount)
   refine ⟨β η, fun n ↦ ⟨hcof.2.1 n, lt_trans (hcof.2.1 n) hcount⟩,
     hcof.2.2, c0Sum_goodRealization _ (fun n ↦ (hstage n).choose.1), ?_⟩

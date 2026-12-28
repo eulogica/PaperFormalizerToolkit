@@ -72,17 +72,15 @@ lemma fellLevelSet_isOpen (hA : IsTypeI A) (γ : Ordinal.{u + 1})
   pointFellRank_sublevel_isOpen hA γ
 
 -- @node: preliminary_fell_rank_bounds
-/-- If [A is separable](hyp:hSep), [A is type I with finite-dimensional irreducible
-representations](hyp:hA), and [the Archbold–Somerset trace estimate holds](hyp:htrace),
-then [each point's Fell rank is at most its Pedersen rank, and the algebra's Fell rank
-is at most its Pedersen rank](goal). -/
-lemma preliminary_fell_rank_bounds (hSep : Separability A) (hA : IsPreliminary A)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- If [A is separable](hyp:hSep) and [A is type I with finite-dimensional irreducible
+representations](hyp:hA), then [each point's Fell rank is at most its Pedersen rank, and the
+algebra's Fell rank is at most its Pedersen rank](goal). -/
+lemma preliminary_fell_rank_bounds (hSep : Separability A) (hA : IsPreliminary A) :
     (∀ t : Spectrum A, pointFellRank hA.1 t ≤ (pointPedersenRank t : WithTop Ordinal)) ∧
       fellRank hA.1 ≤ (pedersenRank A : WithTop Ordinal) := by
   obtain ⟨h, hh⟩ := blackadar_separable_strictly_positive_exists hSep
   have heq := elementWeight_eq_dimensionWeight_of_strictlyPositive hh
-  have hw := dimensionWeight_isWeight_of_separable hSep htrace
+  have hw := dimensionWeight_isWeight_of_separable hSep
   have : T1Space (Spectrum A) := spectrum_t1_of_finite_dimensionWeight hw hA.2
   have hX : PreliminarySpace (Spectrum A) (dimensionWeight A) :=
     ⟨hw.toSecondCountableTopology, spectrum_locallyCompact,
@@ -133,21 +131,20 @@ lemma spaceRank_lt_omegaOne_of_preliminary {X : Type u} [TopologicalSpace X]
   exact Ordinal.isPrincipal_mul_ord (Cardinal.aleph0_le_aleph 1) hω hα
 
 -- @node: sectionRank_lt_omegaOne
-/-- If [A is separable](hyp:hSep), [its irreducible representations are nonzero and
-nondegenerate](hyp:hRep), [A is type I](hyp:hA), [a is positive with positive finite
-represented rank on an open neighborhood U of t](hyp:hs), and [the Archbold–Somerset
-trace estimate holds](hyp:htrace), then [the section rank of a on U is countable](goal). -/
-lemma sectionRank_lt_omegaOne (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
+/-- If [A is separable](hyp:hSep), [A is type I](hyp:hA), and [a is positive with positive finite
+represented rank on an open neighborhood U of t](hyp:hs), then [the section rank of a on U is
+countable](goal). -/
+lemma sectionRank_lt_omegaOne (hSep : Separability A)
     (hA : IsTypeI A) {t : Spectrum A} {U : Set (Spectrum A)} {a : A}
-    (hs : LocalSection A t U a) (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hs : LocalSection A t U a) :
     sectionRank U a < omegaOne := by
-  obtain ⟨hB, e, _, he, _⟩ := hereditary_section hSep hRep hA hs htrace
+  obtain ⟨hB, e, _, he, _⟩ := hereditary_section hSep hA hs
   let B := sectionHereditaryAlgebra U a
   have : TopologicalSpace.SeparableSpace A := hSep
   have : SecondCountableTopology A := inferInstance
   have hSepB : Separability B :=
     (inferInstance : TopologicalSpace.SeparableSpace B)
-  have hw := dimensionWeight_isWeight_of_separable hSepB htrace
+  have hw := dimensionWeight_isWeight_of_separable hSepB
   have : T1Space (Spectrum B) := spectrum_t1_of_finite_dimensionWeight hw hB.2
   have hX : PreliminarySpace (Spectrum B) (dimensionWeight B) :=
     ⟨hw.toSecondCountableTopology, spectrum_locallyCompact,
@@ -165,14 +162,11 @@ lemma sectionRank_lt_omegaOne (hSep : Separability A) (hRep : RepresentationsNon
   exact hr.trans_lt (spaceRank_lt_omegaOne_of_preliminary (dimensionWeight B) hX)
 
 -- @node: localSections_iff_fellRank_countable
-/-- If [A is separable](hyp:hSep), [its irreducible representations are nonzero and
-nondegenerate](hyp:hRep), [A is type I](hyp:hA), and [the Archbold–Somerset trace estimate
-holds](hyp:htrace), then [every spectral point admits a positive element of positive
-finite represented rank on an open neighborhood if and only if the Fell rank of A is
-less than the first uncountable ordinal](goal). -/
+/-- If [A is separable](hyp:hSep) and [A is type I](hyp:hA), then [every spectral point admits a
+positive element of positive finite represented rank on an open neighborhood if and only if the Fell
+rank of A is less than the first uncountable ordinal](goal). -/
 lemma localSections_iff_fellRank_countable
-    (hSep : Separability A) (hRep : RepresentationsNondegenerate A) (hA : IsTypeI A)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (hSep : Separability A) (hA : IsTypeI A) :
     (∀ t : Spectrum A, ∃ U a, LocalSection A t U a) ↔
       fellRank hA < (omegaOne : WithTop Ordinal.{u + 1}) := by
   classical
@@ -184,7 +178,7 @@ lemma localSections_iff_fellRank_countable
       intro t _
       obtain ⟨U, a, hs⟩ := hlocal t
       exact Set.mem_iUnion.mpr ⟨⟨sectionRank U a,
-        sectionRank_lt_omegaOne hSep hRep hA hs htrace⟩,
+        sectionRank_lt_omegaOne hSep hA hs⟩,
         pointFellRank_le_sectionRank hA hs⟩
     obtain ⟨C, hC, hcov⟩ := isLindelof_univ.elim_countable_subcover
       (fun γ : D ↦ fellLevelSet hA γ.1 γ.2) (fun γ ↦ fellLevelSet_isOpen hA γ.1 γ.2) hcover
@@ -224,15 +218,11 @@ lemma isCompactOperator_of_finite_closedRangeDimension
   exact (isCompactOperator_of_locallyCompactSpace_rng V.subtypeL).comp_clm f
 
 -- @node: localSections_isLiminary
-/-- If [A is separable](hyp:hSep), [its irreducible representations are nonzero and
-nondegenerate](hyp:hRep), [A is type I](hyp:hA), [every spectral point admits a positive
-element of positive finite represented rank on an open neighborhood](hyp:hlocal), and
-[the Archbold–Somerset trace estimate holds](hyp:htrace), then [A is liminary: every
-element acts as a compact operator in every irreducible representation](goal). -/
-lemma localSections_isLiminary (hSep : Separability A)
-    (hRep : RepresentationsNondegenerate A) (hA : IsTypeI A)
-    (hlocal : ∀ t : Spectrum A, ∃ U a, LocalSection A t U a)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) : IsLiminary A := by
+/-- If [A is separable](hyp:hSep), [A is type I](hyp:hA), and [every spectral point admits a
+positive element of positive finite represented rank on an open neighborhood](hyp:hlocal), then [A
+is liminary: every element acts as a compact operator in every irreducible representation](goal). -/
+lemma localSections_isLiminary (hSep : Separability A) (hA : IsTypeI A)
+    (hlocal : ∀ t : Spectrum A, ∃ U a, LocalSection A t U a) : IsLiminary A := by
   classical
   let J : TwoSidedIdeal A := TwoSidedIdeal.mk'
     {a | ∀ π : HilbertRepresentation.{u, u} A, IsCompactOperator (π.ρ a)}
@@ -256,7 +246,7 @@ lemma localSections_isLiminary (hSep : Separability A)
     apply Set.eq_univ_of_forall
     intro t
     obtain ⟨U, a, hs⟩ := hlocal t
-    obtain ⟨_, e, _, _, hbweight⟩ := hereditary_section hSep hRep hA hs htrace
+    obtain ⟨_, e, _, _, hbweight⟩ := hereditary_section hSep hA hs
     have : TopologicalSpace.SeparableSpace A := hSep
     have : SecondCountableTopology A := inferInstance
     have hSepB : Separability (sectionHereditaryAlgebra U a) :=

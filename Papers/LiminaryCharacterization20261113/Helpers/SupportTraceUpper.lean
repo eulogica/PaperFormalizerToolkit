@@ -201,29 +201,26 @@ lemma iSup_representationTrace_rankCutoffElement_eq_elementWeight
     representationTrace_rankCutoffElement_le_elementWeight ha m t)
     (elementWeight_le_iSup_representationTrace_rankCutoffElement ha t)
 
-/-- If [an algebra element a is positive](hyp:ha) and [the Archbold–Somerset trace estimate
-holds](hyp:htrace), then [for every sequence in the spectrum, the sum of the closed-range
-dimensions of a over all limits of the sequence is at most the lower limit of those
-dimensions along the sequence](goal). -/
+/-- If [an algebra element a is positive](hyp:ha), then [for every sequence in the spectrum, the sum
+of the closed-range dimensions of a over all limits of the sequence is at most the lower limit of
+those dimensions along the sequence](goal). -/
 -- @node: elementWeight_weightInequality_of_positive
 lemma elementWeight_weightInequality_of_positive
-    {A : Type u} [NonUnitalCStarAlgebra A] {a : A} (ha : Positive a)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    {A : Type u} [NonUnitalCStarAlgebra A] {a : A} (ha : Positive a) :
     WeightInequality (elementWeight a) := by
   exact elementWeight_inequality_of_trace_approximants a (rankCutoffElement a)
     (rankCutoffElement_positive a) (representationTrace_rankCutoffElement_monotone a)
-    (iSup_representationTrace_rankCutoffElement_eq_elementWeight ha) htrace
+    (iSup_representationTrace_rankCutoffElement_eq_elementWeight ha)
 
-/-- On a second-countable spectrum, if [an algebra element a is positive](hyp:ha) and
-[the Archbold–Somerset trace estimate holds](hyp:htrace), then [the closed-range dimension
-function of a is a weight: its values are extended natural numbers, and its sum over
-all limits of any sequence is at most its lower limit along that sequence](goal). -/
+/-- On a second-countable spectrum, if [an algebra element a is positive](hyp:ha), then [the
+closed-range dimension function of a is a weight: its values are extended natural numbers, and its
+sum over all limits of any sequence is at most its lower limit along that sequence](goal). -/
 -- @node: elementWeight_isWeight_of_positive
 lemma elementWeight_isWeight_of_positive
     {A : Type u} [NonUnitalCStarAlgebra A] [SecondCountableTopology (Spectrum A)]
-    {a : A} (ha : Positive a) (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    {a : A} (ha : Positive a) :
     IsWeight (elementWeight a) := by
   exact elementWeight_isWeight_of_rankCutoff_trace_le ha
-    (representationTrace_rankCutoffElement_le_elementWeight ha) htrace
+    (representationTrace_rankCutoffElement_le_elementWeight ha)
 
 end Papers.LiminaryCharacterization20261113

@@ -12,17 +12,15 @@ open Set Filter Helpers
 open scoped Topology ENNReal ComplexOrder CStarAlgebra
 
 -- @node: lem:unitization-spectrum
-/-- Suppose a sequence of unital complex C*-algebras has [separable components](hyp:hSep),
-[every irreducible representation of each component is nonzero and nondegenerate](hyp:hRep), and
-[nontrivial components of type I with finite-dimensional irreducible representations
-and compact Hausdorff spectra](hyp:hD). Then [the spectrum of the scalar unitization
-of their c₀ direct sum is homeomorphic to the one-point compactification of the disjoint
-union of their spectra: the scalar quotient character corresponds to infinity and has
-dimension one, component representation dimensions are preserved, and every neighborhood
-of infinity contains all points of all but finitely many components](goal). -/
+/-- Suppose a sequence of unital complex C*-algebras has [separable components](hyp:hSep) and
+[nontrivial components of type I with finite-dimensional irreducible representations and compact
+Hausdorff spectra](hyp:hD). Then [the spectrum of the scalar unitization of their c₀ direct sum is
+homeomorphic to the one-point compactification of the disjoint union of their spectra: the scalar
+quotient character corresponds to infinity and has dimension one, component representation
+dimensions are preserved, and every neighborhood of infinity contains all points of all but finitely
+many components](goal). -/
 lemma unitization_spectrum (D : ℕ → BundledUnitalCStar)
     (hSep : ∀ n, Separability (D n).1)
-    (hRep : ∀ n, RepresentationsNondegenerate (D n).1)
     (hD : UnitizationSpectrumDomain D) :
     ∃ e : Spectrum (Unitization ℂ (c0Sum (fun n ↦ (D n).1))) ≃ₜ
       OnePoint (Σ n, Spectrum (D n).1),

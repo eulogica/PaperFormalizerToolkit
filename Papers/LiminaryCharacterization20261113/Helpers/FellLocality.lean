@@ -309,22 +309,19 @@ lemma pointFellRank_ideal_le_ambient (hSep : Separability A)
     (WithTop.coe_le_coe.mpr (hrank.le.trans hr))
 
 -- @node: prop:fell-locality
-/-- Suppose [the algebra is separable](hyp:hSep), [all its irreducible representations are
-nonzero and nondegenerate](hyp:hRep), [it is type I and I is a closed ideal](hyp:hI), and [the
-Archbold–Somerset trace estimate holds](hyp:h_trace_of_gate). Then [I is type I and its
-Fell point ranks agree with the corresponding ambient Fell point ranks; moreover, if all
-ambient irreducible representations are finite dimensional, the ambient Fell point ranks
-and global Fell rank are bounded above by the corresponding Pedersen ranks](goal). -/
-lemma fell_locality (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (I : TwoSidedIdeal A) (hI : FellLocalityIdeal I)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+/-- Suppose [the algebra is separable](hyp:hSep) and [it is type I and I is a closed ideal](hyp:hI).
+Then [I is type I and its Fell point ranks agree with the corresponding ambient Fell point ranks;
+moreover, if all ambient irreducible representations are finite dimensional, the ambient Fell point
+ranks and global Fell rank are bounded above by the corresponding Pedersen ranks](goal). -/
+lemma fell_locality (hSep : Separability A)
+    (I : TwoSidedIdeal A) (hI : FellLocalityIdeal I) :
     (∃ hIdeal : IsTypeI (idealSubalgebra I hI.2),
       ∀ t : Spectrum (idealSubalgebra I hI.2),
         pointFellRank hIdeal t = pointFellRank hI.1 (idealDualHomeomorph I hI.2 t).1) ∧
       (FellLocalityPreliminary A →
         (∀ t : Spectrum A, pointFellRank hI.1 t ≤ (pointPedersenRank t : WithTop Ordinal)) ∧
         fellRank hI.1 ≤ (pedersenRank A : WithTop Ordinal)) := by
-  refine ⟨?_, fun hpre ↦ preliminary_fell_rank_bounds hSep hpre h_trace_of_gate⟩
+  refine ⟨?_, fun hpre ↦ preliminary_fell_rank_bounds hSep hpre⟩
   suffices hremaining : ∃ hIdeal : IsTypeI (idealSubalgebra I hI.2),
       ∀ t : Spectrum (idealSubalgebra I hI.2),
         pointFellRank hIdeal t ≤ pointFellRank hI.1 (idealDualHomeomorph I hI.2 t).1 by
@@ -356,13 +353,12 @@ lemma localSection_rank_le_of_rank_one_patch {t : Spectrum A}
     (fun s : V ↦ elementWeight b s.1) f (by fun_prop) α
     (fun s ↦ (hsb.finiteSupport s.1 s.2).1) heq hone
 
-/-- Suppose [the algebra is separable](hyp:hSep) and [is type I with finite-dimensional
-irreducible representations](hyp:hA), [I is closed](hyp:hI), and [the open spectral set of
-I is the complement of the derivative of order α of the representation-dimension
-weight](hyp:hopen). If [p is positive in the quotient by I](hyp:hp), [its weight is at most
-one at every quotient spectral point](hyp:hpone), [its weight at q₀ is one](hyp:hp₀), and
-[the Archbold–Somerset trace estimate holds](hyp:htrace), then [the ambient Fell point rank
-at the point corresponding to q₀ is at most ω times α plus one](goal). -/
+/-- Suppose [the algebra is separable](hyp:hSep) and [is type I with finite-dimensional irreducible
+representations](hyp:hA), [I is closed](hyp:hI), and [the open spectral set of I is the complement
+of the derivative of order α of the representation-dimension weight](hyp:hopen). If [p is positive
+in the quotient by I](hyp:hp), [its weight is at most one at every quotient spectral
+point](hyp:hpone), and [its weight at q₀ is one](hyp:hp₀), then [the ambient Fell point rank at the
+point corresponding to q₀ is at most ω times α plus one](goal). -/
 -- @node: pointFellRank_le_of_quotient_rank_one_patch
 lemma pointFellRank_le_of_quotient_rank_one_patch (hSep : Separability A)
     (hA : IsPreliminary A) (I : TwoSidedIdeal A) (hI : IsClosed (I : Set A))
@@ -370,30 +366,24 @@ lemma pointFellRank_le_of_quotient_rank_one_patch (hSep : Separability A)
     (hopen : idealOpenSet I = (weightDerivative (dimensionWeight A) α)ᶜ)
     {p : ClosedIdealQuotient I hI} (hp : Positive p)
     (hpone : ∀ q : Spectrum (ClosedIdealQuotient I hI), elementWeight p q ≤ 1)
-    (q₀ : Spectrum (ClosedIdealQuotient I hI)) (hp₀ : elementWeight p q₀ = 1)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+    (q₀ : Spectrum (ClosedIdealQuotient I hI)) (hp₀ : elementWeight p q₀ = 1) :
     pointFellRank hA.1 (quotientDualHomeomorph I hI q₀).1 ≤
       ((omegaMul α + 1 : Ordinal) : WithTop Ordinal) := by
   obtain ⟨V, b, hs, hr⟩ :=
-    sectionRank_le_of_quotient_rank_one_patch hSep hA I hI α hopen hp hpone q₀ hp₀ htrace
+    sectionRank_le_of_quotient_rank_one_patch hSep hA I hI α hopen hp hpone q₀ hp₀
   exact (pointFellRank_le_sectionRank hA.1 hs).trans (WithTop.coe_le_coe.mpr hr)
 
 set_option maxHeartbeats 1000000 in
 -- @node: lem:rank-one-reduction
-/-- Suppose [the algebra is separable](hyp:hSep), [all its irreducible representations are
-nonzero and nondegenerate](hyp:hRep), [it is type I](hyp:hA), [a is a local section at t on U](hyp:hs),
-and [α is the point order at t of the weight of a restricted to U](hyp:hα). If [the
-Archbold–Somerset trace estimate holds](hyp:h_trace_of_gate) and [Fell's local triviality
-theorem for homogeneous algebras holds](hyp:h_homogeneous_of_gate), then [the Fell point rank
-at t is at most ω times α plus one](goal). -/
-lemma rank_one_reduction (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
+/-- Suppose [the algebra is separable](hyp:hSep), [it is type I](hyp:hA), [a is a local section at t
+on U](hyp:hs), and [α is the point order at t of the weight of a restricted to U](hyp:hα). Then [the
+Fell point rank at t is at most ω times α plus one](goal). -/
+lemma rank_one_reduction (hSep : Separability A)
     (hA : IsTypeI A) {t : Spectrum A} {U : Set (Spectrum A)} {a : A}
     (hs : LocalSection A t U a) (α : Ordinal.{u + 1})
-    (hα : RankOneOrder t U a hs.neighborhood.2 α)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1})
-    (h_homogeneous_of_gate : FellHomogeneousLocalTriviality.{u}) :
+    (hα : RankOneOrder t U a hs.neighborhood.2 α) :
     pointFellRank hA t ≤ ((omegaMul α + 1 : Ordinal) : WithTop Ordinal) := by
-  have hw := elementWeight_isWeight_of_separable hSep hs.positive h_trace_of_gate
+  have hw := elementWeight_isWeight_of_separable hSep hs.positive
   have hB := sectionHereditary_canonicalMap_isPreliminary hs
   obtain ⟨e, he, hd⟩ := sectionHereditary_elementWeight_homeomorph hs hw
   let q := e.symm ⟨t, hs.neighborhood.2⟩
@@ -412,7 +402,7 @@ lemma rank_one_reduction (hSep : Separability A) (hRep : RepresentationsNondegen
   have : TopologicalSpace.SeparableSpace A := hSep
   have : SecondCountableTopology A := inferInstance
   have hSepB : Separability B := (inferInstance : TopologicalSpace.SeparableSpace B)
-  have hwB := dimensionWeight_isWeight_of_separable hSepB h_trace_of_gate
+  have hwB := dimensionWeight_isWeight_of_separable hSepB
   have : T1Space (Spectrum B) := spectrum_t1_of_finite_dimensionWeight hwB hB.2
   have hXB : PreliminarySpace (Spectrum B) (dimensionWeight B) :=
     ⟨hwB.toSecondCountableTopology, spectrum_locallyCompact,
@@ -430,7 +420,7 @@ lemma rank_one_reduction (hSep : Separability A) (hRep : RepresentationsNondegen
   have : TopologicalSpace.SeparableSpace B := hSepB
   have hSepQ : Separability Q := separability_closedIdealQuotient hSepB I hI
   obtain ⟨z, V, hz, hV, hzV, hchart⟩ :=
-    homogeneous_ideal_local_matrix_patch hSepQ J hqJ n hn hhom h_homogeneous_of_gate
+    homogeneous_ideal_local_matrix_patch hSepQ J hqJ n hn hhom
   have hopen : idealOpenSet I = Fᶜ :=
     idealOpenSet_idealOfSet_eq (weightDerivative_isClosed _ β).isOpen_compl
   have hqpoint : (quotientDualHomeomorph I hI q₀).1 = q := hq₀
@@ -438,7 +428,7 @@ lemma rank_one_reduction (hSep : Separability A) (hRep : RepresentationsNondegen
       (∀ s : Spectrum Q, elementWeight p s ≤ 1) ∧ elementWeight p q₀ = 1 by
     obtain ⟨p, hp, hpone, hp₀⟩ := hpatch
     have hbound := pointFellRank_le_of_quotient_rank_one_patch
-      hSepB hB I hI β hopen hp hpone q₀ hp₀ h_trace_of_gate
+      hSepB hB I hI β hopen hp hpone q₀ hp₀
     rw [hqpoint] at hbound
     exact hbound
   let K := idealOfSet V
@@ -468,6 +458,6 @@ lemma rank_one_reduction (hSep : Separability A) (hRep : RepresentationsNondegen
     rw [hhom]
     exact ENat.natCast_ne_top n
   obtain ⟨chart⟩ := hchart
-  exact positive_rank_one_patch_of_matrix_chart hSepK hfK h_trace_of_gate chart zV
+  exact positive_rank_one_patch_of_matrix_chart hSepK hfK chart zV
 
 end Papers.LiminaryCharacterization20261113

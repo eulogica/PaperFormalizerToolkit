@@ -626,19 +626,14 @@ theorem nonunitalMatrixSpectrumHomeomorph_dimension {A : Type}
 
 -- @node: lem:sums
 /-- For [a countable family of separable type I algebras with finite-dimensional irreducible
-representations](hyp:hD), [each separable](hyp:hSep)
-and [each having nondegenerate irreducible representations](hyp:hRep), assume [the
-Archbold–Somerset trace estimate](hyp:h_trace_of_gate). Then [the c₀ direct sum is type I,
-its Pedersen length, Pedersen rank, and Fell rank are the respective suprema of those of its
-summands; moreover, every positive-size matrix amplification of any type I algebra with
-finite-dimensional irreducible representations preserves Pedersen length, admits a spectrum
-homeomorphism preserving every dimension-weight derivative, and has Pedersen rank ω times α
-plus d times m whenever the original algebra has last stratum at α with maximal dimension
-m](goal). -/
+representations](hyp:hD), [each separable](hyp:hSep), [the c₀ direct sum is type I, its Pedersen
+length, Pedersen rank, and Fell rank are the respective suprema of those of its summands; moreover,
+every positive-size matrix amplification of any type I algebra with finite-dimensional irreducible
+representations preserves Pedersen length, admits a spectrum homeomorphism preserving every
+dimension-weight derivative, and has Pedersen rank ω times α plus d times m whenever the original
+algebra has last stratum at α with maximal dimension m](goal). -/
 lemma sums_and_amplification {ι : Type} (D : ι → BundledCStar.{0}) (hD : SumsFamily D)
-    (hSep : ∀ i, Separability (D i).1)
-    (hRep : ∀ i, RepresentationsNondegenerate (D i).1)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1}) :
+    (hSep : ∀ i, Separability (D i).1) :
     (∃ hsum : IsTypeI (c0Sum (fun i ↦ (D i).1)),
       pedersenLength (c0Sum (fun i ↦ (D i).1)) = ⨆ i, pedersenLength (D i).1 ∧
       pedersenRank (c0Sum (fun i ↦ (D i).1)) = ⨆ i, pedersenRank (D i).1 ∧
@@ -655,7 +650,7 @@ lemma sums_and_amplification {ι : Type} (D : ι → BundledCStar.{0}) (hD : Sum
   have hsum := c0Nonunital_isPreliminary (fun i ↦ (D i).1) (fun i ↦ (hD.2 i).1)
   have hex (i : ι) : ∃ α : Ordinal.{1},
       weightDerivative (dimensionWeight (D i).1) α = ∅ := by
-    have hw := dimensionWeight_isWeight_of_separable (hSep i) h_trace_of_gate
+    have hw := dimensionWeight_isWeight_of_separable (hSep i)
     obtain ⟨α, _, hα⟩ := weightDerivative_exhausts_countable _
       (dimensionWeight_preliminarySpace (hD.2 i).1 hw)
     exact ⟨α, hα⟩

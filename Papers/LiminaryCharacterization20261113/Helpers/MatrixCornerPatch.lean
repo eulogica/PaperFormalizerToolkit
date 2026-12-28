@@ -216,22 +216,20 @@ lemma starAlgEquiv_commuting_sandwiches_of_diagonal
   simp only [e.apply_symm_apply]
   exact finiteMatrixEntryField_diagonal_sandwiches_commute g i (e x) (e y)
 
-/-- Suppose [the algebra is separable](hyp:hSep), [all its irreducible representation
-dimensions are finite](hyp:hf), and [the Archbold–Somerset trace estimate holds](hyp:htrace).
-If [a positive element has commuting sandwiches and nonzero represented rank at a chosen
-spectrum point](hyp:hcorner), then [there is a positive element with represented rank
-at most one everywhere and exactly one at that point](goal). -/
+/-- Suppose [the algebra is separable](hyp:hSep) and [all its irreducible representation dimensions
+are finite](hyp:hf). If [a positive element has commuting sandwiches and nonzero represented rank at
+a chosen spectrum point](hyp:hcorner), then [there is a positive element with represented rank at
+most one everywhere and exactly one at that point](goal). -/
 -- @node: positive_rank_one_patch_of_commuting_sandwiches
 lemma positive_rank_one_patch_of_commuting_sandwiches
-    (hSep : Separability A) (hf : FiniteWeight (dimensionWeight A))
-    (htrace : ArchboldSomersetTraceEstimate.{v, v + 1}) (t : Spectrum A)
+    (hSep : Separability A) (hf : FiniteWeight (dimensionWeight A)) (t : Spectrum A)
     (hcorner : ∃ b : A, Positive b ∧
       (∀ x y : A, (b * x * b) * (b * y * b) = (b * y * b) * (b * x * b)) ∧
       elementWeight b t ≠ 0) :
     ∃ b : A, Positive b ∧ (∀ s : Spectrum A, elementWeight b s ≤ 1) ∧
       elementWeight b t = 1 := by
   obtain ⟨b, hb, hc, ht⟩ := hcorner
-  have hw := elementWeight_isWeight_of_separable hSep hb htrace
+  have hw := elementWeight_isWeight_of_separable hSep hb
   have hfinite : FiniteWeight (elementWeight b) := fun s ↦
     ne_top_of_le_ne_top (hf s) (elementWeight_le_dimensionWeight b s)
   have hbound := elementWeight_le_one_of_commuting_sandwiches hb hw hfinite hc
@@ -266,15 +264,13 @@ lemma matrix_chart_exists_nonzero_entry
   rw [map_sum]
   exact Finset.sum_eq_zero (fun j _ ↦ h _ i j)
 
-/-- If [the algebra is separable](hyp:hSep), [all its irreducible representation dimensions
-are finite](hyp:hf), and [the Archbold–Somerset trace estimate holds](hyp:htrace), then
-[a star-algebra isomorphism with a finite-matrix field algebra gives, at each spectrum
-point, a positive element with represented rank at most one everywhere and exactly one
-at that point](goal). -/
+/-- If [the algebra is separable](hyp:hSep) and [all its irreducible representation dimensions are
+finite](hyp:hf), then [a star-algebra isomorphism with a finite-matrix field algebra gives, at each
+spectrum point, a positive element with represented rank at most one everywhere and exactly one at
+that point](goal). -/
 -- @node: positive_rank_one_patch_of_matrix_chart
 lemma positive_rank_one_patch_of_matrix_chart
     (hSep : Separability A) (hf : FiniteWeight (dimensionWeight A))
-    (htrace : ArchboldSomersetTraceEstimate.{v, v + 1})
     (e : A ≃⋆ₐ[ℂ] C₀(X, CStarMatrix (Fin n) (Fin n) ℂ)) (t : Spectrum A) :
     ∃ b : A, Positive b ∧ (∀ s : Spectrum A, elementWeight b s ≤ 1) ∧
       elementWeight b t = 1 := by
@@ -289,7 +285,7 @@ lemma positive_rank_one_patch_of_matrix_chart
   have heq : b = e.symm (finiteMatrixEntryField (star g * g) j j) := by
     dsimp only [b, q]
     rw [← map_star, ← map_mul, finiteMatrixEntryField_star_mul_self]
-  apply positive_rank_one_patch_of_commuting_sandwiches hSep hf htrace t
+  apply positive_rank_one_patch_of_commuting_sandwiches hSep hf t
   refine ⟨b, hb, ?_, ?_⟩
   · rw [heq]
     exact starAlgEquiv_commuting_sandwiches_of_diagonal e (star g * g) j

@@ -70,20 +70,19 @@ lemma compactSpectrum_of_compactPrimitiveSpectrum
   exact hc.isCompact_univ
 
 -- @node: compact_spectrum_preliminary
-/-- Suppose the algebra is [separable](hyp:hSep), [nonzero with compact primitive
-spectrum](hyp:hc), and [preliminary](hyp:hA), and assume [the Archbold–Somerset trace
-estimate](hyp:htrace). Then [there are a countable ordinal α and an integer d at least one
-such that the Pedersen length is α + 1, the Pedersen rank is ω · α + d, and the dimension
-weight derivative at α is compact with greatest dimension d](goal). -/
+/-- Suppose the algebra is [separable](hyp:hSep), [nonzero with compact primitive spectrum](hyp:hc),
+and [preliminary](hyp:hA). Then [there are a countable ordinal α and an integer d at least one such
+that the Pedersen length is α + 1, the Pedersen rank is ω · α + d, and the dimension weight
+derivative at α is compact with greatest dimension d](goal). -/
 lemma compact_spectrum_preliminary (hSep : Separability A) (hc : CompactSpectrumNonzero A)
-    (hA : IsPreliminary A) (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+    (hA : IsPreliminary A) :
     ∃ α < omegaOne, ∃ d : ℕ, 1 ≤ d ∧ pedersenLength A = α + 1 ∧
       pedersenRank A = omegaMul α + d ∧
       IsCompact (weightDerivative (dimensionWeight A) α) ∧
       IsGreatest (dimensionWeight A '' weightDerivative (dimensionWeight A) α) (d : ℕ∞) := by
   have : CompactSpace (Spectrum A) := compactSpectrum_of_compactPrimitiveSpectrum hc.2
   have : Nonempty (Spectrum A) := nonempty_spectrum_of_nontrivial hc.1
-  have hw := dimensionWeight_isWeight_of_separable hSep htrace
+  have hw := dimensionWeight_isWeight_of_separable hSep
   exact compact_weighted_last_derivative (dimensionWeight A) dimensionWeight_pos hA.2
     (derivative_exhausts _ (dimensionWeight_preliminarySpace hA hw)).1
 
@@ -113,44 +112,33 @@ lemma compact_fellRank_attained (hA : IsTypeI A) [CompactSpace (Spectrum A)]
   exact (hs.trans (hη r).le).trans (hmax r hr)
 
 -- @node: compact_spectrum_fell_of_typeI
-/-- Suppose the algebra is [separable](hyp:hSep), [has nontrivial nondegenerate irreducible
-representations](hyp:hRep), is [nonzero with compact primitive spectrum](hyp:hc), is
-[type I](hyp:hA), and is [liminary](hyp:hlim). Assuming [the Archbold–Somerset trace
-estimate](hyp:htrace) and [local triviality of homogeneous Fell algebras](hyp:hhom),
-[its global Fell rank is attained at a point and equals ω · β + 1 for some countable
-ordinal β](goal). -/
-lemma compact_spectrum_fell_of_typeI (hSep : Separability A)
-    (hRep : RepresentationsNondegenerate A) (hc : CompactSpectrumNonzero A)
-    (hA : IsTypeI A) (hlim : IsLiminary A)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1})
-    (hhom : FellHomogeneousLocalTriviality.{0}) :
+/-- Suppose the algebra is [separable](hyp:hSep), is [nonzero with compact primitive
+spectrum](hyp:hc), is [type I](hyp:hA), and is [liminary](hyp:hlim). Then [its global Fell rank is
+attained at a point and equals ω · β + 1 for some countable ordinal β](goal). -/
+lemma compact_spectrum_fell_of_typeI (hSep : Separability A) (hc : CompactSpectrumNonzero A)
+    (hA : IsTypeI A) (hlim : IsLiminary A) :
     ∃ t : Spectrum A, ∃ β < omegaOne,
       fellRank hA = pointFellRank hA t ∧
       fellRank hA = ((omegaMul β + 1 : Ordinal) : WithTop Ordinal) := by
   have : CompactSpace (Spectrum A) := compactSpectrum_of_compactPrimitiveSpectrum hc.2
   have : Nonempty (Spectrum A) := nonempty_spectrum_of_nontrivial hc.1
-  have hcount := (localSections_iff_fellRank_countable hSep hRep hA htrace).mp
+  have hcount := (localSections_iff_fellRank_countable hSep hA).mp
     (fun t ↦ localSections_of_limininary hA hlim t)
   have hfinite (t : Spectrum A) : pointFellRank hA t ≠ ⊤ :=
     ne_top_of_lt ((le_iSup (pointFellRank hA) t).trans_lt hcount)
   obtain ⟨t, ht⟩ := compact_fellRank_attained hA hfinite
   obtain ⟨η, hη⟩ := WithTop.ne_top_iff_exists.mp (hfinite t)
-  obtain ⟨β, hβ, hform⟩ := (fell_point_form hSep hRep hA htrace hhom).1 t η hη.symm
+  obtain ⟨β, hβ, hform⟩ := (fell_point_form hSep hA).1 t η hη.symm
   exact ⟨t, β, hβ, ht, ht.trans (hη.symm.trans (congrArg
     (fun ξ : Ordinal.{1} ↦ (ξ : WithTop Ordinal)) hform))⟩
 
-/-- Suppose the algebra is [separable](hyp:hSep), [has nontrivial nondegenerate irreducible
-representations](hyp:hRep), is [nonzero](hyp:hne), and [has an identity](hyp:hunit), and assume
-[the Archbold–Somerset trace estimate](hyp:h_trace_of_gate) and
-[local triviality of homogeneous Fell algebras](hyp:h_homogeneous_of_gate). Then
-[if it is preliminary, its Pedersen length is α + 1 and its Pedersen rank is ω · α + d
-for a countable α and an integer d at least one, with compact dimension derivative at α
-having greatest dimension d; if it is liminary, it is type I and its Fell rank is attained
-at a point and equals ω · β + 1 for a countable β](goal). -/
-lemma compact_spectrum_unital (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hne : Nontrivial A) (hunit : HasUnit A)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_homogeneous_of_gate : FellHomogeneousLocalTriviality.{0}) :
+/-- Suppose the algebra is [separable](hyp:hSep), is [nonzero](hyp:hne), and [has an
+identity](hyp:hunit). Then [if it is preliminary, its Pedersen length is α + 1 and its Pedersen rank
+is ω · α + d for a countable α and an integer d at least one, with compact dimension derivative at α
+having greatest dimension d; if it is liminary, it is type I and its Fell rank is attained at a
+point and equals ω · β + 1 for a countable β](goal). -/
+lemma compact_spectrum_unital (hSep : Separability A)
+    (hne : Nontrivial A) (hunit : HasUnit A) :
     (CompactSpectrumPreliminary A →
       ∃ α < omegaOne, ∃ d : ℕ, 1 ≤ d ∧ pedersenLength A = α + 1 ∧
         pedersenRank A = omegaMul α + d ∧
@@ -163,25 +151,19 @@ lemma compact_spectrum_unital (hSep : Separability A) (hRep : RepresentationsNon
     ⟨hne, compactPrimitiveSpectrum_of_hasUnit hunit⟩
   refine ⟨?_, ?_⟩
   · intro hA
-    exact compact_spectrum_preliminary hSep hc hA h_trace_of_gate
+    exact compact_spectrum_preliminary hSep hc hA
   · intro hlim
     suffices hA : IsTypeI A by
-      exact ⟨hA, compact_spectrum_fell_of_typeI hSep hRep hc hA hlim
-        h_trace_of_gate h_homogeneous_of_gate⟩
+      exact ⟨hA, compact_spectrum_fell_of_typeI hSep hc hA hlim⟩
     exact isTypeI_of_isLiminary hlim
 
 -- @node: prop:compact-spectrum
-/-- For [a separable algebra](hyp:hSep) [whose irreducible representations are nontrivial
-and nondegenerate](hyp:hRep), assume [the Archbold–Somerset trace estimate](hyp:h_trace_of_gate)
-and [local triviality of homogeneous Fell algebras](hyp:h_homogeneous_of_gate). Then
-[both for a nonzero algebra with compact primitive spectrum and for a nonzero algebra
-with an identity, the following hold: in the preliminary case the Pedersen length is α + 1
-and rank is ω · α + d for a countable α and an integer d at least one, with compact dimension
-derivative at α having greatest dimension d; in the liminary case the algebra is type I
+/-- For [a separable algebra](hyp:hSep), [both for a nonzero algebra with compact primitive spectrum
+and for a nonzero algebra with an identity, the following hold: in the preliminary case the Pedersen
+length is α + 1 and rank is ω · α + d for a countable α and an integer d at least one, with compact
+dimension derivative at α having greatest dimension d; in the liminary case the algebra is type I
 and its Fell rank is attained at a point and equals ω · β + 1 for a countable β](goal). -/
-lemma compact_spectrum (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1})
-    (h_homogeneous_of_gate : FellHomogeneousLocalTriviality.{0}) :
+lemma compact_spectrum (hSep : Separability A) :
     (CompactSpectrumNonzero A →
       (CompactSpectrumPreliminary A →
       ∃ α < omegaOne, ∃ d : ℕ, 1 ≤ d ∧ pedersenLength A = α + 1 ∧
@@ -204,15 +186,13 @@ lemma compact_spectrum (hSep : Separability A) (hRep : RepresentationsNondegener
   · intro hc
     refine ⟨?_, ?_⟩
     · intro hA
-      exact compact_spectrum_preliminary hSep hc hA h_trace_of_gate
+      exact compact_spectrum_preliminary hSep hc hA
     · intro hlim
       suffices hA : IsTypeI A by
-        exact ⟨hA, compact_spectrum_fell_of_typeI hSep hRep hc hA hlim
-          h_trace_of_gate h_homogeneous_of_gate⟩
+        exact ⟨hA, compact_spectrum_fell_of_typeI hSep hc hA hlim⟩
       exact isTypeI_of_isLiminary hlim
   · intro _hne _hunit
-    exact compact_spectrum_unital hSep hRep _hne _hunit
-      h_trace_of_gate h_homogeneous_of_gate
+    exact compact_spectrum_unital hSep _hne _hunit
 
 /-- In [the ambient algebra](hyp:A), the [closed ideal generated](goal) by
 [a set of elements](hyp:S) is the intersection of all closed two-sided ideals containing
@@ -294,36 +274,32 @@ lemma sectionRank_support_eq_elementWeightRank (b : A) :
   rfl
 
 -- @node: elementWeight_support_subset_fellLevelSet
-/-- Suppose the algebra is [separable](hyp:hSep) and [type I](hyp:hA), [γ is countable](hyp:hγ),
-and the element is [positive](hyp:hb), [has finite weight at every point](hyp:hf), and
-[has element weight rank at most γ](hyp:hr). Under [the Archbold–Somerset trace
-estimate](hyp:htrace), [every point where the element weight is nonzero has point Fell
+/-- Suppose the algebra is [separable](hyp:hSep) and [type I](hyp:hA), [γ is countable](hyp:hγ), and
+the element is [positive](hyp:hb), [has finite weight at every point](hyp:hf), and [has element
+weight rank at most γ](hyp:hr). Then [every point where the element weight is nonzero has point Fell
 rank at most γ](goal). -/
 lemma elementWeight_support_subset_fellLevelSet (hSep : Separability A) (hA : IsTypeI A)
     (γ : Ordinal.{1}) (hγ : γ < omegaOne) {b : A} (hb : Positive b)
     (hf : FiniteWeight (elementWeight b))
-    (hr : elementWeightRank b ≤ γ) (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+    (hr : elementWeightRank b ≤ γ) :
     Function.support (elementWeight b) ⊆ fellLevelSet hA γ hγ := by
   intro t ht
   have hs := localSection_support_of_finiteWeight hb
-    (elementWeight_isWeight_of_separable hSep hb htrace) hf ⟨t, ht⟩
+    (elementWeight_isWeight_of_separable hSep hb) hf ⟨t, ht⟩
   apply (pointFellRank_le_sectionRank hA hs).trans
   apply WithTop.coe_le_coe.mpr
   rwa [sectionRank_support_eq_elementWeightRank]
 
 -- @node: localSection_exists_global_rank_realization
-/-- Suppose the algebra is [separable](hyp:hSep), [has nontrivial nondegenerate irreducible
-representations](hyp:hRep), and is [type I](hyp:hA), and [the element defines a local section
-at the specified point on U](hyp:hs). Under [the Archbold–Somerset trace estimate](hyp:htrace),
-[there is a positive element with finite weight everywhere whose nonzero weight set is
-exactly U and whose element weight rank equals the given section rank](goal). -/
-lemma localSection_exists_global_rank_realization (hSep : Separability A)
-    (hRep : RepresentationsNondegenerate A) (hA : IsTypeI A)
-    {t : Spectrum A} {U : Set (Spectrum A)} {a : A} (hs : LocalSection A t U a)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+/-- Suppose the algebra is [separable](hyp:hSep) and is [type I](hyp:hA), and [the element defines a
+local section at the specified point on U](hyp:hs). Then [there is a positive element with finite
+weight everywhere whose nonzero weight set is exactly U and whose element weight rank equals the
+given section rank](goal). -/
+lemma localSection_exists_global_rank_realization (hSep : Separability A) (hA : IsTypeI A)
+    {t : Spectrum A} {U : Set (Spectrum A)} {a : A} (hs : LocalSection A t U a) :
     ∃ b : A, Positive b ∧ FiniteWeight (elementWeight b) ∧
       Function.support (elementWeight b) = U ∧ elementWeightRank b = sectionRank U a := by
-  obtain ⟨_, _, _, _, hweight⟩ := hereditary_section hSep hRep hA hs htrace
+  obtain ⟨_, _, _, _, hweight⟩ := hereditary_section hSep hA hs
   have : TopologicalSpace.SeparableSpace A := hSep
   have : SecondCountableTopology A := inferInstance
   have hSepB : Separability (sectionHereditaryAlgebra U a) :=
@@ -370,15 +346,12 @@ lemma subset_generatedClosedIdeal (S : Set A) : S ⊆ generatedClosedIdeal S := 
   exact hI.2 hb
 
 -- @node: fellLevelIdeal_eq_generatedClosedIdeal
-/-- Suppose the algebra is [separable](hyp:hSep), [has nontrivial nondegenerate irreducible
-representations](hyp:hRep), and is [type I](hyp:hA), and [γ is countable](hyp:hγ).
-Under [the Archbold–Somerset trace estimate](hyp:htrace), [the Fell sublevel ideal at γ
-equals the closed ideal generated by positive elements with finite weight everywhere
-and element weight rank at most γ](goal). -/
-lemma fellLevelIdeal_eq_generatedClosedIdeal (hSep : Separability A)
-    (hRep : RepresentationsNondegenerate A) (hA : IsTypeI A) (γ : Ordinal.{1})
-    (hγ : γ < omegaOne)
-    (htrace : ArchboldSomersetTraceEstimate.{0, 1}) :
+/-- Suppose the algebra is [separable](hyp:hSep) and is [type I](hyp:hA), and [γ is
+countable](hyp:hγ). Then [the Fell sublevel ideal at γ equals the closed ideal generated by positive
+elements with finite weight everywhere and element weight rank at most γ](goal). -/
+lemma fellLevelIdeal_eq_generatedClosedIdeal (hSep : Separability A) (hA : IsTypeI A)
+    (γ : Ordinal.{1})
+    (hγ : γ < omegaOne) :
     fellLevelIdeal hA γ hγ = generatedClosedIdeal {b : A |
       Positive b ∧ FiniteWeight (elementWeight b) ∧ elementWeightRank b ≤ γ} := by
   let S : Set A := {b | Positive b ∧ FiniteWeight (elementWeight b) ∧
@@ -393,7 +366,7 @@ lemma fellLevelIdeal_eq_generatedClosedIdeal (hSep : Separability A)
     intro t ht
     obtain ⟨U, a, hs, hr⟩ := (pointFellRank_le_iff_section hA t γ).mp ht
     obtain ⟨b, hb, hf, hsupp, hbrank⟩ :=
-      localSection_exists_global_rank_realization hSep hRep hA hs htrace
+      localSection_exists_global_rank_realization hSep hA hs
     have hbJ : b ∈ J.1 := hJS ⟨hb, hf, hbrank.le.trans hr⟩
     have hbt : t ∈ Function.support (elementWeight b) := hsupp.symm ▸ hs.neighborhood.2
     change ¬ (J.1 : Set A) ⊆ algebraKernel t
@@ -407,7 +380,7 @@ lemma fellLevelIdeal_eq_generatedClosedIdeal (hSep : Separability A)
     intro t
     have hz : elementWeight b t.1 = 0 := by
       by_contra hn
-      exact t.2 (elementWeight_support_subset_fellLevelSet hSep hA γ hγ hb hf hr htrace hn)
+      exact t.2 (elementWeight_support_subset_fellLevelSet hSep hA γ hγ hb hf hr hn)
     have hmem := (elementWeight_eq_zero_iff_mem_algebraKernel b t.1).mp hz
     change b ∈ (spectrumKernelIdeal t.1 : Set A)
     rwa [show (spectrumKernelIdeal t.1 : Set A) = algebraKernel t.1 from
@@ -446,16 +419,13 @@ lemma fellLevelSum_open_subset_iUnion (hA : IsTypeI A) :
     Classical.choose_spec (algebraKernel_isTwoSidedIdeal t)] at hmem
 
 -- @node: prop:fell-ideals
-/-- Suppose the algebra is [separable](hyp:hSep), [has nontrivial nondegenerate irreducible
-representations](hyp:hRep), and is [type I](hyp:hA), [γ is a countable ordinal](hyp:hγ), and
-[the Archbold–Somerset trace estimate holds](hyp:h_trace_of_gate). Then [the point Fell rank
-sublevel at γ is open and corresponds to the largest closed type I ideal of Fell rank
-at most γ, generated by positive elements with finite weight everywhere and element
-weight rank at most γ; moreover, the closed ideal generated by all countable Fell sublevel
-ideals is liminary and contains every closed liminary ideal](goal). -/
-lemma fell_ideals (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (hA : FellIdealsTypeI A) (γ : Ordinal.{1}) (hγ : FellIdealsOrdinal γ)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{0, 1}) :
+/-- Suppose the algebra is [separable](hyp:hSep) and is [type I](hyp:hA), and [γ is a countable
+ordinal](hyp:hγ). Then [the point Fell rank sublevel at γ is open and corresponds to the largest
+closed type I ideal of Fell rank at most γ, generated by positive elements with finite weight
+everywhere and element weight rank at most γ; moreover, the closed ideal generated by all countable
+Fell sublevel ideals is liminary and contains every closed liminary ideal](goal). -/
+lemma fell_ideals (hSep : Separability A)
+    (hA : FellIdealsTypeI A) (γ : Ordinal.{1}) (hγ : FellIdealsOrdinal γ) :
     IsOpen (fellLevelSet hA γ hγ) ∧
     (∃ J : ClosedIdeal A, J.1 = fellLevelIdeal hA γ hγ ∧
       idealOpenSet J.1 = fellLevelSet hA γ hγ ∧
@@ -474,7 +444,7 @@ lemma fell_ideals (hSep : Separability A) (hRep : RepresentationsNondegenerate A
   · refine ⟨⟨fellLevelIdeal hA γ hγ, idealOfSet_isClosed (fellLevelSet hA γ hγ)⟩,
       rfl, idealOpenSet_idealOfSet_eq (fellLevelSet_isOpen hA γ hγ),
       fellLevelIdeal_rank_le hSep hA γ hγ, fellLevelIdeal_largest hA γ hγ, ?_⟩
-    exact fellLevelIdeal_eq_generatedClosedIdeal hSep hRep hA γ hγ h_trace_of_gate
+    exact fellLevelIdeal_eq_generatedClosedIdeal hSep hA γ hγ
   · let S : Set A := ⋃ (δ : Ordinal.{1}) (hδ : δ < omegaOne), (fellLevelIdeal hA δ hδ : Set A)
     let L : ClosedIdeal A := ⟨generatedClosedIdeal S, generatedClosedIdeal_isClosed S⟩
     have hL : IsTypeI (closedIdealAlgebra L) := isTypeI_idealSubalgebra L.1 L.2 hA
@@ -482,10 +452,8 @@ lemma fell_ideals (hSep : Separability A) (hRep : RepresentationsNondegenerate A
     have : SecondCountableTopology A := inferInstance
     have hSepL : Separability (closedIdealAlgebra L) :=
       (inferInstance : TopologicalSpace.SeparableSpace (closedIdealAlgebra L))
-    have hRepL : RepresentationsNondegenerate (closedIdealAlgebra L) :=
-      fun π ↦ ⟨π.nontrivial, π.nondegenerate⟩
     refine ⟨L, rfl, ?_, ?_⟩
-    · apply localSections_isLiminary hSepL hRepL hL _ h_trace_of_gate
+    · apply localSections_isLiminary hSepL hL _
       intro t
       have ht : (idealDualHomeomorph L.1 L.2 t).1 ∈
           ⋃ (δ : Ordinal.{1}) (hδ : δ < omegaOne), fellLevelSet hA δ hδ :=
@@ -498,10 +466,8 @@ lemma fell_ideals (hSep : Separability A) (hRep : RepresentationsNondegenerate A
       have hK : IsTypeI (closedIdealAlgebra K) := isTypeI_idealSubalgebra K.1 K.2 hA
       have hSepK : Separability (closedIdealAlgebra K) :=
         (inferInstance : TopologicalSpace.SeparableSpace (closedIdealAlgebra K))
-      have hRepK : RepresentationsNondegenerate (closedIdealAlgebra K) :=
-        fun π ↦ ⟨π.nontrivial, π.nondegenerate⟩
       have hc : fellRank hK < (omegaOne : WithTop Ordinal.{1}) :=
-        (localSections_iff_fellRank_countable hSepK hRepK hK h_trace_of_gate).mp
+        (localSections_iff_fellRank_countable hSepK hK).mp
           (fun t ↦ localSections_of_limininary hK hKlim t)
       obtain ⟨δ, hδ⟩ := WithTop.ne_top_iff_exists.mp (ne_top_of_lt hc)
       have hδcount : δ < omegaOne := by

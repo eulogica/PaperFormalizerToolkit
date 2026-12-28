@@ -79,7 +79,7 @@ Hausdorff](goal). -/
 theorem t2Space_of_isHomogeneous (hSep : Separability A) {n : ℕ} (hn : 1 ≤ n)
     (hhom : IsHomogeneous A n) : T2Space (Spectrum A) := by
   classical
-  have hw := dimensionWeight_isWeight_of_separable hSep archboldSomersetTraceEstimate
+  have hw := dimensionWeight_isWeight_of_separable hSep
   have := hw.toSecondCountableTopology
   rw [t2_iff_nhds]
   intro x y hxy

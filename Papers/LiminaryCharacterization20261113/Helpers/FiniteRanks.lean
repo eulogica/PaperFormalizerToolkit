@@ -342,20 +342,16 @@ lemma homogeneous_c0_equivalence_dimensionWeight {ι : Type u}
     rw [dimensionWeight_eq_of_homogeneous_coordinate D d hhom e i a t ha]
     exact_mod_cast hd i
 
-/-- Suppose [A is separable](hyp:hSep), [its Hilbert representations are nonzero
-and nondegenerate](hyp:hRep), [A is nonzero and type I with finite-dimensional
-irreducible representations, and n is at least one](hyp:hA), and
-[the Archbold-Somerset trace estimate holds for convergent nets](hyp:h_trace_of_gate).
-Then [Pedersen rank at most n is equivalent to Pedersen length one together with
-irreducible dimensions at most n; the latter condition is equivalent to a complex
-star-algebra decomposition into the dimension-level ideals for dimensions one
-through n, each zero or homogeneous of its indexed dimension. Commutativity gives
-Pedersen rank one, and an upper bound n on irreducible dimensions gives Pedersen
-length at most n and rank at most the ordinal omega times (n minus one), plus one](goal). -/
+/-- Suppose [A is separable](hyp:hSep) and [A is nonzero and type I with finite-dimensional
+irreducible representations, and n is at least one](hyp:hA). Then [Pedersen rank at most n is
+equivalent to Pedersen length one together with irreducible dimensions at most n; the latter
+condition is equivalent to a complex star-algebra decomposition into the dimension-level ideals for
+dimensions one through n, each zero or homogeneous of its indexed dimension. Commutativity gives
+Pedersen rank one, and an upper bound n on irreducible dimensions gives Pedersen length at most n
+and rank at most the ordinal omega times (n minus one), plus one](goal). -/
 -- @node: prop:finite-pedersen
-lemma finite_pedersen (hSep : Separability A) (hRep : RepresentationsNondegenerate A)
-    (n : ℕ) (hA : FinitePedersenDomain A n)
-    (h_trace_of_gate : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+lemma finite_pedersen (hSep : Separability A)
+    (n : ℕ) (hA : FinitePedersenDomain A n) :
     (pedersenRank A ≤ (n : Ordinal) ↔
       pedersenLength A = 1 ∧ FinitePedersenDimensions A n) ∧
     ((pedersenLength A = 1 ∧ FinitePedersenDimensions A n) ↔
@@ -366,7 +362,7 @@ lemma finite_pedersen (hSep : Separability A) (hRep : RepresentationsNondegenera
     (FinitePedersenDimensions A n →
       pedersenLength A ≤ (n : Ordinal) ∧
       pedersenRank A ≤ omegaMul ((n - 1 : ℕ) : Ordinal) + 1) := by
-  have hw := dimensionWeight_isWeight_of_separable hSep h_trace_of_gate
+  have hw := dimensionWeight_isWeight_of_separable hSep
   suffices hremaining :
       ((pedersenLength A = 1 ∧ FinitePedersenDimensions A n) ↔
         Nonempty (A ≃⋆ₐ[ℂ] finiteHomogeneousProduct A n) ∧

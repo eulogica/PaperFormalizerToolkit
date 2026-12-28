@@ -1,6 +1,7 @@
 module
 
 public import Papers.LiminaryCharacterization20261113.Helpers.RankCutoffs
+public import Papers.LiminaryCharacterization20261113.Helpers.TraceEstimate
 public import Mathlib.Topology.Instances.ENNReal.ENatENNReal
 public import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.Algebra.Monoid
@@ -121,13 +122,11 @@ lemma weightInequality_of_trace_approximants {X : Type u} [TopologicalSpace X]
   rw [hsum]
   exact finite_limit_sum_le_of_trace_approximants w q hmono hsup htrace z F
 
-/-- If [the Archbold–Somerset trace estimate holds](hyp:htrace) and [an algebra element
-a is positive](hyp:ha), then [the sum of its representation traces over any finite set
-of limits of a sequence in the spectrum is at most the lower limit of its representation
-traces along that sequence](goal). -/
+/-- If [an algebra element a is positive](hyp:ha), then [the sum of its representation traces over
+any finite set of limits of a sequence in the spectrum is at most the lower limit of its
+representation traces along that sequence](goal). -/
 -- @node: finite_representationTrace_sum_le_liminf
 lemma finite_representationTrace_sum_le_liminf
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1})
     {A : Type u} [NonUnitalCStarAlgebra A] {a : A} (ha : Positive a)
     (z : ℕ → Spectrum A) (F : Finset (sequenceLimits z)) :
     (∑ t ∈ F, representationTrace a t.1) ≤
@@ -142,7 +141,7 @@ lemma finite_representationTrace_sum_le_liminf
       ext s
       change Tendsto (z ∘ e) atTop (𝓝 s) ↔ Tendsto z atTop (𝓝 s)
       rw [← tendsto_map'_iff, e.map_atTop]
-    have h := htrace A inferInstance (ULift.{u + 1} ℕ) inferInstance
+    have h := archboldSomersetTraceEstimate A inferInstance (ULift.{u + 1} ℕ) inferInstance
       ⟨fun i j ↦ ⟨e.symm (max (e i) (e j)), le_max_left _ _, le_max_right _ _⟩⟩
       inferInstance (z ∘ e) ⟨t.1, t.2.comp e.tendsto_atTop⟩ a ha
     rw [hL] at h
@@ -156,61 +155,54 @@ lemma finite_representationTrace_sum_le_liminf
   · rw [Finset.not_nonempty_iff_eq_empty.mp hF, Finset.sum_empty]
     exact bot_le
 
-/-- Given an algebra element a and a sequence of algebra elements b, suppose [every b
-is positive](hyp:hb), [their representation traces increase at each spectrum
-point](hyp:hmono), [their trace supremum at each point equals the closed-range dimension
-of a there](hyp:hsup), and [the Archbold–Somerset trace estimate holds](hyp:htrace).
-Then [the sum of these dimensions over all limits of any sequence in the spectrum is
-at most their lower limit along that sequence](goal). -/
+/-- Given an algebra element a and a sequence of algebra elements b, suppose [every b is
+positive](hyp:hb), [their representation traces increase at each spectrum point](hyp:hmono), and
+[their trace supremum at each point equals the closed-range dimension of a there](hyp:hsup). Then
+[the sum of these dimensions over all limits of any sequence in the spectrum is at most their lower
+limit along that sequence](goal). -/
 -- @node: elementWeight_inequality_of_trace_approximants
 lemma elementWeight_inequality_of_trace_approximants
     {A : Type u} [NonUnitalCStarAlgebra A] (a : A) (b : ℕ → A)
     (hb : ∀ m, Positive (b m))
     (hmono : ∀ t : Spectrum A, Monotone (fun m ↦ representationTrace (b m) t))
     (hsup : ∀ t : Spectrum A,
-      (⨆ m, representationTrace (b m) t) = (elementWeight a t).toENNReal)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+      (⨆ m, representationTrace (b m) t) = (elementWeight a t).toENNReal) :
     WeightInequality (elementWeight a) := by
   apply weightInequality_of_trace_approximants (elementWeight a)
     (fun m t ↦ representationTrace (b m) t) hmono hsup
   intro z F m
-  exact finite_representationTrace_sum_le_liminf htrace (hb m) z F
+  exact finite_representationTrace_sum_le_liminf (hb m) z F
 
-/-- On a second-countable spectrum, given an element a and a sequence b, suppose [each
-element of b is positive](hyp:hb), [their representation traces increase at every
-point](hyp:hmono), [their pointwise trace supremum equals the closed-range dimension
-function of a](hyp:hsup), and [the Archbold–Somerset trace estimate holds](hyp:htrace).
-Then [the closed-range dimension function of a is a weight: it takes extended
-natural-number values and its sum over all limits of any sequence is at most its lower
-limit along that sequence](goal). -/
+/-- On a second-countable spectrum, given an element a and a sequence b, suppose [each element of b
+is positive](hyp:hb), [their representation traces increase at every point](hyp:hmono), and [their
+pointwise trace supremum equals the closed-range dimension function of a](hyp:hsup). Then [the
+closed-range dimension function of a is a weight: it takes extended natural-number values and its
+sum over all limits of any sequence is at most its lower limit along that sequence](goal). -/
 -- @node: elementWeight_isWeight_of_trace_approximants
 lemma elementWeight_isWeight_of_trace_approximants
     {A : Type u} [NonUnitalCStarAlgebra A] [SecondCountableTopology (Spectrum A)]
     (a : A) (b : ℕ → A) (hb : ∀ m, Positive (b m))
     (hmono : ∀ t : Spectrum A, Monotone (fun m ↦ representationTrace (b m) t))
     (hsup : ∀ t : Spectrum A,
-      (⨆ m, representationTrace (b m) t) = (elementWeight a t).toENNReal)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+      (⨆ m, representationTrace (b m) t) = (elementWeight a t).toENNReal) :
     IsWeight (elementWeight a) := by
   refine { domain := ?_, inequality :=
-    elementWeight_inequality_of_trace_approximants a b hb hmono hsup htrace }
+    elementWeight_inequality_of_trace_approximants a b hb hmono hsup }
   intro t
   exact ⟨elementWeight a t, rfl⟩
 
-/-- On a second-countable spectrum, if [the supremum of the representation traces of
-the rank cutoffs of a equals its closed-range dimension at every point](hyp:hsup) and
-[the Archbold–Somerset trace estimate holds](hyp:htrace), then [the closed-range dimension
-function of a is a weight: it takes extended natural-number values and its sum over
-all limits of any sequence is at most its lower limit along that sequence](goal). -/
+/-- On a second-countable spectrum, if [the supremum of the representation traces of the rank
+cutoffs of a equals its closed-range dimension at every point](hyp:hsup), then [the closed-range
+dimension function of a is a weight: it takes extended natural-number values and its sum over all
+limits of any sequence is at most its lower limit along that sequence](goal). -/
 -- @node: elementWeight_isWeight_of_rankCutoff_sup
 lemma elementWeight_isWeight_of_rankCutoff_sup
     {A : Type u} [NonUnitalCStarAlgebra A] [SecondCountableTopology (Spectrum A)]
     (a : A)
     (hsup : ∀ t : Spectrum A,
-      (⨆ m, representationTrace (rankCutoffElement a m) t) = (elementWeight a t).toENNReal)
-    (htrace : ArchboldSomersetTraceEstimate.{u, u + 1}) :
+      (⨆ m, representationTrace (rankCutoffElement a m) t) = (elementWeight a t).toENNReal) :
     IsWeight (elementWeight a) := by
   exact elementWeight_isWeight_of_trace_approximants a (rankCutoffElement a)
-    (rankCutoffElement_positive a) (representationTrace_rankCutoffElement_monotone a) hsup htrace
+    (rankCutoffElement_positive a) (representationTrace_rankCutoffElement_monotone a) hsup
 
 end Papers.LiminaryCharacterization20261113
