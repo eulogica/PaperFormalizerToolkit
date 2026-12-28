@@ -194,6 +194,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.HaarFiberIntegral
 public import Papers.PedersenFellMooreRanks.Helpers.HaarInversion
 public import Papers.PedersenFellMooreRanks.Helpers.HaarInvolution
 public import Papers.PedersenFellMooreRanks.Helpers.HaarOAIAlgebra
+public import Papers.PedersenFellMooreRanks.Helpers.HaarProductIntegral
 public import Papers.PedersenFellMooreRanks.Helpers.HaarSplitCoordinates
 public import Papers.PedersenFellMooreRanks.Helpers.HaarUniversalCStarCompletion
 public import Papers.PedersenFellMooreRanks.Helpers.HereditaryDual
@@ -224,6 +225,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupModels
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupMultiplicity
 public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupToRepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalCStarTensorProduct
+public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorFactorization
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorSlice
 public import Papers.PedersenFellMooreRanks.Helpers.MooreFiniteIndexCharacterization
 public import Papers.PedersenFellMooreRanks.Helpers.MooreInverseLimitStructure
@@ -245,6 +247,8 @@ public import Papers.PedersenFellMooreRanks.Helpers.PreliminarySeparation
 public import Papers.PedersenFellMooreRanks.Helpers.PrimitiveKernelTopology
 public import Papers.PedersenFellMooreRanks.Helpers.ProductDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.ProductFellRank
+public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebra
+public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebraTensor
 public import Papers.PedersenFellMooreRanks.Helpers.ProductPedersenLength
 public import Papers.PedersenFellMooreRanks.Helpers.ProductRankNaturality
 public import Papers.PedersenFellMooreRanks.Helpers.ProductRepresentations

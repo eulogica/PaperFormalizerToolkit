@@ -1,12 +1,14 @@
 module
-public import Papers.PedersenFellMooreRanks.Helpers.ProductRepresentations
+public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebraTensor
 
 /-!
 # The direct Choi group-product bridges
 
-The generic maximal tensor product is now proved in `MaximalCStarTensorProduct.lean`.
-The group-specific identifications below remain published Choi inputs. Canonicality is
-recorded on exterior tensor representations; no group rank conclusion is assumed here.
+The generic maximal tensor product is constructed in `MaximalCStarTensorProduct.lean`. The
+identification of the group C*-algebra of a product with the maximal tensor product is proved in
+`ProductGroupAlgebraTensor.lean`. The description of the dual of a product remains a published
+Choi input. Canonicality is recorded on exterior tensor representations; no group rank conclusion
+is assumed here.
 -/
 
 @[expose] public section
@@ -19,26 +21,6 @@ namespace Papers.PedersenFellMooreRanks
 variable (G L : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [T2Space G] [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
   [LocallyCompactSpace L] [T2Space L]
-
-/-- Choi (2023), Remark A.3, printed pp. 19427–19429, identifies the full group algebra of
-G × L with the maximal tensor product of the factor algebras. The following tensor-representation
-correspondence fixes its canonical action on elementary tensors. This operator formula is a
-formal transcription of that published correspondence using the completed Hilbert tensor carrier,
-not a verbatim printed formula. It contains no paper-owned rank assertion. -/
-axiom choi_productGroupAlgebra_exists :
-  ∀ (G L : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [LocallyCompactSpace G] [T2Space G] [Group L] [TopologicalSpace L] [IsTopologicalGroup L]
-    [LocallyCompactSpace L] [T2Space L],
-    ∃ e : GroupAlgebra (G × L) ≃⋆ₐ[ℂ]
-        MaximalCStarTensorProduct (A := GroupAlgebra G) (B := GroupAlgebra L),
-      ∀ (π : GroupUnitaryRepresentation G) (σ : GroupUnitaryRepresentation L)
-        (a : GroupAlgebra G) (b : GroupAlgebra L),
-        (show TensorHilbert G L π σ →L[ℂ] TensorHilbert G L π σ from
-          (groupIntegratedRepresentation (G × L) (tensorGroupRepresentation G L π σ)).ρ
-            (e.symm (maximalCStarTensorProductElementary a b))) =
-          (TensorProduct.mapL
-            (show π.H →L[ℂ] π.H from (groupIntegratedRepresentation G π).ρ a)
-            (show σ.H →L[ℂ] σ.H from (groupIntegratedRepresentation L σ).ρ b)).completion
 
 /-- For [a locally compact Hausdorff group G](hyp:G) and
 [a locally compact Hausdorff group L](hyp:L), the [product group algebra identification](goal)
