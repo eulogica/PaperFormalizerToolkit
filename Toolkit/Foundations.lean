@@ -15,11 +15,15 @@ public import Toolkit.Foundations.Operator.HilbertWordCreation
 public import Toolkit.Foundations.Operator.HilbertWordDecomposition
 public import Toolkit.Foundations.Operator.HilbertWordIntertwiner
 public import Toolkit.Foundations.Operator.HilbertWordLeadingRepresentation
+public import Toolkit.Foundations.Operator.IrreducibleDensity
+public import Toolkit.Foundations.Operator.KadisonTransitivity
 public import Toolkit.Foundations.Operator.L2Embedding
 public import Toolkit.Foundations.Operator.L2Fubini
 public import Toolkit.Foundations.Operator.L2ProductIndex
 public import Toolkit.Foundations.Operator.NuclearTensorNorm
+public import Toolkit.Foundations.Operator.PureStateExcision
 public import Toolkit.Foundations.Operator.Schatten
+public import Toolkit.Foundations.Operator.SchurLemma
 public import Toolkit.Foundations.Operator.CStarColumnAdjoint
 public import Toolkit.Foundations.Operator.DenseStarGeneratorIntertwiner
 public import Toolkit.Foundations.Operator.HilbertWordPointwiseEquivalence

@@ -1,5 +1,6 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.Representations
+public import Toolkit.Foundations.Operator.KadisonTransitivity
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Real.Basic
 
@@ -14,8 +15,9 @@ cardinalities of finite orthonormal families of unit vectors whose vector states
 The local limsup at π is encoded as the infimum over open neighborhoods U of π in the
 representation dual of the supremum of d(ρ, φ, N) for ρ in U. Upper multiplicity is then the
 infimum over weak-star neighborhoods N. The source definition fixes a pure state associated
-with the target irreducible representation. Independence from that choice is a separate theorem
-and is not built into this definition. Finite test sets and `Fin n` families give a concrete
+with the target irreducible representation. Independence from that choice is a separate theorem,
+`upperMultiplicityOfPureState_eq_of_unitary`, proved below from Kadison's transitivity theorem; it
+is not built into this definition. Finite test sets and `Fin n` families give a concrete
 weak-star neighborhood basis and finite orthonormal approximants.
 -/
 
@@ -290,16 +292,88 @@ noncomputable def canonicalPureStateRepresentative {A : Type u}
   let h := exists_unit_vector_of_nontrivial π.1.H
   exact ⟨π, Classical.choose h, Classical.choose_spec h⟩
 
-/-- Source-backed state-independence for the pure-state definition of upper multiplicity.
-Archbold, “Upper and Lower Multiplicity for Irreducible Representations of C*-Algebras,”
-Proc. London Math. Soc. 69 (1994), Lemma 2.1, printed p. 124 (Zotero item MY6V9W9L, PDF p. 4),
-states that any two pure states associated with the same irreducible representation have equal
-upper multiplicity. In this API, association is unitary equivalence of their irreducible
-representations. -/
-axiom upperMultiplicityOfPureState_eq_of_unitary {A : Type u}
+/-- [An irreducible Hilbert-space representation](hyp:π) [is nonzero and has no proper closed
+invariant subspaces](goal). -/
+theorem isIrreducibleAction_of_irreducible {A : Type u} [NonUnitalCStarAlgebra A]
+    (π : IrreducibleHilbertRepresentation.{u, v} A) :
+    Toolkit.Foundations.Operator.IsIrreducibleAction π.1.ρ := by
+  refine ⟨?_, fun V hV h ↦ π.2.2 V hV h⟩
+  by_contra hcon
+  push Not at hcon
+  have := π.2.1
+  have h1 : (⨆ a : A, LinearMap.range (π.1.ρ a).toLinearMap) = ⊥ := by
+    simp [hcon]
+  have h2 := π.1.nondegenerate
+  rw [h1, IsClosed.submodule_topologicalClosure_eq (by simp)] at h2
+  exact bot_ne_top h2
+
+/-- [For pure states φ and ψ represented by unit vectors in equivalent irreducible
+representations](hyp:h) and [a weak-star neighborhood N](hyp:N), [there is a weak-star neighborhood
+N' such that every orthonormal family approximating φ within N' gives an orthonormal family of the
+same size in the same representation approximating ψ within N](goal). By Kadison's transitivity
+theorem ψ is the conjugate of φ by a unitary element u of the unitisation, and the new family is the
+image of the old one under u. -/
+theorem exists_neighborhood_of_unitaryEquivalent {A : Type u} [NonUnitalCStarAlgebra A]
+    (φ ψ : PureStateRepresentative.{u, v} A)
+    (h : φ.representation.1.UnitaryEquivalent ψ.representation.1) (N : PureStateNeighborhood A) :
+    ∃ N' : PureStateNeighborhood A, ∀ (σ : IrreducibleHilbertRepresentation.{u, v} A) (n : ℕ),
+      PureStateOrthogonalApproximation φ N' σ n → PureStateOrthogonalApproximation ψ N σ n := by
+  classical
+  obtain ⟨U, hU⟩ := h
+  obtain ⟨u, hu⟩ := (isIrreducibleAction_of_irreducible
+    ψ.representation).exists_unitary_unitization_apply_eq (ξ := U φ.vector) (η := ψ.vector)
+    ((U.norm_map _).trans φ.vector_norm) ψ.vector_norm
+  have hval (a : A) :
+      ψ.value a = φ.value (Toolkit.Foundations.Operator.conjugateByUnitary u a) := by
+    change ⟪ψ.vector, ψ.representation.1.ρ a ψ.vector⟫_ℂ = _
+    rw [← hu, Toolkit.Foundations.Operator.inner_starLift_apply]
+    exact vectorStateValue_eq_of_intertwining U hU φ.vector _
+  refine ⟨⟨N.tests.image (Toolkit.Foundations.Operator.conjugateByUnitary u), N.tolerance,
+    N.tolerance_pos⟩, fun σ n ↦ ?_⟩
+  rintro ⟨x, hx1, hx2, hx3⟩
+  refine ⟨fun i ↦ Unitization.starLift σ.1.ρ u (x i), fun i ↦ ?_, fun i j hij ↦ ?_,
+    fun i a ha ↦ ?_⟩
+  · rw [@norm_eq_sqrt_re_inner ℂ, Toolkit.Foundations.Operator.inner_starLift_starLift,
+      ← @norm_eq_sqrt_re_inner ℂ, hx1]
+  · rw [Toolkit.Foundations.Operator.inner_starLift_starLift, hx2 i j hij]
+  · rw [hval, vectorStateValue, Toolkit.Foundations.Operator.inner_starLift_apply]
+    exact hx3 i _ (Finset.mem_image_of_mem _ ha)
+
+/-- [If two pure states are represented by unit vectors in equivalent irreducible
+representations](hyp:h), then [the upper multiplicity of the first is at most that of the
+second](goal). -/
+theorem upperMultiplicityOfPureState_le_of_unitary {A : Type u}
     [NonUnitalCStarAlgebra A] (φ ψ : PureStateRepresentative.{u, v} A)
     (h : φ.representation.1.UnitaryEquivalent ψ.representation.1) :
-    upperMultiplicityOfPureState φ = upperMultiplicityOfPureState ψ
+    upperMultiplicityOfPureState φ ≤ upperMultiplicityOfPureState ψ := by
+  classical
+  have hpoint : φ.dualPoint = ψ.dualPoint := Quotient.sound h
+  refine le_iInf fun N ↦ ?_
+  obtain ⟨N', hN'⟩ := exists_neighborhood_of_unitaryEquivalent φ ψ h N
+  refine (iInf_le _ N').trans (le_iInf fun U ↦ ?_)
+  refine (iInf_le _ ⟨U.1, U.2.1, by rw [hpoint]; exact U.2.2⟩).trans (iSup_mono fun ρ ↦ ?_)
+  by_cases hρ : ρ ∈ U.1
+  · rw [if_pos hρ, if_pos hρ]
+    induction ρ using Quotient.inductionOn with
+    | h σ =>
+      refine iSup_mono fun n ↦ ?_
+      by_cases hn : PureStateOrthogonalApproximation φ N' σ n
+      · rw [if_pos hn, if_pos (hN' σ n hn)]
+      · rw [if_neg hn]
+        exact zero_le
+  · rw [if_neg hρ, if_neg hρ]
+
+/-- **State independence of upper multiplicity**: [if two pure states are represented by unit
+vectors in equivalent irreducible representations](hyp:h), then [their upper multiplicities
+agree](goal) (Archbold, Upper and lower multiplicity for irreducible representations of C*-algebras,
+Proc. London Math. Soc. 69 (1994), Lemma 2.1). -/
+theorem upperMultiplicityOfPureState_eq_of_unitary {A : Type u}
+    [NonUnitalCStarAlgebra A] (φ ψ : PureStateRepresentative.{u, v} A)
+    (h : φ.representation.1.UnitaryEquivalent ψ.representation.1) :
+    upperMultiplicityOfPureState φ = upperMultiplicityOfPureState ψ :=
+  (upperMultiplicityOfPureState_le_of_unitary φ ψ h).antisymm
+    (upperMultiplicityOfPureState_le_of_unitary ψ φ
+      (HilbertRepresentation.unitaryEquivalent_symm h))
 
 /-- For [an irreducible representation](hyp:π), its [upper multiplicity](goal) is the upper
 multiplicity of its chosen unit-vector pure-state representative.

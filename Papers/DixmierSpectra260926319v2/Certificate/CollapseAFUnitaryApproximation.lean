@@ -1,12 +1,13 @@
 module
 
 public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrreducibleRepresentationGDelta
+public import Toolkit.Foundations.Operator.KadisonTransitivity
 
 /-!
 # Unitary approximation in finite stages
 
-Glimm and Kadison supply the source-algebra unitary carrying one vector
-to the other. The remaining norm approximation concerns membership in
+The transitivity theorem of Glimm and Kadison, proved in the toolkit,
+supplies the source-algebra unitary carrying one vector to the other. The remaining norm approximation concerns membership in
 the unitary groups of the actual finite stages.
 -/
 
@@ -26,11 +27,16 @@ variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
 /-- The one-representation, one-vector specialization of Corollary 7 of
 J. G. Glimm and R. V. Kadison, *Unitary operators in C*-algebras*,
 Pacific J. Math. 10 (1960), 547–556, printed p. 550. The unitary is in
-the source algebra even for a representation with a nontrivial kernel. -/
-axiom glimmKadison_corollary_7_unitary_transitivity
+the source algebra even for a representation with a nontrivial kernel.
+The proof is in `Toolkit.Foundations.Operator.KadisonTransitivity`. -/
+theorem glimmKadison_corollary_7_unitary_transitivity
     (π : RepOn D H) (hπ : IsIrreducibleRep π)
     {x y : H} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
-    ∃ U : unitary D, π (U : D) x = y
+    ∃ U : unitary D, π (U : D) x = y := by
+  refine Toolkit.Foundations.Operator.exists_unitary_apply_eq π ⟨⟨1, ?_⟩, hπ⟩ hx hy
+  change π 1 ≠ 0
+  rw [map_one]
+  exact one_ne_zero
 
 /-- Norm density of the stage unitaries turns source unitary transitivity
 into the vector approximation used in the coalescence argument. -/

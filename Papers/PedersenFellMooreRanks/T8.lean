@@ -1,9 +1,10 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.Sections
+public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicityRank
 public import Mathlib.Topology.Order
 
 /-!
-# Upper multiplicity characterization gate
+# Upper multiplicity characterization
 -/
 
 @[expose] public section
@@ -33,15 +34,26 @@ def upperMultiplicityCharacterization : Sort 0 :=
         Quotient.mk _ π ∈ U ∧ ∀ σ ∈ U,
           1 ≤ positiveElementRank A a ha σ ∧ positiveElementRank A a ha σ ≤ (k : ℕ∞))
 
-/-- R. J. Archbold, D. W. B. Somerset and J. S. Spielberg (1997), Theorem 2.5(iii),
-printed p. 442 (PDF p. 13), DOI 10.1006/jfan.1996.3041. -/
-axiom archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
-    {A : Type u} [NonUnitalCStarAlgebra A] (k : ℕ) (hk : 0 < k)
+/-- [The upper multiplicity of an irreducible representation π is at most k exactly when some
+positive element does not vanish in π and has rank at most k throughout an open neighbourhood of the
+class of π](goal) (R. J. Archbold, D. W. B. Somerset and J. S. Spielberg (1997), Theorem 2.5(iii),
+printed p. 442, DOI 10.1006/jfan.1996.3041). -/
+theorem archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
+    {A : Type u} [NonUnitalCStarAlgebra A] (k : ℕ)
     (π : IrreducibleHilbertRepresentation.{u, u} A) :
     upperMultiplicity π ≤ (k : ℕ∞) ↔
       ∃ (a : A) (ha : IsPositive A a) (V : Set (AlgebraDual.{u, u} A)),
         IsOpen V ∧ Quotient.mk _ π ∈ V ∧ π.1.ρ a ≠ 0 ∧
-          ∀ σ ∈ V, positiveElementRank A a ha σ ≤ (k : ℕ∞)
+          ∀ σ ∈ V, positiveElementRank A a ha σ ≤ (k : ℕ∞) := by
+  constructor
+  · intro h
+    obtain ⟨a, V, ha, hV, hπV, hπa, hrank⟩ := exists_rank_le_of_upperMultiplicity_le π h
+    refine ⟨a, ha, V, hV, hπV, hπa, fun t ht ↦ ?_⟩
+    induction t using Quotient.inductionOn with
+    | h σ => exact (positiveElementRank_eq A a ha σ).trans_le (hrank σ ht)
+  · rintro ⟨a, ha, V, hV, hπV, hπa, hrank⟩
+    exact upperMultiplicity_le_of_rank_le π ha hπa hV hπV fun σ hσ ↦
+      (positiveElementRank_eq A a ha σ).symm.trans_le (hrank _ hσ)
 
 /-- For a Hilbert-space representation and an algebra element a,
 [the dimension of the closed range of the operator representing a is at least one
@@ -88,12 +100,11 @@ lemma class_kernelOpen_iff {A : Type u} [NonUnitalCStarAlgebra A]
 multiplicity is at most k exactly when a positive element has operator ranks between
 one and k on an open neighborhood of the representation's class](goal). -/
 theorem upperMultiplicityCharacterization_proved : upperMultiplicityCharacterization.{u} := by
-  intro A _ k π hobjects
-  rcases hobjects with ⟨hk, _⟩
+  intro A _ k π _
   constructor
   · intro hμ
     rcases (archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
-        (A := A) k hk π).1 hμ with ⟨a, ha, V, hV, hπ, hπa, hupper⟩
+        (A := A) k π).1 hμ with ⟨a, ha, V, hV, hπ, hπa, hupper⟩
     refine ⟨a, ha, V ∩ kernelOpen a, IsOpen.inter hV (kernelOpen_isOpen a),
       ⟨hπ, ?_⟩, ?_⟩
     · exact (class_kernelOpen_iff π a).2 hπa
@@ -106,7 +117,7 @@ theorem upperMultiplicityCharacterization_proved : upperMultiplicityCharacteriza
         hupper σ hσV⟩
   · rintro ⟨a, ha, V, hV, hπ, hbounds⟩
     apply (archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
-        (A := A) k hk π).2
+        (A := A) k π).2
     have hπlower : 1 ≤ positiveElementRank A a ha (Quotient.mk _ π) :=
       (hbounds (Quotient.mk _ π) hπ).1
     rw [positiveElementRank_eq A a ha π] at hπlower

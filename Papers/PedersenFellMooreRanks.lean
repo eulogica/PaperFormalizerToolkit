@@ -288,6 +288,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.UnitaryOperatorTopologies
 public import Papers.PedersenFellMooreRanks.Helpers.UnitarySchur
 public import Papers.PedersenFellMooreRanks.Helpers.UniversalCStarCompletion
 public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicity
+public import Papers.PedersenFellMooreRanks.Helpers.UpperMultiplicityRank
 public import Papers.PedersenFellMooreRanks.Helpers.VectorFunctionalApproximation
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedDoubleIntervalQuotient
 public import Papers.PedersenFellMooreRanks.Helpers.WeightedProducts
