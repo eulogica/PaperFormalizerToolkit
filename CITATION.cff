@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "PaperFormalizerToolkit: Lean formalisations of papers on Polish groups, Moore groups and C*-algebras"
+authors:
+  - family-names: Lupini
+    given-names: Martino
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/eulogica/PaperFormalizerToolkit"
+abstract: >-
+  Lean 4 formalisations, built on Mathlib, of results from five papers on Polish groups, valued
+  Abelian groups, Moore groups and C*-algebras, with a library of reusable results and eight
+  encyclopaedia pages that link each formalised statement to its Lean declaration. The
+  formalisations and the pages were prepared with AI assistance (Claude, by Anthropic).
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalisation of mathematics
+  - descriptive set theory
+  - Polish groups
+  - Moore groups
+  - C*-algebras

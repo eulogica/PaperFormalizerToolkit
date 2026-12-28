@@ -1,0 +1,28 @@
+{
+  "title": "PaperFormalizerToolkit: Lean formalisations of papers on Polish groups, Moore groups and C*-algebras",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Lupini, Martino"
+    }
+  ],
+  "description": "<p>Lean 4 formalisations, built on Mathlib, of results from five papers on Polish groups, valued Abelian groups, Moore groups and C*-algebras, with a library of reusable results. Eight encyclopaedia pages, in LaTeX and MyST, state the formalised results and the background they use, and link each formalised statement to its Lean declaration.</p><p>Some cited published results enter the formalisations as axioms or as hypotheses, and some results are formalised only in part; the pages say which. Lean's <code>#print axioms</code> was run on all 573 toolkit declarations that the pages link to, and none depends on <code>sorryAx</code>.</p><p>The formalisations and the pages were prepared with AI assistance (Claude, by Anthropic).</p>",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalisation of mathematics",
+    "descriptive set theory",
+    "Polish groups",
+    "Moore groups",
+    "C*-algebras"
+  ],
+  "related_identifiers": [
+    {"identifier": "arXiv:2202.01965", "relation": "isSupplementTo"},
+    {"identifier": "arXiv:2609.25151", "relation": "isSupplementTo"},
+    {"identifier": "10.5281/zenodo.25120297", "relation": "isSupplementTo"},
+    {"identifier": "arXiv:2609.26319", "relation": "isSupplementTo"},
+    {"identifier": "arXiv:2509.20980", "relation": "isSupplementTo"}
+  ]
+}
