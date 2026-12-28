@@ -270,6 +270,31 @@ theorem IsIrreducibleAction.exists_isSelfAdjoint_apply_eq (hρ : IsIrreducibleAc
     simp only [h3]
     simpa using h4.const_sub w
 
+/-- **Algebraic irreducibility**: let ρ be [an irreducible representation](hyp:hρ) and [y a nonzero
+vector](hyp:hy). Then [for every vector w there is an element a with ρ(a)y = w](goal). -/
+theorem IsIrreducibleAction.exists_apply_eq (hρ : IsIrreducibleAction ρ) {y : H} (hy : y ≠ 0)
+    (w : H) : ∃ a, ρ a y = w := by
+  have hn : 0 < ‖y‖ := norm_pos_iff.mpr hy
+  let r : ℂ := ((‖y‖⁻¹ : ℝ) : ℂ)
+  let e : H := r • y
+  have he : ‖e‖ = 1 := by
+    simp only [e, r]
+    rw [norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ hn.ne']
+  have hee : ⟪e, e⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, he]; simp
+  -- Split w into two vectors whose inner products with e are real.
+  let t : ℝ := (⟪e, w⟫_ℂ).im
+  obtain ⟨b, -, hb⟩ := hρ.exists_isSelfAdjoint_apply_eq (w := w - (Complex.I * t) • e) he (by
+    rw [inner_sub_right, inner_smul_right, hee]
+    simp [t])
+  obtain ⟨c, -, hc⟩ := hρ.exists_isSelfAdjoint_apply_eq (w := (t : ℂ) • e) he (by
+    rw [inner_smul_right, hee]
+    simp)
+  refine ⟨r • (b + Complex.I • c), ?_⟩
+  have h1 : ρ (r • (b + Complex.I • c)) y = ρ b e + Complex.I • ρ c e := by
+    simp only [e, map_smul, map_add, smul_apply, add_apply, smul_add]
+    rw [smul_comm r Complex.I]
+  rw [h1, hb, hc, ← smul_smul, sub_add_cancel]
+
 end Transitivity
 
 /-- **Cayley transform**: [for a self-adjoint element a of a unital C*-algebra](hyp:ha), [some
