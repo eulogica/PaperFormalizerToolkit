@@ -24,12 +24,13 @@ PATHS = re.compile(
     r'|(?<![\w.])/Users/[A-Za-z]'
     r'|(?<![\w.])/home/[a-z][a-z0-9_-]*/'
     r'|AppData(?:\\\\|\\|/)'
-    r'|OneDrive'
+    r'|OneDrive(?:\\\\|\\|/| - )'
     r'|Dropbox(?:\\\\|\\|/)',
     re.IGNORECASE)
 EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}')
 ALLOWED_EMAIL = re.compile(r'(?:^|[.+@])noreply(?:[.@]|$)|@users\.noreply\.github\.com$'
                            r'|@example\.(?:com|org|net)$', re.IGNORECASE)
+SELF = '.github/scripts/check_public.py'  # describes the patterns, so it is not checked
 SECRET = re.compile(
     r'gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-[A-Za-z0-9_-]{30,}'
     r'|AKIA[0-9A-Z]{16}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----')
@@ -42,7 +43,7 @@ def git(*args):
 def check_files():
     found = []
     for path in git('ls-files', '-z').decode('utf-8').split('\0'):
-        if not path:
+        if not path or path == SELF:
             continue
         try:
             with open(path, 'rb') as fh:
