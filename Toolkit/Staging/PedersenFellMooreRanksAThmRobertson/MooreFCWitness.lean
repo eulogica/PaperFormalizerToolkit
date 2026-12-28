@@ -17,6 +17,11 @@ namespace Toolkit.Tricks.Topology.StructuralSupport
 open scoped commutatorElement Pointwise
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
+/-- A locally compact Hausdorff Moore group has a closed, open, normal subgroup of finite index whose commutator has
+compact closure and which consists of elements with relatively compact conjugacy classes.
+
+The subgroup is taken from the axiom `Papers.PedersenFellMooreRanks.robertsonStatement`,
+which is Robertson's Theorem 1 itself; this is not a proof from first principles. -/
 theorem exists_closed_normal_finiteIndex_compactDerived_le_fc
     [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]
     (hMoore : Papers.PedersenFellMooreRanks.IsMooreGroup G) :

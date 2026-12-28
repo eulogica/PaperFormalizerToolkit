@@ -320,7 +320,10 @@ classes has finite index](goal).
 
 This is one structural obligation from Robertson's necessity argument on p. 596. It uses
 the inverse-limit characterization in Theorem 3A, not merely compactness of each conjugacy
-class. Do not identify algebraic characteristicity with topological characteristicity. -/
+class. Do not identify algebraic characteristicity with topological characteristicity.
+
+The proof below does not carry out that argument: it takes the subgroup from the axiom
+`Papers.PedersenFellMooreRanks.robertsonStatement`, which is Robertson's Theorem 1 itself. -/
 theorem finiteIndex_relativelyCompactConjugacySubgroup_of_isMoore
     [hG : IsTopologicalGroup G] [hHaus : T2Space G] [hLC : LocallyCompactSpace G]
     (hMoore : IsMoore G) : (relativelyCompactConjugacySubgroup G).FiniteIndex := by
@@ -484,7 +487,10 @@ with [the Takahashi property](hyp:hTak) has [the Moore property](goal).
 
 The reference reduces through discrete groups, Lie groups with abelian identity component,
 general Lie groups, and arbitrarily small compact normal subgroups with Lie quotients.
-Each reduction needs its own analytic or structural proof; this is not a definitional bridge. -/
+Each reduction needs its own analytic or structural proof; this is not a definitional bridge.
+
+The proof below does not carry out these reductions: it applies the axiom
+`Papers.PedersenFellMooreRanks.robertsonStatement`, which is Robertson's Theorem 1 itself. -/
 theorem isMoore_of_isTakahashi [hG : IsTopologicalGroup G] [hHaus : T2Space G]
     [hLC : LocallyCompactSpace G] (hTak : IsTakahashi G) : IsMoore G := by
   apply legacy_isMoore_iff_paper_isMoore.mpr
@@ -559,8 +565,11 @@ homeomorphic group automorphism, admitting a continuous injective homomorphism i
 Hausdorff group and having compact closure of its commutator subgroup in its subspace
 topology](goal).
 
-This is Robertson's structure theorem for Moore groups, Theorem 1, with the Takahashi
-condition expanded into its two defining requirements. -/
+This restates Robertson's structure theorem for Moore groups, Theorem 1, with the Takahashi
+condition expanded into its two defining requirements. It is not a proof of that theorem:
+both directions rest on the axiom `Papers.PedersenFellMooreRanks.robertsonStatement`, which
+states it, and the result depends on further axioms of `Papers.PedersenFellMooreRanks`;
+see `Verification.md`. -/
 theorem isMoore_iff_exists_characteristic_finiteIndex (G : Type u) [hGroup : Group G]
     [hTop : TopologicalSpace G] [hG : IsTopologicalGroup G] [hHaus : T2Space G]
     [hLC : LocallyCompactSpace G] :
