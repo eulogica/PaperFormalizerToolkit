@@ -15,6 +15,50 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.isCompactOperator_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_norm_sub_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_sub_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_apply_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_apply_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_apply_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_one_apply_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_unitization_apply_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.coe_conjugateByUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.conjugateByUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_add_apply_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_isSelfAdjoint_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_unitary_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_unitary_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.inner_starLift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.inner_starLift_starLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_excision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.excisionElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.isSelfAdjoint_excisionElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.le_re_inner_of_starLift_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.re_inner_excisionElement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.re_inner_le_of_mem_closure_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -104,6 +148,19 @@
 'Toolkit.Tricks.Analysis.Normed.unitaryEquivalent_of_kernel_eq' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_abelian_finiteIndex_fc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_compactDerived_finiteIndex_fc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Topology.StructuralSupport.finite_commutator_of_center_finiteIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,

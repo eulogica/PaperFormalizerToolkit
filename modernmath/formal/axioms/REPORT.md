@@ -10,7 +10,7 @@ minutes: 19
 
 groups:
   ComplexityPolishSubgroups20261115 : 158 of 158 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : run again later, see below
   LiminaryCharacterization20261113 : run again later, see below
   NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
   PedersenFellMooreRanks : run again later, see below
@@ -20,26 +20,28 @@ failures:
   axiom_compare.py did not run to the end (exit code 1)
 
 run again, by hand:
+  DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
-  PedersenFellMooreRanks : 259 of 259 printed together (lean exit code 0)
-  Toolkit : 43 of 43 printed together (lean exit code 0)
-  commit: fdd2ef93c54e5afc60b4aab396a30083c38550fe
+  PedersenFellMooreRanks : 302 of 302 printed together (lean exit code 0)
+  Toolkit : 71 of 71 printed together (lean exit code 0)
+  commit: 4cbfaacc03059f44491469cf17c9873f4bbe3fee
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-28 16:50 UTC
+  date: 2026-12-28 21:51 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
-| `22-topological-groups/02-ranks-moore-groups` | 130 | 130 | 0 | 7 | 0 | 0 | 0 | 5 |
+| `22-topological-groups/02-ranks-moore-groups` | 131 | 131 | 0 | 4 | 0 | 0 | 0 | 4 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/05-weak-containment-coefficients` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/06-duals-compact-groups` | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/07-open-subgroups-induced-representations` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/08-moore-groups-finite-index` | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 46 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/09-archbold-kaniuth-formula` | 28 | 28 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 45 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 60 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -47,6 +49,8 @@ run again, by hand:
 | `46-functional-analysis/06-trace-estimate-rank-functions` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/07-homogeneous-c-star-algebras` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/08-scattered-c-star-algebras` | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/09-irreducible-representations-transitivity` | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/10-upper-multiplicity` | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
 
@@ -98,17 +102,13 @@ Links "assumed, not proved" whose declaration rests on no axiom, so that the cit
 * `Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement` (lem:fmr-type-i-kernels)
 * `Papers.PedersenFellMooreRanks.pahorFullC0Statement` (thm:fmr-pahor)
 * `Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement` (thm:fmr-robertson)
-* `Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization` (thm:fmr-upper-multiplicity)
 
 Axioms beyond the standard ones, with the number of linked declarations that depend on each:
 
-* `Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement`: 7
-* `Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization`: 9
 * `Papers.PedersenFellMooreRanks.choi_productDual_exists`: 11
 * `Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists`: 9
 * `Papers.PedersenFellMooreRanks.pahor_full_c0_source`: 6
-* `Papers.PedersenFellMooreRanks.robertsonStatement`: 14
-* `Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary`: 8
+* `Papers.PedersenFellMooreRanks.robertsonStatement`: 15
 
 ## `22-topological-groups/03-compact-groups-representations`
 
@@ -140,6 +140,14 @@ No problems.
 No problems.
 
 
+## `22-topological-groups/09-archbold-kaniuth-formula`
+
+No problems.
+
+Axioms beyond the standard ones, with the number of linked declarations that depend on each:
+
+* `Papers.PedersenFellMooreRanks.robertsonStatement`: 3
+
 ## `46-functional-analysis/01-dixmier-problem-spectra`
 
 No problems.
@@ -169,7 +177,6 @@ Axioms beyond the standard ones, with the number of linked declarations that dep
 * `Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover`: 4
 * `Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_1_a2_a5`: 3
 * `Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a1_a3`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity`: 6
 * `Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy`: 4
 * `Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group`: 3
 * `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish`: 8
@@ -224,5 +231,15 @@ No problems.
 
 
 ## `46-functional-analysis/08-scattered-c-star-algebras`
+
+No problems.
+
+
+## `46-functional-analysis/09-irreducible-representations-transitivity`
+
+No problems.
+
+
+## `46-functional-analysis/10-upper-multiplicity`
 
 No problems.

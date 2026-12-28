@@ -10,7 +10,7 @@ license: Apache-2.0
 repository-code: "https://github.com/eulogica/PaperFormalizerToolkit"
 abstract: >-
   Lean 4 formalisations, built on Mathlib, of results from five papers on Polish groups, valued
-  Abelian groups, Moore groups and C*-algebras, with a library of reusable results and eight
+  Abelian groups, Moore groups and C*-algebras, with a library of reusable results and twenty-one
   encyclopaedia pages that link each formalised statement to its Lean declaration. The
   formalisations and the pages were prepared with AI assistance (Claude, by Anthropic).
 keywords:

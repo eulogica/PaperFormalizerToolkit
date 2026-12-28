@@ -484,59 +484,62 @@ cor:dsp-positive-restrictions:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the essential-constancy clause, only for the CAR algebra and for the push-forward of Haar
-      measure under a measurable embedding of the dyadic completion into the pure states of B that
-      reduces the orbit relation to a given relation, with homomorphisms on a positive-measure Borel
-      set of pure states. The general corollary and its non-reduction clause are not stated separately
-      (the non-reduction is part of the separation theorem). No `-- @node` marker (the Dixmier
-      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
-      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
-      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
-      Souslin)); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960, Corollary 7);
-      kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 4);
-      kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
+      Only the essential-constancy clause, only for the CAR algebra and for the push-forward
+      of Haar measure under a measurable embedding of the dyadic completion into the pure
+      states of B that reduces the orbit relation to a given relation, with homomorphisms on a
+      positive-measure Borel set of pure states. The general corollary and its non-reduction
+      clause are not stated separately (the non-reduction is part of the separation theorem).
+      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by
+      the toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms
+      reached (by name, from the declaration and the helpers it uses):
+      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
+      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29
+      (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard,
+      Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II,
+      Theorem 9.1.32 (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised
+      construction)); palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with
+      trace; data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39
+      (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
     checked: 2026-12-20
 thm:dsp-glimm-kadison-transitivity:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Glimm-Kadison 1960, Corollary 7; the formalisation assumes it. One-representation,
-      one-vector specialisation for a unital C*-algebra. The formalisation uses it, in place of the
-      paper's Kaplansky-density argument, for the density step in the proof of Proposition 5.4.
-    checked: 2026-12-20
+      Derived from `Toolkit.Foundations.Operator.exists_unitary_apply_eq`. The formalisation
+      uses it, in place of the paper's Kaplansky-density argument, for the density step in
+      the proof of Proposition 5.4. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
 prop:dsp-af-averaging:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.ae_pureStateGNSEquivalent_of_car_orbit_hom
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the CAR algebra (the concrete matrix-limit completion), and only in combination with
-      Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting measurably,
-      preserving a probability ergodically, a Borel map into the pure states of CAR that is constant
-      up to GNS equivalence along orbits is constant up to equivalence almost everywhere. The matrix
-      averages and their coalescence (Collapse*Matrix* modules) are formalised for the CAR stages
-      only; the general AF statement is not. No `-- @node` marker (the Dixmier formalisation has
-      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
-      does not compile it. Axioms reached (by name, from the declaration and the helpers it uses):
+      Only the CAR algebra (the concrete matrix-limit completion), and only in combination
+      with Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting
+      measurably, preserving a probability ergodically, a Borel map into the pure states of
+      CAR that is constant up to GNS equivalence along orbits is constant up to equivalence
+      almost everywhere. The matrix averages and their coalescence (Collapse*Matrix* modules)
+      are formalised for the CAR stages only; the general AF statement is not. No `-- @node`
+      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's
+      root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by
+      name, from the declaration and the helpers it uses):
       kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960, Corollary 7);
-      kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 4);
-      kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
+      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29
+      (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard,
+      Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris
+      1995, Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II,
+      Theorem 9.1.32 (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised
+      construction)); palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with
+      trace; data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39
+      (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
     checked: 2026-12-20
 def:dsp-dyadic-crossed-product:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.SL3Integer
@@ -935,288 +938,306 @@ thm:dsp-borel-definable-separation:
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_strict_spectrum
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_simple_separation_measure
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_simple
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_nuclear
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_exact
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_antiliminary
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carCompletionSeparableSpace
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
-      equivalence of irreducible-representation codes of CAR to that of B (= the strict Borel-
-      definable comparison of spectra, since Borel-definable injections are Borel reductions of these
-      code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the point-
-      state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b) and (c)
-      separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
-      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
-      antiliminary in the compact-operator form, separable; unital by construction). B is the concrete
-      closure model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached by sl3Dyadic_canonical_simple_separation:
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29 (Schur's
-      lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS
-      uniqueness)); farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3
-      (arXiv v2 numbering)); glimmKadison_corollary_7_unitary_transitivity (Glimm-Kadison 1960,
-      Corollary 7); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B, Example
-      4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B, Example 6);
-      palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_35 (Palmer, Theorem
-      9.1.35 (trace-class ideal with trace; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_39 (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom));
-      powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a)
-      adds the axioms listed for Proposition 6.3 and
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
+      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
+      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
+      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
+      measure under the point-state map; sl3Dyadic_strict_spectrum and
+      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
+      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
+      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
+      compact-operator form, separable; unital by construction). B is the concrete closure
+      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
+      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
+      build Papers` does not compile it. Axioms reached by
+      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
+      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
+      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
+      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
+      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
+      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
+      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
+      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
+      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
+      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
+      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
+      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
+      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
+      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
+      listed for Proposition 6.3 and
       murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
     checked: 2026-12-20
 thm:dsp-classical-dst:
@@ -3323,4 +3344,208 @@ thm:sct-criterion:
       The two implications, the criterion, and its version for unital C*-algebras, for C*-algebras
       in the lowest universe. No `sorry` and no axioms other than `propext`, `Classical.choice`
       and `Quot.sound`.
+    checked: 2026-12-28
+
+# 09-irreducible-representations-transitivity
+def:kte-irreducible:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A *-homomorphism on a nonzero Hilbert space without closed invariant subspaces other
+      than zero and the whole space; a C*-algebra without unit is allowed.
+    checked: 2026-12-28
+
+lem:kte-annihilated:
+  - decl: [Toolkit.Foundations.Operator.IsIrreducibleAction.nontrivial, Toolkit.Foundations.Operator.IsIrreducibleAction.eq_zero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The space is not zero, and a vector annihilated by the algebra is zero. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:kte-density:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_sub_lt
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Approximation of a bounded operator on a finite family of vectors. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:kte-self-adjoint-density:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_norm_sub_lt
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The approximating element is self-adjoint and its norm is at most that of the
+      operator. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-operators:
+  - decl: [Toolkit.Foundations.Operator.exists_isSelfAdjoint_apply_eq, Toolkit.Foundations.Operator.exists_add_apply_apply_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two operators of the lemma, with the bounds for their norms. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-one-step:
+  - decl: [Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_one_apply_near, Toolkit.Foundations.Operator.IsIrreducibleAction.exists_norm_le_apply_near]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The step for the unit ball and its rescaled form; the function f is
+      `boundedTransform`. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:kte-transitivity:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_apply_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The version for one vector and a self-adjoint element. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+cor:kte-algebraic:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_apply_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Every vector is the image of a given nonzero vector under an element of the algebra.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-cayley:
+  - decl: Toolkit.Foundations.Operator.exists_unitary_mul_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Cayley transform of a self-adjoint element. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:kte-unitary-transitivity:
+  - decl: [Toolkit.Foundations.Operator.exists_unitary_apply_eq, Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_unitization_apply_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Unital C*-algebras, and the unitisation of an arbitrary C*-algebra. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-conjugation:
+  - decl: [Toolkit.Foundations.Operator.conjugateByUnitary, Toolkit.Foundations.Operator.coe_conjugateByUnitary, Toolkit.Foundations.Operator.inner_starLift_apply, Toolkit.Foundations.Operator.inner_starLift_starLift]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Conjugation by a unitary of the unitisation as a map of the algebra, the identity for
+      vector functionals, and the invariance of inner products. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-cutoff:
+  - decl: [Toolkit.Foundations.Operator.re_inner_le_of_mem_closure_range, Toolkit.Foundations.Operator.le_re_inner_of_starLift_eq_zero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two estimates for the functional calculus in the unitisation. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:kte-sum-of-squares:
+  - decl: [Toolkit.Foundations.Operator.excisionElement, Toolkit.Foundations.Operator.isSelfAdjoint_excisionElement, Toolkit.Foundations.Operator.re_inner_excisionElement]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The element, its self-adjointness, and the formula for its quadratic form. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:kte-excision:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_excision
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Excision of a vector functional of an irreducible representation, for all
+      representations at once. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+# 10-upper-multiplicity
+def:upm-upper-multiplicity:
+  - decl: [Papers.PedersenFellMooreRanks.vectorStateValue, Papers.PedersenFellMooreRanks.PureStateRepresentative, Papers.PedersenFellMooreRanks.PureStateNeighborhood, Papers.PedersenFellMooreRanks.PureStateOrthogonalApproximation, Papers.PedersenFellMooreRanks.pureStateApproximationDimension, Papers.PedersenFellMooreRanks.pureStateDualDimension, Papers.PedersenFellMooreRanks.pureStateNeighborhoodLimsup, Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A pure state is recorded as a unit vector in an irreducible representation; a test is
+      a finite set of elements with a positive tolerance; the dimensions take values in the
+      extended natural numbers.
+    checked: 2026-12-28
+
+lem:upm-at-least-one:
+  - decl: Papers.PedersenFellMooreRanks.one_le_upperMultiplicityOfPureState
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:upm-working-form:
+  - decl: [Papers.PedersenFellMooreRanks.le_upperMultiplicityOfPureState, Papers.PedersenFellMooreRanks.exists_approximation_of_lt_upperMultiplicity]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:upm-independence:
+  - decl: [Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary, Papers.PedersenFellMooreRanks.exists_neighborhood_of_unitaryEquivalent]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The theorem, and the transport of tests by a unitary. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+def:upm-representation:
+  - decl: [Papers.PedersenFellMooreRanks.upperMultiplicity, Papers.PedersenFellMooreRanks.upperMultiplicity_eq_of_unitary, Papers.PedersenFellMooreRanks.upperMultiplicity_eq_of_unitVector]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Defined with a chosen unit vector; the two theorems say that the value does not depend
+      on the vector or on the representation within its class.
+    checked: 2026-12-28
+
+lem:upm-approximate-eigenvectors:
+  - decl: Papers.PedersenFellMooreRanks.le_of_orthonormal_approximate_eigenvectors
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:upm-eigenvectors:
+  - decl: [Papers.PedersenFellMooreRanks.exists_unit_eigenvector, Papers.PedersenFellMooreRanks.norm_sub_smul_sq_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:upm-ranks:
+  - decl: [Papers.PedersenFellMooreRanks.upperMultiplicity_le_of_rank_le, Papers.PedersenFellMooreRanks.exists_rank_le_of_upperMultiplicity_le, Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization, Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization_proved]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications between (i) and (ii), their equivalence, and the equivalence with
+      (iii). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
     checked: 2026-12-28

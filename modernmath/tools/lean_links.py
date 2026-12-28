@@ -89,7 +89,7 @@ def main():
     seen = set()
     for path in sorted(glob.glob(os.path.join(MM, 'latex', 'entries', '*', '*.tex'))):
         text = open(path, encoding='utf-8').read()
-        text = re.sub(r'\n% lean-link\n[^\n]*', '', text)
+        text = re.sub(r'\n% lean-link(?:\n\\par\\noindent [^\n]*)?(?=\n)', '', text)
         out, pos = [], 0
         for m in re.finditer(r'\\begin\{(' + ENVS + r')\}', text):
             env = m.group(1)

@@ -1287,29 +1287,28 @@ prop:fmr-fell-below-pedersen:
 lem:fmr-upper-multiplicity-states:
   - decl: Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Upper multiplicity is defined from pure states as in Archbold's paper (`upperMultiplicity`). No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
-    checked: 2026-12-20
+      Upper multiplicity is defined from pure states as in Archbold's paper
+      (`upperMultiplicity`). No paper-level marker (auxiliary declaration). No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
 thm:fmr-upper-multiplicity:
-  - decl: Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization
+  - decl: [Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization_proved, Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The statement as in the preprint. Lean marker `-- @node: thm:mu-char`.
-    checked: 2026-12-20
-  - decl: Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization
-    source: paperformalizertoolkit
-    match: statement
-    note: >-
-      The axiom is formulated with the conditions that pi(a) is nonzero and the ranks are at most k on the neighbourhood, from which the preprint's form is derived. No paper-level marker (auxiliary declaration). The formalisation assumes it: axiom `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5).
-    checked: 2026-12-20
+      The first declaration proves the statement `upperMultiplicityCharacterization` of the
+      preprint (Lean marker `-- @node: thm:mu-char`). It is derived from the second, whose
+      condition is that pi(a) is nonzero and the ranks are at most k on the neighbourhood.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
 prop:fmr-multiplicity-fell-bound:
   - decl: Papers.PedersenFellMooreRanks.fellRank_bound_of_upperMultiplicity
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: prop:mu-rank`. Its proof rests on the axiom `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5).
+       Lean marker `-- @node: prop:mu-rank`. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
 cor:fmr-fell-rank-moore-form:
   - decl: Papers.PedersenFellMooreRanks.groupFellRank_finite_form
@@ -1333,12 +1332,16 @@ lem:fmr-fc-subgroup-open:
       Proved in Lean from Robertson's theorem. Lean marker `-- @node: lem:fc-subgroup-open-finite-index`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 lem:fmr-archbold-kaniuth:
-  - decl: Papers.PedersenFellMooreRanks.CitedClaims.archboldKaniuthMultiplicityStatement
+  - decl: [Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement, Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Stated for second countable Moore groups in the form used in the proof of the Fell constraint, with induction from the open subgroup of finite index. The formalisation assumes it: axiom `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962), a composite rather than verbatim statement. Lean marker `-- @node: lem:archbold-kaniuth-upper-multiplicity`.
-    checked: 2026-12-20
+      The second declaration proves the statement
+      `CitedClaims.archboldKaniuthMultiplicityStatement` used in the proof of the Fell
+      constraint (Lean marker `-- @node: lem:archbold-kaniuth-upper-multiplicity`), with
+      induction from the open subgroup of finite index. Its proof rests on the axiom
+      `robertsonStatement` (Robertson 1969, Theorem 1).
+    checked: 2026-12-28
 lem:fmr-frobenius-bound:
   - decl: Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound
     source: paperformalizertoolkit
@@ -1351,7 +1354,7 @@ prop:fmr-fell-constraint:
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: prop:fell-constraint`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+       Lean marker `-- @node: prop:fell-constraint`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 lem:fmr-product-duals:
   - decl: Papers.PedersenFellMooreRanks.productDualIdentification
@@ -1446,7 +1449,7 @@ prop:fmr-dihedral-ranks:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 prop:fmr-fell-rank-one-products:
   - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank
@@ -1459,7 +1462,7 @@ prop:fmr-fell-rank-one-products:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2
     source: paperformalizertoolkit
@@ -1610,7 +1613,7 @@ prop:fmr-second-family:
     source: paperformalizertoolkit
     match: same
     note: >-
-      States the result for every prime k > m and admissible p and r, with the convention hypotheses for both families. Lean marker `-- @node: prop:proposition-6`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      States the result for every prime k > m and admissible p and r, with the convention hypotheses for both families. Lean marker `-- @node: prop:proposition-6`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 prop:fmr-remaining-pairs:
   - decl: Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks
@@ -1623,20 +1626,20 @@ prop:fmr-remaining-pairs:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 thm:fmr-classification:
   - decl: Papers.PedersenFellMooreRanks.classification
     source: paperformalizertoolkit
     match: same
     note: >-
-      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `archboldKaniuthMultiplicityStatement` (Archbold and Kaniuth 1999, Theorem 2.1, with Moore 1962); `archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization` (Archbold, Somerset and Spielberg 1997, Theorem 2.5); `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1); `upperMultiplicityOfPureState_eq_of_unitary` (Archbold 1994, Lemma 2.1).
+      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axioms `choi_productDual_exists` (Choi 2023, Remark 2.14 and Proposition A.1); `choi_productGroupAlgebra_exists` (Choi 2023, Remark A.3); `pahor_full_c0_source` (Pahor 1993, Lemma 1, Theorem 2 and Corollary 4); `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-20
 
 # 03-compact-groups-representations
@@ -2604,4 +2607,204 @@ cor:mfi-semidirect:
       A group with a commutative open subgroup of finite index, and semidirect products of an
       Abelian group by a finite group. No `sorry` and no axioms other than `propext`,
       `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+# 09-archbold-kaniuth-formula
+lem:akm-localisation:
+  - decl: Papers.PedersenFellMooreRanks.exists_localized_ne_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:akm-regular-coefficient:
+  - decl: Papers.PedersenFellMooreRanks.isCompact_closure_regular_coefficient
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:akm-abelian-algebra:
+  - decl: [Papers.PedersenFellMooreRanks.abelianGroupFourierEquiv, Papers.PedersenFellMooreRanks.abelianGroupFourier_integrated_eigen]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The isomorphism, and its value at a character as the integrated form of the inverse
+      character, from which the formula for translates follows. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:akm-characters:
+  - decl: [Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one, Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one']
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Abelian groups, and groups whose commutator subgroup has compact closure. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+def:akm-twist:
+  - decl: [Papers.PedersenFellMooreRanks.twistUnitary, Papers.PedersenFellMooreRanks.twistUnitary_isIrreducible]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The twist, and its irreducibility when the given representation is irreducible.
+    checked: 2026-12-28
+
+prop:akm-twist-exists:
+  - decl: Papers.PedersenFellMooreRanks.exists_twist_intertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-twists-finite:
+  - decl: Papers.PedersenFellMooreRanks.finite_twist_intertwiners
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-fixed-characters:
+  - decl: Papers.PedersenFellMooreRanks.mem_fcSubgroup_of_fixes_characters
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finiteness condition on the group is a hypothesis, as on the page. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:akm-generic-twist:
+  - decl: Papers.PedersenFellMooreRanks.exists_generic_twist
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finiteness condition on the group is a hypothesis, as on the page. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-mackey:
+  - decl: Papers.PedersenFellMooreRanks.openFiniteIndexHilbertInduction_isIrreducible
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Written with right cosets instead of left cosets. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-induced-continuity:
+  - decl: Papers.PedersenFellMooreRanks.eventually_norm_inducedTwist_sub_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:akm-frobenius:
+  - decl: Papers.PedersenFellMooreRanks.card_le_finrank_intertwinerSpace_induction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A linearly independent family of n operators shows that the other space has dimension
+      at least n. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-28
+
+thm:akm-raikov:
+  - decl: Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_tests_of_coefficient
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-compact-overlap:
+  - decl: Papers.PedersenFellMooreRanks.exists_intertwiner_of_coefficient_close
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:akm-projection:
+  - decl: Papers.PedersenFellMooreRanks.exists_constituent_projection
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Written with right cosets instead of left cosets. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:akm-limit:
+  - decl: Papers.PedersenFellMooreRanks.le_finrank_intertwiners_of_tendsto
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The conclusion is a linearly independent family of n operators. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+lem:akm-schur:
+  - decl: Toolkit.Tricks.Topology.StructuralSupport.finite_commutator_of_center_finiteIndex
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-commutators-extension:
+  - decl: [Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_abelian_finiteIndex_fc, Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_compactDerived_finiteIndex_fc]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The case of an abelian subgroup, and the general case. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-moore-commutators:
+  - decl: Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
+    checked: 2026-12-28
+
+lem:akm-orthonormal:
+  - decl: Papers.PedersenFellMooreRanks.exists_orthonormal_intertwiners
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-lower-bound:
+  - decl: Papers.PedersenFellMooreRanks.multiplicity_le_upperMultiplicity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finiteness condition on the group is a hypothesis, as on the page. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+prop:akm-upper-bound:
+  - decl: Papers.PedersenFellMooreRanks.upperMultiplicity_le_multiplicity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finiteness condition on the group is a hypothesis, as on the page. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-28
+
+thm:akm-formula:
+  - decl: [Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement, Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration measures the multiplicity by coinduction and the second by the
+      Hilbert space of the induced representation. Its proof rests on the axiom
+      `robertsonStatement` (Robertson 1969, Theorem 1).
     checked: 2026-12-28

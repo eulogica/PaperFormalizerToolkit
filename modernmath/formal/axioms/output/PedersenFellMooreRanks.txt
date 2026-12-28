@@ -1,3 +1,7 @@
+'Papers.PedersenFellMooreRanks.abelianGroupFourierEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.abelianGroupFourier_integrated_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.IsPreliminaryAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.IsTypeIAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.algebraPedersenData' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,10 +17,33 @@
 'Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.PedersenFellMooreRanks.CitedClaims.archboldKaniuthMultiplicityStatement' depends on axioms: [propext,
+'Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
  Papers.PedersenFellMooreRanks.robertsonStatement]
+'Papers.PedersenFellMooreRanks.card_le_finrank_intertwinerSpace_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_orthonormal_intertwiners' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.multiplicity_le_upperMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicity_le_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_localized_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.isCompact_closure_regular_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_twist_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.finite_twist_intertwiners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.twistUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.twistUnitary_isIrreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -54,6 +81,10 @@
 'Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.lee_openSubgroupCStarEmbedding_exists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -81,6 +112,9 @@
 'Papers.PedersenFellMooreRanks.dixmier_coefficient_kernel_weakContainment_source' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_tests_of_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.CompactAverage.average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.CompactAverage.average_eq_zero' depends on axioms: [propext,
  Classical.choice,
@@ -97,6 +131,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.compactGroup_discreteTopology_unitaryDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_intertwiner_of_coefficient_close' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.localConstancyLocus' does not depend on any axioms
@@ -118,10 +155,7 @@
 'Papers.PedersenFellMooreRanks.dihedral_rankPair' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.gammaGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.gamma_rankPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,6 +204,13 @@
  Quot.sound]
 'Papers.PedersenFellMooreRanks.isIrreducible_integrated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.blackadar_haarL1_group_algebra_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_generic_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.mem_fcSubgroup_of_fixes_characters' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.GroupAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -344,6 +385,12 @@
  Quot.sound]
 'Papers.PedersenFellMooreRanks.littleGroup_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.littleGroupInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.eventually_norm_inducedTwist_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.openFiniteIndexHilbertInduction_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_irreducible_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_pureState_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation' depends on axioms: [propext,
@@ -373,6 +420,10 @@
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_constituent_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.le_finrank_intertwiners_of_tendsto' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.ClosedStarIdeal.factorThroughQuotient' depends on axioms: [propext,
@@ -446,21 +497,15 @@
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.distinguishedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.AlgebraDual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.restrictionWeakContainment_isClosed' depends on axioms: [propext,
@@ -532,10 +577,51 @@
 'Papers.PedersenFellMooreRanks.unitaryStrongOperatorTopology_eq_weakOperatorTopology' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.PedersenFellMooreRanks.PureStateNeighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.PureStateOrthogonalApproximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.PureStateRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_neighborhood_of_unitaryEquivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.one_le_upperMultiplicityOfPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.pureStateApproximationDimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.pureStateDualDimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.pureStateNeighborhoodLimsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicity_eq_of_unitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.vectorStateValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_approximation_of_lt_upperMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.le_upperMultiplicityOfPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_rank_le_of_upperMultiplicity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.exists_unit_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.le_of_orthonormal_approximate_eigenvectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.norm_sub_smul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicity_eq_of_unitVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicity_le_of_rank_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.exists_sum_vectorFunctionals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.map_cutoff_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.mem_closure_convexHull_vectorFunctionals' depends on axioms: [propext,
@@ -551,12 +637,9 @@
 'Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -564,29 +647,20 @@
 'Papers.PedersenFellMooreRanks.classification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
  Papers.PedersenFellMooreRanks.choi_productDual_exists,
  Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists,
  Papers.PedersenFellMooreRanks.pahor_full_c0_source,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.pedersenRank_lower_bound_of_fellRank' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.firstFamily_pedersenRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.firstFamily_fellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.secondFamily_ranks' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
- Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization,
- Papers.PedersenFellMooreRanks.robertsonStatement,
- Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState_eq_of_unitary]
+ Papers.PedersenFellMooreRanks.robertsonStatement]
 'Papers.PedersenFellMooreRanks.fellRank_eq_omega_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.pedersenRank_lt_omega_sq' depends on axioms: [propext,
  Classical.choice,
@@ -605,12 +679,10 @@
 'Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization]
-'Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization' depends on axioms: [propext,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization_proved' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.fellRank_bound_of_upperMultiplicity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.archboldSomersetSpielberg_theorem_2_5_upperMultiplicity_rank_characterization]
+ Quot.sound]
