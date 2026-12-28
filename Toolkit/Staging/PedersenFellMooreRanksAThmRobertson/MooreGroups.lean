@@ -279,7 +279,9 @@ private def paperToLegacyUnitary
     ContRepresentation ℂ G π.H :=
   ⟨{ toFun := π.op, map_one' := π.map_one, map_mul' := π.map_mul }⟩
 
-private theorem legacy_isMoore_iff_paper_isMoore :
+/-- [The Moore property stated for continuous representations on Hilbert spaces is equivalent to its
+statement for bundled irreducible unitary representations](goal). -/
+theorem legacy_isMoore_iff_paper_isMoore :
     IsMoore G ↔ Papers.PedersenFellMooreRanks.IsMooreGroup G := by
   constructor
   · intro h π

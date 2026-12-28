@@ -1,4 +1,5 @@
 module
+public import Papers.PedersenFellMooreRanks.Helpers.ArchboldKaniuth
 public import Papers.PedersenFellMooreRanks.Helpers.CitedMultiplicity
 public import Papers.PedersenFellMooreRanks.T9
 public import Papers.PedersenFellMooreRanks.T7
@@ -77,7 +78,7 @@ lemma groupUpperMultiplicity_le_finrank_of_isMoore
   obtain ⟨σ, U, hU⟩ :=
     exists_irreducible_restriction_constituent G π.1 H π.2
   have hcontains : ContainsSubrepresentation G π.1 σ.1 := ⟨U, hU⟩
-  have hAK := archboldKaniuthMultiplicityStatement_coinduction
+  have hAK := archboldKaniuthMultiplicityStatement
     G hMoore hOpen hindex π σ hcontains
   calc
     groupUpperMultiplicity G π = fcInducedMultiplicity G π.1 σ.1 := hAK

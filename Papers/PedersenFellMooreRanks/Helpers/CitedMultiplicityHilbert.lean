@@ -1,9 +1,11 @@
 module
+public import Papers.PedersenFellMooreRanks.Helpers.ArchboldKaniuth
 public import Papers.PedersenFellMooreRanks.Helpers.CitedClaims
 
 /-! # Hilbert-model Archbold–Kaniuth statement
 
-The model transport is proved locally. The Archbold–Kaniuth literature axiom is retained.
+The Archbold–Kaniuth formula, proved in `Helpers/ArchboldKaniuth.lean`, in terms of the
+Hilbert-space model of induction.
 -/
 @[expose] public section
 

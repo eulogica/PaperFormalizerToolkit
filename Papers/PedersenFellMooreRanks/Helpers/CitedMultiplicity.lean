@@ -6,7 +6,12 @@ public import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.MooreGroups
 public import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.RelativelyCompactConjugacy
 
 /-!
-# Archbold–Kaniuth upper multiplicity gate
+# Upper multiplicity and multiplicity in induction from the FC⁻ subgroup
+
+The two sides of the Archbold–Kaniuth formula: the upper multiplicity of an irreducible
+representation of a group, and its multiplicity in the representation induced from the subgroup of
+the elements with relatively compact conjugacy classes. The formula itself is proved in
+`Helpers/ArchboldKaniuth.lean`.
 -/
 
 @[expose] public section
@@ -303,36 +308,5 @@ lemma mooreFrobeniusMultiplicityBound
         unitaryToCont π) := FiniteDimensional.of_injective E hE
   rw [fcInducedMultiplicity, linearDimension, if_pos (inferInstance : FiniteDimensional ℂ _)]
   exact_mod_cast LinearMap.finrank_le_finrank_of_injective hE
-
-/-- R. J. Archbold and E. Kaniuth (1999), "Upper and lower multiplicity for irreducible
-representations of SIN-groups," Theorem 2.1, journal p. 695 / published-scan PDF p. 4,
-DOI 10.1215/ijm/1256044611. This is a composite source gate: Archbold–Kaniuth identifies upper
-multiplicity with multiplicity in induction from the FC⁻ subgroup; Moore's §2 Frobenius theorem
-(printed p. 361) and §4 finite-measure proposition (printed pp. 364–365) supply the finite-index
-continuous-coinduction Hom model used by `fcInducedMultiplicity`. Thus the Lean conclusion is the
-source theorem under the explicit coded coinduction model, not a verbatim statement of Theorem 2.1.
--/
--- @source-axiom: lem:archbold-kaniuth-upper-multiplicity
-axiom archboldKaniuthMultiplicityStatement :
-  ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [LocallyCompactSpace G] [T2Space G], IsMooreGroup G →
-    IsOpen (fcSubgroup G : Set G) → (fcSubgroup G).FiniteIndex →
-    ∀ (π : GroupIrreducibleRepresentation G)
-      (σ : GroupIrreducibleRepresentation (fcSubgroup G)),
-      ContainsSubrepresentation G π.1 σ.1 →
-      groupUpperMultiplicity G π = fcInducedMultiplicity G π.1 σ.1
-
--- @node: helper:archbold-kaniuth-multiplicity-coinduction
-/-- If [G is a Moore group](hyp:hMoore), [its FC⁻ subgroup is open](hyp:hOpen) and
-[has finite index](hyp:hindex), and [the irreducible σ occurs in the restriction of the
-irreducible π](hyp:hcontains), [the upper multiplicity of π equals the dimension of the
-intertwiner space from the coinduction of σ to π](goal). -/
-lemma archboldKaniuthMultiplicityStatement_coinduction
-    (hMoore : IsMooreGroup G) (hOpen : IsOpen (fcSubgroup G : Set G))
-    (hindex : (fcSubgroup G).FiniteIndex) (π : GroupIrreducibleRepresentation G)
-    (σ : GroupIrreducibleRepresentation (fcSubgroup G))
-    (hcontains : ContainsSubrepresentation G π.1 σ.1) :
-    groupUpperMultiplicity G π = fcInducedMultiplicity G π.1 σ.1 :=
-  archboldKaniuthMultiplicityStatement G hMoore hOpen hindex π σ hcontains
 
 end Papers.PedersenFellMooreRanks

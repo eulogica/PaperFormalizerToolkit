@@ -165,7 +165,8 @@ representations of SIN-groups*, Theorem 2.1, p. 695, DOI 10.1215/ijm/1256044611;
 handle `cite:archbold-kaniuth-1999-theorem-2-1`.
 The multiplicity is that of π in the actual unitary Hilbert induction of σ from the FC⁻ subgroup.
 Finite dimensionality of σ follows from its isometric inclusion in the Moore irreducible π;
-it is not an additional premise. The old composite source axiom is unchanged. -/
+it is not an additional premise. The assertion is proved in
+`Helpers/CitedMultiplicityHilbert.lean`. -/
 -- @node: lem:archbold-kaniuth-upper-multiplicity
 noncomputable def archboldKaniuthMultiplicityStatement : Sort 0 :=
   ∀ (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
