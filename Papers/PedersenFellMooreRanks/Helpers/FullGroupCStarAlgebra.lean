@@ -1,20 +1,22 @@
 module
-public import Papers.PedersenFellMooreRanks.Helpers.HaarUniversalCStarCompletion
+public import Papers.PedersenFellMooreRanks.Helpers.GroupRepresentationDisintegration
 
 /-!
 # Full group C*-algebra and integrated representations
 
 The universal-seminorm quotient and C*-completion are constructed in Lean from the actual
-Haar L1 carrier. The remaining integrated-form and representation-correspondence source leaves
-retain their explicit locally compact Hausdorff settings.
+Haar L1 carrier. Integration of strongly continuous unitary representations of a locally compact
+Hausdorff group is a bijection onto the nondegenerate representations of the full group
+C*-algebra, and it preserves intertwiners and closed invariant subspaces.
 -/
 
 @[expose] public section
 
-universe u v
+universe u v w
 
 namespace Papers.PedersenFellMooreRanks
 
+open Filter Topology
 open scoped InnerProductSpace
 
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -73,6 +75,26 @@ theorem fullGroupCStarCompletionMap_norm (f : HaarL1 G) :
         (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)‖₊ =
       fullGroupCStarSeminorm G f :=
   (fullGroupCStarConstruction G).completion.quotient_norm f
+
+/-- [The canonical map from Haar-integrable functions into the full group
+C*-algebra has dense image](goal). -/
+lemma fullGroupCStarL1_denseRange : DenseRange (fun f : HaarL1 G ↦
+    fullGroupCStarCompletionMap G
+      (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)) := by
+  let N := (fullGroupCStarConstruction G).completion.nullSubmodule
+  have hrange : Set.range (fun f : HaarL1 G ↦
+      fullGroupCStarCompletionMap G (Submodule.mkQ N f)) =
+      Set.range (fullGroupCStarCompletionMap G) := by
+    ext x
+    constructor
+    · rintro ⟨f, rfl⟩
+      exact ⟨Submodule.mkQ N f, rfl⟩
+    · rintro ⟨q, rfl⟩
+      obtain ⟨f, rfl⟩ := Submodule.mkQ_surjective N q
+      exact ⟨f, rfl⟩
+  change Dense _
+  rw [hrange]
+  exact (fullGroupCStarConstruction G).completion.dense_range
 
 /-- For [a locally compact Hausdorff group G with its Borel measurable structure](hyp:G) and
 [a strongly continuous unitary representation π of G](hyp:π), the [integrated L1 form](goal)
@@ -196,16 +218,66 @@ theorem integratedForm_unique
     Ψ = integratedForm G π :=
   (Classical.choose_spec (blackadar_integrated_form_extension_exists G π)).2 Ψ hΨ
 
-/-- Blackadar (2006), §II.10.2.4, printed p. 198 / published scan PDF p. 213 gives nondegeneracy
-of the integrated representation of C*(G). This is
-separate from the existence of its star-algebra homomorphism and supplies the nondegeneracy field
-required by the paper's HilbertRepresentation API. -/
-axiom blackadar_integrated_form_nondegenerate
+/-- For [a strongly continuous unitary representation π of G](hyp:π) and [a Haar L1 function
+f](hyp:f), [the integrated C*-algebra form at the canonical image of f is the operator
+ξ ↦ ∫ f(y) π(y)ξ dy](goal). -/
+theorem integratedForm_canonical (π : StronglyContinuousUnitaryRepresentation.{u, v} G)
+    (f : HaarL1 G) :
+    integratedForm G π
+        (fullGroupCStarCompletionMap G
+          (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)) =
+      π.isContractiveRepresentation.integratedForm _ f := by
+  rw [integratedForm_agrees]
+  exact congrArg (fun T : HaarL1 G →L[ℂ] (π.H →L[ℂ] π.H) ↦ T f)
+    (integratedL1FormFor_eq (fullGroupCStarConstruction G).l1 π)
+
+/-- [The integrated form of a strongly continuous unitary representation of G is a nondegenerate
+representation of the full group C*-algebra](goal) (Blackadar 2006, §II.10.2.4, printed
+p. 198). -/
+theorem blackadar_integrated_form_nondegenerate
     (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
     (π : StronglyContinuousUnitaryRepresentation G) :
     (⨆ a : FullGroupCStarAlgebra G,
-      LinearMap.range (integratedForm G π a).toLinearMap).topologicalClosure = ⊤
+      LinearMap.range (integratedForm G π a).toLinearMap).topologicalClosure = ⊤ := by
+  refine top_le_iff.mp ?_
+  rw [← π.isContractiveRepresentation.nondegenerate (μ := MeasureTheory.Measure.haar)]
+  refine Submodule.topologicalClosure_mono (iSup_le fun f ↦ ?_)
+  rw [← integratedForm_canonical G π f]
+  exact le_iSup (fun a : FullGroupCStarAlgebra G ↦
+    LinearMap.range (integratedForm G π a).toLinearMap) _
+
+/-- [A bounded operator intertwines two strongly continuous unitary representations of G exactly
+when it intertwines their integrated forms on the full group C*-algebra](goal). -/
+theorem integratedForm_intertwines_iff (π : StronglyContinuousUnitaryRepresentation.{u, v} G)
+    (σ : StronglyContinuousUnitaryRepresentation.{u, w} G) (T : π.H →L[ℂ] σ.H) :
+    (∀ x ξ, T (π.op x ξ) = σ.op x (T ξ)) ↔
+      ∀ a ξ, T (integratedForm G π a ξ) = integratedForm G σ a (T ξ) := by
+  rw [π.isContractiveRepresentation.intertwines_iff (μ := MeasureTheory.Measure.haar)
+    σ.isContractiveRepresentation T]
+  refine ⟨fun h a ξ ↦ ?_, fun h f ξ ↦ ?_⟩
+  · refine (fullGroupCStarL1_denseRange G).induction_on (p := fun a ↦
+      T (integratedForm G π a ξ) = integratedForm G σ a (T ξ)) a (isClosed_eq
+        (T.continuous.comp (continuous_starHom_apply _ ξ))
+          (continuous_starHom_apply _ _)) fun f ↦ ?_
+    rw [integratedForm_canonical, integratedForm_canonical]
+    exact h f ξ
+  · rw [← integratedForm_canonical, ← integratedForm_canonical]
+    exact h _ ξ
+
+/-- [A closed subspace](hyp:hV) [is invariant under a strongly continuous unitary representation of
+G exactly when it is invariant under its integrated form on the full group C*-algebra](goal). -/
+theorem integratedForm_invariant_iff (π : StronglyContinuousUnitaryRepresentation.{u, v} G)
+    {V : Submodule ℂ π.H} (hV : IsClosed (V : Set π.H)) :
+    (∀ x, ∀ ξ ∈ V, π.op x ξ ∈ V) ↔ ∀ a, ∀ ξ ∈ V, integratedForm G π a ξ ∈ V := by
+  rw [π.isContractiveRepresentation.invariant_iff (μ := MeasureTheory.Measure.haar) hV]
+  refine ⟨fun h a ξ hξ ↦ ?_, fun h f ξ hξ ↦ ?_⟩
+  · refine (fullGroupCStarL1_denseRange G).induction_on (p := fun a ↦
+      integratedForm G π a ξ ∈ V) a (hV.preimage (continuous_starHom_apply _ ξ)) fun f ↦ ?_
+    rw [integratedForm_canonical]
+    exact h f ξ hξ
+  · rw [← integratedForm_canonical]
+    exact h _ ξ hξ
 
 /-- For [a locally compact Hausdorff group G with its Borel measurable structure](hyp:G) and
 [a strongly continuous unitary representation π of G](hyp:π), the [integrated Hilbert-space
@@ -235,18 +307,83 @@ representations of A identified under unitary equivalence. -/
 abbrev AlgebraRepresentationClasses (A : Type u) [NonUnitalCStarAlgebra A] :=
   Quotient (HilbertRepresentationSetoid A)
 
-/-- Blackadar (2006), §§II.10.2.3–II.10.2.4, printed p. 198 / published scan PDF p. 213: the
-integrated-form correspondence gives a one-to-one
-correspondence between strongly continuous unitary representations of G and nondegenerate
-representations of C*(G), modulo unitary equivalence. The equivalence is required to send the
-class of each group representation to the class of its integrated Hilbert representation. -/
-axiom blackadar_full_group_representation_classes_equiv_exists
+/-- For [a Haar L1 function f](hyp:f), [the norm of its canonical image in the full group
+C*-algebra is at most its L1 norm](goal). -/
+theorem norm_fullGroupCStarCompletionMap_le (f : HaarL1 G) :
+    ‖fullGroupCStarCompletionMap G
+        (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)‖ ≤ ‖f‖ := by
+  have h1 : fullGroupCStarSeminorm G f ≤ ‖f‖₊ :=
+    blackadar_full_norm_least_majorant G f ‖f‖₊ fun π ↦
+      (Classical.choice (blackadar_integrated_l1_form_exists G
+        (fullGroupCStarConstruction G).l1 π)).norm_le f
+  rw [← fullGroupCStarCompletionMap_norm] at h1
+  exact_mod_cast h1
+
+/-- [Every nondegenerate representation of the full group C*-algebra on a Hilbert space](hyp:π) [is
+the integrated form of a strongly continuous unitary representation of G on that space](goal). -/
+theorem exists_group_representation
+    (π : HilbertRepresentation.{u, v} (FullGroupCStarAlgebra G)) :
+    ∃ (ρ : G → π.H →L[ℂ] π.H) (hρ : HaarConvolution.IsContractiveRepresentation ρ),
+      integratedForm G (unitaryOfContractive hρ) = π.ρ := by
+  let j (f : HaarL1 G) : FullGroupCStarAlgebra G := fullGroupCStarCompletionMap G
+    (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)
+  have hj (f : HaarL1 G) : ‖π.ρ (j f)‖ ≤ ‖f‖ :=
+    (NonUnitalStarAlgHom.norm_apply_le π.ρ _).trans (norm_fullGroupCStarCompletionMap_le G f)
+  let P : HaarL1 G →L[ℂ] (π.H →L[ℂ] π.H) := LinearMap.mkContinuous
+    { toFun := fun f ↦ π.ρ (j f)
+      map_add' := fun f g ↦ by simp only [j, map_add]
+      map_smul' := fun c f ↦ by simp only [j, map_smul, RingHom.id_apply] } 1
+    fun f ↦ (hj f).trans_eq (one_mul _).symm
+  have hmul (f g : HaarL1 G) :
+      P ((fullGroupCStarConstruction G).l1.convolution f g) = P f * P g := by
+    change π.ρ (j _) = π.ρ (j f) * π.ρ (j g)
+    rw [← map_mul]
+    exact congrArg π.ρ ((fullGroupCStarConstruction G).completion.completion_mul f g)
+  have hnd : (⨆ f, LinearMap.range (P f).toLinearMap).topologicalClosure = ⊤ := by
+    refine top_le_iff.mp ?_
+    rw [← π.nondegenerate]
+    refine Submodule.topologicalClosure_minimal _ (iSup_le fun a ↦ ?_)
+      (Submodule.isClosed_topologicalClosure _)
+    rintro _ ⟨ξ, rfl⟩
+    refine (fullGroupCStarL1_denseRange G).induction_on (p := fun a ↦
+      π.ρ a ξ ∈ (⨆ f, LinearMap.range (P f).toLinearMap).topologicalClosure) a
+        ((Submodule.isClosed_topologicalClosure _).preimage
+          (continuous_starHom_apply _ ξ)) fun f ↦ ?_
+    exact Submodule.le_topologicalClosure _ (Submodule.mem_iSup_of_mem f ⟨ξ, rfl⟩)
+  obtain ⟨ρ, hρ, h1⟩ :=
+    exists_contractive_of_nondegenerate (fullGroupCStarConstruction G).l1 hmul hj hnd
+  refine ⟨ρ, hρ, (integratedForm_unique G (unitaryOfContractive hρ) π.ρ fun f ↦ ?_).symm⟩
+  have h2 := congrArg (fun T : HaarL1 G →L[ℂ] (π.H →L[ℂ] π.H) ↦ T f)
+    (integratedL1FormFor_eq (fullGroupCStarConstruction G).l1 (unitaryOfContractive hρ))
+  exact (h2.trans (congrArg (fun T : HaarL1 G →L[ℂ] (π.H →L[ℂ] π.H) ↦ T f) h1)).symm
+
+/-- [Integration gives a bijection between strongly continuous unitary representations of G and
+nondegenerate representations of the full group C*-algebra, up to unitary equivalence, sending the
+class of each group representation to the class of its integrated representation](goal)
+(Blackadar 2006, §§II.10.2.3–II.10.2.4, printed p. 198). -/
+theorem blackadar_full_group_representation_classes_equiv_exists
     (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] :
-  ∃ e : GroupRepresentationClasses G ≃
-      AlgebraRepresentationClasses (FullGroupCStarAlgebra G),
-    ∀ π : StronglyContinuousUnitaryRepresentation G,
-      e (Quotient.mk _ π) = Quotient.mk _ (integratedHilbertRepresentation G π)
+    ∃ e : GroupRepresentationClasses G ≃
+        AlgebraRepresentationClasses (FullGroupCStarAlgebra G),
+      ∀ π : StronglyContinuousUnitaryRepresentation G,
+        e (Quotient.mk _ π) = Quotient.mk _ (integratedHilbertRepresentation G π) := by
+  have hiff (π σ : StronglyContinuousUnitaryRepresentation G) :
+      GroupRepresentationUnitaryEquivalent G π σ ↔
+        (integratedHilbertRepresentation G π).UnitaryEquivalent
+          (integratedHilbertRepresentation G σ) :=
+    exists_congr fun U ↦ integratedForm_intertwines_iff G π σ
+      (U : π.H ≃L[ℂ] σ.H).toContinuousLinearMap
+  let e : GroupRepresentationClasses G → AlgebraRepresentationClasses (FullGroupCStarAlgebra G) :=
+    Quotient.map (integratedHilbertRepresentation G) fun π σ h ↦ (hiff π σ).mp h
+  refine ⟨Equiv.ofBijective e ⟨?_, ?_⟩, fun _ ↦ rfl⟩
+  · rintro ⟨π⟩ ⟨σ⟩ h
+    exact Quotient.sound ((hiff π σ).mpr (Quotient.exact h))
+  · rintro ⟨π⟩
+    obtain ⟨ρ, hρ, h1⟩ := exists_group_representation G π
+    refine ⟨Quotient.mk _ (unitaryOfContractive hρ), Quotient.sound ?_⟩
+    refine ⟨LinearIsometryEquiv.refl ℂ π.H, fun a ξ ↦ ?_⟩
+    exact congrArg (fun φ : FullGroupCStarAlgebra G →⋆ₙₐ[ℂ] (π.H →L[ℂ] π.H) ↦ φ a ξ) h1
 
 /-- For [a locally compact Hausdorff group G with its Borel measurable structure](hyp:G),
 the [integrated-form bijection on representation classes](goal) pairs unitary-equivalence

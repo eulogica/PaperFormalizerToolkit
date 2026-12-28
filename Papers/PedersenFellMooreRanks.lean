@@ -178,7 +178,13 @@ public import Papers.PedersenFellMooreRanks.Helpers.GroupCyclicSubrepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.GroupDualConvergence
 public import Papers.PedersenFellMooreRanks.Helpers.GroupProductRankTails
 public import Papers.PedersenFellMooreRanks.Helpers.GroupRanks
+public import Papers.PedersenFellMooreRanks.Helpers.GroupRepresentationDisintegration
+public import Papers.PedersenFellMooreRanks.Helpers.HaarConvolution
+public import Papers.PedersenFellMooreRanks.Helpers.HaarConvolutionFormula
+public import Papers.PedersenFellMooreRanks.Helpers.HaarDisintegration
 public import Papers.PedersenFellMooreRanks.Helpers.HaarFiberIntegral
+public import Papers.PedersenFellMooreRanks.Helpers.HaarInversion
+public import Papers.PedersenFellMooreRanks.Helpers.HaarInvolution
 public import Papers.PedersenFellMooreRanks.Helpers.HaarOAIAlgebra
 public import Papers.PedersenFellMooreRanks.Helpers.HaarSplitCoordinates
 public import Papers.PedersenFellMooreRanks.Helpers.HaarUniversalCStarCompletion

@@ -150,26 +150,6 @@ lemma integratedOperatorOn_coefficient_lipschitz (R : G →* (E →L[ℂ] E))
   simpa only [NNReal.coe_mul, coe_nnnorm] using
     integratedOperatorOn_coefficient_bound G E R hU hcont (a - b) ξ η
 
-/-- [The canonical map from Haar-integrable functions into the full group
-C*-algebra has dense image](goal). -/
-lemma fullGroupCStarL1_denseRange : DenseRange (fun f : HaarL1 G ↦
-    fullGroupCStarCompletionMap G
-      (Submodule.mkQ (fullGroupCStarConstruction G).completion.nullSubmodule f)) := by
-  let N := (fullGroupCStarConstruction G).completion.nullSubmodule
-  have hrange : Set.range (fun f : HaarL1 G ↦
-      fullGroupCStarCompletionMap G (Submodule.mkQ N f)) =
-      Set.range (fullGroupCStarCompletionMap G) := by
-    ext x
-    constructor
-    · rintro ⟨f, rfl⟩
-      exact ⟨Submodule.mkQ N f, rfl⟩
-    · rintro ⟨q, rfl⟩
-      obtain ⟨f, rfl⟩ := Submodule.mkQ_surjective N q
-      exact ⟨f, rfl⟩
-  change Dense _
-  rw [hrange]
-  exact (fullGroupCStarConstruction G).completion.dense_range
-
 /-- Suppose [all operators in a sequence and its limiting representation are
 unitary](hyp:hU), [each representation acts continuously on every vector](hyp:hcont),
 and [the operators converge on every group element and vector](hyp:hR). Then

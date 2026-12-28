@@ -3,11 +3,10 @@ public import Papers.PedersenFellMooreRanks.Helpers.FullGroupCStarAnalyticClaims
 public import Papers.PedersenFellMooreRanks.Helpers.CitedClaims
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorContinuity
 
-/-! # The complete Blackadar cited carrier from constructed and analytic parts
+/-! # The full statement on representations of the full group C*-algebra
 
-The first two clauses are proved from the actual completion. The exact remaining analytic
-proposition is provided by the registered published source input. The conditional assembly
-remains explicit, and the final full carrier is inhabited below.
+The first two clauses are proved from the actual completion, and the remaining ones in
+`FullGroupCStarAnalyticClaims`. They are assembled below.
 -/
 @[expose] public section
 
@@ -76,7 +75,7 @@ representations arise from unique strongly continuous unitary group actions; and
 preserves the bicommutant, irreducibility, and the property that the bicommutant's center consists
 of scalar multiples of the identity](goal).
 
-This combines the constructed universal completion with the published analytic input. -/
+This combines the constructed universal completion with the disintegration of representations. -/
 theorem blackadarFullGroupCStarCanonical :
     CitedClaims.blackadarFullGroupCStarRepresentationStatement.{u, v} :=
   blackadarFullGroupCStarCanonical_of_analytic blackadarFullGroupCStarAnalytic_source

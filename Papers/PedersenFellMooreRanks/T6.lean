@@ -179,16 +179,7 @@ private lemma orthogonalComplement_HInvariant (π : GroupUnitaryRepresentation G
   intro η hη
   let U := π.op h.1
   let Uinv := π.op h.1⁻¹
-  have hUinv : U * Uinv = 1 := by
-    dsimp [U, Uinv]
-    rw [← π.map_mul, mul_inv_cancel, π.map_one]
-  have hstar : star U = Uinv := by
-    calc
-      star U = star U * 1 := by simp
-      _ = star U * (U * Uinv) := by rw [hUinv]
-      _ = (star U * U) * Uinv := by rw [mul_assoc]
-      _ = 1 * Uinv := by rw [(π.isUnitary h.1).1]
-      _ = Uinv := by simp
+  have hstar : star U = Uinv := π.star_op h.1
   have hinner : inner ℂ η (U ξ) = inner ℂ (Uinv η) ξ := by
     calc
       inner ℂ η (U ξ) = inner ℂ (star U η) ξ := by

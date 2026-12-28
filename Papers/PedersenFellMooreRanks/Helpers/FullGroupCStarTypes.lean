@@ -4,20 +4,22 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 public import Mathlib.MeasureTheory.Integral.Bochner.L1
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import Papers.PedersenFellMooreRanks.Helpers.HaarInvolution
 public import Papers.PedersenFellMooreRanks.Helpers.Representations
 
 /-!
-# Haar L1 source inputs and full-group C*-algebra types
+# The Haar L1 algebra and full-group C*-algebra types
 
-Mathlib supplies Haar measure and the L1 quotient carrier. This module records two source
-inputs on that actual carrier: the Haar convolution/involution package and its bounded
-integrated L1 forms. Their support is Blackadar, Operator Algebras (2006), §II.10.1.3,
-printed p. 194 / published PDF p. 209, and §II.10.2.1, printed p. 197 / PDF p. 212.
-The paper's original full-group citation is §§II.10.2.2–II.10.2.4, p. 198 / PDF p. 213.
+Mathlib supplies Haar measure and the L1 quotient carrier. This module proves two results on that
+carrier: Haar convolution and the modularly corrected involution make it a Banach *-algebra, and
+strongly continuous unitary representations have bounded integrated forms on it. They are stated
+in Blackadar, Operator Algebras (2006), §II.10.1.3, printed p. 194 / published PDF p. 209, and
+§II.10.2.1, printed p. 197 / PDF p. 212. The paper's original full-group citation is
+§§II.10.2.2–II.10.2.4, p. 198 / PDF p. 213.
 
 The universal C*-seminorm quotient, its C*-completion, and the unique integrated-form
-extension to that completion are proved in the accompanying implementation from those two
-inputs. The group and algebra duals are distinct quotient types linked by an explicit
+extension to that completion are constructed in the accompanying implementation from those two
+results. The group and algebra duals are distinct quotient types linked by an explicit
 equivalence; these types assert no dual-topology or weak-containment transport.
 -/
 
@@ -193,15 +195,31 @@ structure HaarL1GroupAlgebraData where
     ‖convolution f g‖ ≤ ‖f‖ * ‖g‖
   involution_norm_eq : ∀ f, ‖involution f‖ = ‖f‖
 
-/-- Blackadar (2006), §II.10.1.3, printed p. 194 / published PDF p. 209,
-specifies Haar convolution and involution on L1(G). These are the operations used by the
-full group C*-construction cited by the paper in §§II.10.2.2–II.10.2.4, printed p. 198 /
-PDF p. 213. The exact formulas are fields of the returned package, so the operations
-cannot be chosen independently of Haar convolution. -/
-axiom blackadar_haarL1_group_algebra_exists
+/-- For [a locally compact group](hyp:G), [the integrable functions form a Banach *-algebra under
+Haar convolution and the modularly corrected involution](goal) (Blackadar 2006, §II.10.1.3,
+printed p. 194). The exact formulas are fields of the returned package, so the operations cannot
+be chosen independently of Haar convolution. The group is not assumed second countable. -/
+theorem blackadar_haarL1_group_algebra_exists
     (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] :
-  Nonempty (HaarL1GroupAlgebraData G)
+    Nonempty (HaarL1GroupAlgebraData G) :=
+  ⟨{
+    convolution := fun f g ↦ HaarConvolution.convolution _ f g
+    involution := HaarConvolution.involution _
+    convolution_formula := fun _ _ hf hg ↦
+      HaarConvolution.convolution_ae hf.ae_eq.symm hg.ae_eq.symm
+    involution_formula := fun _ hf ↦ HaarConvolution.involution_ae hf.ae_eq.symm
+    convolution_assoc := HaarConvolution.convolution_assoc
+    involution_involution := HaarConvolution.involution_involution
+    involution_convolution := HaarConvolution.involution_convolution
+    convolution_add_left := fun f g h ↦ by rw [map_add]; rfl
+    convolution_add_right := fun f g h ↦ map_add _ _ _
+    convolution_smul_left := fun c f g ↦ by rw [map_smul]; rfl
+    convolution_smul_right := fun c f g ↦ map_smul _ _ _
+    involution_add := HaarConvolution.involution_add
+    involution_smul := HaarConvolution.involution_smul
+    convolution_norm_le := HaarConvolution.norm_convolution_le
+    involution_norm_eq := HaarConvolution.norm_involution }⟩
 
 /-- For [a locally compact group](hyp:G), the [chosen Haar L1 group algebra package](goal)
 provides convolution, the modularly corrected involution, and their algebraic and norm laws
@@ -225,16 +243,69 @@ structure IntegratedL1FormData
   preserves_involution : ∀ f,
     toContinuousLinearMap (L1.involution f) = star (toContinuousLinearMap f)
 
-/-- Blackadar (2006), §II.10.2.1, printed p. 197 / published PDF p. 212:
-integration of a strongly continuous unitary representation is a bounded operator-valued
-map on Haar L1(G), with the displayed matrix-coefficient formula. This supplies the
-integrated L1 input to the construction cited in §§II.10.2.2–II.10.2.4. -/
-axiom blackadar_integrated_l1_form_exists
+/-- [The operators of a strongly continuous unitary representation](hyp:π) [form a strongly
+continuous representation by contractions](goal). -/
+theorem StronglyContinuousUnitaryRepresentation.isContractiveRepresentation
+    {G : Type u} [Group G] [TopologicalSpace G]
+    (π : StronglyContinuousUnitaryRepresentation G) :
+    HaarConvolution.IsContractiveRepresentation π.op where
+  map_one := π.map_one
+  map_mul := π.map_mul
+  norm_le x ξ := by
+    refine le_of_eq ((sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_)
+    have h1 : ⟪π.op x ξ, π.op x ξ⟫_ℂ = ⟪ξ, ξ⟫_ℂ := by
+      rw [← ContinuousLinearMap.adjoint_inner_right, ← ContinuousLinearMap.star_eq_adjoint,
+        ← mul_apply_eq_comp, (π.isUnitary x).1, one_apply_eq_self]
+    rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at h1
+    exact_mod_cast h1
+  continuous := π.stronglyContinuous
+
+/-- [In a strongly continuous unitary representation](hyp:π), [the adjoint of the operator of a
+group element is the operator of its inverse](goal). -/
+theorem StronglyContinuousUnitaryRepresentation.star_op
+    {G : Type u} [Group G] [TopologicalSpace G]
+    (π : StronglyContinuousUnitaryRepresentation G) (x : G) : star (π.op x) = π.op x⁻¹ := by
+  have h1 : π.op x * π.op x⁻¹ = 1 := by rw [← π.map_mul, mul_inv_cancel, π.map_one]
+  calc star (π.op x) = star (π.op x) * (π.op x * π.op x⁻¹) := by rw [h1, mul_one]
+    _ = π.op x⁻¹ := by rw [← mul_assoc, (π.isUnitary x).1, one_mul]
+
+/-- For [a locally compact group](hyp:G), [a Haar convolution and involution package](hyp:L1), and
+[a strongly continuous unitary representation](hyp:π), [integration of the representation is a
+bounded *-homomorphism on Haar L1(G) with the displayed matrix coefficient formula](goal)
+(Blackadar 2006, §II.10.2.1, printed p. 197). -/
+theorem blackadar_integrated_l1_form_exists
     (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
     (L1 : HaarL1GroupAlgebraData G)
     (π : StronglyContinuousUnitaryRepresentation G) :
-    Nonempty (IntegratedL1FormData G L1 π)
+    Nonempty (IntegratedL1FormData G L1 π) := by
+  have hπ := π.isContractiveRepresentation
+  let μ := MeasureTheory.Measure.haar (G := G)
+  let own (f : HaarL1 G) : HaarL1Representative G f :=
+    ⟨f, .rfl, MeasureTheory.Lp.aestronglyMeasurable f⟩
+  refine ⟨{
+    toContinuousLinearMap := hπ.integratedForm μ
+    coefficient_formula := fun f hf ξ η ↦ ?_
+    norm_le := fun f ↦ hπ.norm_integratedForm_le f
+    preserves_convolution := fun f g ↦ ?_
+    preserves_involution := fun f ↦ ?_ }⟩
+  · rw [hπ.integratedForm_apply,
+      ← integral_inner (hπ.integrable_smul (MeasureTheory.L1.integrable_coeFn f) ξ)]
+    refine MeasureTheory.integral_congr_ae ?_
+    filter_upwards [hf.ae_eq] with y hy
+    rw [inner_smul_right, hy]
+  · rw [← hπ.integratedForm_convolution]
+    congr 1
+    refine MeasureTheory.Lp.ext ?_
+    filter_upwards [L1.convolution_formula f g (own f) (own g),
+      HaarConvolution.convolution_ae (own f).ae_eq.symm (own g).ae_eq.symm] with x h1 h2
+    exact h1.trans h2.symm
+  · rw [← hπ.integratedForm_involution π.star_op]
+    congr 1
+    refine MeasureTheory.Lp.ext ?_
+    filter_upwards [L1.involution_formula f (own f),
+      HaarConvolution.involution_ae (own f).ae_eq.symm] with x h1 h2
+    exact h1.trans h2.symm
 
 /-- For [a locally compact group](hyp:G), [a Haar convolution and involution
 package](hyp:L1), and [a strongly continuous unitary representation](hyp:π), the
