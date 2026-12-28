@@ -1,0 +1,36 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install PyYAML
+        run: python3 -c "import yaml" || (sudo apt-get update && sudo apt-get install -y python3-yaml)
+
+      - name: No local paths, email addresses or credentials
+        run: python3 .github/scripts/check_public.py --history
+
+      - name: ModernMath pages
+        run: python3 modernmath/tools/check.py
+
+      - name: MyST pages match the LaTeX pages
+        run: |
+          python3 modernmath/tools/tex2myst.py
+          git diff --exit-code -- modernmath/myst
+
+      - name: Pages agree with Lean's axiom output
+        run: |
+          python3 modernmath/tools/axiom_compare.py
+          git diff --exit-code -- modernmath/formal/axioms/REPORT.md

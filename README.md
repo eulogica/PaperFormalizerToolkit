@@ -19,6 +19,10 @@ Some cited published results enter the formalisations as axioms or as hypotheses
 
 Build with `lake exe cache get` and then `lake build Toolkit Papers`. `Papers/PedersenFellMooreRanks/Helpers/External` vendors files from Tau Ceti and other Lean projects; their porting notes record the source commits.
 
+## Checks
+
+On every push to `main`, GitHub Actions (`.github/workflows/checks.yml`) runs `.github/scripts/check_public.py`, which fails if a tracked file holds a local path, an email address or what looks like a credential, or if a commit's author or committer address is not a noreply address. It also checks the pages in `modernmath/`: their labels and references, that the MyST pages match the LaTeX pages, and that the pages agree with Lean's axiom output. Run the first check before pushing with `python3 .github/scripts/check_public.py --history`.
+
 ## Licence
 
 Apache License 2.0; see [`LICENSE`](LICENSE).
