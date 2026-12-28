@@ -37,11 +37,12 @@ lemma productFactorAlgebraDualEquiv_spec (π : GroupIrreducibleRepresentation G)
         Quotient.mk _ ⟨groupIntegratedRepresentation G π.1, hπ⟩ :=
   Classical.choose_spec (groupAlgebraDualEquivalence_exists G) π
 
-/-- For [a locally compact Hausdorff group G](hyp:G) and [another such group L](hyp:L),
-assuming [at least one group is type I](hyp:h), the [product algebra-dual
-homeomorphism](goal) identifies the dual of the full group C-star algebra of the direct
-product with the product of the two algebra duals, using the group-dual identifications. -/
-noncomputable def productAlgebraDualHomeomorphism (h : IsTypeIGroup G ∨ IsTypeIGroup L) :=
+/-- For [a locally compact Hausdorff group G](hyp:G) and [another such group L](hyp:L), assuming
+[at least one group is Moore, or second countable and type I](hyp:h), the [product algebra-dual
+homeomorphism](goal) identifies the dual of the full group C-star algebra of the direct product
+with the product of the two algebra duals, using the group-dual identifications. -/
+noncomputable def productAlgebraDualHomeomorphism
+    (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L) :=
   (productFactorAlgebraDualEquiv (G × L)).symm.trans
     ((productDualHomeomorphism G L h).trans
       ((productFactorAlgebraDualEquiv G).prodCongr (productFactorAlgebraDualEquiv L)))
@@ -117,11 +118,12 @@ lemma productClosedRangeDimension_tensor
             (productGroupAlgebraIso_tensor_spec G L π σ a b)
     _ = _ := by rw [finrank_range_completedTensorMap, Nat.cast_mul]; rfl
 
-/-- If [at least one of the two groups is type I](hyp:h), then [the tensor product of any
-two irreducible unitary representations is irreducible, as are its integrated representation
-and the two integrated factor representations, and the product algebra-dual homeomorphism
-sends the integrated tensor class to the pair of integrated factor classes](goal). -/
-lemma productAlgebraDual_tensor_class (h : IsTypeIGroup G ∨ IsTypeIGroup L)
+/-- If [one of the two groups is Moore, or second countable and type I](hyp:h), then [the tensor
+product of any two irreducible unitary representations is irreducible, as are its integrated
+representation and the two integrated factor representations, and the product algebra-dual
+homeomorphism sends the integrated tensor class to the pair of integrated factor classes](goal).
+-/
+lemma productAlgebraDual_tensor_class (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L)
     (π : GroupIrreducibleRepresentation G) (σ : GroupIrreducibleRepresentation L) :
     ∃ _hR : (tensorGroupRepresentation G L π.1 σ.1).IsIrreducible,
       ∃ hRI : (groupIntegratedRepresentation (G × L)
@@ -148,14 +150,14 @@ lemma productAlgebraDual_tensor_class (h : IsTypeIGroup G ∨ IsTypeIGroup L)
   exact Prod.ext heπI heσI
 
 
-/-- Assume [at least one factor group is type I](hyp:h), [the first group has only
-finite-dimensional irreducible representations](hyp:hG), [the second has the same
-property](hyp:hL), and the full group C-star algebras of [the first group](hyp:hA),
-[the second group](hyp:hB), and [their direct product](hyp:hC) are separable and type I.
-For [a positive element of the first algebra](hyp:ha) and [a positive element of the
-second](hyp:hb), [the weight of their product tensor element at any product dual point
-equals the product of their weights at the corresponding factor dual points](goal). -/
-lemma productAlgebraTensor_weight (h : IsTypeIGroup G ∨ IsTypeIGroup L)
+/-- Assume [one factor group is Moore, or second countable and type I](hyp:h), [the first group
+has only finite-dimensional irreducible representations](hyp:hG), [the second has the same
+property](hyp:hL), and the full group C-star algebras of [the first group](hyp:hA), [the second
+group](hyp:hB), and [their direct product](hyp:hC) are separable and type I. For [a positive
+element of the first algebra](hyp:ha) and [a positive element of the second](hyp:hb), [the weight
+of their product tensor element at any product dual point equals the product of their weights at
+the corresponding factor dual points](goal). -/
+lemma productAlgebraTensor_weight (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L)
     (hG : IsMooreGroup G) (hL : IsMooreGroup L)
     (hA : Assumptions.pin_26 (GroupAlgebra G))
     (hB : Assumptions.pin_26 (GroupAlgebra L))
@@ -378,29 +380,31 @@ C-star algebra. -/
 noncomputable def productTrivialAlgebraDualPoint : AlgebraDual.{u, u} (GroupAlgebra L) :=
   productFactorAlgebraDualEquiv L (Quotient.mk _ (productTrivialIrreducible L))
 
-/-- For [locally compact Hausdorff groups G](hyp:G) and [L](hyp:L) with
-[at least one factor type I](hyp:h), the [trivial-factor dual inclusion](goal) sends
-[a point of the first group-algebra dual](hyp:x) to the product algebra-dual point
-corresponding to it and the trivial representation class of the second factor. -/
-noncomputable def productTrivialDualInclusion (h : IsTypeIGroup G ∨ IsTypeIGroup L)
+/-- For [locally compact Hausdorff groups G](hyp:G) and [L](hyp:L) with [one factor Moore, or
+second countable and type I](hyp:h), the [trivial-factor dual inclusion](goal) sends [a point of
+the first group-algebra dual](hyp:x) to the product algebra-dual point corresponding to it and the
+trivial representation class of the second factor. -/
+noncomputable def productTrivialDualInclusion
+    (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L)
     (x : AlgebraDual.{u, u} (GroupAlgebra G)) : AlgebraDual.{u, u} (GroupAlgebra (G × L)) :=
   (productAlgebraDualHomeomorphism G L h).symm (x, productTrivialAlgebraDualPoint L)
 
-/-- If [at least one factor group is type I](hyp:h), then [the inclusion of the first
-group-algebra dual into the product group-algebra dual using the trivial second factor is
-continuous](goal). -/
-lemma productTrivialDualInclusion_continuous (h : IsTypeIGroup G ∨ IsTypeIGroup L) :
+/-- If [one factor group is Moore, or second countable and type I](hyp:h), then [the inclusion of
+the first group-algebra dual into the product group-algebra dual using the trivial second factor
+is continuous](goal). -/
+lemma productTrivialDualInclusion_continuous
+    (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L) :
     Continuous (productTrivialDualInclusion G L h) := by
   unfold productTrivialDualInclusion
   fun_prop
 
-/-- Assume [at least one factor group is type I](hyp:h), [every irreducible representation
-of the first group is finite-dimensional](hyp:hG), and the full group C-star algebras of
-[the first group](hyp:hA) and [the product group](hyp:hC) are separable and type I.
-For [a positive element of the product group algebra](hyp:ha), [the weight of its trivial
-slice at any point of the first algebra dual equals its original weight at the point
-obtained by adjoining the trivial second factor](goal). -/
-lemma productTrivialSlice_weight (h : IsTypeIGroup G ∨ IsTypeIGroup L)
+/-- Assume [one factor group is Moore, or second countable and type I](hyp:h), [every irreducible
+representation of the first group is finite-dimensional](hyp:hG), and the full group C-star
+algebras of [the first group](hyp:hA) and [the product group](hyp:hC) are separable and type I.
+For [a positive element of the product group algebra](hyp:ha), [the weight of its trivial slice at
+any point of the first algebra dual equals its original weight at the point obtained by adjoining
+the trivial second factor](goal). -/
+lemma productTrivialSlice_weight (h : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L)
     (hG : IsMooreGroup G)
     (hA : Assumptions.pin_26 (GroupAlgebra G))
     (hC : Assumptions.pin_26 (GroupAlgebra (G × L)))

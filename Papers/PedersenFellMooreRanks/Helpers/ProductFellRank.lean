@@ -59,16 +59,16 @@ lemma productMoore_of_groupHypotheses (hGL : Assumptions.product_f_groups G L) :
     IsMooreGroup (G × L) := by
   have : SecondCountableTopology G := hGL.1.1
   have : SecondCountableTopology L := hGL.2.1
-  let hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L :=
-    Or.inl (mooreGroup_typeI G hGL.1.2)
-  let e := productDualHomeomorphism G L hTypeI
+  let hfactor : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L :=
+    Or.inl (Or.inl hGL.1.2)
+  let e := productDualHomeomorphism G L hfactor
   intro ρ
   let t : UnitaryDual (G × L) := Quotient.mk _ ρ
   let p := e t
   let π : GroupIrreducibleRepresentation G := Quotient.out p.1
   let σ : GroupIrreducibleRepresentation L := Quotient.out p.2
   obtain ⟨hR, hMap⟩ :=
-    Classical.choose_spec (choi_productDual_exists G L hTypeI) π σ
+    Classical.choose_spec (choi_productDual_exists G L hfactor) π σ
   have hclasses :
       Quotient.mk _ ⟨tensorGroupRepresentation G L π.1 σ.1, hR⟩ = t := by
     apply e.injective
@@ -114,7 +114,7 @@ lemma fellRank_product (hGL : Assumptions.product_f_groups G L) :
   have hpin26Product : Assumptions.pin_26 (GroupAlgebra (G × L)) :=
     ⟨groupAlgebra_separable (G × L) inferInstance,
       mooreGroup_typeI (G × L) hMooreProduct⟩
-  let hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L := Or.inl (mooreGroup_typeI G hGL.1.2)
+  let hfactor : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L := Or.inl (Or.inl hGL.1.2)
   change algebraFellRank (GroupAlgebra G) hpin26G ≤
       algebraFellRank (GroupAlgebra (G × L)) hpin26Product ∧
     (algebraFellRank (GroupAlgebra L) hpin26L = 1 →
@@ -125,9 +125,9 @@ lemma fellRank_product (hGL : Assumptions.product_f_groups G L) :
     apply product_globalFellRank_le
     intro x
     exact (product_pointFellRank_pullback_le hpin26G hpin26Product
-      (productTrivialSlice G L) (productTrivialDualInclusion G L hTypeI)
-      (productTrivialDualInclusion_continuous G L hTypeI)
-      (productTrivialSlice_weight G L hTypeI hGL.1.2 hpin26G hpin26Product) x).trans
+      (productTrivialSlice G L) (productTrivialDualInclusion G L hfactor)
+      (productTrivialDualInclusion_continuous G L hfactor)
+      (productTrivialSlice_weight G L hfactor hGL.1.2 hpin26G hpin26Product) x).trans
         (product_pointFellRank_le_global (GroupAlgebra (G × L)) hpin26Product _)
   refine ⟨hlower, ?_⟩
   intro hLone
@@ -135,9 +135,9 @@ lemma fellRank_product (hGL : Assumptions.product_f_groups G L) :
   apply product_globalFellRank_le
   intro z
   exact (product_pointFellRank_tensor_le hpin26G hpin26L hpin26Product
-    (productAlgebraDualHomeomorphism G L hTypeI) (productTensorElement G L)
+    (productAlgebraDualHomeomorphism G L hfactor) (productTensorElement G L)
     (fun a b ha hb ↦ productTensorElement_positive G L ha hb)
-    (productAlgebraTensor_weight G L hTypeI hGL.1.2 hGL.2.2
+    (productAlgebraTensor_weight G L hfactor hGL.1.2 hGL.2.2
       hpin26G hpin26L hpin26Product) (le_of_eq hLone) z).trans
         (product_pointFellRank_le_global (GroupAlgebra G) hpin26G _)
 

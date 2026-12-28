@@ -68,15 +68,15 @@ equals the product of the two dimension weights](goal). -/
 lemma productNaturalWeight (hG : IsMooreGroup G) (hL : IsMooreGroup L)
     (x : UnitaryDual G) (y : UnitaryDual L) :
     groupNaturalWeight (G × L)
-      ((productDualHomeomorphism G L (Or.inl (mooreGroup_typeI G hG))).symm (x,y)) =
+      ((productDualHomeomorphism G L (Or.inl (Or.inl hG))).symm (x,y)) =
       groupNaturalWeight G x * groupNaturalWeight L y := by
-  let hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L := Or.inl (mooreGroup_typeI G hG)
-  let e := productDualHomeomorphism G L hTypeI
+  let hfactor : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L := Or.inl (Or.inl hG)
+  let e := productDualHomeomorphism G L hfactor
   let π : GroupIrreducibleRepresentation G := Quotient.out x
   let σ : GroupIrreducibleRepresentation L := Quotient.out y
   let : FiniteDimensional ℂ π.1.H := hG π
   let : FiniteDimensional ℂ σ.1.H := hL σ
-  obtain ⟨hR, hMap⟩ := Classical.choose_spec (choi_productDual_exists G L hTypeI) π σ
+  obtain ⟨hR, hMap⟩ := Classical.choose_spec (choi_productDual_exists G L hfactor) π σ
   let τ : GroupIrreducibleRepresentation (G × L) :=
     ⟨tensorGroupRepresentation G L π.1 σ.1, hR⟩
   change e (Quotient.mk _ τ) = (Quotient.mk _ π, Quotient.mk _ σ) at hMap

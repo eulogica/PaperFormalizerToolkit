@@ -1,14 +1,13 @@
 module
-public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebraTensor
+public import Papers.PedersenFellMooreRanks.Helpers.ProductDualTopology
 
 /-!
 # The direct Choi group-product bridges
 
 The generic maximal tensor product is constructed in `MaximalCStarTensorProduct.lean`. The
 identification of the group C*-algebra of a product with the maximal tensor product is proved in
-`ProductGroupAlgebraTensor.lean`. The description of the dual of a product remains a published
-Choi input. Canonicality is recorded on exterior tensor representations; no group rank conclusion
-is assumed here.
+`ProductGroupAlgebraTensor.lean`, and the description of the dual of a product in
+`ProductDualTopology.lean`. Canonicality is recorded on exterior tensor representations.
 -/
 
 @[expose] public section
@@ -44,28 +43,23 @@ lemma productGroupAlgebraIso_tensor_spec
         (show σ.H →L[ℂ] σ.H from (groupIntegratedRepresentation L σ).ρ b)).completion :=
   Classical.choose_spec (choi_productGroupAlgebra_exists G L) π σ a b
 
-/-- Choi (2023), §2.4 Remark 2.14 and Appendix A Proposition A.1 (equivalently Corollary A.5)
-give the group-dual homeomorphism when either factor is Type I. The statement records its
-action on exterior tensor products of irreducible representations. -/
-axiom choi_productDual_exists (hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L) :
-    ∃ e : UnitaryDual (G × L) ≃ₜ (UnitaryDual G × UnitaryDual L),
-      ∀ (π : GroupIrreducibleRepresentation G) (σ : GroupIrreducibleRepresentation L),
-        ∃ hR : (tensorGroupRepresentation G L π.1 σ.1).IsIrreducible,
-          e (Quotient.mk _ ⟨tensorGroupRepresentation G L π.1 σ.1, hR⟩) =
-            (Quotient.mk _ π, Quotient.mk _ σ)
 /-- For [a locally compact Hausdorff group G](hyp:G) and
-[a locally compact Hausdorff group L](hyp:L), if [at least one factor is Type I](hyp:hTypeI),
+[a locally compact Hausdorff group L](hyp:L), if [at least one
+factor is a Moore group or is second countable and of Type I](hyp:hG),
 the [product dual homeomorphism](goal) is a chosen homeomorphism from the unitary dual of their
 direct product to the product of their unitary duals. -/
-noncomputable def productDualHomeomorphism (hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L) :=
-  Classical.choose (choi_productDual_exists G L hTypeI)
+noncomputable def productDualHomeomorphism
+    (hG : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L) :=
+  Classical.choose (choi_productDual_exists G L hG)
 
 -- @node: def:product-dual
 /-- For [a locally compact Hausdorff group G](hyp:G) and
-[a locally compact Hausdorff group L](hyp:L) with [at least one Type I factor](hyp:hTypeI),
+[a locally compact Hausdorff group L](hyp:L) with [at least one factor that is a
+Moore group or is second countable and of Type I](hyp:hG),
 the [product identification](goal) pairs the full group algebra isomorphism with the
 homeomorphism between the product group's unitary dual and the product of the factor duals. -/
-noncomputable def productDualIdentification (hTypeI : IsTypeIGroup G ∨ IsTypeIGroup L) :=
-  (productGroupAlgebraIso G L, productDualHomeomorphism G L hTypeI)
+noncomputable def productDualIdentification
+    (hG : IsMooreOrCountableTypeI G ∨ IsMooreOrCountableTypeI L) :=
+  (productGroupAlgebraIso G L, productDualHomeomorphism G L hG)
 
 end Papers.PedersenFellMooreRanks

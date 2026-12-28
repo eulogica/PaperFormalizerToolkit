@@ -28,7 +28,7 @@ lemma groupPedersenRank_product_finite_tails
     (hL : groupPedersenRank L = omega0 * (n : Ordinal.{u + 1}) + (l : Ordinal.{u + 1})) :
     groupPedersenRank (G × L) =
       omega0 * ((m + n : ℕ) : Ordinal.{u + 1}) + ((k * l : ℕ) : Ordinal.{u + 1}) := by
-  let e := productDualHomeomorphism G L (Or.inl (mooreGroup_typeI G hGL.1.2))
+  let e := productDualHomeomorphism G L (Or.inl (Or.inl hGL.1.2))
   have hweights : groupNaturalWeight (G × L) ∘ e.symm =
       (fun p : UnitaryDual G × UnitaryDual L ↦
         groupNaturalWeight G p.1 * groupNaturalWeight L p.2) := by
@@ -53,7 +53,7 @@ lemma groupPedersenRank_product_unbounded_tail
     (hG : groupPedersenRank G = omega0 * (m : Ordinal.{u + 1}) + (k : Ordinal.{u + 1}))
     (hL : UnboundedNaturalRankProfile (groupNaturalWeight L) n) :
     groupPedersenRank (G × L) = omega0 * ((m + n + 1 : ℕ) : Ordinal.{u + 1}) := by
-  let e := productDualHomeomorphism G L (Or.inl (mooreGroup_typeI G hGL.1.2))
+  let e := productDualHomeomorphism G L (Or.inl (Or.inl hGL.1.2))
   have hweights : groupNaturalWeight (G × L) ∘ e.symm =
       (fun p : UnitaryDual G × UnitaryDual L ↦
         groupNaturalWeight G p.1 * groupNaturalWeight L p.2) := by

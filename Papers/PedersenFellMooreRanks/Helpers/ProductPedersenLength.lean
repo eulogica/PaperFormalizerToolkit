@@ -28,8 +28,7 @@ orders](goal). -/
 lemma pedersenPointOrder_product (hGL : Assumptions.product_p_groups G L) :
     ∀ (x : UnitaryDual G) (y : UnitaryDual L),
       groupPedersenPointOrder (G × L)
-        ((productDualHomeomorphism G L (Or.inl (mooreGroup_typeI G hGL.1.2
-         ))).symm (x,y)) =
+        ((productDualHomeomorphism G L (Or.inl (Or.inl hGL.1.2))).symm (x,y)) =
       groupPedersenPointOrder G x + groupPedersenPointOrder L y := by
   intro x y
   have hX := groupDual_preliminary G hGL.1
@@ -50,7 +49,7 @@ lemma pedersenPointOrder_product (hGL : Assumptions.product_p_groups G L) :
       exact Ordinal.le_iSup (fun z : UnitaryDual L ↦
         pointOrder (groupNaturalWeight L) z + (1 : Ordinal.{u + 1})) y
     exact (lt_of_lt_of_le (lt_add_one _) hle).trans (pedersenLength_lt_omega L hGL.2)
-  let e := productDualHomeomorphism G L (Or.inl (mooreGroup_typeI G hGL.1.2))
+  let e := productDualHomeomorphism G L (Or.inl (Or.inl hGL.1.2))
   have hweights : groupNaturalWeight (G × L) ∘ e.symm =
       (fun p : UnitaryDual G × UnitaryDual L ↦
         groupNaturalWeight G p.1 * groupNaturalWeight L p.2) := by

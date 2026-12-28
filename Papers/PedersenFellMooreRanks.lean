@@ -227,6 +227,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.LittleGroupToRepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalCStarTensorProduct
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorFactorization
 public import Papers.PedersenFellMooreRanks.Helpers.MaximalTensorSlice
+public import Papers.PedersenFellMooreRanks.Helpers.MinimalProjection
 public import Papers.PedersenFellMooreRanks.Helpers.MooreFiniteIndexCharacterization
 public import Papers.PedersenFellMooreRanks.Helpers.MooreInverseLimitStructure
 public import Papers.PedersenFellMooreRanks.Helpers.MultiplicityIntegratedRank
@@ -246,6 +247,8 @@ public import Papers.PedersenFellMooreRanks.Helpers.PositiveLifts
 public import Papers.PedersenFellMooreRanks.Helpers.PreliminarySeparation
 public import Papers.PedersenFellMooreRanks.Helpers.PrimitiveKernelTopology
 public import Papers.PedersenFellMooreRanks.Helpers.ProductDimensions
+public import Papers.PedersenFellMooreRanks.Helpers.ProductDualFactorization
+public import Papers.PedersenFellMooreRanks.Helpers.ProductDualTopology
 public import Papers.PedersenFellMooreRanks.Helpers.ProductFellRank
 public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebra
 public import Papers.PedersenFellMooreRanks.Helpers.ProductGroupAlgebraTensor
@@ -287,6 +290,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.SeminormCompletionMaps
 public import Papers.PedersenFellMooreRanks.Helpers.SmallPedersenFellRank
 public import Papers.PedersenFellMooreRanks.Helpers.Stabilizers
 public import Papers.PedersenFellMooreRanks.Helpers.StarHomFamily
+public import Papers.PedersenFellMooreRanks.Helpers.TensorIrreducible
 public import Papers.PedersenFellMooreRanks.Helpers.TensorOperatorRanks
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiber
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiberHomeomorph
