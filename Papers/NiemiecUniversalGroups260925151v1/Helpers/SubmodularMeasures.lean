@@ -111,10 +111,17 @@ theorem IsSubmodular.exists_additive_le {d : B → ℝ} (hd : IsSubmodular d) :
     rw [hab.symm.eq_bot, hν.bot, zero_add, sup_comm] at this
     linarith
 
+/-- A submeasure on a Boolean algebra, which need not be countable, is [pathological](goal) if every
+nonnegative finitely additive function bounded above by it is zero. The zero submeasure is
+pathological. -/
+def IsPathologicalSubmeasure (φ : BooleanSubmeasure B) : Prop :=
+  ∀ ν : B → ℝ≥0, ν ⊥ = 0 → (∀ a b, Disjoint a b → ν (a ⊔ b) = ν a + ν b) →
+    (∀ a, ν a ≤ φ.val a) → ∀ a, ν a = 0
+
 /-- For [a pathological submeasure](hyp:hφ) and [a positive number](hyp:hδ), [the whole space is
 covered by finitely many events of smaller submeasure](goal). -/
 lemma pathological_exists_cover {φ : BooleanSubmeasure B}
-    (hφ : NonzeroPathologicalSubmeasure φ) {δ : ℝ≥0} (hδ : 0 < δ) :
+    (hφ : IsPathologicalSubmeasure φ) {δ : ℝ≥0} (hδ : 0 < δ) :
     ∃ F : Finset B, (∀ b ∈ F, φ.val b < δ) ∧ ⊤ ≤ F.sup id := by
   classical
   let cov (b : B) : Prop := ∃ F : Finset B, (∀ b ∈ F, φ.val b < δ) ∧ b ≤ F.sup id
@@ -155,7 +162,7 @@ lemma pathological_exists_cover {φ : BooleanSubmeasure B}
     · simp only [d, hb, if_false]
       by_contra hlt
       exact hb ⟨{b}, by simpa using lt_of_not_ge fun h ↦ hlt (by exact_mod_cast h), by simp⟩
-  have hzero := hφ.2.2 (fun b ↦ ⟨ν b, hν0 b⟩)
+  have hzero := hφ (fun b ↦ ⟨ν b, hν0 b⟩)
     (Subtype.ext (le_antisymm ((hνd ⊥).trans hd.bot.le) (hν0 ⊥)))
     (fun a b hab ↦ Subtype.ext (hadd a b hab)) (fun a ↦ (hνd a).trans (hφν a)) ⊤
   have h1 : ν ⊤ = 0 := congrArg Subtype.val hzero
@@ -168,7 +175,7 @@ lemma pathological_exists_cover {φ : BooleanSubmeasure B}
 continuous](hyp:hac) with respect to [a pathological submeasure](hyp:hφ)
 [has total mass zero](goal). -/
 theorem pathological_additive_eq_zero {φ : BooleanSubmeasure B}
-    (hφ : NonzeroPathologicalSubmeasure φ) {ν : B → ℝ} (h0 : ∀ b, 0 ≤ ν b)
+    (hφ : IsPathologicalSubmeasure φ) {ν : B → ℝ} (h0 : ∀ b, 0 ≤ ν b)
     (hadd : ∀ a b, Disjoint a b → ν (a ⊔ b) = ν a + ν b)
     (hac : ∀ ε > 0, ∃ δ > (0 : ℝ), ∀ b, (φ.val b : ℝ) < δ → ν b ≤ ε) : ν ⊤ = 0 := by
   classical
@@ -254,7 +261,7 @@ theorem pathological_additive_eq_zero {φ : BooleanSubmeasure B}
     rw [sup_sdiff_cancel_right le_top] at h1
     have h2 := hSle _ ⟨b n, hb n, rfl⟩
     linarith
-  have hzero := hφ.2.2 (fun c ↦ ⟨ν' c / C, div_nonneg (hν'0 c) hC.le⟩)
+  have hzero := hφ (fun c ↦ ⟨ν' c / C, div_nonneg (hν'0 c) hC.le⟩)
     (Subtype.ext (by
       have h1 := hν'φ ⊥
       rw [φ.property.1] at h1
@@ -275,7 +282,7 @@ theorem pathological_additive_eq_zero {φ : BooleanSubmeasure B}
 /-- [A normalized submodular function](hyp:hd) that is [absolutely continuous](hyp:hac) with
 respect to [a pathological submeasure](hyp:hφ) [vanishes at the top element](goal). -/
 theorem IsSubmodular.top_eq_zero {φ : BooleanSubmeasure B}
-    (hφ : NonzeroPathologicalSubmeasure φ) {d : B → ℝ} (hd : IsSubmodular d)
+    (hφ : IsPathologicalSubmeasure φ) {d : B → ℝ} (hd : IsSubmodular d)
     (hac : ∀ ε > 0, ∃ δ > (0 : ℝ), ∀ b, (φ.val b : ℝ) < δ → d b ≤ ε) : d ⊤ = 0 := by
   obtain ⟨ν, hν0, hνd, hνt, hadd⟩ := hd.exists_additive_le
   rw [← hνt]

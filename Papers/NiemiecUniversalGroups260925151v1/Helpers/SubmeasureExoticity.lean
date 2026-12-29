@@ -290,7 +290,7 @@ theorem norm_sub_starProjection_fixedSpace_le (hiso : ∀ s x, ‖π s x‖ = �
 /-- [An isometric representation](hyp:hadd,hiso,h0) of the group of step functions that is
 [weakly continuous at zero](hyp:hcont) with respect to [a pathological submeasure](hyp:hφ)
 [is trivial](goal). -/
-theorem trivial_of_isometric {φ : BooleanSubmeasure B} (hφ : NonzeroPathologicalSubmeasure φ)
+theorem trivial_of_isometric {φ : BooleanSubmeasure B} (hφ : IsPathologicalSubmeasure φ)
     (hadd : ∀ s t x, π (s + t) x = π s (π t x)) (hiso : ∀ s x, ‖π s x‖ = ‖x‖)
     (h0 : ∀ x, π 0 x = x)
     (hcont : ∀ x : H, ∀ ε > 0, ∃ δ > (0 : ℝ), ∀ s, (φ.val (booleanStepSupport N s) : ℝ) < δ →
@@ -389,16 +389,18 @@ lemma bounded_of_cover {N : ℕ} {φ : BooleanSubmeasure B} {H : Type v} [Normed
       _ ≤ M * (M ^ F.card * ‖x‖) := by gcongr
       _ = _ := (mul_assoc _ _ _).symm
 
-/-- [The completed group of a nonzero pathological submeasure is strongly exotic](goal). This is
-Theorem 5.5 of Schneider and Solecki. -/
-theorem submeasureGroupStrongExoticity_holds : submeasureGroupStrongExoticity.{u, v} := by
-  intro B _ φ N hφ hN
+/-- The completed group of step functions with values in the integers modulo [a positive
+number](hyp:hN0) for [a pathological submeasure](hyp:hφ) on a Boolean algebra [is strongly
+exotic](goal). This is Theorem 5.5 of Schneider and Solecki for finite cyclic groups. -/
+theorem IsPathologicalSubmeasure.stronglyExotic {B : Type u} [BooleanAlgebra B]
+    {φ : BooleanSubmeasure B} (hφ : IsPathologicalSubmeasure φ) {N : ℕ} (hN0 : 0 < N) :
+    StronglyExotic.{u, v} (submeasureGroup φ N) := by
   refine ⟨fun H _ _ _ ρ hρ ↦ ?_⟩
-  have hN0 : 0 < N := by
-    unfold SubmeasureExponentParameter at hN
-    omega
-  obtain ⟨δ, hδ, M, hM0, hM⟩ := exists_locally_bounded
-    (submeasureGroup_complete_separable φ hφ N hN).1 ρ hρ
+  have hcomplete : IsCompletelyMetrizableSpace (submeasureGroup φ N) := by
+    change IsCompletelyMetrizableSpace
+      (UniformSpace.Completion (SeparationQuotient (SubmeasureSteps φ N)))
+    infer_instance
+  obtain ⟨δ, hδ, M, hM0, hM⟩ := exists_locally_bounded hcomplete ρ hρ
   let π (s : booleanSteps B N) : H →L[ℂ] H :=
     (ρ (Multiplicative.ofAdd (stepToGroup φ N s))).toContinuousLinearMap
   have h0 (x : H) : π 0 x = x := by
@@ -449,6 +451,14 @@ theorem submeasureGroupStrongExoticity_holds : submeasureGroupStrongExoticity.{u
     (denseRange_stepToGroup φ N).equalizer hc continuous_const
       (funext fun s ↦ congrArg (fun z ↦ ⟪y, z⟫_ℂ) (htriv s x))
   exact congrFun heq g
+
+/-- [The completed group of a nonzero pathological submeasure on a countable Boolean algebra is
+strongly exotic](goal). -/
+theorem submeasureGroupStrongExoticity_holds : submeasureGroupStrongExoticity.{u, v} := by
+  intro B _ φ N hφ hN
+  refine IsPathologicalSubmeasure.stronglyExotic hφ.2.2 ?_
+  unfold SubmeasureExponentParameter at hN
+  omega
 
 end Main
 
