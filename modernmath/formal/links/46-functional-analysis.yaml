@@ -3011,6 +3011,14 @@ thm:prm-topology:
       axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-28
 
+lem:prm-localisation:
+  - decl: Toolkit.Tricks.Analysis.Normed.exists_localised_multiple
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
 thm:prm-baire:
   - decl: [Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_baireSpace, Papers.LiminaryCharacterization20261113.spectrum_baireSpace, Papers.LiminaryCharacterization20261113.blackadar_primitive_spectrum_baire]
     source: paperformalizertoolkit
@@ -3549,3 +3557,64 @@ thm:upm-ranks:
       (iii). No `sorry` and no axioms other than `propext`, `Classical.choice` and
       `Quot.sound`.
     checked: 2026-12-28
+
+lem:gli-hyperplane:
+  - decl: Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gli-multiples:
+  - decl: Papers.PedersenFellMooreRanks.exists_orthogonal_multiples
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gli-contractions:
+  - decl: Papers.PedersenFellMooreRanks.norm_sq_add_norm_sq_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gli-cutoff:
+  - decl: Toolkit.Tricks.Analysis.Normed.exists_cutoff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gli-nested:
+  - decl: Toolkit.Tricks.Analysis.Normed.exists_isPureState_of_nested
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gli-inequivalent:
+  - decl: [Papers.PedersenFellMooreRanks.exists_faithful_not_unitaryEquivalent, Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      In the first declaration the hypothesis is that no nonzero element is represented by an
+      operator that vanishes on the orthogonal complement of a vector. By the second it is
+      satisfied if the image does not contain all compact operators. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gli-type-one:
+  - decl: [Papers.PedersenFellMooreRanks.typeI_iff_primitiveKernel_injective, Papers.PedersenFellMooreRanks.typeI_primitiveKernel_injective, Papers.PedersenFellMooreRanks.isTypeIAlgebra_of_primitiveKernel_injective, Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph, Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.primitive_t0, Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0, Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernelHomeomorph_of_t0]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The equivalence of (a) and (b) for separable algebras and its two implications, the
+      homeomorphism of (c), and the relation of (d) with (b) and (c). No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

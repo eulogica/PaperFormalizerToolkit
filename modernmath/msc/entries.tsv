@@ -15,6 +15,7 @@ stem	primary	secondary	note
 22-topological-groups/10-duals-direct-products	22D10	22D25 46L06	
 22-topological-groups/11-compact-by-abelian-groups	22D10	22D25 46L05	
 22-topological-groups/12-structure-moore-groups	22D10	22D05 22D25 20F24	
+22-topological-groups/13-moore-groups-projective-limits	22D10	22D05 22C05	
 46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
 46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
 46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	
@@ -25,4 +26,5 @@ stem	primary	secondary	note
 46-functional-analysis/08-scattered-c-star-algebras	46L05	54G12	
 46-functional-analysis/09-irreducible-representations-transitivity	46L05	46L30	
 46-functional-analysis/10-upper-multiplicity	46L05	46L30	
+46-functional-analysis/11-representations-same-kernel	46L05	46L30	
 54-general-topology/01-polish-spaces-borel-sets	54H05	03E15 54E52 28A05 22A05 03E10	

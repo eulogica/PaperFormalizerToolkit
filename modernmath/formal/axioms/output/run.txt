@@ -16,14 +16,14 @@ failures:
 
 run again, by hand:
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
-  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   commit: 4cbfaacc03059f44491469cf17c9873f4bbe3fee
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
   date: 2026-12-28 21:51 UTC
 
 run again, by hand:
-  PedersenFellMooreRanks : 387 of 387 printed together (lean exit code 0)
-  Toolkit : 76 of 76 printed together (lean exit code 0)
-  commit: 458859ded86ec3c0997042062505920b947dcf1e
+  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
+  Toolkit : 79 of 79 printed together (lean exit code 0)
+  commit: 5063f74a683add89518ee867b6aeb6c8f6b67237
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-29 00:02 UTC
+  date: 2026-12-29 00:37 UTC

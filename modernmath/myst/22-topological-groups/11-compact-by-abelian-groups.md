@@ -40,7 +40,7 @@ $$
 
 where $\pi$ runs over the permutations of $\{1,\dots,N\}$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L32-L34); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_apply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L37-L41).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L32-L34); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_apply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L37-L41).
 :::
 
 The map $S_N$ is linear in each variable. It is alternating: its value is $0$ if two of the $x_i$ are equal, because the permutations $\pi$ and $(i\,j)\pi$ then give opposite summands.
@@ -50,7 +50,7 @@ The map $S_N$ is linear in each variable. It is alternating: its value is $0$ if
 
 If $\dim A<N$, then $S_N(x_1,\dots,x_N)=0$ for all $x_1,\dots,x_N\in A$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_eq_zero_of_finrank_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L45-L51).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_eq_zero_of_finrank_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L45-L51).
 :::
 
 :::{prf:proof}
@@ -63,7 +63,7 @@ An alternating multilinear map vanishes on linearly dependent families, and $x_1
 
 Let $H$ be an infinite-dimensional Hilbert space and $N\geq1$. There are $x_1,\dots,x_N\in B(H)$ with $S_N(x_1,\dots,x_N)\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_shiftUnit_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L105-L134).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.alternatingProduct_shiftUnit_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L105-L134).
 :::
 
 :::{prf:proof}
@@ -76,7 +76,7 @@ Let $e_0,e_1,\dots,e_N$ be orthonormal vectors in $H$ and $x_iv=\langle v,e_i\ra
 
 Let $H\neq0$ be a Hilbert space and $\mathcal{R}\subseteq B(H)$ a set that contains $1$, is closed under products and adjoints, and has no closed invariant subspaces other than $0$ and $H$. If there is an $N\geq1$ such that $S_N(x_1,\dots,x_N)=0$ for all $x_1,\dots,x_N\in\mathcal{R}$, then $H$ is finite dimensional.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteDimensional_of_alternatingProduct`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L238-L304).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteDimensional_of_alternatingProduct`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlternatingOperatorProducts.lean#L238-L304).
 :::
 
 :::{prf:proof}
@@ -104,7 +104,7 @@ The results of this section hold for all topological groups. The subgroup $K$ ne
 
 Let $G$ be a topological group and $K$ a normal subgroup such that $G/K$ is Abelian. Let $\sigma$ be a finite-dimensional unitary representation of $G$ and $\tau$ an irreducible unitary representation of $G$ with $\operatorname{Hom}_K(\sigma,\tau)\neq0$. Then $\tau$ is finite dimensional.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteDimensional_of_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L72-L137).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteDimensional_of_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L72-L137).
 :::
 
 :::{prf:proof}
@@ -133,7 +133,7 @@ It contains the range of $T$, so $W\neq0$, and $W=H_\tau$ since $\tau$ is irredu
 
 Let $G$ be a topological group and $K$ a closed normal subgroup such that $G/K$ is Abelian. If $\sigma$ and $\tau$ are irreducible unitary representations of $G$ with $\operatorname{Hom}_K(\sigma,\tau)\neq0$, then $\dim\sigma=\dim\tau$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.hilbertDimension_eq_of_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L144-L168).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.hilbertDimension_eq_of_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L144-L168).
 :::
 
 :::{prf:proof}
@@ -149,7 +149,7 @@ Let $0\neq T\in\operatorname{Hom}_K(\sigma,\tau)$. Taking adjoints in $T\sigma(k
 
 Let $K$ be a compact subgroup of a locally compact group $G$ and $\sigma$ a unitary representation of $G$ on a nonzero space. There is an element $a\in C^*(G)$ with $\sigma(a)\neq0$ such that $\operatorname{Hom}_K(\sigma,\tau)\neq0$ for every unitary representation $\tau$ of $G$ with $\tau(a)\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_element_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L181-L278).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_element_restriction_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L181-L278).
 :::
 
 :::{prf:proof}
@@ -180,7 +180,7 @@ defines an operator $T\in\operatorname{Hom}_K(\sigma,\tau)$, and $T\eta=\tau(a)w
 
 Let $G$ be a locally compact group with a compact normal subgroup $K$ such that $G/K$ is Abelian. For every $d\in\{1,2,\dots,\infty\}$ the set $\widehat G_d$ of the classes of the irreducible unitary representations of $G$ of dimension $d$ is open in $\widehat G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpen_groupDimension_fiber`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L283-L293).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpen_groupDimension_fiber`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactRestrictionDimension.lean#L283-L293).
 :::
 
 :::{prf:proof}
@@ -198,7 +198,7 @@ Pahor states the result for second countable groups of type I. The proof given h
 
 Let $A$ be a C*-algebra of type I such that for every $d\in\{1,2,\dots,\infty\}$ the set $U_d$ of the classes of the irreducible representations of $A$ of dimension $d$ is open in $\widehat A$. Then $A$ is isomorphic to the $c_0$-direct sum of the ideals $I_{U_d}$. Each of these ideals is of type I, and all its irreducible representations have dimension $d$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.nonempty_homogeneousC0Decomposition`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/LocallyConstantDimension.lean#L51-L97).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.nonempty_homogeneousC0Decomposition`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/LocallyConstantDimension.lean#L51-L97).
 :::
 
 :::{prf:proof}
@@ -221,7 +221,7 @@ The hypothesis that $A$ is of type I is used only to show that the ideals are of
 
 Let $H$ be a second countable locally compact group of type I with a compact normal subgroup $K$ such that $H/K$ is Abelian. Then $\widehat H$ is the disjoint union of the open sets $\widehat H_d$, $d\in\{1,2,\dots,\infty\}$, and $C^*(H)$ is isomorphic to a $c_0$-direct sum of C*-algebras $A_d$ of type I such that all irreducible representations of $A_d$ have dimension $d$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.pahor_full_c0_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L32-L47); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.pahorHomogeneousDimensionRealization_of_pahor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L92-L99).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.pahor_full_c0_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L32-L47); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.pahorHomogeneousDimensionRealization_of_pahor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L92-L99).
 :::
 
 :::{prf:proof}
@@ -254,4 +254,4 @@ $$
 :::
 
 % formalisation-note
-Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/458859ded86ec3c0997042062505920b947dcf1e/Papers/PedersenFellMooreRanks/Helpers) (commit `458859d`, Lean 4.33.0 with Mathlib), in the files `AlternatingOperatorProducts`, `CompactRestrictionDimension`, `LocallyConstantDimension` and `PahorTheorem` of `Papers/PedersenFellMooreRanks/Helpers`. The code contains no `sorry`, and the results of this entry depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the isomorphism between $A$ and the $c_0$-direct sum of ideals is taken from the formalisation of the paper on liminary C*-algebras, which treats orthogonal families of closed ideals whose open sets cover the spectrum. The formal statement of {prf:ref}`thm-cba-decomposition` gives the summands without naming them as the ideals $I_{U_d}$. The index set in the formalisation also contains $d=0$, for which the summand is $0$. Groups and Hilbert spaces belong to the same universe. {prf:ref}`ex-cba-heisenberg` is not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed {prf:ref}`thm-cba-pahor` as an axiom.
+Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers) (commit `5063f74`, Lean 4.33.0 with Mathlib), in the files `AlternatingOperatorProducts`, `CompactRestrictionDimension`, `LocallyConstantDimension` and `PahorTheorem` of `Papers/PedersenFellMooreRanks/Helpers`. The code contains no `sorry`, and the results of this entry depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the isomorphism between $A$ and the $c_0$-direct sum of ideals is taken from the formalisation of the paper on liminary C*-algebras, which treats orthogonal families of closed ideals whose open sets cover the spectrum. The formal statement of {prf:ref}`thm-cba-decomposition` gives the summands without naming them as the ideals $I_{U_d}$. The index set in the formalisation also contains $d=0$, for which the summand is $0$. Groups and Hilbert spaces belong to the same universe. {prf:ref}`ex-cba-heisenberg` is not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed {prf:ref}`thm-cba-pahor` as an axiom.

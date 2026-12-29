@@ -103,9 +103,12 @@
 'Toolkit.Tricks.Analysis.Normed.unitaryDualKernel_isHomeomorph' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.exists_isPureState_forall_eq_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_isPureState_of_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Tricks.Analysis.Normed.exists_localised_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_baireSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.PrimitiveSpectrum.infPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.primitiveSpectrum_t0Space' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -21,24 +21,24 @@ failures:
 
 run again, by hand:
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
-  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   commit: 4cbfaacc03059f44491469cf17c9873f4bbe3fee
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
   date: 2026-12-28 21:51 UTC
 
 run again, by hand:
-  PedersenFellMooreRanks : 387 of 387 printed together (lean exit code 0)
-  Toolkit : 76 of 76 printed together (lean exit code 0)
-  commit: 458859ded86ec3c0997042062505920b947dcf1e
+  LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
+  Toolkit : 79 of 79 printed together (lean exit code 0)
+  commit: 5063f74a683add89518ee867b6aeb6c8f6b67237
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-29 00:02 UTC
+  date: 2026-12-29 00:37 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
-| `22-topological-groups/02-ranks-moore-groups` | 132 | 132 | 0 | 0 | 0 | 0 | 0 | 2 |
+| `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/05-weak-containment-coefficients` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -49,16 +49,18 @@ run again, by hand:
 | `22-topological-groups/10-duals-direct-products` | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/11-compact-by-abelian-groups` | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/12-structure-moore-groups` | 55 | 55 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/13-moore-groups-projective-limits` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 45 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/04-primitive-ideal-space` | 60 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/05-hereditary-subalgebras` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/06-trace-estimate-rank-functions` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/07-homogeneous-c-star-algebras` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/08-scattered-c-star-algebras` | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/09-irreducible-representations-transitivity` | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/10-upper-multiplicity` | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/11-representations-same-kernel` | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
 
@@ -104,10 +106,7 @@ Links "assumed, not proved" whose declaration rests on no axiom, so that the cit
 
 ## `22-topological-groups/02-ranks-moore-groups`
 
-Links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis (the page should say so):
-
-* `Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement` (lem:fmr-moore-structure)
-* `Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement` (lem:fmr-type-i-kernels)
+No problems.
 
 
 ## `22-topological-groups/03-compact-groups-representations`
@@ -156,6 +155,11 @@ No problems.
 
 
 ## `22-topological-groups/12-structure-moore-groups`
+
+No problems.
+
+
+## `22-topological-groups/13-moore-groups-projective-limits`
 
 No problems.
 
@@ -253,5 +257,10 @@ No problems.
 
 
 ## `46-functional-analysis/10-upper-multiplicity`
+
+No problems.
+
+
+## `46-functional-analysis/11-representations-same-kernel`
 
 No problems.

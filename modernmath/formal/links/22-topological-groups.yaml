@@ -912,19 +912,24 @@ lem:fmr-preliminary-liminal:
       `Classical.choice` and `Quot.sound`.
     checked: 2026-12-28
 lem:fmr-type-i-kernels:
-  - decl: Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement
+  - decl: [Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement, Papers.PedersenFellMooreRanks.typeIKernelCharacterization_holds, Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Both directions, the converse for separable algebras. The formalisation assumes it: axiom `blackadar_typeI_kernel_characterization_source` (Blackadar IV.1.3.6 and IV.1.5.7). No result of the preprint uses it; the identification of the dual with the primitive dual used below comes from `separableCStarDualTopology_source`. Lean marker `-- @node: lem:blackadar-type-i-kernel-characterization`.
-    checked: 2026-12-20
+      The first declaration is the statement of both directions, the converse for separable
+      algebras, the second its proof, and the third the homeomorphism. Lean marker
+      `-- @node: lem:blackadar-type-i-kernel-characterization`. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 lem:fmr-moore-structure:
-  - decl: Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement
+  - decl: [Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement, Papers.PedersenFellMooreRanks.mooreInverseLimitStructure_holds]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Only the direction from Moore groups to projective limits is stated. The formalisation assumes it: axiom `moore_inverseLimit_finiteCentral_source` (Moore 1972, Theorems 2 and 3). No result of the preprint uses it. Lean marker `-- @node: lem:moore-inverse-limit-structure`.
-    checked: 2026-12-20
+      The statement and its proof. Lean marker `-- @node: lem:moore-inverse-limit-structure`.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 def:fmr-fell-space:
   - decl: Papers.PedersenFellMooreRanks.FellSpace
     source: paperformalizertoolkit
@@ -3340,5 +3345,74 @@ thm:rob-robertson:
       The first two declarations are the equivalence, in the terms of the paper on Moore groups
       and in those of the toolkit. The other two are the properties of the subgroup of the
       elements with relatively compact conjugacy class. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:mpl-limit:
+  - decl: [Papers.PedersenFellMooreRanks.quotientInverseLimitBond, Papers.PedersenFellMooreRanks.quotientInverseLimitSubgroup, Papers.PedersenFellMooreRanks.toQuotientInverseLimit]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The homomorphisms between the quotients, the projective limit with the topology induced
+      by the product, and the canonical homomorphism. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:mpl-limit:
+  - decl: [Papers.PedersenFellMooreRanks.quotientInverseLimitEquiv, Papers.PedersenFellMooreRanks.toQuotientInverseLimit_injective, Papers.PedersenFellMooreRanks.toQuotientInverseLimit_surjective, Papers.PedersenFellMooreRanks.isOpenMap_toQuotientInverseLimit]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration is the isomorphism, whose underlying map is the canonical
+      homomorphism; the others are the three steps of the proof. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:mpl-maximum:
+  - decl: Papers.PedersenFellMooreRanks.eventually_unique_maximum
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For the unitary elements of a real normed *-algebra with compact unitary group and a
+      continuous linear functional that is invariant under the involution and positive on the
+      elements a*a with a ≠ 0. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:mpl-finite-index:
+  - decl: Papers.PedersenFellMooreRanks.finiteIndex_of_compact_hom
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:mpl-commute:
+  - decl: Papers.PedersenFellMooreRanks.eventually_exists_commutator_mem
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For homomorphisms to the unitary group of a real normed *-algebra with compact unitary
+      group and a positive trace. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:mpl-quotient:
+  - decl: Papers.PedersenFellMooreRanks.exists_open_finiteIndex_compactSpace_quotient_center
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For homomorphisms to the unitary group of a real normed *-algebra with compact unitary
+      group and a positive trace. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:mpl-moore:
+  - decl: [Papers.PedersenFellMooreRanks.exists_compact_kernels, Papers.PedersenFellMooreRanks.mooreInverseLimitStructure_holds]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration gives the family of subgroups with its properties, the second also
+      the isomorphism with the projective limit. No `sorry` and no axioms other than
       `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
