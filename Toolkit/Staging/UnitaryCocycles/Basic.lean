@@ -41,6 +41,20 @@ structure UnitaryCocycle (E : X → X → Prop) (μ : Measure X) (H : Type v) [N
 variable {E : X → X → Prop} {μ : Measure X} {H : Type v} [NormedAddCommGroup H]
   [InnerProductSpace ℂ H]
 
+/-- [The inverses of a measurable field of unitary operators](hyp:hv) [form a measurable
+field](goal). -/
+theorem stronglyMeasurable_symm [CompleteSpace H] [SeparableSpace H] {v : X → H ≃ₗᵢ[ℂ] H}
+    (hv : ∀ w, StronglyMeasurable fun x ↦ v x w) (w : H) :
+    StronglyMeasurable fun x ↦ (v x).symm w := by
+  have h1 := stronglyMeasurable_adjoint
+    (T := fun x ↦ (v x).toContinuousLinearEquiv.toContinuousLinearMap) hv w
+  have h2 : (fun x ↦ (v x).symm w) = fun x ↦ ContinuousLinearMap.adjoint
+      ((v x).toContinuousLinearEquiv.toContinuousLinearMap : H →L[ℂ] H) w := by
+    funext x
+    exact congrArg (fun A : H →L[ℂ] H ↦ A w) (LinearIsometryEquiv.adjoint_eq_symm (v x)).symm
+  rw [h2]
+  exact h1
+
 namespace UnitaryCocycle
 
 /-- [Agreement almost everywhere](goal) of two cocycles: for almost every x, the cocycles agree at
@@ -86,22 +100,9 @@ theorem equivalent_equivalence [CompleteSpace H] [SeparableSpace H] :
   refine ⟨fun σ ↦ ⟨fun _ ↦ LinearIsometryEquiv.refl ℂ H, fun _ ↦ stronglyMeasurable_const,
     .of_forall fun _ _ _ _ ↦ rfl⟩, ?_, ?_⟩
   · rintro σ τ ⟨v, hv, h⟩
-    refine ⟨fun x ↦ (v x).symm, fun w ↦ ?_, ?_⟩
-    · have h1 := stronglyMeasurable_adjoint
-        (T := fun x ↦ (v x).toContinuousLinearEquiv.toContinuousLinearMap) hv w
-      have h2 (x : X) : ContinuousLinearMap.adjoint
-          ((v x).toContinuousLinearEquiv.toContinuousLinearMap : H →L[ℂ] H) =
-            (v x).symm.toContinuousLinearEquiv.toContinuousLinearMap :=
-        LinearIsometryEquiv.adjoint_eq_symm (v x)
-      have h3 : (fun x ↦ (v x).symm w) = fun x ↦ ContinuousLinearMap.adjoint
-          ((v x).toContinuousLinearEquiv.toContinuousLinearMap : H →L[ℂ] H) w := by
-        funext x
-        rw [h2]
-        rfl
-      rw [h3]
-      exact h1
-    · filter_upwards [h] with x hx y hy w
-      rw [LinearIsometryEquiv.eq_symm_apply, ← hx y hy, LinearIsometryEquiv.apply_symm_apply]
+    refine ⟨fun x ↦ (v x).symm, stronglyMeasurable_symm hv, ?_⟩
+    filter_upwards [h] with x hx y hy w
+    rw [LinearIsometryEquiv.eq_symm_apply, ← hx y hy, LinearIsometryEquiv.apply_symm_apply]
   · rintro ρ σ τ ⟨v, hv, h⟩ ⟨v', hv', h'⟩
     refine ⟨fun x ↦ (v x).trans (v' x), fun w ↦ stronglyMeasurable_apply
       (T := fun x ↦ (v' x).toContinuousLinearEquiv.toContinuousLinearMap) hv' (hv w), ?_⟩

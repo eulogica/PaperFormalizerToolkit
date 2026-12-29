@@ -48,24 +48,46 @@ def cocycleRelationEInfinity : IrreducibleCocycle paperEInfinity
       (Measure.infinitePi fun _ : FreeGroup (Fin 2) ↦ fairCoin) (lp (fun _ : ℕ ↦ ℂ) 2) → Prop :=
   IrreducibleCocycle.Equivalent
 
-/-- [The group of the pairs of a function depending on finitely many coordinates and a flip of
-finitely many coordinates is amenable](goal). -/
-theorem flipSemidirect_amenable :
-    DiscreteGroupAmenable (cylinderSignGroup ⋊[flipSignSystem.act] flipGroup) :=
-  discreteGroupAmenable_of_locallyFinite exists_finite_subgroup_flipSemidirect
+section Amenable
 
-/-- [The equivalence of the irreducible cocycles of E₀ reduces to the unitary dual of a countable
-amenable group](goal). -/
-theorem cocycleRelationEZero_borelReduces_unitaryDual :
-    BorelReduces cocycleRelationEZero
-      (UnitaryDualEquivalent (G := cylinderSignGroup ⋊[flipSignSystem.act] flipGroup)) := by
-  have h1 : beckerKechrisE0 = OrbitPair flipGroup := by
-    funext x y
-    exact propext (orbitPair_flipGroup_iff x y).symm
+variable {X : Type u} [MeasurableSpace X] [StandardBorelSpace X] {μ : Measure X}
+  [IsProbabilityMeasure μ] {G : Type} [Group G] [Countable G] [MulAction G X]
+  [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
+
+/-- **Actions of amenable groups**: for a measure-preserving Borel action of [a countable amenable
+group](hyp:hG) on a standard Borel probability space, [the equivalence of the irreducible unitary
+cocycles of the orbit equivalence relation reduces to the equivalence of the pure states of the CAR
+algebra](goal). -/
+theorem unitaryCocycle_borelReduces_car (hG : DiscreteGroupAmenable G) :
+    BorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
+      (H := FixedHilbert none)) (pureStateGNSEquivalent (A := CARAlgebra)) := by
+  obtain ⟨K, _, _, hK, h⟩ := unitaryCocycle_exists_reduction (μ := μ) (G := G)
+  let _ := CStarAlgebra.spectralOrder (MaximalGroupCStar K)
+  have := CStarAlgebra.spectralOrderedRing (MaximalGroupCStar K)
+  exact h.trans ((unitaryDualEquivalent_borelReduces_pureState K).trans
+    (borelReduces_car_of_nuclear (hK hG).unitalApproximationProperty.contractive))
+
+end Amenable
+
+/-- [E₀ is the orbit equivalence relation of the flips of finitely many coordinates](goal). -/
+theorem beckerKechrisE0_eq_orbitPair : beckerKechrisE0 = OrbitPair flipGroup := by
+  funext x y
+  exact propext (orbitPair_flipGroup_iff x y).symm
+
+/-- [The irreducible unitary cocycles of E₀ form a standard Borel space](goal). -/
+theorem standardBorelSpace_cocyclesEZero : StandardBorelSpace (IrreducibleCocycle beckerKechrisE0
+    (Measure.infinitePi fun _ : ℕ ↦ fairCoin) (lp (fun _ : ℕ ↦ ℂ) 2)) := by
+  rw [beckerKechrisE0_eq_orbitPair]
+  exact standardBorelSpace_irreducibleCocycle
+
+/-- [The equivalence of the irreducible unitary cocycles of E₀ reduces to the equivalence of the
+pure states of the CAR algebra](goal). -/
+theorem cocycleRelationEZero_borelReduces_car :
+    BorelReduces cocycleRelationEZero (pureStateGNSEquivalent (A := CARAlgebra)) := by
   unfold cocycleRelationEZero
-  rw [h1]
-  exact unitaryCocycle_borelReduces_unitaryDual (μ := Measure.infinitePi fun _ : ℕ ↦ fairCoin)
-    flipSignSystem
+  rw [beckerKechrisE0_eq_orbitPair]
+  exact unitaryCocycle_borelReduces_car (μ := Measure.infinitePi fun _ : ℕ ↦ fairCoin)
+    (discreteGroupAmenable_of_locallyFinite exists_finite_subgroup_flipGroup)
 
 /-- [The unitary equivalence of the irreducible unitary representations of infinite dimension of a
 countable locally finite group](hyp:hG) [reduces to the equivalence of the irreducible cocycles of
@@ -80,23 +102,25 @@ E₀ is Borel bireducible with the equivalence of the pure states of the CAR alg
 theorem cocycleRelationEZero_borelBireducible_car :
     BorelReduces cocycleRelationEZero (pureStateGNSEquivalent (A := CARAlgebra)) ∧
       BorelReduces (pureStateGNSEquivalent (A := CARAlgebra)) cocycleRelationEZero := by
-  constructor
-  · let _ := CStarAlgebra.spectralOrder
-      (MaximalGroupCStar (cylinderSignGroup ⋊[flipSignSystem.act] flipGroup))
-    have := CStarAlgebra.spectralOrderedRing
-      (MaximalGroupCStar (cylinderSignGroup ⋊[flipSignSystem.act] flipGroup))
-    exact cocycleRelationEZero_borelReduces_unitaryDual.trans
-      ((unitaryDualEquivalent_borelReduces_pureState _).trans (borelReduces_car_of_nuclear
-        flipSemidirect_amenable.unitalApproximationProperty.contractive))
-  · refine car_borelReduces_directSumSymThree_infinite.trans
-      (unitaryDual_infinite_borelReduces_cocycleRelationEZero fun Q ↦ ?_)
-    choose n hn using directSumSymThree_exists_stage
-    exact ⟨directSumSymThreeStage (Q.sup n), inferInstance,
-      fun g hg ↦ directSumSymThreeStage_mono (Finset.le_sup hg) (hn g)⟩
+  refine ⟨cocycleRelationEZero_borelReduces_car, ?_⟩
+  refine car_borelReduces_directSumSymThree_infinite.trans
+    (unitaryDual_infinite_borelReduces_cocycleRelationEZero fun Q ↦ ?_)
+  choose n hn using directSumSymThree_exists_stage
+  exact ⟨directSumSymThreeStage (Q.sup n), inferInstance,
+    fun g hg ↦ directSumSymThreeStage_mono (Finset.le_sup hg) (hn g)⟩
 
 section EInfinity
 
 attribute [local instance] arrowAction
+
+/-- [The irreducible unitary cocycles of E∞ form a standard Borel space](goal). -/
+theorem standardBorelSpace_cocyclesEInfinity : StandardBorelSpace (IrreducibleCocycle paperEInfinity
+    (Measure.infinitePi fun _ : FreeGroup (Fin 2) ↦ fairCoin) (lp (fun _ : ℕ ↦ ℂ) 2)) := by
+  have h1 : paperEInfinity = OrbitPair (FreeGroup (Fin 2)) := rfl
+  have := measurableConstSMul_shift (G := FreeGroup (Fin 2)) (A := Bool)
+  have := smulInvariantMeasure_shift (G := FreeGroup (Fin 2)) fairCoin
+  rw [h1]
+  exact standardBorelSpace_irreducibleCocycle
 
 /-- [The unitary dual of the free group of infinite rank reduces to the equivalence of the
 irreducible cocycles of E∞](goal). -/
@@ -129,15 +153,51 @@ theorem pureState_borelReduces_cocycleRelationEInfinity (D : Type u) [NonUnitalC
     (pureState_borelReduces_unitaryDualEquivalent (ULift.{0} (FreeGroup ℕ)))).trans h1).trans
       unitaryDual_free_borelReduces_cocycleRelationEInfinity
 
+/-- [The equivalence of the irreducible cocycles of the orbit equivalence relation of every
+measure-preserving Borel action of a countable group on a standard Borel probability space reduces
+to that of E∞](goal). -/
+theorem unitaryCocycle_borelReduces_cocycleRelationEInfinity {X : Type u} [MeasurableSpace X]
+    [StandardBorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (G : Type) [Group G]
+    [Countable G] [MulAction G X] [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] :
+    BorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
+      (H := FixedHilbert none)) cocycleRelationEInfinity := by
+  obtain ⟨K, _, _, -, h⟩ := unitaryCocycle_exists_reduction (μ := μ) (G := G)
+  obtain ⟨f, hf, -, hfQ⟩ := unitaryDual_exists_reduction_to_free K
+  exact (h.trans ⟨f, hf, hfQ⟩).trans unitaryDual_free_borelReduces_cocycleRelationEInfinity
+
+/-- [The equivalence of the irreducible cocycles of E∞ does not reduce to the equivalence of the
+pure states of the CAR algebra](goal). -/
+theorem not_cocycleRelationEInfinity_borelReduces_car :
+    ¬ BorelReduces cocycleRelationEInfinity (pureStateGNSEquivalent (A := CARAlgebra)) := by
+  refine fun h ↦ (unitaryDual_strictBorelReduces_free directSumSymThree_amenable).2
+    ((unitaryDual_free_borelReduces_cocycleRelationEInfinity.trans h).trans
+      (car_borelReduces_directSumSymThree_infinite.trans
+        ⟨Subtype.val, measurable_subtype_coe, fun _ _ ↦ Iff.rfl⟩))
+
 /-- **The cocycle separation**: [the equivalence of the irreducible unitary cocycles of E₀ is
 strictly below the equivalence of the irreducible unitary cocycles of E∞](goal). -/
 theorem cocycleRelation_strictBorelReduces :
-    StrictBorelReduces cocycleRelationEZero cocycleRelationEInfinity := by
-  have h1 := unitaryDual_strictBorelReduces_free flipSemidirect_amenable
-  exact ⟨(cocycleRelationEZero_borelReduces_unitaryDual.trans h1.1).trans
-    unitaryDual_free_borelReduces_cocycleRelationEInfinity, fun h ↦
-      h1.2 ((unitaryDual_free_borelReduces_cocycleRelationEInfinity.trans h).trans
-        cocycleRelationEZero_borelReduces_unitaryDual)⟩
+    StrictBorelReduces cocycleRelationEZero cocycleRelationEInfinity :=
+  ⟨cocycleRelationEZero_borelReduces_car.trans
+    (pureState_borelReduces_cocycleRelationEInfinity CARAlgebra),
+  fun h ↦ not_cocycleRelationEInfinity_borelReduces_car
+    (h.trans cocycleRelationEZero_borelReduces_car)⟩
+
+/-- **Amenable groups and E∞**: for a measure-preserving Borel action of [a countable amenable
+group](hyp:hG) on a standard Borel probability space, [the equivalence of the irreducible unitary
+cocycles of the orbit equivalence relation reduces to that of E₀, and it is strictly below that of
+E∞](goal). -/
+theorem unitaryCocycle_amenable {X : Type u} [MeasurableSpace X] [StandardBorelSpace X]
+    (μ : Measure X) [IsProbabilityMeasure μ] {G : Type} [Group G] [Countable G] [MulAction G X]
+    [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] (hG : DiscreteGroupAmenable G) :
+    BorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
+      (H := FixedHilbert none)) cocycleRelationEZero ∧
+    StrictBorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
+      (H := FixedHilbert none)) cocycleRelationEInfinity :=
+  have h := (unitaryCocycle_borelReduces_car (μ := μ) hG).trans
+    cocycleRelationEZero_borelBireducible_car.2
+  ⟨h, h.trans cocycleRelation_strictBorelReduces.1, fun h1 ↦
+    cocycleRelation_strictBorelReduces.2 (h1.trans h)⟩
 
 section Nuclear
 

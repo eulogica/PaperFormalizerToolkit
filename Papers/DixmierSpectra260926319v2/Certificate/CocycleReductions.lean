@@ -1,9 +1,13 @@
 module
 
 public import Papers.DixmierSpectra260926319v2.Certificate.FreeGroupFiniteRank
+public import Papers.DixmierSpectra260926319v2.Certificate.AmenableSemidirectProduct
+public import Papers.DixmierSpectra260926319v2.Certificate.DirectSumSymmetricGroupDual
 public import Toolkit.Staging.UnitaryCocycles.FromRepresentation
 public import Toolkit.Staging.UnitaryCocycles.Measurability
 public import Toolkit.Staging.UnitaryCocycles.ProductCocycle
+public import Toolkit.Staging.UnitaryCocycles.SignSystems
+public import Toolkit.Staging.UnitaryCocycles.Characterization
 
 /-!
 # Unitary cocycles and unitary duals
@@ -11,7 +15,8 @@ public import Toolkit.Staging.UnitaryCocycles.ProductCocycle
 Let G be a countable group with a measure-preserving Borel action on a probability space, and let H
 be ℓ²(ℕ). If N is a sign system for the action, then the equivalence of irreducible unitary cocycles
 of the orbit equivalence relation with values in the unitary group of H reduces to the unitary dual
-of the semidirect product of N and G. If G is free on two generators, one of which acts
+of the semidirect product of N and G. The space of the irreducible cocycles is a standard Borel
+space. If G is free on two generators, one of which acts
 ergodically, and the action is free almost everywhere, then the unitary dual of the free group of
 infinite rank reduces to the equivalence of irreducible unitary cocycles. The irreducible unitary
 representations of infinite dimension of a countable locally finite group reduce to the irreducible
@@ -27,6 +32,7 @@ open Toolkit.Foundations.Operator
 open Toolkit.Foundations.Operator.Nuclearity
 open Toolkit.Foundations.Operator.FreeGroupInduction
 open Toolkit.Foundations.Operator.UnitaryCocycles
+open Toolkit.Foundations.Operator.MeasurableFields
 open Toolkit.Foundations.Operator.Schatten (BoundedOperator)
 open scoped ENNReal InnerProductSpace
 
@@ -63,26 +69,270 @@ noncomputable def cocycleOutputEquiv [MeasurableSpace.CountablyGenerated X] :
     exact h6.symm.trans h7
   exact h3.exists.choose_spec
 
+variable (μ) in
+/-- [The irreducible representation of the semidirect product of N and G on ℓ²(ℕ)](goal) given by
+[an irreducible cocycle](hyp:q). -/
+noncomputable def cocycleCode [MeasurableSpace.CountablyGenerated X] {N : Type} [Group N]
+    (S : SignSystem G X N) (q : IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none)) :
+    GroupIrreducibleCode (N ⋊[S.act] G) none :=
+  have := separableSpace_fixedHilbert none
+  codeOfRep (cocycleOutputEquiv μ) (cocycleRep S q.rep)
+    (cocycleRep_irreducible S q.rep_isIrreducible)
+
+section CocycleCode
+
+variable [MeasurableSpace.CountablyGenerated X] {N : Type} [Group N] (S : SignSystem G X N)
+
+theorem cocycleCode_apply [SeparableSpace (FixedHilbert none)]
+    (q : IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none))
+    (k : N ⋊[S.act] G) (f : Lp (FixedHilbert none) 2 μ) :
+    ((cocycleCode μ S q).val k : BoundedOperator (FixedHilbert none)) (cocycleOutputEquiv μ f) =
+      cocycleOutputEquiv μ (cocycleRep S q.rep k f) := by
+  change cocycleOutputEquiv μ (cocycleRep S q.rep k ((cocycleOutputEquiv μ).symm
+    (cocycleOutputEquiv μ f))) = _
+  rw [LinearIsometryEquiv.symm_apply_apply]
+
+/-- [The representation depends measurably on the cocycle](goal). -/
+theorem measurable_cocycleCode : Measurable (cocycleCode μ S) := by
+  have := separableSpace_fixedHilbert none
+  refine measurable_groupIrreducibleCode fun k v ↦ ?_
+  let _ : MeasurableSpace (FixedHilbert none) := borel _
+  have : BorelSpace (FixedHilbert none) := ⟨rfl⟩
+  exact ((cocycleOutputEquiv μ).continuous.comp_stronglyMeasurable
+    (stronglyMeasurable_cocycleRep S k ((cocycleOutputEquiv μ).symm v))).measurable
+
 /-- **From cocycles to representations**: for [a sign system N](hyp:S) of a measure-preserving
 action of a countable group G, [the equivalence of irreducible unitary cocycles of the orbit
 equivalence relation reduces to the unitary dual of the semidirect product of N and G](goal). -/
-theorem unitaryCocycle_borelReduces_unitaryDual [MeasurableSpace.CountablyGenerated X] {N : Type}
-    [Group N] (S : SignSystem G X N) :
+theorem unitaryCocycle_borelReduces_unitaryDual :
     BorelReduces
       (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ) (H := FixedHilbert none))
       (UnitaryDualEquivalent (G := N ⋊[S.act] G)) := by
   have := separableSpace_fixedHilbert none
+  refine ⟨fun q ↦ ⟨none, cocycleCode μ S q⟩,
+    (measurable_unitaryDualCode_mk none).comp (measurable_cocycleCode S), fun q r ↦ ?_⟩
+  exact (equivalent_iff_cocycleRep S q.rep r.rep).trans (codeOfRep_equivalent_iff _ _
+    (cocycleRep_irreducible S q.rep_isIrreducible)
+    (cocycleRep_irreducible S r.rep_isIrreducible)).symm
+
+/-- [Different classes of cocycles give different representations](goal). -/
+theorem injective_cocycleCode : Function.Injective (cocycleCode μ S) := by
+  have := separableSpace_fixedHilbert none
+  intro q r hqr
+  have h1 (k : N ⋊[S.act] G) (f : Lp (FixedHilbert none) 2 μ) :
+      cocycleRep S q.rep k f = cocycleRep S r.rep k f := by
+    refine (cocycleOutputEquiv μ).injective ?_
+    rw [← cocycleCode_apply, ← cocycleCode_apply, hqr]
+  have h2 : q.rep.AEEqual r.rep := by
+    have hT : IsBoundedField μ fun _ ↦ ContinuousLinearMap.id ℂ (FixedHilbert none) :=
+      isBoundedField_const _
+    have hid (f : Lp (FixedHilbert none) 2 μ) : fieldOperator hT f = f := by
+      refine Lp.ext ?_
+      filter_upwards [coeFn_fieldOperator hT f] with x hx
+      exact hx
+    filter_upwards [relation_of_intertwines S hT (σ := q.rep) (τ := r.rep) fun k f ↦ by
+      rw [hid, hid, h1]] with x hx y hy
+    exact LinearIsometryEquiv.ext fun v ↦ (hx y hy v).symm
+  rw [← IrreducibleCocycle.mk_rep q, ← IrreducibleCocycle.mk_rep r]
+  exact Quotient.sound h2
+
+variable [StandardBorelSpace X]
+
+/-- [The restriction to the set of the points x with g⁻¹x = h⁻¹x](goal) of the image of [the
+constant function v](hyp:v) under [an element k of G](hyp:k). -/
+noncomputable def agreeValue (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvariantMeasure G X μ]
+    [SeparableSpace (FixedHilbert none)] (g h k : G)
+    (ρ : GroupIrreducibleCode (N ⋊[S.act] G) none) (v : FixedHilbert none) :
+    Lp (FixedHilbert none) 2 μ :=
+  restriction (FixedHilbert none) μ (measurableSet_agreeSet g h) ((cocycleOutputEquiv μ).symm
+    ((ρ.val (.inr k) : BoundedOperator (FixedHilbert none))
+      (cocycleOutputEquiv μ (Lp.constL 2 μ ℂ v))))
+
+/-- [The conditions that characterise the representations given by cocycles](goal): the elements of
+N act by multiplication with their functions, and g and h agree on the constant functions at the
+points x with g⁻¹x = h⁻¹x. -/
+def IsCocycleCode (μ : Measure X) [IsProbabilityMeasure μ] [SMulInvariantMeasure G X μ]
+    [SeparableSpace (FixedHilbert none)]
+    (ρ : GroupIrreducibleCode (N ⋊[S.act] G) none) : Prop :=
+  (∀ (n : N) (f : Lp (FixedHilbert none) 2 μ),
+    (ρ.val (.inl n) : BoundedOperator (FixedHilbert none)) (cocycleOutputEquiv μ f) =
+      cocycleOutputEquiv μ (signOperator S μ (FixedHilbert none) n f)) ∧
+  ∀ (g h : G) (v : FixedHilbert none), agreeValue S μ g h g ρ v = agreeValue S μ g h h ρ v
+
+/-- [The representations given by cocycles are those that satisfy the two conditions](goal). -/
+theorem range_cocycleCode [SeparableSpace (FixedHilbert none)] :
+    range (cocycleCode μ S) = {ρ | IsCocycleCode S μ ρ} := by
   let W := cocycleOutputEquiv μ
-  let F (q : IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none)) :
-      GroupIrreducibleCode (N ⋊[S.act] G) none :=
-    codeOfRep W (cocycleRep S q.rep) (cocycleRep_irreducible S q.rep_isIrreducible)
-  have hF : Measurable F := measurable_groupIrreducibleCode fun k v ↦ by
-    let _ : MeasurableSpace (FixedHilbert none) := borel _
-    have : BorelSpace (FixedHilbert none) := ⟨rfl⟩
-    exact (W.continuous.comp_stronglyMeasurable
-      (stronglyMeasurable_cocycleRep S k (W.symm v))).measurable
-  refine ⟨fun q ↦ ⟨none, F q⟩, (measurable_unitaryDualCode_mk none).comp hF, fun q r ↦ ?_⟩
-  exact (equivalent_iff_cocycleRep S q.rep r.rep).trans (codeOfRep_equivalent_iff W W _ _).symm
+  ext ρ
+  constructor
+  · rintro ⟨q, rfl⟩
+    have h1 := isCocycleRep_cocycleRep S q.rep
+    refine ⟨fun n f ↦ ?_, fun g h v ↦ ?_⟩
+    · rw [cocycleCode_apply, h1.sign]
+    · unfold agreeValue
+      rw [cocycleCode_apply, cocycleCode_apply, LinearIsometryEquiv.symm_apply_apply,
+        LinearIsometryEquiv.symm_apply_apply]
+      exact h1.agree g h v
+  · rintro ⟨h1, h2⟩
+    let π : N ⋊[S.act] G →* (Lp (FixedHilbert none) 2 μ ≃ₗᵢ[ℂ] Lp (FixedHilbert none) 2 μ) :=
+      { toFun := fun k ↦ (W.trans (ρ.action k)).trans W.symm
+        map_one' := by
+          ext1 f
+          change W.symm (ρ.action 1 (W f)) = f
+          rw [map_one]
+          exact W.symm_apply_apply f
+        map_mul' := fun k l ↦ by
+          ext1 f
+          change W.symm (ρ.action (k * l) (W f)) =
+            W.symm (ρ.action k (W (W.symm (ρ.action l (W f)))))
+          rw [W.apply_symm_apply, rep_mul_apply] }
+    have hπ : IsCocycleRep S π := by
+      refine ⟨fun n f ↦ ?_, h2⟩
+      change W.symm (ρ.action (.inl n) (W f)) = _
+      rw [W.symm_apply_eq]
+      exact h1 n f
+    obtain ⟨σ, hσ⟩ := exists_cocycle_of_isCocycleRep S hπ
+    have hirr : σ.IsIrreducible := by
+      refine isIrreducible_of_cocycleRep S fun V hV hVk ↦ ?_
+      rw [hσ] at hVk
+      have h3 := ρ.property (V.map W.toLinearEquiv.toLinearMap)
+        (W.toHomeomorph.isClosedMap _ hV) (by
+          rintro k _ ⟨f, hf, rfl⟩
+          refine ⟨π k f, hVk k f hf, ?_⟩
+          exact W.apply_symm_apply _)
+      rcases h3 with h3 | h3
+      · exact .inl (Submodule.map_injective_of_injective (f := W.toLinearEquiv.toLinearMap)
+          W.injective (h3.trans (Submodule.map_bot _).symm))
+      · right
+        refine Submodule.eq_top_iff'.mpr fun f ↦ ?_
+        have h4 : W f ∈ V.map W.toLinearEquiv.toLinearMap := h3 ▸ Submodule.mem_top
+        obtain ⟨f', hf', h5⟩ := h4
+        rwa [← W.injective h5]
+    refine ⟨IrreducibleCocycle.mk σ hirr, Subtype.ext (MonoidHom.ext fun k ↦
+      Subtype.ext (ContinuousLinearMap.ext fun v ↦ ?_))⟩
+    obtain ⟨f, rfl⟩ := W.surjective v
+    rw [cocycleCode_apply]
+    have h4 : cocycleRep S (IrreducibleCocycle.mk σ hirr).rep = cocycleRep S σ :=
+      cocycleRep_congr S (IrreducibleCocycle.rep_mk σ hirr)
+    rw [h4, hσ]
+    exact W.apply_symm_apply _
+
+/-- [The representations given by cocycles form a Borel set](goal). -/
+theorem measurableSet_range_cocycleCode [Countable N] :
+    MeasurableSet (range (cocycleCode μ S)) := by
+  have := separableSpace_fixedHilbert none
+  have : SeparableSpace (Lp (FixedHilbert none) 2 μ) := separableSpace_lp_two
+  let _ : MeasurableSpace (FixedHilbert none) := borel _
+  have : BorelSpace (FixedHilbert none) := ⟨rfl⟩
+  let _ : MeasurableSpace (Lp (FixedHilbert none) 2 μ) := borel _
+  have : BorelSpace (Lp (FixedHilbert none) 2 μ) := ⟨rfl⟩
+  have := UniformSpace.secondCountable_of_separable (Lp (FixedHilbert none) 2 μ)
+  have := UniformSpace.secondCountable_of_separable (FixedHilbert none)
+  obtain ⟨d, hd⟩ := exists_dense_seq (Lp (FixedHilbert none) 2 μ)
+  obtain ⟨e, he⟩ := exists_dense_seq (FixedHilbert none)
+  have h1 (k : N ⋊[S.act] G) (v : FixedHilbert none) :
+      Measurable fun ρ : GroupIrreducibleCode (N ⋊[S.act] G) none ↦
+        (ρ.val k : BoundedOperator (FixedHilbert none)) v :=
+    measurable_groupIrreducibleCode_eval none k v
+  have hRc (g h k : G) (ρ : GroupIrreducibleCode (N ⋊[S.act] G) none) :
+      Continuous (agreeValue S μ g h k ρ) :=
+    (restriction (FixedHilbert none) μ (measurableSet_agreeSet g h)).continuous.comp
+      ((cocycleOutputEquiv μ).symm.continuous.comp
+        ((ρ.val (.inr k) : BoundedOperator (FixedHilbert none)).continuous.comp
+          ((cocycleOutputEquiv μ).continuous.comp (Lp.constL 2 μ ℂ).continuous)))
+  have hRm (g h k : G) (v : FixedHilbert none) : Measurable fun ρ ↦ agreeValue S μ g h k ρ v :=
+    ((restriction (FixedHilbert none) μ (measurableSet_agreeSet g h)).continuous.comp
+      (cocycleOutputEquiv μ).symm.continuous).measurable.comp (h1 _ _)
+  have h2 : range (cocycleCode μ S) =
+      (⋂ (n : N) (i : ℕ), {ρ | (ρ.val (.inl n) : BoundedOperator (FixedHilbert none))
+        (cocycleOutputEquiv μ (d i)) =
+          cocycleOutputEquiv μ (signOperator S μ (FixedHilbert none) n (d i))}) ∩
+      ⋂ (g : G) (h : G) (i : ℕ), {ρ |
+        agreeValue S μ g h g ρ (e i) = agreeValue S μ g h h ρ (e i)} := by
+    rw [range_cocycleCode]
+    ext ρ
+    simp only [mem_inter_iff, mem_iInter]
+    refine and_congr (forall_congr' fun n ↦ ⟨fun h i ↦ h (d i), fun h f ↦ ?_⟩)
+      (forall₂_congr fun g h ↦ ⟨fun h1 i ↦ h1 (e i), fun h1 v ↦ ?_⟩)
+    · exact congrFun (hd.equalizer
+        ((ρ.val (.inl n) : BoundedOperator (FixedHilbert none)).continuous.comp
+          (cocycleOutputEquiv μ).continuous)
+        ((cocycleOutputEquiv μ).continuous.comp
+          (signOperator S μ (FixedHilbert none) n).continuous) (funext h)) f
+    · exact congrFun (he.equalizer (hRc g h g ρ) (hRc g h h ρ) (funext h1)) v
+  rw [h2]
+  exact (MeasurableSet.iInter fun n ↦ MeasurableSet.iInter fun i ↦
+    measurableSet_eq_fun (h1 _ _) measurable_const).inter
+      (MeasurableSet.iInter fun g ↦ MeasurableSet.iInter fun h ↦ MeasurableSet.iInter fun i ↦
+        measurableSet_eq_fun (hRm g h g (e i)) (hRm g h h (e i)))
+
+/-- [The σ-algebra on the space of cocycles is generated by the map to the
+representations](goal). -/
+theorem comap_cocycleCode : MeasurableSpace.comap (cocycleCode μ S) inferInstance =
+    (inferInstance : MeasurableSpace (IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none))) := by
+  have := separableSpace_fixedHilbert none
+  refine le_antisymm (measurable_iff_comap_le.mp (measurable_cocycleCode S)) (iSup_le ?_)
+  rintro ⟨⟨φ, A, v, w⟩, hφ, hE, hA⟩
+  refine measurable_iff_comap_le.mp ?_
+  -- the coefficients of the operators are measurable functions of the representation
+  have h1 (k : N ⋊[S.act] G) (f f' : Lp (FixedHilbert none) 2 μ) :
+      @Measurable _ ℂ (MeasurableSpace.comap (cocycleCode μ S) inferInstance) _
+        fun q ↦ ⟪f', cocycleRep S q.rep k f⟫_ℂ := by
+    have h2 : Measurable fun ρ : GroupIrreducibleCode (N ⋊[S.act] G) none ↦
+        ⟪cocycleOutputEquiv μ f', (ρ.val k : BoundedOperator (FixedHilbert none))
+          (cocycleOutputEquiv μ f)⟫_ℂ := by
+      let _ : MeasurableSpace (FixedHilbert none) := borel _
+      have : BorelSpace (FixedHilbert none) := ⟨rfl⟩
+      exact (innerSL ℂ (cocycleOutputEquiv μ f')).continuous.measurable.comp
+        (measurable_groupIrreducibleCode_eval none k (cocycleOutputEquiv μ f))
+    have h3 := h2.comp (comap_measurable (cocycleCode μ S))
+    have h4 : (fun q : IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none) ↦
+        ⟪f', cocycleRep S q.rep k f⟫_ℂ) = (fun ρ : GroupIrreducibleCode (N ⋊[S.act] G) none ↦
+          ⟪cocycleOutputEquiv μ f', (ρ.val k : BoundedOperator (FixedHilbert none))
+            (cocycleOutputEquiv μ f)⟫_ℂ) ∘ cocycleCode μ S := by
+      funext q
+      rw [Function.comp_apply, cocycleCode_apply, LinearIsometryEquiv.inner_map_map]
+    rw [h4]
+    exact h3
+  obtain ⟨B, hB, hsum⟩ := exists_hasSum_coefficient (μ := μ) S hφ hE hA v w
+  let _ : MeasurableSpace (IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none)) :=
+    MeasurableSpace.comap (cocycleCode μ S) inferInstance
+  exact measurable_of_tendsto_metrizable' (Filter.atTop : Filter (Finset G))
+    (fun Q ↦ Finset.measurable_sum Q fun g _ ↦ h1 (.inr g) _ _) (tendsto_pi_nhds.mpr hsum)
+
+end CocycleCode
+
+section StandardBorel
+
+variable [StandardBorelSpace X]
+
+/-- **The space of cocycles**: [the irreducible unitary cocycles of the orbit equivalence relation
+form a standard Borel space](goal), for a measure-preserving Borel action of a countable group on a
+standard Borel probability space. -/
+theorem standardBorelSpace_irreducibleCocycle :
+    StandardBorelSpace (IrreducibleCocycle (OrbitPair G) μ (FixedHilbert none)) := by
+  obtain ⟨N, _, _, S, -⟩ := exists_signSystem G X
+  have : Countable (N ⋊[S.act] G) := SemidirectProduct.equivProd.injective.countable
+  have := standardBorelSpace_groupIrreducibleCode (N ⋊[S.act] G) none
+  exact standardBorelSpace_of_measurableEmbedding (f := cocycleCode μ S)
+    (MeasurableEmbedding.iff_comap_eq.mpr ⟨injective_cocycleCode S, comap_cocycleCode S,
+      measurableSet_range_cocycleCode S⟩)
+
+/-- **The upper bound**: for a measure-preserving Borel action of a countable group G on a standard
+Borel probability space, [the equivalence of irreducible unitary cocycles of the orbit equivalence
+relation reduces to the unitary dual of a countable group, and this group is amenable if G
+is](goal). -/
+theorem unitaryCocycle_exists_reduction : ∃ (K : Type) (_ : Group K) (_ : Countable K),
+    (DiscreteGroupAmenable G → DiscreteGroupAmenable K) ∧ BorelReduces
+      (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ) (H := FixedHilbert none))
+      (UnitaryDualEquivalent (G := K)) := by
+  obtain ⟨N, _, _, S, hS⟩ := exists_signSystem G X
+  exact ⟨N ⋊[S.act] G, inferInstance, SemidirectProduct.equivProd.injective.countable,
+    fun hG ↦ (discreteGroupAmenable_of_locallyFinite
+      (S.exists_finite_subgroup hS)).semidirectProduct hG S.act,
+    unitaryCocycle_borelReduces_unitaryDual S⟩
+
+end StandardBorel
 
 /-! ### From representations to cocycles -/
 

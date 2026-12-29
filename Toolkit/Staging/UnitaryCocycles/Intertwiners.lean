@@ -26,58 +26,20 @@ variable {G : Type w} {X : Type u} {N : Type w'} [Group G] [mX : MeasurableSpace
   [Group N] {μ : Measure X} {H : Type v} [NormedAddCommGroup H]
   [InnerProductSpace ℂ H] [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] [SeparableSpace H]
 
-/-- [The functions of the sign system act by multiplication](goal). -/
-theorem coeFn_cocycleOperator_sign (S : SignSystem G X N) (σ : UnitaryCocycle (OrbitPair G) μ H)
-    (n : N) (f : Lp H 2 μ) : cocycleOperator S σ n 1 f =ᵐ[μ] fun x ↦ S.scalar n x • f x := by
-  filter_upwards [coeFn_cocycleOperator S σ n 1 f, ae_cocycle_self σ] with x h1 h2
-  rw [h1, inv_one, one_smul, h2]
-
-/-- [The restriction to the set on which a sign is 1](goal) is a combination of operators of the
-representation. -/
-theorem restriction_sign (S : SignSystem G X N) (σ : UnitaryCocycle (OrbitPair G) μ H) (n : N)
-    (hA : MeasurableSet {x | S.sign n x = 1}) (f : Lp H 2 μ) :
-    restriction H μ hA f = (2⁻¹ : ℂ) • (f + cocycleOperator S σ n 1 f) := by
-  refine Lp.ext ?_
-  filter_upwards [coeFn_restriction hA f, coeFn_cocycleOperator_sign S σ n f,
-    Lp.coeFn_smul (2⁻¹ : ℂ) (f + cocycleOperator S σ n 1 f),
-    Lp.coeFn_add f (cocycleOperator S σ n 1 f)] with x h1 h2 h3 h4
-  rw [h1, h3, Pi.smul_apply, h4, Pi.add_apply, h2]
-  rcases S.scalar_eq n x with h | h
-  · rw [Set.indicator_of_mem (show x ∈ {x | S.sign n x = 1} from h.2), h.1, one_smul, ← two_smul ℂ,
-      smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
-  · rw [Set.indicator_of_notMem (show x ∉ {x | S.sign n x = 1} from h.2), h.1, neg_one_smul,
-      add_neg_cancel, smul_zero]
-
 variable [IsFiniteMeasure μ] [CompleteSpace H] [Countable G]
 
-/-- **The intertwiners**: [an operator that intertwines the representations of two cocycles σ and
-τ](hyp:hR) [is given by a bounded measurable field T with τ(x, y)T(x) = T(y)σ(x, y) almost
-everywhere](goal). -/
-theorem exists_field_of_intertwines (S : SignSystem G X N)
-    {σ τ : UnitaryCocycle (OrbitPair G) μ H} {R : Lp H 2 μ →L[ℂ] Lp H 2 μ}
-    (hR : ∀ k f, R (cocycleRep S σ k f) = cocycleRep S τ k (R f)) :
-    ∃ (T : X → H →L[ℂ] H) (hT : IsBoundedField μ T), (∀ x, ‖T x‖ ≤ ‖R‖) ∧ fieldOperator hT = R ∧
-      ∀ᵐ x ∂μ, ∀ y, OrbitPair G x y → ∀ v, τ.toFun x y (T x v) = T y (σ.toFun x y v) := by
-  have hR' (n : N) (g : G) (f : Lp H 2 μ) :
-      R (cocycleOperator S σ n g f) = cocycleOperator S τ n g (R f) := hR ⟨n, g⟩ f
-  have h1 (A : Set X) (hA : MeasurableSet A) (f : Lp H 2 μ) :
-      R (restriction H μ hA f) = restriction H μ hA (R f) := by
-    refine commute_restriction_of_generateFrom S.generateFrom_eq ?_ ⟨1, ?_⟩ ?_ hA f
-    · rintro _ ⟨n, rfl⟩ _ ⟨m, rfl⟩ -
-      obtain ⟨k, hk⟩ := S.isPiSystem n m
-      exact ⟨k, hk⟩
-    · simp
-    · rintro _ ⟨n, rfl⟩ hB f
-      rw [restriction_sign S σ, restriction_sign S τ, map_smul, map_add, hR']
-  obtain ⟨s, b, -⟩ := exists_hilbertBasis ℂ H
-  have : Countable s := b.orthonormal.countable_index
-  obtain ⟨T, hT, hTn, hTR⟩ := exists_field_of_commute_restriction b h1
-  refine ⟨T, hT, hTn, hTR, ?_⟩
+omit [CompleteSpace H] in
+/-- If [the operator of a bounded measurable field T intertwines the representations of two cocycles
+σ and τ](hyp:hR), then [τ(x, y)T(x) = T(y)σ(x, y) almost everywhere](goal). -/
+theorem relation_of_intertwines (S : SignSystem G X N) {σ τ : UnitaryCocycle (OrbitPair G) μ H}
+    {T : X → H →L[ℂ] H} (hT : IsBoundedField μ T) (hR : ∀ k f,
+      fieldOperator hT (cocycleRep S σ k f) = cocycleRep S τ k (fieldOperator hT f)) :
+    ∀ᵐ x ∂μ, ∀ y, OrbitPair G x y → ∀ v, τ.toFun x y (T x v) = T y (σ.toFun x y v) := by
   obtain ⟨d, hd⟩ := exists_dense_seq H
   have h2 (g : G) (n : ℕ) : ∀ᵐ x ∂μ,
       T x (σ.toFun (g⁻¹ • x) x (d n)) = τ.toFun (g⁻¹ • x) x (T (g⁻¹ • x) (d n)) := by
-    have h3 := hR' 1 g (Lp.constL 2 μ ℂ (d n))
-    rw [← hTR] at h3
+    have h3 : fieldOperator hT (cocycleOperator S σ 1 g (Lp.constL 2 μ ℂ (d n))) =
+        cocycleOperator S τ 1 g (fieldOperator hT (Lp.constL 2 μ ℂ (d n))) := hR ⟨1, g⟩ _
     have h4 := Lp.coeFn_const (p := 2) (μ := μ) (d n)
     filter_upwards [coeFn_fieldOperator hT (cocycleOperator S σ 1 g (Lp.constL 2 μ ℂ (d n))),
       coeFn_cocycleOperator S σ 1 g (Lp.constL 2 μ ℂ (d n)),
@@ -94,6 +56,21 @@ theorem exists_field_of_intertwines (S : SignSystem G X N)
     simpa only [inv_smul_smul] using hx g n
   exact (congrFun (hd.equalizer ((T (g • x)).continuous.comp (σ.toFun x (g • x)).continuous)
     ((τ.toFun x (g • x)).continuous.comp (T x).continuous) (funext h3)) v).symm
+
+/-- **The intertwiners**: [an operator that intertwines the representations of two cocycles σ and
+τ](hyp:hR) [is given by a bounded measurable field T with τ(x, y)T(x) = T(y)σ(x, y) almost
+everywhere](goal). -/
+theorem exists_field_of_intertwines (S : SignSystem G X N)
+    {σ τ : UnitaryCocycle (OrbitPair G) μ H} {R : Lp H 2 μ →L[ℂ] Lp H 2 μ}
+    (hR : ∀ k f, R (cocycleRep S σ k f) = cocycleRep S τ k (R f)) :
+    ∃ (T : X → H →L[ℂ] H) (hT : IsBoundedField μ T), (∀ x, ‖T x‖ ≤ ‖R‖) ∧ fieldOperator hT = R ∧
+      ∀ᵐ x ∂μ, ∀ y, OrbitPair G x y → ∀ v, τ.toFun x y (T x v) = T y (σ.toFun x y v) := by
+  obtain ⟨s, b, -⟩ := exists_hilbertBasis ℂ H
+  have : Countable s := b.orthonormal.countable_index
+  obtain ⟨T, hT, hTn, rfl⟩ := exists_field_of_commute_restriction b
+    fun A hA f ↦ S.commute_restriction (fun n f ↦ by
+      rw [← cocycleRep_inl S σ n f, hR, cocycleRep_inl S τ]) hA f
+  exact ⟨T, hT, hTn, rfl, relation_of_intertwines S hT hR⟩
 
 omit [IsFiniteMeasure μ] [CompleteSpace H] [Countable G] in
 /-- [The operator of a bounded measurable field T with τ(x, y)T(x) = T(y)σ(x, y) almost
@@ -136,6 +113,101 @@ theorem cocycleRep_irreducible (S : SignSystem G X N) {σ : UnitaryCocycle (Orbi
     refine Submodule.eq_top_iff'.mpr fun g ↦ Submodule.starProjection_eq_self_iff.mp ?_
     rw [h1, h3, one_smul]
 
+omit [MulAction G X] [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] [Countable G]
+  [IsFiniteMeasure μ] [CompleteSpace H] [SeparableSpace H] [Group G] in
+/-- [A measurable field of unitary operators](hyp:hv) [is bounded and measurable](goal). -/
+theorem isBoundedField_unitary {v : X → H ≃ₗᵢ[ℂ] H}
+    (hv : ∀ w, StronglyMeasurable fun x ↦ v x w) :
+    IsBoundedField μ fun x ↦ (v x).toContinuousLinearEquiv.toContinuousLinearMap :=
+  ⟨hv, 1, .of_forall fun x ↦ ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w ↦ by
+    rw [one_mul]
+    exact ((v x).norm_map w).le⟩
+
+omit [MulAction G X] [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] [Countable G]
+  [Group G] in
+/-- [A unitary operator that commutes with the restrictions to all measurable sets](hyp:hU) [is
+given by a measurable field of unitary operators](goal). -/
+theorem exists_unitary_field {U : Lp H 2 μ ≃ₗᵢ[ℂ] Lp H 2 μ}
+    (hU : ∀ (A : Set X) (hA : MeasurableSet A) (f : Lp H 2 μ),
+      U (restriction H μ hA f) = restriction H μ hA (U f)) :
+    ∃ v : X → (H ≃ₗᵢ[ℂ] H), (∀ w, StronglyMeasurable fun x ↦ v x w) ∧
+      ∀ f : Lp H 2 μ, U f =ᵐ[μ] fun x ↦ v x (f x) := by
+  obtain ⟨s, b, -⟩ := exists_hilbertBasis ℂ H
+  have : Countable s := b.orthonormal.countable_index
+  let R : Lp H 2 μ →L[ℂ] Lp H 2 μ := U.toContinuousLinearEquiv.toContinuousLinearMap
+  let R' : Lp H 2 μ →L[ℂ] Lp H 2 μ := U.symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hRn : ‖R‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
+    rw [one_mul]
+    exact (U.norm_map f).le
+  have hRn' : ‖R'‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
+    rw [one_mul]
+    exact (U.symm.norm_map f).le
+  obtain ⟨T, hT, hTn, hTR⟩ := exists_field_of_commute_restriction b (S := R) hU
+  obtain ⟨T', hT', hTn', hTR'⟩ := exists_field_of_commute_restriction b (S := R')
+    fun A hA f ↦ U.injective (by
+      change U (U.symm _) = U (restriction H μ hA (U.symm f))
+      rw [hU, U.apply_symm_apply, U.apply_symm_apply])
+  have h2 : ∀ᵐ x ∂μ, (T x).comp (T' x) = ContinuousLinearMap.id ℂ H := by
+    refine ae_eq_of_fieldOperator_eq (hT.comp hT') (isBoundedField_const _) ?_
+    ext1 f
+    rw [fieldOperator_comp_apply hT hT', hTR, hTR']
+    refine (U.apply_symm_apply f).trans (Lp.ext ?_)
+    filter_upwards [coeFn_fieldOperator (isBoundedField_const (ContinuousLinearMap.id ℂ H)) f]
+      with x hx
+    exact hx.symm
+  have h3 : ∀ᵐ x ∂μ, (T' x).comp (T x) = ContinuousLinearMap.id ℂ H := by
+    refine ae_eq_of_fieldOperator_eq (hT'.comp hT) (isBoundedField_const _) ?_
+    ext1 f
+    rw [fieldOperator_comp_apply hT' hT, hTR, hTR']
+    refine (U.symm_apply_apply f).trans (Lp.ext ?_)
+    filter_upwards [coeFn_fieldOperator (isBoundedField_const (ContinuousLinearMap.id ℂ H)) f]
+      with x hx
+    exact hx.symm
+  -- a measurable conull set on which T(x) is unitary
+  let B : Set X := {x | ¬ ((T x).comp (T' x) = ContinuousLinearMap.id ℂ H ∧
+    (T' x).comp (T x) = ContinuousLinearMap.id ℂ H)}
+  have hB : μ B = 0 := ae_iff.mp (h2.and h3)
+  let Z : Set X := (toMeasurable μ B)ᶜ
+  have hZ : MeasurableSet Z := (measurableSet_toMeasurable _ _).compl
+  have hZμ : ∀ᵐ x ∂μ, x ∈ Z := by
+    rw [ae_iff]
+    simp only [Z, Set.mem_compl_iff, not_not, Set.ofPred_mem_eq]
+    rw [measure_toMeasurable, hB]
+  have hZT {x : X} (hx : x ∈ Z) : (T x).comp (T' x) = ContinuousLinearMap.id ℂ H ∧
+      (T' x).comp (T x) = ContinuousLinearMap.id ℂ H := by
+    by_contra h4
+    exact hx (subset_toMeasurable _ _ h4)
+  have hZn {x : X} (hx : x ∈ Z) (w : H) : ‖T x w‖ = ‖w‖ := by
+    refine le_antisymm ?_ ?_
+    · exact ((T x).le_of_opNorm_le ((hTn x).trans hRn) w).trans_eq (one_mul _)
+    · have h4 : T' x (T x w) = w := congrArg (fun A : H →L[ℂ] H ↦ A w) (hZT hx).2
+      conv_lhs => rw [← h4]
+      exact ((T' x).le_of_opNorm_le ((hTn' x).trans hRn') _).trans_eq (one_mul _)
+  classical
+  let v (x : X) : H ≃ₗᵢ[ℂ] H := if hx : x ∈ Z then
+    LinearIsometryEquiv.ofSurjective ⟨(T x).toLinearMap, hZn hx⟩ fun w ↦
+      ⟨T' x w, congrArg (fun A : H →L[ℂ] H ↦ A w) (hZT hx).1⟩
+    else LinearIsometryEquiv.refl ℂ H
+  have hv {x : X} (hx : x ∈ Z) (w : H) : v x w = T x w := by
+    simp only [v, dif_pos hx]
+    rfl
+  refine ⟨v, fun w ↦ ?_, fun f ↦ ?_⟩
+  · have h4 : (fun x ↦ v x w) = Z.piecewise (fun x ↦ T x w) fun _ ↦ w := by
+      ext x
+      by_cases hx : x ∈ Z
+      · rw [Set.piecewise_eq_of_mem _ _ _ hx, hv hx]
+      · rw [Set.piecewise_eq_of_notMem _ _ _ hx]
+        simp only [v, dif_neg hx]
+        rfl
+    rw [h4]
+    exact (hT.measurable w).piecewise hZ stronglyMeasurable_const
+  · have h4 : U f = fieldOperator hT f := by
+      rw [hTR]
+      rfl
+    rw [h4]
+    filter_upwards [coeFn_fieldOperator hT f, hZμ] with x h5 h6
+    rw [h5, hv h6]
+
 /-- [Two cocycles are equivalent if and only if their representations are unitarily
 equivalent](goal). -/
 theorem equivalent_iff_cocycleRep (S : SignSystem G X N) (σ τ : UnitaryCocycle (OrbitPair G) μ H) :
@@ -143,22 +215,12 @@ theorem equivalent_iff_cocycleRep (S : SignSystem G X N) (σ τ : UnitaryCocycle
       ∀ k f, U (cocycleRep S σ k f) = cocycleRep S τ k (U f) := by
   constructor
   · rintro ⟨v, hv, h⟩
-    let T (x : X) : H →L[ℂ] H := (v x).toContinuousLinearEquiv.toContinuousLinearMap
-    let T' (x : X) : H →L[ℂ] H := (v x).symm.toContinuousLinearEquiv.toContinuousLinearMap
-    have h1 (x : X) (w : H) : ‖T x w‖ = ‖w‖ := (v x).norm_map w
-    have hT : IsBoundedField μ T := ⟨hv, 1, .of_forall fun x ↦
-      ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w ↦ by rw [h1, one_mul]⟩
-    have hT' : IsBoundedField μ T' := by
-      refine ⟨fun w ↦ ?_, 1, .of_forall fun x ↦
-        ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w ↦ ?_⟩
-      · have h2 := stronglyMeasurable_adjoint (T := T) hv w
-        have h3 (x : X) : ContinuousLinearMap.adjoint (T x) = T' x :=
-          LinearIsometryEquiv.adjoint_eq_symm (v x)
-        simpa only [h3] using h2
-      · rw [one_mul]
-        exact ((v x).symm.norm_map w).le
+    have hT := isBoundedField_unitary (μ := μ) hv
+    have hv' : ∀ w, StronglyMeasurable fun x ↦ (v x).symm w := stronglyMeasurable_symm hv
+    have hT' := isBoundedField_unitary (μ := μ) hv'
     refine ⟨LinearIsometryEquiv.ofSurjective ⟨(fieldOperator hT).toLinearMap,
-      norm_fieldOperator_of_isometry hT (.of_forall h1)⟩ fun f ↦ ⟨fieldOperator hT' f, ?_⟩,
+      norm_fieldOperator_of_isometry hT (.of_forall fun x w ↦ (v x).norm_map w)⟩
+        fun f ↦ ⟨fieldOperator hT' f, ?_⟩,
       fun k f ↦ fieldOperator_intertwines S hT h k f⟩
     change fieldOperator hT (fieldOperator hT' f) = f
     refine Lp.ext ?_
@@ -167,75 +229,20 @@ theorem equivalent_iff_cocycleRep (S : SignSystem G X N) (σ τ : UnitaryCocycle
     rw [h2, h3]
     exact (v x).apply_symm_apply _
   · rintro ⟨U, hU⟩
-    let R : Lp H 2 μ →L[ℂ] Lp H 2 μ := U.toContinuousLinearEquiv.toContinuousLinearMap
-    let R' : Lp H 2 μ →L[ℂ] Lp H 2 μ := U.symm.toContinuousLinearEquiv.toContinuousLinearMap
-    have hRn : ‖R‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
-      rw [one_mul]
-      exact (U.norm_map f).le
-    have hRn' : ‖R'‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f ↦ by
-      rw [one_mul]
-      exact (U.symm.norm_map f).le
-    obtain ⟨T, hT, hTn, hTR, h1⟩ := exists_field_of_intertwines S (R := R) hU
-    obtain ⟨T', hT', hTn', hTR', -⟩ := exists_field_of_intertwines S (σ := τ) (τ := σ) (R := R')
-      fun k f ↦ U.injective (by
-        change U (U.symm _) = U (cocycleRep S σ k (U.symm f))
-        rw [hU, U.apply_symm_apply, U.apply_symm_apply])
-    have h2 : ∀ᵐ x ∂μ, (T x).comp (T' x) = ContinuousLinearMap.id ℂ H := by
-      refine ae_eq_of_fieldOperator_eq (hT.comp hT') (isBoundedField_const _) ?_
-      ext1 f
-      rw [fieldOperator_comp_apply hT hT', hTR, hTR']
-      refine (U.apply_symm_apply f).trans (Lp.ext ?_)
-      filter_upwards [coeFn_fieldOperator (isBoundedField_const (ContinuousLinearMap.id ℂ H)) f]
-        with x hx
-      exact hx.symm
-    have h3 : ∀ᵐ x ∂μ, (T' x).comp (T x) = ContinuousLinearMap.id ℂ H := by
-      refine ae_eq_of_fieldOperator_eq (hT'.comp hT) (isBoundedField_const _) ?_
-      ext1 f
-      rw [fieldOperator_comp_apply hT' hT, hTR, hTR']
-      refine (U.symm_apply_apply f).trans (Lp.ext ?_)
-      filter_upwards [coeFn_fieldOperator (isBoundedField_const (ContinuousLinearMap.id ℂ H)) f]
-        with x hx
-      exact hx.symm
-    -- a measurable conull set on which T(x) is unitary
-    let B : Set X := {x | ¬ ((T x).comp (T' x) = ContinuousLinearMap.id ℂ H ∧
-      (T' x).comp (T x) = ContinuousLinearMap.id ℂ H)}
-    have hB : μ B = 0 := ae_iff.mp (h2.and h3)
-    let Z : Set X := (toMeasurable μ B)ᶜ
-    have hZ : MeasurableSet Z := (measurableSet_toMeasurable _ _).compl
-    have hZμ : ∀ᵐ x ∂μ, x ∈ Z := by
-      rw [ae_iff]
-      simp only [Z, Set.mem_compl_iff, not_not, Set.ofPred_mem_eq]
-      rw [measure_toMeasurable, hB]
-    have hZT {x : X} (hx : x ∈ Z) : (T x).comp (T' x) = ContinuousLinearMap.id ℂ H ∧
-        (T' x).comp (T x) = ContinuousLinearMap.id ℂ H := by
-      by_contra h4
-      exact hx (subset_toMeasurable _ _ h4)
-    have hZn {x : X} (hx : x ∈ Z) (w : H) : ‖T x w‖ = ‖w‖ := by
-      refine le_antisymm ?_ ?_
-      · exact ((T x).le_of_opNorm_le ((hTn x).trans hRn) w).trans_eq (one_mul _)
-      · have h4 : T' x (T x w) = w := congrArg (fun A : H →L[ℂ] H ↦ A w) (hZT hx).2
-        conv_lhs => rw [← h4]
-        exact ((T' x).le_of_opNorm_le ((hTn' x).trans hRn') _).trans_eq (one_mul _)
-    classical
-    let v (x : X) : H ≃ₗᵢ[ℂ] H := if hx : x ∈ Z then
-      LinearIsometryEquiv.ofSurjective ⟨(T x).toLinearMap, hZn hx⟩ fun w ↦
-        ⟨T' x w, congrArg (fun A : H →L[ℂ] H ↦ A w) (hZT hx).1⟩
-      else LinearIsometryEquiv.refl ℂ H
-    have hv {x : X} (hx : x ∈ Z) (w : H) : v x w = T x w := by
-      simp only [v, dif_pos hx]
+    have h1 (A : Set X) (hA : MeasurableSet A) (f : Lp H 2 μ) :
+        U (restriction H μ hA f) = restriction H μ hA (U f) :=
+      S.commute_restriction (R := U.toContinuousLinearEquiv.toContinuousLinearMap) (fun n f ↦ by
+        change U _ = signOperator S μ H n (U f)
+        rw [← cocycleRep_inl S σ n f, hU, cocycleRep_inl S τ]) hA f
+    obtain ⟨v, hv, hvU⟩ := exists_unitary_field h1
+    have hT : IsBoundedField μ fun x ↦ (v x).toContinuousLinearEquiv.toContinuousLinearMap :=
+      isBoundedField_unitary hv
+    refine ⟨v, hv, relation_of_intertwines S hT fun k f ↦ ?_⟩
+    have h2 (f : Lp H 2 μ) : fieldOperator hT f = U f := by
+      refine Lp.ext ?_
+      filter_upwards [coeFn_fieldOperator hT f, hvU f] with x h3 h4
+      rw [h3, h4]
       rfl
-    refine ⟨v, fun w ↦ ?_, ?_⟩
-    · have h4 : (fun x ↦ v x w) = Z.piecewise (fun x ↦ T x w) fun _ ↦ w := by
-        ext x
-        by_cases hx : x ∈ Z
-        · rw [Set.piecewise_eq_of_mem _ _ _ hx, hv hx]
-        · rw [Set.piecewise_eq_of_notMem _ _ _ hx]
-          simp only [v, dif_neg hx]
-          rfl
-      rw [h4]
-      exact (hT.measurable w).piecewise hZ stronglyMeasurable_const
-    · filter_upwards [h1, hZμ, ae_all_iff.mpr fun g : G ↦ ae_smul hZμ g] with x h4 h5 h6
-      rintro _ ⟨g, rfl⟩ w
-      rw [hv h5, hv (h6 g), h4 _ ⟨g, rfl⟩]
+    rw [h2, h2, hU]
 
 end Toolkit.Foundations.Operator.UnitaryCocycles

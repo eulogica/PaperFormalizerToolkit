@@ -1,6 +1,7 @@
 module
 
 public import Toolkit.Staging.UnitaryCocycles.Intertwiners
+public import Toolkit.Staging.UnitaryCocycles.FromRepresentation
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 /-!
@@ -67,6 +68,43 @@ theorem inner_cocycleOperator_indicator (S : SignSystem G X N)
       rwa [smul_inv_smul] at h6)
     rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem h5, inner_zero_left]
 
+/-- [Each coefficient of a class of cocycles is the sum of a series of coefficients of the operators
+of the group elements](goal). -/
+theorem exists_hasSum_coefficient [StandardBorelSpace X] [Countable G] (S : SignSystem G X N)
+    {φ : X → X} (hφ : Measurable φ) (hE : ∀ x, OrbitPair G x (φ x)) {A : Set X}
+    (hA : MeasurableSet A) (v w : H) : ∃ (B : G → Set X) (hB : ∀ g, MeasurableSet (B g)),
+      ∀ q : IrreducibleCocycle (OrbitPair G) μ H, HasSum (fun g ↦
+      ⟪indicatorConstLp 2 MeasurableSet.univ (measure_ne_top μ Set.univ) w,
+        cocycleOperator S q.rep 1 g (indicatorConstLp 2 (hB g) (measure_ne_top μ (B g)) v)⟫_ℂ)
+      (IrreducibleCocycle.coefficient φ A v w q) := by
+  let _ : MeasurableSpace G := ⊤
+  have : DiscreteMeasurableSpace G := ⟨fun _ ↦ trivial⟩
+  let s (x : X) : G := orbitSelector G x (φ x)
+  have hs : Measurable s := measurable_orbitSelector.comp
+    ((measurable_id.prodMk hφ).subtype_mk (h := hE))
+  have hB (g : G) : MeasurableSet (A ∩ s ⁻¹' {g}) := hA.inter (hs (measurableSet_singleton g))
+  refine ⟨fun g ↦ A ∩ s ⁻¹' {g}, hB, fun q ↦ ?_⟩
+  have h1 : A = ⋃ g, A ∩ s ⁻¹' {g} := by
+    ext x
+    simp
+  have h2 : Pairwise (Function.onFun Disjoint fun g ↦ A ∩ s ⁻¹' {g}) := fun g h hgh ↦
+    Set.disjoint_left.mpr fun x hx hx' ↦ hgh (hx.2.symm.trans hx'.2)
+  have h3 : Integrable (fun x ↦ ⟪w, q.rep.toFun x (φ x) v⟫_ℂ) μ := by
+    have h4 : StronglyMeasurable fun x ↦ q.rep.toFun x (φ x) v :=
+      (q.rep.measurable' v).comp_measurable ((measurable_id.prodMk hφ).subtype_mk (h := hE))
+    refine Integrable.of_bound (((innerSL ℂ w).continuous.comp_stronglyMeasurable
+      h4).aestronglyMeasurable) (‖w‖ * ‖v‖) (.of_forall fun x ↦ ?_)
+    exact (norm_inner_le_norm _ _).trans_eq (by rw [LinearIsometryEquiv.norm_map])
+  have h5 := hasSum_integral_iUnion hB h2 h3.integrableOn
+  rw [← h1] at h5
+  refine h5.congr_fun fun g ↦ ?_
+  rw [inner_cocycleOperator_indicator S q.rep g (hB g) MeasurableSet.univ, Set.preimage_univ,
+    Set.inter_univ]
+  refine setIntegral_congr_fun (hB g) fun x hx ↦ ?_
+  have h6 : s x = g := hx.2
+  have h7 : g • x = φ x := h6 ▸ orbitSelector_smul (hE x)
+  simp only [h7]
+
 /-- [The coefficients of the operator of g](goal) depend measurably on the cocycle. -/
 theorem measurable_inner_cocycleOperator (S : SignSystem G X N) (g : G) (ξ η : Lp H 2 μ) :
     Measurable fun q : IrreducibleCocycle (OrbitPair G) μ H ↦
@@ -111,21 +149,12 @@ theorem stronglyMeasurable_cocycleRep [MeasurableSpace.CountablyGenerated X] [Co
       cocycleOperator S q.rep 1 k.right f :=
     stronglyMeasurable_of_inner fun η ↦
       (measurable_inner_cocycleOperator S k.right f η).stronglyMeasurable
-  have hM : IsBoundedField μ fun x ↦ S.scalar k.left x • ContinuousLinearMap.id ℂ H := by
-    refine ⟨fun v ↦ (S.stronglyMeasurable_scalar k.left).smul_const v, 1, .of_forall fun x ↦ ?_⟩
-    rw [norm_smul, S.norm_scalar, one_mul]
-    exact ContinuousLinearMap.norm_id_le
   have h2 (q : IrreducibleCocycle (OrbitPair G) μ H) : cocycleRep S q.rep k f =
-      fieldOperator hM (cocycleOperator S q.rep 1 k.right f) := by
-    refine Lp.ext ?_
-    filter_upwards [coeFn_cocycleOperator S q.rep k.left k.right f,
-      coeFn_cocycleOperator S q.rep 1 k.right f,
-      coeFn_fieldOperator hM (cocycleOperator S q.rep 1 k.right f)] with x h3 h4 h5
-    have h6 : S.scalar 1 x = 1 := by simp [SignSystem.scalar]
-    refine h3.trans (Eq.trans ?_ h5.symm)
-    rw [h4, h6, one_smul]
+      signOperator S μ H k.left (cocycleOperator S q.rep 1 k.right f) := by
+    rw [← cocycleRep_inl S q.rep]
+    conv_lhs => rw [← SemidirectProduct.inl_left_mul_inr_right k, map_mul]
     rfl
   simp only [h2]
-  exact (fieldOperator hM).continuous.comp_stronglyMeasurable h1
+  exact (signOperator S μ H k.left).continuous.comp_stronglyMeasurable h1
 
 end Toolkit.Foundations.Operator.UnitaryCocycles

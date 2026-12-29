@@ -109,6 +109,55 @@ theorem isBoundedField_cocycleField [MeasurableConstSMul G X] (S : SignSystem G 
 
 end Field
 
+section Sign
+
+variable [IsFiniteMeasure μ] [SeparableSpace H]
+
+/-- [The multiplication with a function of a sign system](goal) on L²(X, H). -/
+noncomputable def signOperator (S : SignSystem G X N) (μ : Measure X) [IsFiniteMeasure μ]
+    (H : Type v) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [SeparableSpace H] (n : N) :
+    Lp H 2 μ →L[ℂ] Lp H 2 μ :=
+  fieldOperator (T := fun x ↦ S.scalar n x • ContinuousLinearMap.id ℂ H) (by
+    refine ⟨fun v ↦ (S.stronglyMeasurable_scalar n).smul_const v, 1, .of_forall fun x ↦ ?_⟩
+    rw [norm_smul, S.norm_scalar, one_mul]
+    exact ContinuousLinearMap.norm_id_le)
+
+theorem coeFn_signOperator (S : SignSystem G X N) (n : N) (f : Lp H 2 μ) :
+    signOperator S μ H n f =ᵐ[μ] fun x ↦ S.scalar n x • f x :=
+  coeFn_fieldOperator _ f
+
+/-- [The restriction to the set on which a sign is 1](goal) is the mean of the identity and the
+multiplication with the sign. -/
+theorem restriction_sign (S : SignSystem G X N) (n : N) (hA : MeasurableSet {x | S.sign n x = 1})
+    (f : Lp H 2 μ) : restriction H μ hA f = (2⁻¹ : ℂ) • (f + signOperator S μ H n f) := by
+  refine Lp.ext ?_
+  filter_upwards [coeFn_restriction hA f, coeFn_signOperator S n f,
+    Lp.coeFn_smul (2⁻¹ : ℂ) (f + signOperator S μ H n f),
+    Lp.coeFn_add f (signOperator S μ H n f)] with x h1 h2 h3 h4
+  rw [h1, h3, Pi.smul_apply, h4, Pi.add_apply, h2]
+  rcases S.scalar_eq n x with h | h
+  · rw [Set.indicator_of_mem (show x ∈ {x | S.sign n x = 1} from h.2), h.1, one_smul, ← two_smul ℂ,
+      smul_smul, inv_mul_cancel₀ two_ne_zero, one_smul]
+  · rw [Set.indicator_of_notMem (show x ∉ {x | S.sign n x = 1} from h.2), h.1, neg_one_smul,
+      add_neg_cancel, smul_zero]
+
+/-- [An operator that commutes with the multiplications with the functions of a sign
+system](hyp:hR) [commutes with the restrictions to all measurable sets](goal). -/
+theorem SignSystem.commute_restriction [CompleteSpace H] (S : SignSystem G X N)
+    {R : Lp H 2 μ →L[ℂ] Lp H 2 μ}
+    (hR : ∀ n f, R (signOperator S μ H n f) = signOperator S μ H n (R f)) {A : Set X}
+    (hA : MeasurableSet A) (f : Lp H 2 μ) :
+    R (restriction H μ hA f) = restriction H μ hA (R f) := by
+  refine commute_restriction_of_generateFrom S.generateFrom_eq ?_ ⟨1, ?_⟩ ?_ hA f
+  · rintro _ ⟨n, rfl⟩ _ ⟨m, rfl⟩ -
+    obtain ⟨k, hk⟩ := S.isPiSystem n m
+    exact ⟨k, hk⟩
+  · simp
+  · rintro _ ⟨n, rfl⟩ hB f
+    rw [restriction_sign S, restriction_sign S, map_smul, map_add, hR]
+
+end Sign
+
 variable [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] [SeparableSpace H]
 
 /-- [The operator of the pair (n, g)](goal) on L²(X, H), which sends f to the function
@@ -200,5 +249,25 @@ noncomputable def cocycleRep (S : SignSystem G X N) (σ : UnitaryCocycle (OrbitP
 theorem cocycleRep_apply (S : SignSystem G X N) (σ : UnitaryCocycle (OrbitPair G) μ H)
     (k : N ⋊[S.act] G) (f : Lp H 2 μ) :
     cocycleRep S σ k f = cocycleOperator S σ k.left k.right f := rfl
+
+/-- [Cocycles that agree almost everywhere](hyp:h) [have the same representation](goal). -/
+theorem cocycleRep_congr [Countable G] (S : SignSystem G X N)
+    {σ τ : UnitaryCocycle (OrbitPair G) μ H} (h : σ.AEEqual τ) :
+    cocycleRep S σ = cocycleRep S τ := by
+  refine MonoidHom.ext fun k ↦ LinearIsometryEquiv.ext fun f ↦ Lp.ext ?_
+  filter_upwards [coeFn_cocycleOperator S σ k.left k.right f,
+    coeFn_cocycleOperator S τ k.left k.right f, ae_smul h k.right⁻¹] with x h1 h2 h3
+  refine h1.trans (Eq.trans ?_ h2.symm)
+  rw [h3 x ⟨k.right, smul_inv_smul _ _⟩]
+
+/-- [The elements of the sign system act by multiplication](goal). -/
+theorem cocycleRep_inl [IsFiniteMeasure μ] (S : SignSystem G X N)
+    (σ : UnitaryCocycle (OrbitPair G) μ H) (n : N) (f : Lp H 2 μ) :
+    cocycleRep S σ (.inl n) f = signOperator S μ H n f := by
+  refine Lp.ext ?_
+  filter_upwards [coeFn_cocycleOperator S σ n 1 f, coeFn_signOperator S n f, ae_cocycle_self σ]
+    with x h1 h2 h3
+  refine h1.trans (Eq.trans ?_ h2.symm)
+  rw [inv_one, one_smul, h3]
 
 end Toolkit.Foundations.Operator.UnitaryCocycles

@@ -1,5 +1,6 @@
 module
 
+public import Toolkit.Staging.UnitaryCocycles.StandardBorelEmbedding
 public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSCodeStandardBorel
 public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSCodeEquivalence
 public import Papers.DixmierSpectra260926319v2.Certificate.CollapseAmenableGroupAveraging
@@ -24,6 +25,7 @@ open Toolkit.Foundations.Operator.Schatten
 open CollapseS2FixedDimensionRepresentationSpace
 open CollapseS2IrreducibleRepresentationGDelta
 open DiscreteFullGroupCStar
+open Toolkit.Foundations.Operator.UnitaryCocycles
 
 /-- The fixed Hilbert space of dimension [n + 1 or ℵ₀](hyp:d). -/
 noncomputable abbrev FixedHilbert (d : Option ℕ) : Type := GNSModel (GNSPositiveDimensionIndex d)
@@ -324,13 +326,26 @@ spaces form [a standard Borel space](goal). -/
 theorem standardBorelSpace_unitaryDualCode (G : Type) [Group G] [Countable G] :
     StandardBorelSpace (UnitaryDualCode G) := by
   have := maximalGroupCStar_separableSpace (G := G)
-  let e := unitaryDualCodeEquiv G
-  let _ := upgradeStandardBorel (GNSIrreducibleCodeSum (MaximalGroupCStar G))
-  let τ : TopologicalSpace (UnitaryDualCode G) := TopologicalSpace.induced e inferInstance
-  let h : UnitaryDualCode G ≃ₜ GNSIrreducibleCodeSum (MaximalGroupCStar G) :=
-    e.toEquiv.toHomeomorphOfIsInducing ⟨rfl⟩
-  have h1 : BorelSpace (UnitaryDualCode G) :=
-    e.measurableEmbedding.borelSpace h.isInducing
-  exact ⟨τ, h1, h.isClosedEmbedding.polishSpace⟩
+  exact standardBorelSpace_of_measurableEquiv (unitaryDualCodeEquiv G)
+
+/-- [The irreducible unitary representations of a countable group on one fixed Hilbert space form a
+standard Borel space](goal). -/
+theorem standardBorelSpace_groupIrreducibleCode (G : Type) [Group G] [Countable G]
+    (d : Option ℕ) : StandardBorelSpace (GroupIrreducibleCode G d) := by
+  have := standardBorelSpace_unitaryDualCode G
+  let f (ρ : GroupIrreducibleCode G d) : UnitaryDualCode G := ⟨d, ρ⟩
+  suffices h : MeasurableEmbedding f from standardBorelSpace_of_measurableEmbedding h
+  refine ⟨sigma_mk_injective, measurable_unitaryDualCode_mk d, fun s hs ↦ ?_⟩
+  refine MeasurableSpace.measurableSet_iInf.2 fun d' ↦ ?_
+  change MeasurableSet ((fun ρ : GroupIrreducibleCode G d' ↦
+    (⟨d', ρ⟩ : UnitaryDualCode G)) ⁻¹' _)
+  by_cases hd : d' = d
+  · subst hd
+    have h1 : (f ⁻¹' (f '' s)) = s := Set.preimage_image_eq s sigma_mk_injective
+    exact h1.symm ▸ hs
+  · convert MeasurableSet.empty
+    refine Set.eq_empty_of_forall_notMem fun ρ hρ ↦ ?_
+    obtain ⟨σ, -, hσ⟩ := hρ
+    exact hd (congrArg Sigma.fst hσ).symm
 
 end Papers.DixmierSpectra260926319v2.Certificate
