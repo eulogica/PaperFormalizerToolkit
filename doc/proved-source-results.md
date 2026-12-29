@@ -18,7 +18,7 @@ contains an axiom.
 ## The paper on Dixmier's problem: proved
 
 The declarations are in `Papers/DixmierSpectra260926319v2`, unless a module of `Toolkit` is named.
-Sixty-five of the seventy results that were assumed at first are proved.
+Sixty-six of the seventy results that were assumed at first are proved.
 
 Operator algebras:
 
@@ -45,6 +45,10 @@ Operator algebras:
 - Brown and Ozawa, Exercise 4.1.4, for an invariant probability measure on a compact space.
 - Dereziński and Gérard, 6.29 (intertwining spaces) and 6.36 (uniqueness of the GNS representation).
 - Glimm and Kadison (1960), Corollaries 8 and 9; Farah (2011), Proposition 7.
+- Bekka, de la Harpe and Valette (2008), Example 1.7.4(i), for the discrete group SL₃(ℤ): Kazhdan's
+  property (T). The proof is a sum of squares in the group ring, found by semidefinite programming (the
+  method of Ozawa and of Netzer and Thom) and checked by Lean in exact integer arithmetic
+  (`Toolkit.Foundations.Operator.PropertyT`).
 - Katsura (2004), Theorem 6.2, and Kumjian (2004), Proposition 2.1 and Theorem 2.8, for the
   correspondences of the paper. The general theorems on gauge-invariant uniqueness and compression are
   in `Toolkit.Foundations.Operator`.
@@ -88,8 +92,7 @@ The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti proj
 | Glimm (1961), Theorem 1 | `GlimmWeakClosure` |
 | Glimm (1961), Theorem 2 | `GlimmMackeySmoothness` |
 | Farah (2011), Proposition 3 | `FarahCARLowerBound` |
-| Bekka, de la Harpe and Valette, Example 1.7.4(i) | `PublishedSL3PropertyT` |
 | Gödel (1939), relative consistency of CH | `InternalCHConsistency` |
 
-These are 5 axioms. Some parts of the paper are not formalised yet, or are formalised with
+These are 4 axioms. Some parts of the paper are not formalised yet, or are formalised with
 hypotheses; the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.

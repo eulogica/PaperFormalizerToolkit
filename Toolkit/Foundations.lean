@@ -58,6 +58,11 @@ public import Toolkit.Foundations.Operator.OrthogonalIsometryWordCoefficient
 public import Toolkit.Foundations.Operator.OrthogonalIsometryWordCoefficientIntertwiner
 public import Toolkit.Foundations.Operator.OrthogonalIsometryWordVacuum
 public import Toolkit.Foundations.Operator.PowersStormer
+public import Toolkit.Foundations.Operator.PropertyT.Certificate
+public import Toolkit.Foundations.Operator.PropertyT.SL3
+public import Toolkit.Foundations.Operator.PropertyT.SL3Certificate
+public import Toolkit.Foundations.Operator.PropertyT.SL3Generation
+public import Toolkit.Foundations.Operator.PropertyT.SpectralGap
 public import Toolkit.Foundations.Operator.PureStateExcision
 public import Toolkit.Foundations.Operator.RegularAbsorption
 public import Toolkit.Foundations.Operator.Schatten
