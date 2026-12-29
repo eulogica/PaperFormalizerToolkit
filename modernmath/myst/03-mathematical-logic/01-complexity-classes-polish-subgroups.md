@@ -58,7 +58,7 @@ Polish subgroups are the subgroups whose coset spaces behave like orbit spaces o
 
 Let $G$ and $H$ be topological groups such that $G$ is a Baire space and $H$ is separable. Every Baire-measurable homomorphism from $G$ to $H$ is continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.kechris_automatic_continuity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L21-L22); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/AutomaticContinuity.lean#L51-L84).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.kechris_automatic_continuity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L21-L22); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/AutomaticContinuity.lean#L51-L84).
 :::
 
 :::{prf:proof}
@@ -79,7 +79,7 @@ $$
 
 If $H$ is a Polish subgroup, $E_H^G$ is the orbit relation of the continuous action $h\cdot x=xh^{-1}$ of $H$ on $G$. A Polish group is *non-Archimedean* if its identity has a neighbourhood basis of open subgroups, and *CLI* if it admits a compatible complete left-invariant metric.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/PolishSubgroup.lean#L23-L31).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/PolishSubgroup.lean#L23-L31).
 :::
 
 :::{prf:lemma} Lemma 2.1 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -87,7 +87,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 Let $G$ be a Polish group and let $(G_n)_{n\in\omega}$ be a sequence of Polish subgroups of $G$. Then $G_\omega=\bigcap_{n\in\omega}G_n$ is a Polish subgroup of $G$, and it is non-Archimedean if every $G_n$ is. Suppose moreover that the family $(G_n)_{n\in\omega}$ is downward directed: for all $m,n\in\omega$ there is $k\in\omega$ with $G_k\subseteq G_m\cap G_n$. If $A\subseteq G_\omega$ is dense in $G_n$ for every $n\in\omega$, then $A$ is dense in $G_\omega$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.countable_intersection_polish`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/IntersectionLemma.lean#L39-L51).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.countable_intersection_polish`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/IntersectionLemma.lean#L39-L51).
 :::
 
 :::{prf:proof}
@@ -104,7 +104,7 @@ Let $X$ be a Polish space and $1\leq\alpha<\omega_1$. The class $D(\boldsymbol{\
 
 An equivalence relation $E$ on a standard Borel space $X$ is *potentially* $\Gamma$ if there is a Polish topology on $X$, generating its Borel sets, in which $E\in\Gamma(X\times X)$; equivalently, $E$ is Borel reducible to an equivalence relation in $\Gamma(Y\times Y)$ on some Polish space $Y$. This notion is due to Louveau (Definition 1, p. 152 of {cite}`Louveau1994`).
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsSigma`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L31-L35); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsPi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L38-L38); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsDifferencePi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L41-L42); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishPointclass.Exact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/GenericPotentialPointclass.lean#L47-L48).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsSigma`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L31-L35); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsPi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L38-L38); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsDifferencePi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelHierarchy.lean#L41-L42); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishPointclass.Exact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/GenericPotentialPointclass.lean#L47-L48).
 :::
 
 At a successor rank three complexity classes remain possible for a Polish subgroup, and at ranks $\sigma+1$ with $\sigma$ a successor the additive class $\boldsymbol{\Sigma}^0_{1+\sigma+1}$ is not comparable with the multiplicative class $\boldsymbol{\Pi}^0_{1+\sigma+1}$. To arrange all the classes that occur on one increasing scale, the paper (Subsection 1.2 of {cite}`LupiniPolishSubgroupsArXiv2026`) uses the fractional ordinals and cumulative pointclasses of (Sections 2.1–2.2 of {cite}`LupiniDerivationLength2026`).
@@ -155,7 +155,7 @@ $$
 
 For a nonopen Polish subgroup of Borel index $\xi$, the complexity class is $\Gamma_\xi$ itself for every index except $\sigma+\tfrac12-\varepsilon$, where it is $\boldsymbol{\Sigma}^0_{1+\sigma+1}$ ({prf:ref}`thm-cps-polish-subgroup-classification`).
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/FractionalOrdinal.lean#L62-L64); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.borelIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelRankExistence.lean#L109-L110); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.IsDeltaIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelRankExistence.lean#L148-L149); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexZ`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceRealizationIndices.lean#L14-L16); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexB`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceRealizationIndices.lean#L20-L21); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.cosetBorelIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremPolishableComplexity.lean#L78-L81); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.ExactFractionalPointclass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/ExactFractionalPointclass.lean#L15-L30).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/FractionalOrdinal.lean#L62-L64); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.borelIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelRankExistence.lean#L109-L110); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.IsDeltaIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/BorelRankExistence.lean#L148-L149); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexZ`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceRealizationIndices.lean#L14-L16); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.realizationIndexB`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceRealizationIndices.lean#L20-L21); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.cosetBorelIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremPolishableComplexity.lean#L78-L81); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.ExactFractionalPointclass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/ExactFractionalPointclass.lean#L15-L30).
 :::
 
 (sec-cps-category-vaught)=
@@ -168,7 +168,7 @@ Two category tools carry most of the arguments: a Borel map is continuous on a c
 
 Let $X$ be a Polish space, $Y$ a second countable space and $f\colon X\to Y$ a Borel map. There is a dense $G_\delta$ subset $C$ of $X$ such that the restriction of $f$ to $C$ is continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L26-L31).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L26-L31).
 :::
 
 :::{prf:lemma}
@@ -176,7 +176,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 Let $G$ be a Polish group, $U$ an open subset of $G$, $Y$ a second countable space and $f\colon U\to Y$ a Borel map. There is a dense $G_\delta$ subset $C$ of $U$ such that the restriction of $f$ to $C$ is continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual_open`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LocalCosetBaireTrace.lean#L53-L64).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual_open`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LocalCosetBaireTrace.lean#L53-L64).
 :::
 
 :::{prf:proof}
@@ -199,7 +199,7 @@ $$
 A^{*U}=\{x\in X:\{g\in U:g\cdot x\notin A\}\text{ is meagre}\}.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.delta`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtTransforms.lean#L28-L29); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.star`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtTransforms.lean#L32-L33).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.delta`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtTransforms.lean#L28-L29); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.star`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtTransforms.lean#L32-L33).
 :::
 
 :::{prf:lemma}
@@ -213,7 +213,7 @@ B^{*U}=X\setminus(X\setminus B)^{\Delta U},\qquad
 \Bigl(\bigcup_iA_i\Bigr)^{\Delta U}=\bigcup_iA_i^{\Delta U}.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.vaught_transform_properties`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L18-L24).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.vaught_transform_properties`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L18-L24).
 :::
 
 :::{prf:proof}
@@ -226,7 +226,7 @@ The first identity is the definition. A countable union of subsets of $U$ is mea
 
 Let a Polish group $K$ act continuously on a Polish space $X$, let $1\leq\alpha<\omega_1$, and let $V\subseteq K$ be nonempty and open. If $A\in\boldsymbol{\Sigma}^0_\alpha(X)$, then $A^{\Delta V}\in\boldsymbol{\Sigma}^0_\alpha(X)$; if $A\in\boldsymbol{\Pi}^0_\alpha(X)$, then $A^{*V}\in\boldsymbol{\Pi}^0_\alpha(X)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtBounds.lean#L82-L92).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/VaughtBounds.lean#L82-L92).
 :::
 
 :::{prf:proof}
@@ -239,7 +239,7 @@ The second assertion follows from the first by complements, {prf:ref}`lem-cps-va
 
 Let $H$ be a Polish subgroup of a Polish group $G$, acting on $G$ by $h\cdot x=xh^{-1}$, and let $1\leq\mu<\omega_1$. If $F\in\boldsymbol{\Sigma}^0_\mu(G)$, then $F^{\Delta H}\in\boldsymbol{\Sigma}^0_\mu(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.limit_vaught_transform_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L57-L68).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.limit_vaught_transform_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L57-L68).
 :::
 
 :::{prf:proof}
@@ -252,7 +252,7 @@ The action of $H$, with its intrinsic topology, on $G$ is continuous; apply {prf
 
 Let a group act on a Polish space $X$, and let $\Gamma$ be a class of sets closed under continuous preimages. If the orbit relation $E$ of the action is potentially $\Gamma$, there is a dense $G_\delta$ subset $W$ of $X$ such that $E\cap(W\times W)\in\Gamma(W\times W)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.hkl_comeager_restriction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L36-L61).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.hkl_comeager_restriction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L36-L61).
 :::
 
 :::{prf:proof}
@@ -270,7 +270,7 @@ The complexity class of a Polish subgroup coincides with the potential complexit
 
 Let $K$ be a Borel subgroup of a Polish group $P$, let $1\leq\alpha<\omega_1$, and let $\Gamma$ be one of $\boldsymbol{\Sigma}^0_\alpha$, $\boldsymbol{\Pi}^0_\alpha$ and $D(\boldsymbol{\Pi}^0_\alpha)$. Then $E_K^P$ is potentially $\Gamma$ if and only if $K\in\Gamma(P)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialSigma_iff_isSigma_of_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupCriterion.lean#L129-L136); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.prop_borel_multiplicative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupMultiplicative.lean#L75-L83); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialDifferencePi_iff_isDifferencePi_of_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupCriterion.lean#L139-L146).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialSigma_iff_isSigma_of_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupCriterion.lean#L129-L136); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.prop_borel_multiplicative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupMultiplicative.lean#L75-L83); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialDifferencePi_iff_isDifferencePi_of_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BorelSubgroupCriterion.lean#L139-L146).
 :::
 
 :::{prf:proof}
@@ -283,7 +283,7 @@ If $K\in\Gamma(P)$, then $E_K^P$ is the preimage of $K$ under the continuous map
 
 Let $H$ be a Polish subgroup of a Polish group $G$ and $1\leq\alpha<\omega_1$. If $H$ belongs to the dual class of $D(\boldsymbol{\Pi}^0_\alpha)$ in $G$, then $H$ is $\boldsymbol{\Pi}^0_\alpha$ or $\boldsymbol{\Sigma}^0_\alpha$ in $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.dualDifference_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/DifferenceLemma.lean#L25-L32).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.dualDifference_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/DifferenceLemma.lean#L25-L32).
 :::
 
 :::{prf:proof}
@@ -303,7 +303,7 @@ Let $H$ be a Polish subgroup of a Polish group $G$.
 
 In fractional notation, for every $\xi\in\omega_1^{\mathrm{Ph}}$, $E_H^G$ is potentially $\Gamma_\xi$ if and only if $H\in\Gamma_\xi(G)$, if and only if $\ell_{\boldsymbol{\Delta}}(G/H)\leq\xi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.theorem_polishable_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremPolishableComplexity.lean#L85-L100).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.theorem_polishable_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremPolishableComplexity.lean#L85-L100).
 :::
 
 :::{prf:proof}
@@ -318,7 +318,7 @@ In case (2) the difference class cannot replace the additive one.
 
 Let $\mathrm{bv}_0$ be the group of the real sequences $x$ that tend to $0$ and have finite variation $\|x\|_{\mathrm{var}}=\sum_n|x_n-x_{n+1}|$. It is a Polish subgroup of $\mathbb{R}^{\mathbb{N}}$ and belongs to $D(\boldsymbol{\Pi}^0_2)(\mathbb{R}^{\mathbb{N}})$, but its coset relation is not potentially $\boldsymbol{\Sigma}^0_2$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.RealBVExample.example_bv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RealBVExample.lean#L58-L67); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.RealBVExample.mem_bv0Polish_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RealBVExample.lean#L30-L39).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.RealBVExample.example_bv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RealBVExample.lean#L58-L67); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.RealBVExample.mem_bv0Polish_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RealBVExample.lean#L30-L39).
 :::
 
 :::{prf:proof}
@@ -335,7 +335,7 @@ The formalisation also uses the following direct consequences at the lowest leve
 
 Let $H$ be a subgroup of a Polish group $G$. If $E_H^G$ is potentially $\boldsymbol{\Sigma}^0_1$, then $G/H$ is countable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.potential_open_countably_many_classes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L65-L69).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.potential_open_countably_many_classes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L65-L69).
 :::
 
 :::{prf:proof}
@@ -348,7 +348,7 @@ In a Polish topology on $G$, with the same Borel sets, in which $E_H^G$ is open,
 
 Let $H$ be a Polish subgroup of a Polish group $G$. If $E_H^G$ is potentially $\boldsymbol{\Pi}^0_2$, there is a Borel map $c\colon G\to 2^{\mathbb{N}}$ with $x\mathrel{E_H^G}y$ if and only if $c(x)=c(y)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.potential_pi2_smoothness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L89-L148).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.potential_pi2_smoothness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCategoryBindings.lean#L89-L148).
 :::
 
 :::{prf:proof}
@@ -369,7 +369,7 @@ Let a Polish group $K$ act continuously on a Polish space $X$ with orbit relatio
 1. If $\alpha\geq2$ and $E$ is potentially $D(\boldsymbol{\Pi}^0_\alpha)$, then comeagre many orbits are $D(\boldsymbol{\Pi}^0_\alpha)$ in $X$.
 1. If $\alpha\geq3$ and $E$ is potentially in the dual class of $D(\boldsymbol{\Pi}^0_\alpha)$, then comeagre many orbits are $\boldsymbol{\Pi}^0_\alpha$ or $\boldsymbol{\Sigma}^0_\alpha$ in $X$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PotentialOrbitComplexity.proposition_hkl`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/PolishSubgroupLemmas.lean#L78-L88).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.PotentialOrbitComplexity.proposition_hkl`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/PolishSubgroupLemmas.lean#L78-L88).
 :::
 
 :::{prf:proof}
@@ -382,7 +382,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 For a subgroup $H$ of a Polish group $G$ and an open set $U\subseteq G$, the *local coset relation* is the restriction $E_H^G\cap(U\times U)$ of $E_H^G$ to $U$, an equivalence relation on the Polish space $U$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.localCosetRel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LocalCosetBaireTrace.lean#L30-L32).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.localCosetRel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LocalCosetBaireTrace.lean#L30-L32).
 :::
 
 :::{prf:corollary}
@@ -390,7 +390,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 Let $H$ be a Polish subgroup of a Polish group $G$, let $U\subseteq G$ be nonempty and open, let $1\leq\alpha<\omega_1$ and $\Gamma\in\{\boldsymbol{\Sigma}^0_\alpha,\boldsymbol{\Pi}^0_\alpha,D(\boldsymbol{\Pi}^0_\alpha)\}$. The local coset relation of $H$ on $U$ is potentially $\Gamma$ if and only if $H\in\Gamma(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_local_coset_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorLocalCosetComplexity.lean#L88-L98).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_local_coset_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorLocalCosetComplexity.lean#L88-L98).
 :::
 
 :::{prf:proof}
@@ -405,7 +405,7 @@ Above the limit levels the multiplicative classes collapse, by a theorem of Fara
 
 Let $H$ be a Polish subgroup of a Polish group $G$ and let $\lambda<\omega_1$ be zero or a limit ordinal. If $H\in\boldsymbol{\Pi}^0_{1+\lambda+1}(G)$, then $H\in\boldsymbol{\Pi}^0_{1+\lambda}(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.farahSoleckiLimitReduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CitedGates.lean#L23-L25).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.farahSoleckiLimitReduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CitedGates.lean#L23-L25).
 :::
 
 (sec-cps-solecki-subgroups)=
@@ -424,7 +424,7 @@ $$
 
 where $V$ ranges over the open neighbourhoods of the identity in $H$. Then $s_1^H(G)$ is a Polish subgroup of $G$ that belongs to $\boldsymbol{\Pi}^0_3(G)$ and contains $H$ as a dense subgroup, and $A\cap s_1^H(G)$ is comeagre in $s_1^H(G)$ for every $A\in\boldsymbol{\Pi}^0_3(G)$ containing $H$. For a suitable decreasing basis $(V_k)_k$ of symmetric open identity neighbourhoods of $H$, a sequence $(u_n)_n$ converges to $g$ in $s_1^H(G)$ if and only if for every $k$, eventually $g^{-1}u_n\in\overline{V_k}^{\,G}$ and $u_ng^{-1}\in\overline{V_k}^{\,G}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_first_stage_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiFirstStageSource.lean#L28-L41); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiPublishedInputs.lean#L32-L33).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_first_stage_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiFirstStageSource.lean#L28-L41); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiPublishedInputs.lean#L32-L33).
 :::
 
 :::{prf:proof}
@@ -451,7 +451,7 @@ $$
 
 for nonzero limits $\lambda<\omega_1$; at successor steps $s_1^H$ is computed in the Polish group $s_\xi^H(G)$, and at limits the intersection carries the Polish topology of {prf:ref}`lem-cps-countable-intersection`. Each $s_\xi^H(G)$ is a Polish subgroup of $G$ containing $H$ as a dense subgroup, the sequence is decreasing, and it reaches $H$ at a countable stage (Theorem 2.1 of {cite}`Solecki1999`). The least $\rho$ with $s_\rho^H(G)=H$ is the *Solecki rank* $\operatorname{rank}_{\mathrm{Sol}}(H,G)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiFirst`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiTopology.lean#L27-L33); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiFirstTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiTopology.lean#L44-L48); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L103-L104).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiFirst`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiTopology.lean#L27-L33); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiFirstTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiTopology.lean#L44-L48); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.soleckiRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L103-L104).
 :::
 
 :::{prf:lemma} Lemma 4.1 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -459,7 +459,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 Let $H$ be a non-Archimedean Polish subgroup of a Polish group $G$. The sets $\overline{W}^{\,G}\cap s_1^H(G)$, with $W$ an open subgroup of $H$, form a neighbourhood basis of the identity in $s_1^H(G)$. In particular, $s_1^H(G)$ is non-Archimedean.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.non_archimedean_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiFirstNonarchimedean.lean#L15-L24).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.non_archimedean_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiFirstNonarchimedean.lean#L15-L24).
 :::
 
 :::{prf:proof}
@@ -477,7 +477,7 @@ Let $N$ and $H$ be Polish subgroups of a Polish group $G$ such that
 
 If $A\in\boldsymbol{\Pi}^0_3(G)$ contains $N$, then $A\cap H$ is comeagre in $H$. In particular $H\subseteq s_1^N(G)$, and if moreover $H\in\boldsymbol{\Pi}^0_3(G)$, then $H=s_1^N(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.characterize_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaCharacterizeSolecki.lean#L92-L134).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.characterize_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaCharacterizeSolecki.lean#L92-L134).
 :::
 
 :::{prf:proof}
@@ -490,7 +490,7 @@ It suffices to treat $A\in\boldsymbol{\Sigma}^0_2(G)$, say $A=\bigcup_kL_k$ with
 
 For every $n\in\omega$ let $N_n$ be a Polish subgroup of a Polish group $G_n$, and put $G=\prod_nG_n$ and $N=\prod_nN_n$. Then $s_\gamma^N(G)=\prod_ns_\gamma^{N_n}(G_n)$ for every $\gamma<\omega_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.characterize_solecki_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiProductStages.lean#L79-L86).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.characterize_solecki_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiProductStages.lean#L79-L86).
 :::
 
 :::{prf:proof}
@@ -508,7 +508,7 @@ The Solecki subgroups let one move Borel classes between a stage and the ambient
 
 Let $H$ be a Polish subgroup of a Polish group $G$ and $\alpha<\omega_1$. Every open subset of $s_\alpha^H(G)$ belongs to $\boldsymbol{\Sigma}^0_{1+\alpha}(G)|_{s_\alpha^H(G)}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_open_set_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L31-L35).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_open_set_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L31-L35).
 :::
 
 :::{prf:lemma} Claim 3.3 in the proof of Theorem 3.1 of {cite}`FarahSolecki2006`
@@ -516,7 +516,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 Let $H$ be a Polish subgroup of a Polish group $G$, acting on $G$ by left translation, let $\alpha<\omega_1$ and let $U\subseteq H$ be open. If $A\in\boldsymbol{\Sigma}^0_{1+\alpha}(G)$, then $A^{\Delta U}\cap s_\alpha^H(G)$ is open in $s_\alpha^H(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_vaught_base_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L39-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_vaught_base_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L39-L46).
 :::
 
 :::{prf:lemma} proof of Theorem 3.1 of {cite}`FarahSolecki2006`
@@ -524,7 +524,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 Let $H$ be a Polish subgroup of a Polish group $G$ and $\alpha<\omega_1$. Then $s_\alpha^H(G)\in\boldsymbol{\Pi}^0_{1+\alpha+1}(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_stage_upper_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L50-L52).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_stage_upper_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L50-L52).
 :::
 
 In the paper these three facts are quoted for $\alpha$ at most the Solecki rank and extended beyond it because the stages are then constant; the formalisation proves them for every $\alpha$ by a simultaneous induction.
@@ -539,7 +539,7 @@ $$
 \boldsymbol{\Pi}^0_{1+\beta}\bigl(s_\alpha^H(G)\bigr)\subseteq\boldsymbol{\Pi}^0_{1+\alpha+\beta}(G)|_{s_\alpha^H(G)}.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.unrelativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/Relativize.lean#L166-L176).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.unrelativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/Relativize.lean#L166-L176).
 :::
 
 :::{prf:proof}
@@ -557,7 +557,7 @@ A^{\Delta U}\cap s_\alpha^H(G)\in\boldsymbol{\Sigma}^0_{1+\beta}\bigl(s_\alpha^H
 B^{*U}\cap s_\alpha^H(G)\in\boldsymbol{\Pi}^0_{1+\beta}\bigl(s_\alpha^H(G)\bigr).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.relativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/Relativize.lean#L45-L122).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.relativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/Relativize.lean#L45-L122).
 :::
 
 :::{prf:proof}
@@ -570,7 +570,7 @@ For $\beta=0$ the assertion about $A$ is {prf:ref}`lem-cps-stage-vaught-base`, a
 
 Let $H$ be a Polish subgroup of a Polish group $G$, let $\alpha,\beta<\omega_1$, and let $L$ be a Borel subgroup of $G$ containing $H$. If $L\in\boldsymbol{\Sigma}^0_{1+\alpha+\beta}(G)$, then $L\cap s_\alpha^H(G)\in\boldsymbol{\Sigma}^0_{1+\beta}(s_\alpha^H(G))$; if $L\in\boldsymbol{\Pi}^0_{1+\alpha+\beta}(G)$, then $L\cap s_\alpha^H(G)\in\boldsymbol{\Pi}^0_{1+\beta}(s_\alpha^H(G))$; and if $L\in D(\boldsymbol{\Pi}^0_{1+\alpha+\beta})(G)$, then $L\cap s_\alpha^H(G)\in D(\boldsymbol{\Pi}^0_{1+\beta})(s_\alpha^H(G))$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_relativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryRelativize.lean#L17-L80).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_relativize`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryRelativize.lean#L17-L80).
 :::
 
 :::{prf:proof}
@@ -583,7 +583,7 @@ Since $H\leq L$, $L=L^{*H}=L^{\Delta H}$, so the first two assertions are {prf:r
 
 Let $H$ be a Polish subgroup of a Polish group $G$ and $\alpha<\omega_1$. Then $s_\alpha^H(G)$ is the smallest $\Gamma_\alpha$ subgroup of $G$ containing $H$. Equivalently, it is the smallest $\boldsymbol{\Pi}^0_{1+\alpha+1}$ subgroup of $G$ containing $H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremCharacterizeSolecki.lean#L16-L21).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremCharacterizeSolecki.lean#L16-L21).
 :::
 
 :::{prf:proof}
@@ -601,7 +601,7 @@ Let $H$ be a Polish subgroup of a Polish group $G$, let $\alpha<\omega_1$, and l
 
 1. If $L\in\boldsymbol{\Sigma}^0_2(s_\alpha^H(G))$ and $\alpha$ is zero or a limit, then $L\in\boldsymbol{\Sigma}^0_{1+\alpha+1}(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.unrelativize_subgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiConsequences.lean#L42-L117).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.unrelativize_subgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiConsequences.lean#L42-L117).
 :::
 
 :::{prf:proof}
@@ -616,7 +616,7 @@ The exact class of a product of subgroups is computed through Wadge's completene
 
 Let $X$ be a zero-dimensional Polish space, $1\leq\xi<\omega_1$, and $A\subseteq X$ Borel. Then $A$ is $\boldsymbol{\Sigma}^0_\xi$-hard (every $\boldsymbol{\Sigma}^0_\xi$ subset of a zero-dimensional Polish space is a continuous preimage of $A$) if and only if $A\notin\boldsymbol{\Pi}^0_\xi(X)$, and $A$ is $\boldsymbol{\Pi}^0_\xi$-hard if and only if $A\notin\boldsymbol{\Sigma}^0_\xi(X)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.kechris_wadge_completeness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/KechrisWadgePublishedInput.lean#L18-L19); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/KechrisWadgePublishedInput.lean#L13-L14).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.kechris_wadge_completeness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/KechrisWadgePublishedInput.lean#L18-L19); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/KechrisWadgePublishedInput.lean#L13-L14).
 :::
 
 :::{prf:proof}
@@ -635,7 +635,7 @@ The determinacy of Borel games is formalised in the toolkit as well, after the f
 
 For every $k\in\omega$ let $H_k$ be a subgroup of a Polish group $G_k$, and put $G=\prod_kG_k$ and $H=\prod_kH_k$. Let $\alpha\geq2$. Assume that every $H_k$ is $\boldsymbol{\Pi}^0_\alpha$ in $G_k$ and that for every $\beta<\alpha$ there are infinitely many $k$ such that $H_k$ is not $\boldsymbol{\Pi}^0_\beta$ in $G_k$. Then $\boldsymbol{\Pi}^0_\alpha$ is the complexity class of $H$ in $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/ExactBorelProduct.lean#L14-L22).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/ExactBorelProduct.lean#L14-L22).
 :::
 
 :::{prf:proof}
@@ -648,7 +648,7 @@ Clearly $H\in\boldsymbol{\Pi}^0_\alpha(G)$. Every nonempty Polish space is the i
 
 For every $k\in\omega$ let $H_k$ be a Polish subgroup of a Polish group $G_k$, put $G=\prod_kG_k$ and $H=\prod_kH_k$, and let $0<\alpha<\omega_1$. If every $H_k$ has Solecki rank $\alpha$ in $G_k$, then the complexity class of $H$ in $G$ is $\boldsymbol{\Pi}^0_{1+\alpha+1}$ if $\alpha$ is a successor, and $\boldsymbol{\Pi}^0_{1+\alpha}$ if $\alpha$ is a limit.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_product2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiRankProduct.lean#L110-L139).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_product2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiRankProduct.lean#L110-L139).
 :::
 
 :::{prf:proof}
@@ -661,7 +661,7 @@ Let $\mu=1+\alpha+1$ for successor $\alpha$ and $\mu=1+\alpha$ for limit $\alpha
 
 For every $k\in\omega$ let $H_k$ be a Polish subgroup of a Polish group $G_k$ of Solecki rank $0$. Then $H=\prod_kH_k$ is closed in $G=\prod_kG_k$. It is not open if and only if some $H_k$ is not open or $H_k\neq G_k$ for infinitely many $k$. In that case the complexity class of $H$ is $\boldsymbol{\Pi}^0_1$; otherwise $H$ is clopen.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.rank_zero_products`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RankZeroProducts.lean#L73-L103).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.rank_zero_products`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RankZeroProducts.lean#L73-L103).
 :::
 
 :::{prf:proof}
@@ -683,7 +683,7 @@ $$
 K_n=\overline{V_n}^{\,G},\qquad P_n=\bigcup_{d\in D}dK_n .
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.localTranslateUnion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropLocal.lean#L50-L51).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.localTranslateUnion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropLocal.lean#L50-L51).
 :::
 
 :::{prf:proposition} Proposition 6.1 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -696,7 +696,7 @@ In the setting of {prf:ref}`def-cps-local-translates`, each $P_n$ is a $\boldsym
 
 1. for some $n$, $H$ is $G_\delta$ in $P_n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.prop_local`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropLocal.lean#L83-L207).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.prop_local`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropLocal.lean#L83-L207).
 :::
 
 :::{prf:proof}
@@ -709,7 +709,7 @@ For $h\in H$, density gives $d\in D$ with $h\in dV_n$, so $H\subseteq P_n$; and 
 
 Let $H$ be a Polish subgroup of a Polish group $G$ with $H\in\boldsymbol{\Pi}^0_4(G)$. Then $H$ has a countable identity neighbourhood basis consisting of sets of the form $A\cap H$ with $A\in\boldsymbol{\Pi}^0_2(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_pi4`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaPi4.lean#L18-L97).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lemma_pi4`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaPi4.lean#L18-L97).
 :::
 
 :::{prf:proof}
@@ -722,7 +722,7 @@ By {prf:ref}`thm-cps-solecki-minimality`, $H=s_2^H(G)=s_1^H(S)$ with $S=s_1^H(G)
 
 Let $H$ be a Polish subgroup of a Polish group $G$ with $H\in\boldsymbol{\Sigma}^0_3(G)$. There is a $G_\delta$ subset $A$ of $G$ such that $A\subseteq H$ and $A$ contains an identity neighbourhood of $H$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.lemma_sigma3`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaSigma3.lean#L17-L234).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.lemma_sigma3`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaSigma3.lean#L17-L234).
 :::
 
 :::{prf:proof}
@@ -742,7 +742,7 @@ Let $H$ be a Polish subgroup of a Polish group $G$ with $H\in\boldsymbol{\Pi}^0_
 
 In particular, a Polish subgroup that is both $\boldsymbol{\Sigma}^0_3$ and $\boldsymbol{\Pi}^0_3$ in $G$ is the intersection of a $\boldsymbol{\Sigma}^0_2$ set and a $\boldsymbol{\Pi}^0_2$ set.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.prop_pi3_local`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropPi3Local.lean#L85-L163).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.prop_pi3_local`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropPi3Local.lean#L85-L163).
 :::
 
 :::{prf:proof}
@@ -755,7 +755,7 @@ By {prf:ref}`thm-cps-solecki-minimality`, $H=s_1^H(G)$, and the basis descriptio
 
 Let $\lambda>0$ be a countable limit ordinal. If a Polish subgroup $H$ of a Polish group $G$ belongs to $\boldsymbol{\Sigma}^0_\lambda(G)$, then $H\in\boldsymbol{\Pi}^0_\mu(G)$ for some $\mu<\lambda$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.limit_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaLimitComplexity.lean#L31-L84).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.limit_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaLimitComplexity.lean#L31-L84).
 :::
 
 :::{prf:proof}
@@ -768,7 +768,7 @@ Write $H=\bigcup_kF_k$ with $F_k\in\boldsymbol{\Sigma}^0_{\mu_k}(G)$ and $\mu_k<
 
 Let $H$ be a Polish subgroup of a Polish group $G$, let $\lambda<\omega_1$ be zero or a limit, and let $1\leq n<\omega$. If $H\in\boldsymbol{\Delta}^0_{1+\lambda+n+1}(G)$, then $H\in D(\boldsymbol{\Pi}^0_2)(s_{\lambda+n-1}^H(G))$, and consequently $H\in D(\boldsymbol{\Pi}^0_{1+\lambda+n})(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.delta_complexity2_relative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaDeltaComplexity2.lean#L70-L82); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.delta_complexity2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaDeltaComplexity2.lean#L55-L64).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.delta_complexity2_relative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaDeltaComplexity2.lean#L70-L82); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.delta_complexity2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaDeltaComplexity2.lean#L55-L64).
 :::
 
 :::{prf:proof}
@@ -783,7 +783,7 @@ For non-Archimedean subgroups the additive class collapses one level further, as
 
 Let $H$ be a non-Archimedean Polish subgroup of a Polish group $G$ and let $\lambda<\omega_1$ be zero or a limit. If $H\in\boldsymbol{\Sigma}^0_{1+\lambda+2}(G)$, then $H\in\boldsymbol{\Sigma}^0_{1+\lambda+1}(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.proposition_hkl2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropositionHKL2.lean#L57-L63).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.proposition_hkl2`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropositionHKL2.lean#L57-L63).
 :::
 
 :::{prf:proof}
@@ -796,7 +796,7 @@ For $\lambda=0$: {prf:ref}`lem-cps-sigma3-gdelta-core` gives a $G_\delta$ set $F
 
 Let $H$ be a non-Archimedean Polish subgroup of a Polish group $G$ and let $\lambda<\omega_1$ be a positive limit. If $E_H^G$ is potentially $\boldsymbol{\Sigma}^0_{1+\lambda+2}$, then it is potentially $\boldsymbol{\Sigma}^0_{1+\lambda+1}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.nonarch_limit_potential_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L74-L89).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.nonarch_limit_potential_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliverySoleckiBindings.lean#L74-L89).
 :::
 
 :::{prf:proof}
@@ -809,7 +809,7 @@ Translate with {prf:ref}`thm-cps-potential-coset-complexity`(3) and apply {prf:r
 
 Let $H$ be a Polish subgroup of a Polish group $G$ of Solecki rank $\lambda+n$, where $\lambda$ is zero or a countable limit and $1\leq n<\omega$. Its *last proper stage* is $S=s_{\lambda+n-1}^H(G)$, and, when $n\geq2$, its *earlier stage* is $T=s_{\lambda+n-2}^H(G)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexityLastStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L30-L32); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexityEarlierStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L35-L37).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexityLastStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L30-L32); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexityEarlierStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L35-L37).
 :::
 
 :::{prf:theorem} Theorem 6.7 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -832,7 +832,7 @@ Let $H$ be a nonopen Polish subgroup of a Polish group $G$, of Solecki rank $\al
 
 If $H$ is non-Archimedean, case (b) and the first alternative of case (d) do not occur.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L47-L143).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexity.lean#L47-L143).
 :::
 
 :::{prf:proof}
@@ -854,7 +854,7 @@ In particular the Solecki rank is the least ordinal $\alpha$ with $\ell_{\boldsy
 
 Let $N$ and $M$ be Polish subgroups of Polish groups $G$ and $H$, and let $f\colon G\to H$ be a Borel map such that $x^{-1}y\in N$ if and only if $f(x)^{-1}f(y)\in M$, and every left coset of $M$ meets $f(G)$. Then there is a Borel map $g\colon H\to G$ such that $f(g(y))M=yM$ and $g(f(x))N=xN$ for all $x\in G$ and $y\in H$, and $g$ is a Borel reduction of $E_M^H$ to $E_N^G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.classwise_inverse_lift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorCosetBijection.lean#L19-L56).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.classwise_inverse_lift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorCosetBijection.lean#L19-L56).
 :::
 
 This is the form, for the idealistic relations $E_N^G$, of the classwise lifting theorem of Kechris and Macdonald {cite}`KechrisMacdonald2016` used by Lupini in the proof of {prf:ref}`cor-cps-coset-bijection`; the formalisation proves it directly, selecting coset representatives in a Borel way for the action $n\cdot x=xn^{-1}$.
@@ -864,7 +864,7 @@ This is the form, for the idealistic relations $E_N^G$, of the classwise lifting
 
 Let $N$ and $M$ be Polish subgroups of Polish groups $G$ and $H$, and let $f\colon G\to H$ be a Borel map inducing an injection $G/N\to H/M$. For $1\leq\alpha<\omega_1$ and $\Gamma\in\{\boldsymbol{\Sigma}^0_\alpha,\boldsymbol{\Pi}^0_\alpha,D(\boldsymbol{\Pi}^0_\alpha)\}$, if $M\in\Gamma(H)$ then $N\in\Gamma(G)$. If the induced map is a bijection, then $N\in\Gamma(G)$ if and only if $M\in\Gamma(H)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_coset_bijection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorCosetBijection.lean#L77-L92).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_coset_bijection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorCosetBijection.lean#L77-L92).
 :::
 
 :::{prf:proof}
@@ -879,7 +879,7 @@ A Borel map that induces a bijection of coset spaces preserves the complexity cl
 
 Let $N$ be a Polish subgroup of a Polish group $G$, and let $S$ be a subgroup of $G$ with $N\subsetneq S\subsetneq G$. There is a Borel map $f\colon G\to G$ with $f\circ f=\mathrm{id}$ that fixes every element of $N$ and satisfies $f(xn)=f(x)n$ for $x\in G$ and $n\in N$, so that it induces a bijection of $G/N$, while $f(S)$ is a union of cosets of $N$ different from $S$. In particular this holds for every Solecki subgroup $S=s_\alpha^N(G)$ different from $N$ and from $G$. An example is $S=s_0^N(G)=\mathbb{R}\times\{0\}$ for the subgroup $N=\mathbb{Q}\times\{0\}$ of the locally compact group $G=\mathbb{R}\times\mathbb{Z}/2$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.strictIntermediate_coset_swap`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TStrictIntermediateSoleckiCosetSwap.lean#L81-L146); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.soleckiStage_coset_swap_general`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TStrictIntermediateSoleckiCosetSwap.lean#L150-L172); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SoleckiCosetSwapExample.coset_swap_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiCosetSwapExample.lean#L270-L280).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.strictIntermediate_coset_swap`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TStrictIntermediateSoleckiCosetSwap.lean#L81-L146); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.soleckiStage_coset_swap_general`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TStrictIntermediateSoleckiCosetSwap.lean#L150-L172); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SoleckiCosetSwapExample.coset_swap_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SoleckiCosetSwapExample.lean#L270-L280).
 :::
 
 :::{prf:proof}
@@ -894,7 +894,7 @@ The rank, however, is preserved, and compatible maps preserve the individual sta
 
 Let $N$ and $M$ be Polish subgroups of Polish groups $G$ and $H$, and let $f\colon G\to H$ be a Borel map inducing an injection $G/N\to H/M$. Then $\operatorname{rank}_{\mathrm{Sol}}(N,G)\leq\operatorname{rank}_{\mathrm{Sol}}(M,H)$, with equality if the induced map is a bijection.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_rank_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiRankBorel.lean#L37-L45).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_rank_borel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiRankBorel.lean#L37-L45).
 :::
 
 :::{prf:proof}
@@ -921,7 +921,7 @@ $$
 
 and $f(S_\alpha)=T_\alpha$ if $f$ is surjective.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_nonnormal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiNonnormal.lean#L191-L215).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_nonnormal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiNonnormal.lean#L191-L215).
 :::
 
 :::{prf:proof}
@@ -939,7 +939,7 @@ Let $N$ and $M$ be normal Polish subgroups of Polish groups $G$ and $H$, write $
 
 1. If $\varphi$ is an isomorphism, then $\varphi(S_\alpha/N)=T_\alpha/M$, $f^{-1}(T_\alpha)=S_\alpha$ and $f(S_\alpha)M=T_\alpha$ for every $\alpha$, and $f(S_\alpha)=T_\alpha$ if $f$ is surjective.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_isomorphism`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiIsomorphism.lean#L128-L172).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_solecki_isomorphism`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorSoleckiIsomorphism.lean#L128-L172).
 :::
 
 :::{prf:proof}
@@ -959,7 +959,7 @@ Saint Raymond measured a Fréchet subspace by the Borel class of the identity ma
 
 The *Saint Raymond rank* of a Polish subgroup $H$ of a Polish group $G$ is the least countable ordinal $\alpha$ such that every open subset of $H$, in its Polish group topology, belongs to $\boldsymbol{\Sigma}^0_{1+\alpha}(G)|_H$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.saintRaymondRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L108-L109).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.saintRaymondRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L108-L109).
 :::
 
 :::{prf:theorem} Theorem 8.2 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -967,7 +967,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 The Saint Raymond rank of a Polish subgroup of a Polish group equals its Solecki rank.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_saint_raymond_rank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L120-L124).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_saint_raymond_rank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmSaintRaymondRank.lean#L120-L124).
 :::
 
 :::{prf:proof}
@@ -993,7 +993,7 @@ Let $\ell_1(G,L_G)$ be the group of sequences with $L_1(g)<\infty$, $\mathrm{bv}
 
 Fix $0<\beta<\omega_1$ and, for each limit $\delta\leq\beta$, an increasing sequence cofinal in $\delta$. The tree $I^\beta$ has a root $r$ of level $\beta$; a node $u$ of level $\delta>0$ has children $u_i$, $i\in\mathbb{N}$, of level $\delta-1$ if $\delta$ is a successor and of the levels of the fixed cofinal sequence if $\delta$ is a limit; nodes of level $0$ are leaves. Put $P_0=G^{\mathrm{leaves}}$, $P_{<\gamma}=\bigcap_{\delta<\gamma}P_\delta$, and let $P_\gamma$ consist of the $x\in P_{<\gamma}$ such that $(x(u_i))_i$ converges at every node $u$ of level $\gamma$, with $x(u)=\lim_ix(u_i)$; the Polish topology of $P_\gamma$ is generated by the pseudolengths $L_G(x(u))$ at leaves and $\sup_iL_G(x(u_i))$ at nodes of level at most $\gamma$. Finally $S_\beta$, $D_\beta$ and $P_\beta$ consist of the $x\in P_{<\beta}$ whose root row $(x(r_i))_i$ belongs to $\ell_1(G,L_G)$, $\mathrm{bv}_0(G,L_G)$ and $\mathrm{c}(G)$, respectively.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.sequenceLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceExtendedMetrics.lean#L28-L32); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceP`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L25-L27); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L33-L35); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceD`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L37-L39).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.sequenceLength`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SequenceExtendedMetrics.lean#L28-L32); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceP`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L25-L27); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L33-L35); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceD`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/RecursiveSequencePolishSubgroups.lean#L37-L39).
 :::
 
 The tree is the one indexed by finite tuples in the paper. The analysis of these groups rests on finite truncations.
@@ -1003,7 +1003,7 @@ The tree is the one indexed by finite tuples in the paper. The analysis of these
 
 Let $\sigma<\beta$, $x\in P_\sigma$, and let $F$ be a finite set of nodes of level at most $\sigma$. Let $z\in P_0$ agree with $x$ at the leaves below $F$ and vanish at all other leaves. Then $z\in S_\beta$, and $z(u)=x(u)$ for every node $u$ below $F$, and $z(u)=0$ for every other node. In particular, $S_\beta$ is dense in $P_\sigma$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.construct_element`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaConstructElement.lean#L15-L47).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.construct_element`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaConstructElement.lean#L15-L47).
 :::
 
 :::{prf:proof}
@@ -1016,7 +1016,7 @@ A node $u$ not below $F$ has only finitely many children below $F$. By induction
 
 Let $1\leq\gamma<\beta$. For every open neighbourhood $V$ of $0$ in $S_\beta$ there is an open neighbourhood $W$ of $0$ in $P_\gamma$ with $W\subseteq\overline{V}^{\,P_{<\gamma}}\cap P_\gamma$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.closure_neighborhood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaClosureNeighborhood.lean#L36-L66).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.closure_neighborhood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaClosureNeighborhood.lean#L36-L66).
 :::
 
 :::{prf:proof}
@@ -1029,7 +1029,7 @@ Let $V$ contain the elements of $S_\beta$ with $L_1$-norm of the root row and fi
 
 Let $N$ be a Polish subgroup of $P_0$ and $\xi$ a countable ordinal with $1+\xi\leq\beta$ and $S_\beta\subseteq N\subseteq P_{<(1+\xi)}$. Then $s_\eta^N(P_0)=P_{<(1+\eta)}$ for every $\eta\leq\xi$. This applies to $N\in\{S_\beta,D_\beta,P_\beta,P_{<\beta}\}$, and to $N=P_{<\mu}$ with $\xi=\mu$ for a positive limit $\mu\leq\beta$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_eq_before_of_sandwich_below`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L28-L53); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_exactBefore_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L69-L80); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_subgroups_P0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L86-L93).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_eq_before_of_sandwich_below`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L28-L53); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_exactBefore_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L69-L80); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.solecki_subgroups_P0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TPropositionSoleckiSubgroupsP0.lean#L86-L93).
 :::
 
 :::{prf:proof}
@@ -1042,7 +1042,7 @@ For $1\leq\gamma<\beta$, $P_\gamma$ is $\boldsymbol{\Pi}^0_3$ in $P_{<\gamma}$ b
 
 Let $1\leq\gamma\leq\beta$ and let $T_{<\gamma}$ be the set of nodes of level below $\gamma$. There is a continuous homomorphism $\Phi\colon G^{T_{<\gamma}}\to P_{<\gamma}$ with $\Phi(z)(v)=z(v)$ for every child $v$ of a node of level $\gamma$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.proper`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaProper.lean#L14-L28).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.proper`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaProper.lean#L14-L28).
 :::
 
 :::{prf:proof}
@@ -1055,7 +1055,7 @@ Let $\Phi(z)$ take the value $z(v)$ at every leaf below a child $v$ of a node of
 
 In $G^{\mathbb{N}}$ the complexity classes of $\ell_1(G,L_G)$, $\mathrm{bv}_0(G,L_G)$ and $\mathrm{c}(G)$ are $\boldsymbol{\Sigma}^0_2$, $D(\boldsymbol{\Pi}^0_2)$ and $\boldsymbol{\Pi}^0_3$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexity_sequences`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaComplexitySequences.lean#L16-L50).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.complexity_sequences`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaComplexitySequences.lean#L16-L50).
 :::
 
 :::{prf:proof}
@@ -1068,7 +1068,7 @@ The upper bounds are read off the definitions. The first two groups are dense an
 
 For $0<\gamma\leq\beta$ the group $P_\gamma$ is a proper subgroup of $P_{<\gamma}$, and the complexity classes of $S_\beta$, $D_\beta$ and $P_\beta$ in $P_{<\beta}$ are $\boldsymbol{\Sigma}^0_2$, $D(\boldsymbol{\Pi}^0_2)$ and $\boldsymbol{\Pi}^0_3$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.basic_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryBasicComplexity.lean#L17-L90).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.basic_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryBasicComplexity.lean#L17-L90).
 :::
 
 :::{prf:proof}
@@ -1086,7 +1086,7 @@ Let $\beta=1+\lambda+n$, where $\lambda$ is zero or a countable limit and $n<\om
 
 1. If $n\geq1$, then $S_\beta$, $D_\beta$ and $P_\beta$ have Solecki rank $\lambda+n+1$; the complexity class of $S_\beta$ and of $D_\beta$ is $D(\boldsymbol{\Pi}^0_{1+\lambda+n+1})$, and that of $P_\beta$ is $\boldsymbol{\Pi}^0_{1+\lambda+n+2}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_P`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityP.lean#L19-L90).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_P`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityP.lean#L19-L90).
 :::
 
 :::{prf:proof}
@@ -1099,7 +1099,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 Let $\xi\in\mathcal{I}_{\mathbb{Z}}$ and let $K$ be a nontrivial Polish group. There is a nonopen abelian CLI Polish subgroup $H$ of $K^{\mathbb{N}}$ with $\ell_{\boldsymbol{\Delta}}(K^{\mathbb{N}}/H)=\xi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_main`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremMain.lean#L36-L108).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_main`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremMain.lean#L36-L108).
 :::
 
 :::{prf:proof}
@@ -1118,7 +1118,7 @@ $$
 \sum_nL(x_n^{-1}x_{n+1})<\infty,\qquad\sum_nL(y_n^{-1}y_{n+1})<\infty,\qquad\sum_nL\bigl((x_ny_n)^{-1}x_{n+1}y_{n+1}\bigr)=\infty.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.S3VariationExample.nonabelian_variation_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/S3NonabelianVariation.lean#L162-L174).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.S3VariationExample.nonabelian_variation_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/S3NonabelianVariation.lean#L162-L174).
 :::
 
 :::{prf:proof}
@@ -1135,7 +1135,7 @@ For Solecki ranks alone, subgroups of every rank in countable powers also follow
 
 Let $G$ be an uncountable abelian Polish group. For every $1\leq\alpha<\omega_1$ there is a Polish subgroup of $G$ that is neither $\boldsymbol{\Sigma}^0_\alpha$ nor $\boldsymbol{\Pi}^0_\alpha$ in $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.hjorth_2006_unbounded_borel_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/HjorthPublishedInput.lean#L19-L22); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/HjorthPublishedInput.lean#L14-L14).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.hjorth_2006_unbounded_borel_ranks`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/HjorthPublishedInput.lean#L19-L22); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/HjorthPublishedInput.lean#L14-L14).
 :::
 
 :::{prf:proof}
@@ -1154,7 +1154,7 @@ The non-Archimedean examples replace summability by eventual vanishing of one co
 
 Let $G$ be a nontrivial countable discrete abelian group and $H=G^{\mathbb{N}}$, with the ultralength $L_H((g_n))=\exp(-\min\{n:g_n\neq0\})$. Let $\sigma(H)$ be the subgroup of $H^{\mathbb{N}}$ of sequences $(h_n)$ such that $h_n(1)=0$ for all but finitely many $n$, a non-Archimedean CLI Polish group when identified with $G^{(\mathbb{N})}\times G^{\mathbb{N}\times(\mathbb{N}\setminus\{1\})}$, the first factor discrete. With the tree $I^\beta$ of {prf:ref}`def-cps-sequence-groups`, let $F_\gamma$ and $F_{<\gamma}$ be the groups $P_\gamma$ and $P_{<\gamma}$ built over $H$ with the supremum ultralengths, and let $Z_\beta$ consist of the $x\in F_{<\beta}$ whose root row lies in $\sigma(H)$, with the graph topology.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.nonarchStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchSequence.lean#L695-L704).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.nonarchStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchSequence.lean#L695-L704).
 :::
 
 :::{prf:theorem} Theorem 9.13 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -1167,7 +1167,7 @@ Let $\beta=1+\lambda+n$, where $\lambda$ is zero or a countable limit and $n<\om
 
 1. If $n\geq1$, then $Z_\beta$ and $F_\beta$ have Solecki rank $\lambda+n+1$ and complexity classes $D(\boldsymbol{\Pi}^0_{1+\lambda+n+1})$ and $\boldsymbol{\Pi}^0_{1+\lambda+n+2}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_nAP`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityNAP.lean#L22-L95).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_nAP`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityNAP.lean#L22-L95).
 :::
 
 :::{prf:proof}
@@ -1180,7 +1180,7 @@ For the summable group $S_\beta$ over $H$ one has $S_\beta\subseteq Z_\beta\subs
 
 Let $\xi\in\omega_1[1/2]$ and let $G$ be a nontrivial countable discrete group. There is a nonopen non-Archimedean CLI Polish subgroup $N$ of $G^{\mathbb{N}}$ with $\ell_{\boldsymbol{\Delta}}(G^{\mathbb{N}}/N)=\xi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_nonarch_cli_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmNonarchCliRealization.lean#L26-L61).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_nonarch_cli_realization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmNonarchCliRealization.lean#L26-L61).
 :::
 
 :::{prf:proof}
@@ -1198,7 +1198,7 @@ When the coset relation is classifiable by countable structures, the analysis of
 
 An equivalence relation $E$ on a standard Borel space $X$ is *classifiable by countable structures* if, for some countable first-order language $L$, there is a Borel map $X\to\mathrm{Mod}_L$ into the space of $L$-structures with universe $\mathbb{N}$ that reduces $E$ to isomorphism; equivalently, $E$ Borel reduces to isomorphism of binary relations on $\mathbb{N}$ (p. 62 of {cite}`Friedman2000`). For an equivalence relation $E$ on $X$, let $E^+$ be the relation on $X^{\mathbb{N}}$ under which $(x_n)\mathrel{E^+}(y_n)$ when every $x_n$ is $E$-related to some $y_m$ and every $y_m$ to some $x_n$. Friedman's relations $T(\alpha)$, $\alpha<\omega_1$, are defined by letting $T(0)$ be equality on $\mathbb{N}$, $T(\alpha+1)=T(\alpha)^+$, and $T(\lambda)$ the disjoint sum of the relations $T(\alpha)$, $\alpha<\lambda$, at limits $\lambda$ (p. 62 of {cite}`Friedman2000`).
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.CountableStructuresClassifiability`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CountableStructureCodes.lean#L28-L30).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.CountableStructuresClassifiability`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CountableStructureCodes.lean#L28-L30).
 :::
 
 :::{prf:lemma} Lusin–Sierpiński, Theorem 21.6 of {cite}`Kechris1995`
@@ -1206,7 +1206,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 Every analytic subset of a Polish space has the Baire property.
 
-Formalised in the PaperFormalizer toolkit as [`MeasureTheory.AnalyticSet.baireMeasurableSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/AnalyticBaire.lean#L160-L166).
+Formalised in the PaperFormalizer toolkit as [`MeasureTheory.AnalyticSet.baireMeasurableSet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/AnalyticBaire.lean#L160-L166).
 :::
 
 :::{prf:proof}
@@ -1221,7 +1221,7 @@ Now let $g\colon\mathbb{N}^{\mathbb{N}}\to X$ be continuous with image $A$, and 
 
 Let $\Gamma$ be a Polish group that has a countable basis $\mathcal{Q}$ invariant under right translations, and let $\Gamma$ act continuously on a Polish space $X$. Let $\varphi\colon N\to K$ be a continuous homomorphism of Polish groups and $f\colon K\to X$ a Borel map such that, for all $x,y\in K$, the points $f(x)$ and $f(y)$ are in the same $\Gamma$-orbit if and only if $x^{-1}y\in\varphi(N)$. If $\varphi(N)\in\boldsymbol{\Sigma}^0_3(K)$, then $\varphi(N)\in\boldsymbol{\Sigma}^0_2(K)$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.ClassifiableCollapse.isSigma_two_range_of_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/ClassifiableAdditiveCollapse.lean#L389-L493).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.ClassifiableCollapse.isSigma_two_range_of_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/ClassifiableAdditiveCollapse.lean#L389-L493).
 :::
 
 :::{prf:proof}
@@ -1246,7 +1246,7 @@ The group $S_\infty$ of permutations of $\mathbb{N}$ has a countable basis invar
 
 Let a non-Archimedean Polish group $Q$ act in a Borel way on a standard Borel space $X$. The orbit relation of the action is classifiable by countable structures.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.countableStructuresClassifiability_of_nonarchimedean_borel_action`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchBorelActionClassification.lean#L137-L156).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.countableStructuresClassifiability_of_nonarchimedean_borel_action`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchBorelActionClassification.lean#L137-L156).
 :::
 
 :::{prf:proof}
@@ -1267,7 +1267,7 @@ $$
 
 that is, $\ell_{\boldsymbol{\Delta}}(K/N)\leq\tfrac12$. Conversely, every $\xi\in\omega_1[1/2]$ is $\ell_{\boldsymbol{\Delta}}(\mathbb{Z}^{\mathbb{N}}/N)$ for some nonopen non-Archimedean Polish subgroup $N$ of $\mathbb{Z}^{\mathbb{N}}$ whose coset relation is classifiable by countable structures.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_countable_structures`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmCountableStructures.lean#L155-L173).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_countable_structures`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmCountableStructures.lean#L155-L173).
 :::
 
 :::{prf:proof}
@@ -1284,7 +1284,7 @@ Lupini proves the implication in {prf:ref}`thm-cps-countable-structures` by mean
 
 If a Borel equivalence relation $E$ on a Polish space is classifiable by countable structures, then $E$ is Borel reducible to $T(\alpha)$ for some $\alpha<\omega_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness_of_classifiability`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L37-L44); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.friedmanBoundedness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/FriedmanBoundednessProof.lean#L491-L511).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness_of_classifiability`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L37-L44); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.friedmanBoundedness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/FriedmanBoundednessProof.lean#L491-L511).
 :::
 
 :::{prf:proof}
@@ -1305,7 +1305,7 @@ By (2), $x\mathrel{E}y$ if and only if $(f(x),\emptyset)\sim_\alpha(f(y),\emptys
 
 Let a Polish group act in a Borel way on a standard Borel space $Y$. Then $Y$ carries a Polish topology, generating its Borel sets, for which the action is continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.gao446`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Foundations/GaoPolishActionTopology.lean#L22-L26).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.gao446`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Foundations/GaoPolishActionTopology.lean#L22-L26).
 :::
 
 The theorem is due to Becker and Kechris {cite}`BeckerKechris1996`.
@@ -1315,7 +1315,7 @@ The theorem is due to Becker and Kechris {cite}`BeckerKechris1996`.
 
 Let $Q$ be a closed subgroup of the group $S_\infty$ of permutations of $\mathbb{N}$, acting continuously on a Polish space $X$. If the orbit relation $E_Q^X$ is potentially $\boldsymbol{\Sigma}^0_3$, then it is potentially $\boldsymbol{\Sigma}^0_2$. See also (Theorem 12.5.7 of {cite}`Gao2009`).
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.potentialSigma_two_of_three`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchOrbitCollapse.lean#L51-L64); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.Literature.hklCountableAdditiveCollapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/PermutationOrbitCollapse.lean#L343-L348).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.potentialSigma_two_of_three`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/NonarchOrbitCollapse.lean#L51-L64); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.Literature.hklCountableAdditiveCollapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/PermutationOrbitCollapse.lean#L343-L348).
 :::
 
 :::{prf:proof}
@@ -1334,7 +1334,7 @@ By (1) and (2), $E$ is the union, over the countably many pairs $(P,P')$, of the
 
 Let $E$ be a Borel equivalence relation on a standard Borel space $X$ that is classifiable by countable structures. There are a non-Archimedean Polish group $Q$, a standard Borel space $Y$ with a Borel action of $Q$ whose orbit relation $F$ is Borel, and a Borel reduction of $E$ to $F$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.exists_borel_permutation_orbit_target`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L64-L83); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedRankCoding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L50-L59).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.exists_borel_permutation_orbit_target`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L64-L83); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedRankCoding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/CountableStructurePublishedInputs.lean#L50-L59).
 :::
 
 :::{prf:proof}
@@ -1347,7 +1347,7 @@ By {prf:ref}`thm-cps-friedman-boundedness` it suffices to reduce each $T(\alpha)
 
 Let $N\leq K$ be Polish subgroups of a Polish group, let a Polish group $Q$ act in a Borel way on a standard Borel space $Y$ with Borel orbit relation $F$, and let $f\colon K\to Y$ be a Borel reduction of $E_N^K$ to $F$. Then the $F$-saturation $Y_0$ of $f(K)$ is a $Q$-invariant Borel set, and there is a Borel map $g\colon Y_0\to K$ such that $f(g(y))\mathrel{F}y$ and $g(f(x))N=xN$ for all $y\in Y_0$ and $x\in K$; in particular $E_N^K$ and the restriction of $F$ to $Y_0$ are Borel bireducible.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_coset`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CosetClasswiseEmbedding.lean#L22-L56); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_intrinsicCoset`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CountableStructureClasswiseCoset.lean#L16-L51).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_coset`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CosetClasswiseEmbedding.lean#L22-L56); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_intrinsicCoset`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CountableStructureClasswiseCoset.lean#L16-L51).
 :::
 
 :::{prf:proof}
@@ -1367,7 +1367,7 @@ The additive group of a separable Fréchet space is a Polish group, and the line
 
 Let $X$ be a separable Fréchet space. A linear subspace $Y$ of $X$ is a *Fréchet subspace* if it carries a separable Fréchet space topology whose open sets are Borel in $X$; equivalently, $Y$ is the image of a continuous linear map from a separable Fréchet space into $X$ (Proposition 4 of {cite}`SaintRaymond1976`). It is a *Banach subspace* if it is the image of a continuous linear map from a separable Banach space into $X$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FrechetSubspace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/FrechetSubspaceOpenBorel.lean#L26-L29).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.FrechetSubspace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/FrechetSubspaceOpenBorel.lean#L26-L29).
 :::
 
 A Fréchet subspace is a Polish subgroup of the additive group, so its Fréchet topology is unique; Saint Raymond calls these subspaces the subspaces with a separable model {cite}`SaintRaymond1976`.
@@ -1377,7 +1377,7 @@ A Fréchet subspace is a Polish subgroup of the additive group, so its Fréchet 
 
 A linear subspace $Y$ of a separable Fréchet space $X$ is a Fréchet subspace if and only if it is a Polish subgroup of the additive group of $X$ whose Polish topology has a basis of absolutely convex zero neighbourhoods.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.frechetSubspace_iff_exists_polishSubgroup_absConvexBasis`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/FrechetIntrinsicConvexityIff.lean#L51-L74).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.frechetSubspace_iff_exists_polishSubgroup_absConvexBasis`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/FrechetIntrinsicConvexityIff.lean#L51-L74).
 :::
 
 :::{prf:proof}
@@ -1390,7 +1390,7 @@ A Fréchet topology is locally convex. Conversely, if $U$ is an absolutely conve
 
 If $Y$ is a Fréchet subspace of a separable Fréchet space $X$, then $s_1^Y(X)$ is a Fréchet subspace of $X$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.frechetable_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLemmaFrechetableSolecki.lean#L43-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.frechetable_solecki`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLemmaFrechetableSolecki.lean#L43-L46).
 :::
 
 :::{prf:proof}
@@ -1403,7 +1403,7 @@ By {prf:ref}`lem-cps-solecki-first-stage`, $x\in s_1^Y(X)$ if and only if $x+Y$ 
 
 Let $Y$ be a Fréchet subspace of a separable Fréchet space $X$ and $\alpha<\omega_1$. Then $s_\alpha^Y(X)$ is the smallest $\boldsymbol{\Pi}^0_{1+\alpha+1}$ Fréchet subspace of $X$ containing $Y$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki_frechet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremCharacterizeSoleckiFrechet.lean#L56-L76).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki_frechet`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremCharacterizeSoleckiFrechet.lean#L56-L76).
 :::
 
 :::{prf:proof}
@@ -1418,7 +1418,7 @@ This linear minimality is due to Saint Raymond, in terms of his canonical models
 
 Let $A\colon E\to V$ be a continuous linear bijection from a separable Fréchet space $E$ onto a metrisable locally convex space $V$, and let $N_0$ be the completion of $V$. There are separable Fréchet spaces $N_\alpha$, $\alpha<\omega_1$, injective continuous linear maps $r_\alpha\colon E\to N_\alpha$ with dense range, with $r_0=A$, and injective continuous linear maps $v_{\alpha,\beta}\colon N_\beta\to N_\alpha$ for $\alpha\leq\beta$, with $v_{\alpha,\beta}v_{\beta,\gamma}=v_{\alpha,\gamma}$ and $v_{\alpha,\beta}r_\beta=r_\alpha$, such that for every $\alpha$ the range of $v_{0,\alpha}$ is the smallest $\boldsymbol{\Pi}^0_{1+\alpha+1}$ linear subspace of $N_0$ containing $A(E)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saint_raymond_frechet_least_canonical_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/SaintRaymondFrechetPublishedInput.lean#L22-L23); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/SaintRaymondFrechetPublishedInput.lean#L17-L18).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saint_raymond_frechet_least_canonical_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/SaintRaymondFrechetPublishedInput.lean#L22-L23); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/SaintRaymondFrechetPublishedInput.lean#L17-L18).
 :::
 
 :::{prf:proof}
@@ -1433,7 +1433,7 @@ In particular, for a continuous linear injection $A\colon E\to F$ between separa
 
 Let $\xi\in\mathcal{I}_{\mathbb{Z}}$ and let $X$ be a nontrivial separable Fréchet space. There is a proper Fréchet subspace $Y$ of $X^{\mathbb{N}}$ with $\ell_{\boldsymbol{\Delta}}(X^{\mathbb{N}}/Y)=\xi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_frechetable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityFrechetable.lean#L19-L40).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_frechetable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityFrechetable.lean#L19-L40).
 :::
 
 :::{prf:proof}
@@ -1448,7 +1448,7 @@ For Banach subspaces the successor stages remain Banach, while a Banach limit st
 
 If $X$ is a Banach subspace of a separable Fréchet space $V$, then $s_{\alpha+1}^X(V)$ is a Banach subspace of $V$ for every $\alpha<\omega_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.banachable_successors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachableSuccessors.lean#L22-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.banachable_successors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachableSuccessors.lean#L22-L46).
 :::
 
 :::{prf:proof}
@@ -1463,7 +1463,7 @@ In terms of canonical models this is (Théorème 38 of {cite}`SaintRaymond1976`)
 
 Let $X$ be a Fréchet subspace of a separable Fréchet space $V$ and $\alpha$ a positive countable limit. If $s_\alpha^X(V)$ is a Banach space, then the Solecki rank of $X$ is less than $\alpha$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.banachable_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachableLemmas.lean#L60-L85).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.banachable_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachableLemmas.lean#L60-L85).
 :::
 
 :::{prf:proof}
@@ -1476,7 +1476,7 @@ Put $S=s_\alpha^X(V)$ and let $B$ be a bounded zero neighbourhood of $S$. Since 
 
 If a Banach subspace $X$ of a separable Fréchet space $V$ is $\boldsymbol{\Pi}^0_\lambda$ for a countable limit $\lambda$, then it is $\boldsymbol{\Pi}^0_\beta$ for some $\beta<\lambda$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banachable_limit_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorBanachableLimitCollapse.lean#L14-L60).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banachable_limit_collapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorBanachableLimitCollapse.lean#L14-L60).
 :::
 
 :::{prf:proof}
@@ -1500,7 +1500,7 @@ Thus $L_{(1)}$ is the set of weak-star limits of sequences from $L$. A map betwe
 
 Let $A\colon E\to F$ be a continuous linear injection from a separable Banach space into a separable Fréchet space, and put $L=A^*(F^*)$. For every countable $\xi$ there are a separable Fréchet space $N_\xi$ and continuous linear injections $r_\xi\colon E\to N_\xi$ and $v_\xi\colon N_\xi\to F$ with $A=v_\xi r_\xi$, such that $r_\xi(E)$ is dense in $N_\xi$, $r_\xi^*(N_\xi^*)=L_{(\xi)}$, and $v_\xi^{-1}$ is Borel of class at most $\xi$. The space $N_0$ is the closure of $A(E)$, and $N_\xi$ is a Banach space when $\xi$ is a positive successor.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CanonicalModels.canonicalModel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CanonicalModelFamily.lean#L37-L51); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/CanonicalModelFamily.lean#L24-L27).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.CanonicalModels.canonicalModel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CanonicalModelFamily.lean#L37-L51); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/CanonicalModelFamily.lean#L24-L27).
 :::
 
 :::{prf:proof}
@@ -1515,7 +1515,7 @@ It remains to compute $L_\xi=r_\xi^*(N_\xi^*)$, by induction on $\xi$. By the Ha
 
 Let $A\colon E\to F$ be as in {prf:ref}`thm-cps-saint-raymond-canonical-models`. For a Borel linear form $f$ on $A(E)$ and a countable $\xi$, the form $f$ is Borel of class at most $\xi$ if and only if it is of linear class $\xi$, that is, it is obtained from restrictions of continuous linear forms on $F$ by $\xi$ steps of passing to pointwise limits of sequences, with unions at limit steps.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/OperatorScalarPublishedInput.lean#L15-L22).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/OperatorScalarPublishedInput.lean#L15-L22).
 :::
 
 :::{prf:proof}
@@ -1530,7 +1530,7 @@ Conversely, let $f$ be Borel of class at most $\xi$. By {prf:ref}`thm-cps-automa
 
 Let $A\colon E\to F$ be a continuous linear injection from a separable Banach space into a separable Fréchet space, and $\xi$ a countable ordinal. Then $A^{-1}\colon A(E)\to E$ is Borel of class at most $\xi$ if and only if $(A^*F^*)_{(\xi)}=E^*$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.range_adjoint_derived_set_criterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L43-L53).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.range_adjoint_derived_set_criterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L43-L53).
 :::
 
 :::{prf:proof}
@@ -1549,7 +1549,7 @@ $$
 
 and if $\xi$ is zero or a limit these conditions imply $A(E)\in\boldsymbol{\Pi}^0_{1+\xi}(F)$. If $E$ is a Banach space, they are also equivalent to $(A^*F^*)_{(\xi)}=E^*$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.range_inverse_adjoint_criterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TRangeInverseAdjointCriterion.lean#L40-L53).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.range_inverse_adjoint_criterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TRangeInverseAdjointCriterion.lean#L40-L53).
 :::
 
 :::{prf:proof}
@@ -1564,7 +1564,7 @@ For an infinite-dimensional Banach domain the adjoint criterion is Saint Raymond
 
 Let $A\colon E\to F$ be a continuous linear injection from a separable Banach space into a separable Fréchet space whose inverse is Borel of class at most $1$. Then $E+\ker A^{**}$ is norm closed in $E^{**}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.inverse_class_one_closed_sum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L56-L78).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.inverse_class_one_closed_sum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L56-L78).
 :::
 
 :::{prf:proof}
@@ -1579,7 +1579,7 @@ The successor canonical models are completions for norms defined by total subspa
 
 Let $M\subseteq E^*$ be a total linear subspace, $p_M(x)=\sup\{|f(x)|:f\in M,\ \|f\|\leq1\}$ and $K=M^\perp\subseteq E^{**}$. Let $E_M$ be the completion of $(E,p_M)$, with dense injection $j_M\colon E\to E_M$, and $q\colon E^{**}\to E^{**}/K$ the quotient map. Then $E_M$ is isometric to $\overline{q(E)}$, compatibly with $j_M$ and $q$, and $j_M^*(E_M^*)=M_{(1)}$. If $E^{****}$ is separable, so is $E_M^{**}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_quotient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorLemmas.lean#L238-L291).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_quotient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorLemmas.lean#L238-L291).
 :::
 
 :::{prf:proof}
@@ -1592,7 +1592,7 @@ Restriction to the norm closure of $M$ is a quotient map $E^{**}\to(\overline{M}
 
 Let $j_i\colon E\to F_i$, $i=1,2$, be continuous linear injections with dense range into Banach spaces such that $j_1^*(F_1^*)=j_2^*(F_2^*)$. Then $\|j_1x\|$ and $\|j_2x\|$ are equivalent norms on $E$, and there is an isomorphism $F_2\to F_1$ carrying $j_2$ to $j_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_uniqueness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorLemmas.lean#L111-L124).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_uniqueness`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorLemmas.lean#L111-L124).
 :::
 
 :::{prf:proof}
@@ -1605,7 +1605,7 @@ The bijection $(j_2^*)^{-1}j_1^*\colon F_1^*\to F_2^*$ has closed graph, so it a
 
 If $E^{****}$ is separable, then every canonical model $N_\xi$, $\xi$ a positive successor, of a continuous linear injection with domain $E$ is a Banach space with separable bidual.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Cor125SuccessorBidual.add_cor_successor_bidual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TAddCorSuccessorBidual.lean#L455-L465).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Cor125SuccessorBidual.add_cor_successor_bidual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TAddCorSuccessorBidual.lean#L455-L465).
 :::
 
 :::{prf:proof}
@@ -1618,7 +1618,7 @@ Write $\xi=\zeta+1$ and $M=L_{(\zeta)}$, a total subspace containing $L=A^*(F^*)
 
 Let $E$ be a Banach space with separable bidual, $F$ a Fréchet space and $R\colon E\to F$ a continuous linear injection such that $E+\ker R^{**}$ is norm closed in $E^{**}$. Then $R(C)\in\boldsymbol{\Pi}^0_2(F)$ for every norm-closed bounded subset $C$ of $E$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_gdelta`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TAddLemGdelta.lean#L25-L84).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_gdelta`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TAddLemGdelta.lean#L25-L84).
 :::
 
 :::{prf:proof}
@@ -1639,7 +1639,7 @@ In this proof the set $A=C+K$ cannot be replaced by $E+K$.
 
 Let $R\colon E\to F$ be an injective operator between Banach spaces, let $C$ and $D$ be the closed unit balls of $E$ and of $E^{**}$, and let $K=\ker R^{**}$. Then $R^{**}(D\setminus(E+K))\subseteq R^{**}(D)\setminus R(C)$. The inclusion can be strict: there is a compact injective operator $R\colon J\to\ell_2$ on James space for which $J+K$ is closed and the two sets are different.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BidualImages.unitBall_image_sdiff_of_full_saturation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BidualBallIdentityCorrection.lean#L67-L96); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BidualImages.exists_james_compact_strict_bidual_ball`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BidualBallWitness.lean#L68-L89).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BidualImages.unitBall_image_sdiff_of_full_saturation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BidualBallIdentityCorrection.lean#L67-L96); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BidualImages.exists_james_compact_strict_bidual_ball`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BidualBallWitness.lean#L68-L89).
 :::
 
 :::{prf:proof}
@@ -1652,7 +1652,7 @@ If $y\in D\setminus(E+K)$ and $R^{**}y=Rx$ with $x\in E$, then $y-x\in K$, a con
 
 Let $E$ be a Banach space with separable bidual, $F$ a separable Fréchet space and $S\colon E\to F$ a continuous linear injection with $S(E)\in\boldsymbol{\Pi}^0_{1+\theta+1}(F)$, where $1\leq\theta<\omega_1$. Then $S(C)\in\boldsymbol{\Pi}^0_{1+\theta}(F)$ for every norm-closed bounded set $C\subseteq E$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_bounded_images`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L81-L88).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_bounded_images`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorConsequences.lean#L81-L88).
 :::
 
 :::{prf:proof}
@@ -1669,7 +1669,7 @@ $$
 \widetilde{T}(\widetilde{E})\in\boldsymbol{\Sigma}^0_{1+\eta+1}(Y)\setminus\boldsymbol{\Pi}^0_{1+\eta+1}(Y).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_prop_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TAddPropExtension.lean#L31-L49).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_prop_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TAddPropExtension.lean#L31-L49).
 :::
 
 :::{prf:proof}
@@ -1690,7 +1690,7 @@ $$
 
 the supremum being over $n\geq2$ and $p_1<\dots<p_n$ {cite}`James1951`. Put $E_J=\bigl(\bigoplus_{n\geq1}J\bigr)_{\ell_2}$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.jamesDirectSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorRanges.lean#L304-L317).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.jamesDirectSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/OperatorRanges.lean#L304-L317).
 :::
 
 :::{prf:theorem} James, pp. 174–177 of {cite}`James1951`
@@ -1698,7 +1698,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 The unit vectors form a basis of $J$; the canonical image of $J$ in $J^{**}$ is a maximal proper subspace; and $J$ is isometric to $J^{**}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L28-L34); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L38-L40); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L44-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L28-L34); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L38-L40); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/JamesPublishedInputs.lean#L44-L46).
 :::
 
 :::{prf:proof}
@@ -1719,7 +1719,7 @@ Thus $J$ is quasi-reflexive of order one with separable dual, the property of Ja
 
 Let $E$ be a separable Banach space that is not quasi-reflexive. For every countable ordinal $\eta$ there is a linear subspace $\Gamma\subseteq E^*$ such that $\Gamma_{(\eta)}\neq E^*$ and $\Gamma_{(\eta+1)}=E^*$, the derived sets being defined as in (p. 291 of {cite}`Ostrovskii2023`).
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskii_published_restatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/OstrovskiiPublishedInput.lean#L124-L131); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Literature/OstrovskiiPublishedInput.lean#L93-L120).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskii_published_restatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/OstrovskiiPublishedInput.lean#L124-L131); Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Literature/OstrovskiiPublishedInput.lean#L93-L120).
 :::
 
 :::{prf:proof}
@@ -1756,7 +1756,7 @@ By induction on $\xi$, every $h\in\Gamma_{(\xi)}$ satisfies it at every $u$ with
 
 Let $E$ be a separable Banach space that is not quasi-reflexive. For every countable ordinal $\eta$ there is a linear subspace $\Gamma\subseteq E^*$ with $\Gamma_{(\eta)}\neq\Gamma_{(\eta+1)}=E^*$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.OstrovskiiDerivedOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TOstrovskiiDerivedOrder.lean#L14-L20).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.OstrovskiiDerivedOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TOstrovskiiDerivedOrder.lean#L14-L20).
 :::
 
 :::{prf:proof}
@@ -1771,7 +1771,7 @@ This is the unnumbered theorem of {cite}`Ostrovskii1987`; the formalisation obta
 
 For every countable $\eta\geq1$ there is an injective nuclear operator $T\colon E_J\to\ell_2$ with $T(E_J)\in\boldsymbol{\Pi}^0_{1+\eta+2}(\ell_2)\setminus\boldsymbol{\Pi}^0_{1+\eta+1}(\ell_2)$. The fourth dual of $E_J$ is separable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_seed`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TAddLemSeed.lean#L21-L29).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.add_lem_seed`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TAddLemSeed.lean#L21-L29).
 :::
 
 :::{prf:proof}
@@ -1784,7 +1784,7 @@ By {prf:ref}`thm-cps-james-space`, $J$ and its duals up to the fourth are separa
 
 Let $\lambda$ be zero or a countable limit, $1\leq n<\omega$, $\alpha=\lambda+n$ and $\beta=1+\alpha$. There are a Banach space $X_\beta$ with separable bidual and a compact injective operator $T_\beta\colon X_\beta\to\ell_2$ such that $H=T_\beta(X_\beta)$ belongs to $\boldsymbol{\Sigma}^0_\beta(\ell_2)\setminus\boldsymbol{\Pi}^0_\beta(\ell_2)$; equivalently $\ell_{\boldsymbol{\Delta}}(\ell_2/H)$ is $\lambda+\tfrac12$ if $n=1$ and $\lambda+n-1+\tfrac12-\varepsilon$ if $n\geq2$. The Solecki rank of $H$ is $\alpha$, and $H\in\boldsymbol{\Sigma}^0_2(s_{\lambda+n-1}^H(\ell_2))$; for $n\geq2$ this realises the additive alternative of case (2d) of {prf:ref}`thm-cps-classification-by-stages`.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_additive_ranges`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmAdditiveRanges.lean#L23-L38).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_additive_ranges`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmAdditiveRanges.lean#L23-L38).
 :::
 
 :::{prf:proof}
@@ -1797,7 +1797,7 @@ Put $\eta=\lambda+n-1$. For $\beta=2$, the diagonal operator $x\mapsto(2^{-k}x_k
 
 There is a Banach subspace $H$ of $\ell_2$ with $H\in\boldsymbol{\Sigma}^0_3(\ell_2)\setminus\boldsymbol{\Pi}^0_3(\ell_2)$. It has Solecki rank $2$, belongs to $\boldsymbol{\Sigma}^0_2(s_1^H(\ell_2))$, and is not the intersection of a $\boldsymbol{\Sigma}^0_2$ set and a $\boldsymbol{\Pi}^0_2$ set.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_additive_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorAdditiveCounterexample.lean#L23-L47).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_additive_counterexample`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorAdditiveCounterexample.lean#L23-L47).
 :::
 
 :::{prf:proof}
@@ -1812,7 +1812,7 @@ The ranges can also be made dense.
 
 For every countable successor ordinal $\beta\geq2$ there are a Banach space $X$ with separable bidual, an infinite-dimensional separable Hilbert space $Y$ and a compact injective operator $T\colon X\to Y$ with dense range such that $T(X)\in\boldsymbol{\Sigma}^0_\beta(Y)\setminus\boldsymbol{\Pi}^0_\beta(Y)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.remark_dense_additive_hilbert`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/AdditiveDenseHilbertRemark.lean#L64-L91).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.remark_dense_additive_hilbert`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/AdditiveDenseHilbertRemark.lean#L64-L91).
 :::
 
 :::{prf:proof}
@@ -1836,7 +1836,7 @@ $$
 \bigcap_{\varepsilon>0}\Bigl(A+\overline{\varepsilon B_A}^{\,H}\Bigr).
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.linearFirstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSuccessorGaugeClosure.lean#L20-L21).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.linearFirstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSuccessorGaugeClosure.lean#L20-L21).
 :::
 
 :::{prf:lemma} Successor gauges, Lemma 13.2 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -1844,7 +1844,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 In the setting of {prf:ref}`def-cps-linear-first-stage`, put $C=\overline{B_A}^{\,H}$, $V=\bigcup_{m\geq1}mC$ and let $p$ be the gauge of $C$. Then $(V,p)$ is a Banach space continuously included in $H$, and $s_1^A(H)$, with its Polish group topology, is the linear first stage of $A$ in $H$ and equals the $p$-closure of $A$; in particular it is a separable Banach space.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.lim_lem_gauge`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSuccessorGaugeStage.lean#L104-L132).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.lim_lem_gauge`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSuccessorGaugeStage.lean#L104-L132).
 :::
 
 :::{prf:proof}
@@ -1857,7 +1857,7 @@ Every continuous seminorm $q$ on $H$ satisfies $q\leq c_qp$ on $V$, so $p$ is a 
 
 Let $R\colon N\to H$ be a continuous linear map from a Banach space into a topological vector space. Then $R(N)\in\boldsymbol{\Sigma}^0_2(H)$ if and only if $\overline{R(B_N)}^{\,H}\subseteq R(N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lim_lem_ball`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TLimLemBall.lean#L19-L85).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lim_lem_ball`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TLimLemBall.lean#L19-L85).
 :::
 
 :::{prf:proof}
@@ -1876,7 +1876,7 @@ $$
 
 with $A=J(E)$, a dense subspace of $G$ identified with $E$, and $H_\gamma=s_\gamma^A(G)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.cofinalAssembly`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceCofinalAssembly.lean#L137-L143).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.cofinalAssembly`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceCofinalAssembly.lean#L137-L143).
 :::
 
 The operator $J$ is compact and injective, being the norm limit of its finite-coordinate truncations; the operators $R_n$ exist by {prf:ref}`thm-cps-additive-ranges`.
@@ -1886,7 +1886,7 @@ The operator $J$ is compact and injective, being the norm limit of its finite-co
 
 There are vectors $v_n\in A$, supported in coordinate $n$, with $\|v_n\|_A=1$ and $v_n\to0$ in every $H_\gamma$, $\gamma\leq\lambda$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_small`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSmallVectors.lean#L40-L80).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_small`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceSmallVectors.lean#L40-L80).
 :::
 
 :::{prf:proof}
@@ -1903,7 +1903,7 @@ $$
 X_\lambda=\ker f,\qquad N=J(X_\lambda),\qquad T_\lambda=J|_{X_\lambda}.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.assemblyHyperplane`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceAssemblyClassification.lean#L34-L38).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.assemblyHyperplane`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceAssemblyClassification.lean#L34-L38).
 :::
 
 :::{prf:lemma} Equality of the towers, Lemma 13.5 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -1911,7 +1911,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 For every $\gamma\leq\lambda$, $s_\gamma^N(G)=H_\gamma$, with the same Polish topologies.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_towers`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceCofinalHyperplane.lean#L56-L73).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_towers`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceCofinalHyperplane.lean#L56-L73).
 :::
 
 :::{prf:proof}
@@ -1926,7 +1926,7 @@ The density argument in the successor gauge is essential: the comparison of ball
 
 In $H_\lambda$, $N\in D(\boldsymbol{\Pi}^0_2)(H_\lambda)\setminus\boldsymbol{\Sigma}^0_2(H_\lambda)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_prop_terminal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceTerminalProposition.lean#L36-L52).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_prop_terminal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/LimitDifferenceTerminalProposition.lean#L36-L52).
 :::
 
 :::{prf:proof}
@@ -1939,7 +1939,7 @@ The coordinates $x\mapsto x_n\in E_n$ are continuous on $H_\lambda$, as each blo
 
 For every positive countable limit $\lambda$ there are a separable Banach space $X_\lambda$ and a compact injective operator $T_\lambda\colon X_\lambda\to\ell_2$ whose range $N$ has Solecki rank $\lambda+1$ and satisfies $N\in D(\boldsymbol{\Pi}^0_2)(s_\lambda^N(\ell_2))\setminus\boldsymbol{\Sigma}^0_2(s_\lambda^N(\ell_2))$. Consequently $\ell_{\boldsymbol{\Delta}}(\ell_2/N)=\lambda+\tfrac12+\varepsilon$, and the complexity class of $N$ is $D(\boldsymbol{\Pi}^0_{\lambda+1})$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_limit_difference`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmLimitDifference.lean#L49-L90).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_limit_difference`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmLimitDifference.lean#L49-L90).
 :::
 
 :::{prf:proof}
@@ -1958,7 +1958,7 @@ $$
 u_{\alpha+1}(x)(\theta)=\frac{u_{\beta_k+1}\bigl(x|_{K_{\beta_k+1}}\bigr)(\theta)}k,\qquad u_{\alpha+1}(x)(k)=\frac12\Bigl(\frac{x(k)}{k^2}-\frac{x(a_{\beta_k+1})}k\Bigr).
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.raymondStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L504-L508); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.firstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L122-L162); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.nextStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L272-L319).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.raymondStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L504-L508); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.firstStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L122-L162); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.nextStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L272-L319).
 :::
 
 :::{prf:lemma} Lemma 13.8 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -1966,7 +1966,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 For every countable ordinal $\alpha$ the operator $u_{\alpha+1}$ is well defined, injective and compact, and its norm is at most one.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.lim_lem_SR_compact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L560-L569).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.lim_lem_SR_compact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TSaintRaymondCompactOperators.lean#L560-L569).
 :::
 
 :::{prf:proof}
@@ -1983,7 +1983,7 @@ The proof is by induction on $\alpha$. Let $\|x\|\leq1$. If the operators of the
 
 For every countable ordinal $\alpha$ there is a compact injective operator between separable Banach spaces whose range has complexity class $\boldsymbol{\Pi}^0_{1+\alpha+2}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/SaintRaymondPublishedRealizationInput.lean#L31-L52).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/SaintRaymondPublishedRealizationInput.lean#L31-L52).
 :::
 
 :::{prf:proof}
@@ -2006,7 +2006,7 @@ It is injective, and compact as the norm limit of its restrictions to finitely m
 
 For every $\xi\in\mathcal{I}_{\mathrm{B}}$ there are separable Banach spaces $X$ and $Y$ and a compact injective operator $T\colon X\to Y$ with proper range and $\ell_{\boldsymbol{\Delta}}(Y/T(X))=\xi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banach_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorBanachRealizations.lean#L15-L18).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banach_realizations`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorBanachRealizations.lean#L15-L18).
 :::
 
 :::{prf:proof}
@@ -2019,7 +2019,7 @@ A one-dimensional subspace of $\ell_2$ is closed; {prf:ref}`thm-cps-additive-ran
 
 For infinite-dimensional separable Banach spaces $E$ and $F$ there is a compact injective operator $E\to F$ with dense range.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.dense_compact_injection_of_infiniteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCompactInjection.lean#L15-L20).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.dense_compact_injection_of_infiniteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/DeliveryCompactInjection.lean#L15-L20).
 :::
 
 The formalisation proves this lemma, by a biorthogonal construction.
@@ -2029,7 +2029,7 @@ The formalisation proves this lemma, by a biorthogonal construction.
 
 Let $Y$ be a separable infinite-dimensional Banach space. For every $\xi\in\mathcal{I}_{\mathrm{B}}$ there are a separable Banach space $X$ and a compact injective operator $S\colon X\to Y$ with $\ell_{\boldsymbol{\Delta}}(Y/S(X))=\xi$, and with dense range if $\xi>0$. In particular every index of $\mathcal{I}_{\mathrm{B}}$ occurs in $c_0(\mathbb{N};Z)$ for every nontrivial separable Banach space $Z$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banach_fixed_target`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorBanachFixedTarget.lean#L17-L29).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_banach_fixed_target`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorBanachFixedTarget.lean#L17-L29).
 :::
 
 :::{prf:proof}
@@ -2053,7 +2053,7 @@ $$
 
 normed by the larger of the two $c_0$ norms, $\|x\|_\gamma$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.treeSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTree.lean#L159-L159); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.beforeSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTree.lean#L162-L162).
+Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.treeSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTree.lean#L159-L159); Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.beforeSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTree.lean#L162-L162).
 :::
 
 :::{prf:lemma} Lemma A.1 of {cite}`LupiniPolishSubgroupsArXiv2026`
@@ -2061,7 +2061,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2026
 
 Each $X_\gamma$ is a separable Banach space, $\|x\|_\xi\leq\|x\|_\gamma$ for $\xi<\gamma$ and $x\in X_\gamma$, the node values of level at most $\gamma$ are continuous on $X_\gamma$, and $X_{<\gamma}$ carries its projective Fréchet topology.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_banach`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeLemmas.lean#L39-L86).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_banach`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeLemmas.lean#L39-L86).
 :::
 
 :::{prf:proof}
@@ -2074,7 +2074,7 @@ A crossing coordinate at level $\xi$ is either bounded by a row norm at a node o
 
 Let $0\leq\gamma\leq\alpha$, $x\in X_\gamma$ and $F\subseteq T_{\leq\gamma}$ finite, and let $P_Fx$ agree with $x$ at the leaves below $F$ and vanish elsewhere. Then $P_Fx\in X_\alpha$, its value at a node is $x(v)$ below $F$ and $0$ elsewhere, and $\|P_Fx\|_\xi\leq\|x\|_\xi$ for $\xi\leq\gamma$. If $\gamma>0$ and $F$ consists of nodes of level below $\gamma$, then $\|P_Fx\|_\alpha\leq\|x\|_\gamma$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_truncation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeTruncationTheorem.lean#L30-L55).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_truncation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeTruncationTheorem.lean#L30-L55).
 :::
 
 :::{prf:proof}
@@ -2087,7 +2087,7 @@ Rows below $F$ are unchanged; a row elsewhere has finitely many nonzero entries,
 
 $X_\alpha$ is dense in $X_\gamma$ for every $\gamma<\alpha$, and for $0<\gamma<\alpha$ and $r>0$ the closed ball of radius $r$ of $X_\gamma$ is contained in the closure in $X_{<\gamma}$ of the closed ball of radius $r$ of $X_\alpha$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_density_balls`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeDensityBalls.lean#L103-L116).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_density_balls`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreeDensityBalls.lean#L103-L116).
 :::
 
 :::{prf:proof}
@@ -2100,7 +2100,7 @@ Given $x\in X_\gamma$ and $\varepsilon>0$, let $F$ contain the finitely many nod
 
 The set $c_0\cap[-1,1]^{\mathbb{N}}$ is not $\boldsymbol{\Sigma}^0_3$ in the cube $[-1,1]^{\mathbb{N}}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lem_c0_cube_trace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachC0CubeTrace.lean#L69-L73).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.lem_c0_cube_trace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachC0CubeTrace.lean#L69-L73).
 :::
 
 :::{prf:proof}
@@ -2113,7 +2113,7 @@ Otherwise its integer dilates would make $c_0$ a $\boldsymbol{\Sigma}^0_3$ subgr
 
 For $0<\gamma\leq\alpha$ the complexity class of $X_\gamma$ in $X_{<\gamma}$ is $\boldsymbol{\Pi}^0_3$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_relative_pi3`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreePrintedRelativePiThree.lean#L64-L73).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_relative_pi3`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/Helpers/BanachTreePrintedRelativePiThree.lean#L64-L73).
 :::
 
 :::{prf:proof}
@@ -2132,7 +2132,7 @@ $$
 
 with the canonical topologies. If $\alpha=1+\rho$, then $X_\alpha$ and $X_{<\alpha}$ have Solecki ranks $\rho+1$ and $\rho$ in $X_0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_printed_solecki_stages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TThmPrintedSoleckiStages.lean#L18-L37).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.thm_printed_solecki_stages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TThmPrintedSoleckiStages.lean#L18-L37).
 :::
 
 :::{prf:proof}
@@ -2145,7 +2145,7 @@ For $0<\gamma<\alpha$, {prf:ref}`lem-cps-first-stage-criterion` with {prf:ref}`l
 
 Let $\lambda$ be zero or a countable limit and $n<\omega$. For $\alpha=1+\lambda+n$, the space $X_\alpha$ has Solecki rank $\lambda+n+1$ and complexity class $\boldsymbol{\Pi}^0_{1+\lambda+n+2}$ in $X_0$. For a positive limit $\lambda$ and $\alpha=\lambda$, the space $X_{<\lambda}$ has Solecki rank $\lambda$ and complexity class $\boldsymbol{\Pi}^0_\lambda$ in $X_0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_printed_multiplicative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorPrintedMultiplicative.lean#L102-L123).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.cor_printed_multiplicative`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorPrintedMultiplicative.lean#L102-L123).
 :::
 
 :::{prf:proof}
@@ -2160,7 +2160,7 @@ At a limit stage the condition on all lower rows in {prf:ref}`def-cps-banach-tre
 
 Let $\alpha=\omega$ and $Z=\mathbb{R}$, and let the child $r[k]$ of the root $r$ have level $k$, for $k\geq1$. There is a continuous map $a\mapsto x(a)$ from the cube $[-1,1]^{\mathbb{N}}$ to $X_{<\omega}$ such that, for every $a$, $\sup_{j<\omega}\|x(a)\|_j=\sup_k|a_k|$, the row of $x(a)$ at $r$ vanishes, and $x(a)\in X_\omega$ if and only if $a_k\to0$. In particular, for $a=(1,1,\dots)$ the point $x(a)$ of $X_{<\omega}$ has bounded norms and a vanishing row at the root, but does not belong to $X_\omega$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.example_banach_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TExampleBanachLimit.lean#L54-L90).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.example_banach_limit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TExampleBanachLimit.lean#L54-L90).
 :::
 
 :::{prf:proof}
@@ -2191,7 +2191,7 @@ Let $H$ be a nonopen Polish subgroup of a Polish group $G$ with Solecki rank $\r
 
 Conversely, for every $\rho<\omega_1$, each class listed for $\rho$ is the complexity class of a nonopen Polish subgroup of Solecki rank $\rho$ of some Polish group, and all of them except $\boldsymbol{\Sigma}^0_{1+\rho}$ with $\rho-1$ a successor occur among the Polish subgroups of $\mathbb{Z}^{\mathbb{N}}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexity.lean#L53-L69).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexity.lean#L53-L69).
 :::
 
 In the language of {prf:ref}`def-cps-borel-index`, the theorem says that $\ell_{\boldsymbol{\Delta}}(G/H)\in\omega_1^{\boldsymbol{\Delta}}$ for every nonopen Polish subgroup $H$ of a Polish group $G$, with the complexity class attached to that index, that every index in $\omega_1^{\boldsymbol{\Delta}}$ occurs, and that every index in $\mathcal{I}_{\mathbb{Z}}$ occurs in $\mathbb{Z}^{\mathbb{N}}$.
@@ -2206,7 +2206,7 @@ In the language of {prf:ref}`def-cps-borel-index`, the theorem says that $\ell_{
 
 If $H$ is a nonopen Polish subgroup of a Polish group $G$ and the Polish group $H$ is non-Archimedean, then $\ell_{\boldsymbol{\Delta}}(G/H)\in\omega_1[1/2]$. Conversely, every $\xi\in\omega_1[1/2]$ is $\ell_{\boldsymbol{\Delta}}(\mathbb{Z}^{\mathbb{N}}/H)$ for a nonopen non-Archimedean Polish subgroup $H$ of $\mathbb{Z}^{\mathbb{N}}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_nonarchimedean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityNonarchimedean.lean#L32-L51).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_nonarchimedean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityNonarchimedean.lean#L32-L51).
 :::
 
 :::{prf:proof}
@@ -2219,7 +2219,7 @@ The non-Archimedean clause of {prf:ref}`thm-cps-classification-by-stages` exclud
 
 For every nonsurjective continuous linear map $T\colon X\to Y$ between separable Fréchet spaces, $\ell_{\boldsymbol{\Delta}}(Y/T(X))\in\omega_1^{\boldsymbol{\Delta}}$, with the corresponding exact complexity class, and every index in $\omega_1^{\boldsymbol{\Delta}}$ occurs.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_frechetable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityFrechetable.lean#L18-L57).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_frechetable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityFrechetable.lean#L18-L57).
 :::
 
 :::{prf:proof}
@@ -2232,7 +2232,7 @@ A proper range is a nonopen Polish subgroup, so {prf:ref}`thm-cps-polish-subgrou
 
 If $H$ is a proper Banach subspace of a separable Fréchet space $V$, then $\ell_{\boldsymbol{\Delta}}(V/H)\in\mathcal{I}_{\mathrm{B}}$. Conversely, for every $\xi\in\mathcal{I}_{\mathrm{B}}$ and every nontrivial separable Banach space $Z$ there is a proper Banach subspace $H$ of $c_0(\mathbb{N};Z)$ with $\ell_{\boldsymbol{\Delta}}(c_0(\mathbb{N};Z)/H)=\xi$, the range of a compact injective operator from a separable Banach space.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_banachable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityBanachable.lean#L94-L116).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.theorem_complexity_banachable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TTheoremComplexityBanachable.lean#L94-L116).
 :::
 
 :::{prf:proof}
@@ -2245,7 +2245,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups2
 
 For every nonsurjective continuous linear map $T\colon X\to Y$ between separable Banach spaces, $\ell_{\boldsymbol{\Delta}}(Y/T(X))\in\mathcal{I}_{\mathrm{B}}$, the set of all indices of $\omega_1^{\boldsymbol{\Delta}}$ except the positive limit ordinals, with the corresponding exact complexity class. Every $\xi\in\mathcal{I}_{\mathrm{B}}$ is $\ell_{\boldsymbol{\Delta}}(Y/T(X))$ for some nonsurjective compact injective operator $T\colon X\to Y$ between separable Banach spaces.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_banachable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityBanachable.lean#L14-L36).
+Formalised in the PaperFormalizer toolkit as [`Papers.ComplexityPolishSubgroups20261115.corollary_complexity_banachable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/ComplexityPolishSubgroups20261115/TCorollaryComplexityBanachable.lean#L14-L36).
 :::
 
 :::{prf:proof}
@@ -2254,6 +2254,6 @@ The range of $T$ is a proper Banach subspace of $Y$, so {prf:ref}`thm-cps-banach
 :::
 
 % formalisation-note
-The formalisation is in the directory `Papers/ComplexityPolishSubgroups20261115/` of the PaperFormalizer toolkit, [commit a8e1b4a](https://github.com/eulogica/PaperFormalizerToolkit/tree/a8e1b4a647d7b981396ec54c23debe0dfb53285f), built with Lean 4.33.0 and Mathlib at commit db584cd. It follows Lupini's manuscript of 15 November 2026, which predates the arXiv version cited here, and its docstrings use the numbering of that manuscript: Lemma 6.2, Proposition 6.3 and Lemma 6.5 of the arXiv version are numbered Lemma 6.4, Proposition 6.2 and Lemma 6.6; Corollaries 7.3–7.5 are numbered 7.4–7.6; and Lemma A.3 and Example A.8 belong to Section 11. Where a statement of the arXiv version is more general, as in {prf:ref}`prop-cps-borel-subgroup-criterion`, {prf:ref}`lem-cps-ambiguous-successor` and {prf:ref}`prop-cps-sequence-solecki-subgroups`, the more general form is formalised too. {prf:ref}`lem-cps-pi4-neighbourhoods`, {prf:ref}`prop-cps-orbit-classes-comeagre`, {prf:ref}`cor-cps-local-coset-complexity` and {prf:ref}`lem-cps-nonarchimedean-potential-collapse` are statements of the manuscript without a counterpart in the arXiv version. The formal {prf:ref}`lem-cps-sigma3-gdelta-core` is stronger than the printed one, and {prf:ref}`thm-cps-polish-subgroup-classification` is formalised in its Borel-index form. {prf:ref}`thm-cps-classifiable-additive-collapse` is not in the paper: it replaces the published theorems from which Lupini derives the additive collapse in {prf:ref}`thm-cps-countable-structures`. {prf:ref}`ex-cps-bidual-ball` and {prf:ref}`cor-cps-additive-dense-range` formalise remarks of the manuscript. In {prf:ref}`def-cps-saint-raymond-operators` and {prf:ref}`lem-cps-saint-raymond-compact` the recursion is carried out for an arbitrary choice of the cofinal sequences, and such a choice is shown to exist.
+The formalisation is in the directory `Papers/ComplexityPolishSubgroups20261115/` of the PaperFormalizer toolkit, [commit 909e982](https://github.com/eulogica/PaperFormalizerToolkit/tree/909e9825a302c75a5a0ea5bf61f01043202c3649), built with Lean 4.33.0 and Mathlib at commit db584cd. It follows Lupini's manuscript of 15 November 2026, which predates the arXiv version cited here, and its docstrings use the numbering of that manuscript: Lemma 6.2, Proposition 6.3 and Lemma 6.5 of the arXiv version are numbered Lemma 6.4, Proposition 6.2 and Lemma 6.6; Corollaries 7.3–7.5 are numbered 7.4–7.6; and Lemma A.3 and Example A.8 belong to Section 11. Where a statement of the arXiv version is more general, as in {prf:ref}`prop-cps-borel-subgroup-criterion`, {prf:ref}`lem-cps-ambiguous-successor` and {prf:ref}`prop-cps-sequence-solecki-subgroups`, the more general form is formalised too. {prf:ref}`lem-cps-pi4-neighbourhoods`, {prf:ref}`prop-cps-orbit-classes-comeagre`, {prf:ref}`cor-cps-local-coset-complexity` and {prf:ref}`lem-cps-nonarchimedean-potential-collapse` are statements of the manuscript without a counterpart in the arXiv version. The formal {prf:ref}`lem-cps-sigma3-gdelta-core` is stronger than the printed one, and {prf:ref}`thm-cps-polish-subgroup-classification` is formalised in its Borel-index form. {prf:ref}`thm-cps-classifiable-additive-collapse` is not in the paper: it replaces the published theorems from which Lupini derives the additive collapse in {prf:ref}`thm-cps-countable-structures`. {prf:ref}`ex-cps-bidual-ball` and {prf:ref}`cor-cps-additive-dense-range` formalise remarks of the manuscript. In {prf:ref}`def-cps-saint-raymond-operators` and {prf:ref}`lem-cps-saint-raymond-compact` the recursion is carried out for an arbitrary choice of the cofinal sequences, and such a choice is shown to exist.
 
 The formalisation assumes no published result. It declares no axioms, and all its theorems are proved from Lean's standard axioms (`propext`, `Classical.choice` and `Quot.sound`) alone. The published results that the proofs use are proved as well, in the form in which they are used, among them those on automatic continuity, Vaught transforms, Solecki's first stage, Wadge completeness, unbounded Borel ranks, canonical models, James's space and weak-star derived sets. Friedman's boundedness theorem, {prf:ref}`thm-cps-friedman-boundedness`, the collapse of Hjorth, Kechris and Louveau, {prf:ref}`thm-cps-hkl-collapse`, and the theorem of Becker and Kechris, {prf:ref}`thm-cps-becker-kechris`, are proved too, although {prf:ref}`thm-cps-countable-structures` no longer depends on them. This was checked with Lean's command `#print axioms`; its output is kept in the folder `modernmath/formal/axioms` of the toolkit.

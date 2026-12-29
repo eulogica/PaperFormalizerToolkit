@@ -1,3 +1,21 @@
+'Papers.DixmierSpectra260926319v2.Certificate.IsExactAboveNuclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.IsExactAboveNuclear.not_nuclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.crossedFock_tensor_cuntzTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_cuntzTwoAbsorbing_above_cuntzTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_star_mul_mul_eq_one_of_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockAlgebra_tensor_infinite_cuntzTwo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.unitalApproximationProperty' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -330,6 +348,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_2_3_feldmanMoore' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -626,6 +647,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.QuotientHasBorelClassifier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.hasProductRepresentations_of_isTensorPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_of_isTensorPower' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_18_10_lusin_novikov' depends on axioms: [propext,

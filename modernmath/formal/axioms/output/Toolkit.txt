@@ -567,6 +567,73 @@
 'Toolkit.Staging.NuclearCompressions.unitalApproximationProperty_unitization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.nonempty_equiv_spatialAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_isTensorPower_equiv_spatialAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsCuntzFamily.hasOrthogonalIsometries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_star_mul_mul_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_le_sum_of_mem_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_star_mul_mul_eq_one_of_almostCentral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.eq_bot_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.isCentral_of_isSimpleRing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.placeHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.placeHom_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.Generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsCommutingSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.norm_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsCuntzFamily.exists_isExcisingSequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence.exists_star_mul_mul_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_isExcisingSequence_of_purelyInfinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.CuntzTensorPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.CuntzTensorPower.isTensorPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.separableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_eq_smul_one_of_commute_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.exists_unitary_of_leftFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsCommutingMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.le_on_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.controlsTensorNorms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.nuclear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_starAlgEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_starAlgHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearTensorPowers.IsTensorPower.isSimpleRing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.sq_infDist_closedIdeal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra' depends on axioms: [propext,

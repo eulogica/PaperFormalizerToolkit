@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: a8e1b4a647d7b981396ec54c23debe0dfb53285f
+commit: 909e9825a302c75a5a0ea5bf61f01043202c3649
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 22:46 UTC
+date: 2026-12-29 23:44 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 322 of 322 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 331 of 331 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 365 of 365 printed together (lean exit code 0)
+  Toolkit : 396 of 396 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -64,6 +64,7 @@ groups, run by hand:
 | `46-functional-analysis/22-nuclear-algebras-car-algebra` | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/23-cuntz-algebras` | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/24-completely-positive-approximation-nuclearity` | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/25-tensor-products-simple-nuclear-algebras` | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
@@ -292,6 +293,11 @@ No problems.
 
 
 ## `46-functional-analysis/24-completely-positive-approximation-nuclearity`
+
+No problems.
+
+
+## `46-functional-analysis/25-tensor-products-simple-nuclear-algebras`
 
 No problems.
 

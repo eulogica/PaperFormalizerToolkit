@@ -71,6 +71,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Nuclear C\*-algebras as compressions of the CAR algebra | Dixmier's problem | `46-functional-analysis/22-nuclear-algebras-car-algebra` | 18 | 15 | 17 |
 | Cuntz algebras | Dixmier's problem | `46-functional-analysis/23-cuntz-algebras` | 10 | 8 | 10 |
 | Nuclearity and the completely positive approximation property | Dixmier's problem | `46-functional-analysis/24-completely-positive-approximation-nuclearity` | 12 | 11 | 12 |
+| Tensor products with simple nuclear C*-algebras | Dixmier's problem | `46-functional-analysis/25-tensor-products-simple-nuclear-algebras` | 19 | 16 | 18 |
 | Baire category, uniformisation and countable Borel equivalence relations | Dixmier's problem, Polish subgroups | `54-general-topology/02-category-uniformisation-countable-relations` | 16 | 15 | 16 |
 
 Background from the libraries:
@@ -91,7 +92,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `a8e1b4a647d7b981396ec54c23debe0dfb53285f` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `909e9825a302c75a5a0ea5bf61f01043202c3649` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -177,7 +178,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `a8e1b4a`, the commit that the pages link to. Lean checked all 1623 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `909e982`, the commit that the pages link to. Lean checked all 1663 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

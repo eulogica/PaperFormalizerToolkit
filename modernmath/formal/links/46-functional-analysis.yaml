@@ -5099,3 +5099,285 @@ thm:cpa-spectra:
       Part (e). No `sorry` and no axioms other than `propext`, `Classical.choice` and
       `Quot.sound`.
     checked: 2026-12-29
+
+# 25-tensor-products-simple-nuclear-algebras
+
+lem:tns-invariant:
+  - decl: Toolkit.Staging.NuclearTensorPowers.eq_bot_of_invariant
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For a simple complex algebra whose centre consists of the scalars. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.isCentral_of_isSimpleRing
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The centre of a simple unital C*-algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-comparison:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsCommutingMultiplier
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The conditions on the module R and on S.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.le_on_products
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Nuclearity is stated as the completely positive approximation property. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:tns-tensor-power:
+  - decl: [Toolkit.Staging.NuclearTensorPowers.IsTensorPower, Toolkit.Staging.NuclearTensorPowers.IsCommutingSystem, Toolkit.Staging.NuclearTensorPowers.Generates]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:tns-isometric:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.norm_map
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-simple:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.isSimpleRing
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-universal:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_starAlgHom
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_starAlgEquiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-nuclear-exact:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.controlsTensorNorms
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b), nuclearity. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_controls
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Part (b), exactness, for each homomorphism with the property in part (a). No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-construction:
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_isTensorPower_equiv_spatialAlgebra
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Staging.NuclearTensorPowers.placeHom, Toolkit.Staging.NuclearTensorPowers.CuntzTensorPower]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The homomorphisms and the algebra of part (b).
+    checked: 2026-12-29
+  - decl: [Toolkit.Staging.NuclearTensorPowers.placeHom_commute, Toolkit.Staging.NuclearTensorPowers.CuntzTensorPower.isTensorPower, Toolkit.Staging.NuclearTensorPowers.IsTensorPower.separableSpace]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-absorption:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.nonempty_equiv_spatialAlgebra
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:tns-conjugates:
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_le_sum_of_mem_span
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For the real part of an element of the ideal generated by h; the lemma is the case of the
+      element 1. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-almost-central:
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_star_mul_mul_eq_one_of_almostCentral
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-infinite-power:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.exists_star_mul_mul_eq_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsCuntzFamily.hasOrthogonalIsometries
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The isometries in an algebra with a Cuntz family. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:tns-excising:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:tns-excising:
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence.exists_star_mul_mul_eq_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_isExcisingSequence_of_purelyInfinite
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b), for a given irreducible representation. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsExcisingSequence.mul
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsCuntzFamily.exists_isExcisingSequence
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (d). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-purely-infinite-product:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_star_mul_mul_eq_one_of_unique
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For each algebra N with an excising sequence, if the tensor product is simple. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:tns-irreducible:
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_eq_smul_one_of_commute_factors
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.exists_unitary_of_leftFactor
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-spectrum:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_of_isTensorPower
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The embedding. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.hasProductRepresentations_of_isTensorPower
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The representations of the tensor product. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearTensorPowers.IsTensorPower.separableSpace
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The separability. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tns-example:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.IsExactAboveNuclear
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The properties in (a) and (c).
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.crossedFock_tensor_cuntzTwo
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The algebra B'. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.fockAlgebra_tensor_infinite_cuntzTwo
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The algebra B'' and its absorption of the Cuntz algebra, for each exact algebra with
+      property (c) in place of B. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.IsExactAboveNuclear.not_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The algebras are not nuclear. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_cuntzTwoAbsorbing_above_cuntzTwo
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The comparison of B'' with the Cuntz algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
