@@ -1,5 +1,6 @@
 module
 
+public import Papers.DixmierSpectra260926319v2.Certificate.AbsorbingExample
 public import Papers.DixmierSpectra260926319v2.Certificate.ActiveClosureReservoirs
 public import Papers.DixmierSpectra260926319v2.Certificate.ActiveHistoryRefinement
 public import Papers.DixmierSpectra260926319v2.Certificate.ActiveReservoirSection
@@ -473,6 +474,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictionsC
 public import Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictionsExtension
 public import Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictionsLeastIndex
 public import Papers.DixmierSpectra260926319v2.Certificate.PositiveRestrictionsSaturation
+public import Papers.DixmierSpectra260926319v2.Certificate.ProductSpectrumEmbedding
 public import Papers.DixmierSpectra260926319v2.Certificate.ProjectiveCollapse
 public import Papers.DixmierSpectra260926319v2.Certificate.Published
 public import Papers.DixmierSpectra260926319v2.Certificate.PublishedBorelResults
