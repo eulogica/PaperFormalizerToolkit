@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds forty-three encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-five, arranged by topic, prove published results that these papers cite and that the repository formalises as well; three of them, on averaging in irreducible representations, on unitary duals and on Fock induction, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds forty-four encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-six, arranged by topic, prove published results that these papers cite and that the repository formalises as well; four of them, on averaging in irreducible representations, on unitary duals, on Fock induction and on square summable sequences, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -66,6 +66,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Glimm's dichotomy for the spectrum | Dixmier's problem | `46-functional-analysis/18-glimm-dichotomy` | 14 | 11 | 14 |
 | Averaging in irreducible representations | Dixmier's problem | `46-functional-analysis/19-averaging-irreducible-representations` | 10 | 7 | 9 |
 | Fock induction and a simple C*-algebra with a universal spectrum | Dixmier's problem | `46-functional-analysis/20-universal-simple-spectrum` | 11 | 9 | 10 |
+| Product states and square summable sequences | Dixmier's problem | `46-functional-analysis/21-square-summable-product-states` | 10 | 8 | 9 |
 | Baire category, uniformisation and countable Borel equivalence relations | Dixmier's problem, Polish subgroups | `54-general-topology/02-category-uniformisation-countable-relations` | 16 | 15 | 16 |
 
 Background from the libraries:
@@ -86,7 +87,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `fdb6f38a49b764ef5e150450295fe4858770b9ba` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -172,7 +173,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `fdb6f38`, the commit that the pages link to. Lean checked all 1434 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `105b2cf`, the commit that the pages link to. Lean checked all 1452 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

@@ -4323,3 +4323,125 @@ thm:usp-equivalent:
       The equivalence, and the implication from (f) to (c) for C*-algebras in all universes. No
       `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
+
+# 21-square-summable-product-states
+
+def:sqs-relation:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.ellTwoRelation
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:sqs-product-states:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.productPureState, Papers.DixmierSpectra260926319v2.Certificate.productPureState_apply, Papers.DixmierSpectra260926319v2.Certificate.continuous_productPureState]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The states, their values on matrices, and continuity. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:sqs-cosines:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_le_prod_cos
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.summable_sq_of_le_prod_cos_sq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:sqs-equivalence:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_productPureState_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:sqs-reduction:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_continuous_reduction_ellTwoRelation_car
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The continuous reduction to the CAR algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.borelReduces_ellTwoRelation_of_not_isTypeI
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The reduction for separable C*-algebras that are not of type I. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:sqs-translations:
+  - decl: Toolkit.Foundations.Topology.exists_open_eventually_eq_of_countable_smallTranslations
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:sqs-not-countable:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_ellTwoRelation_of_countable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_pureState_of_countable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:sqs-rigidity:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.collapsingMeasure_ellTwoRelation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Borel maps on sets of positive measure. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not_borelReduces, Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_paperEInfinity_ellTwoRelation]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two statements on reducibility. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:sqs-incomparable:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureState_incomparable_orbit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first two relations. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureState_incomparable_paperEInfinity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The last two relations. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_car
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The averaging of the CAR algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

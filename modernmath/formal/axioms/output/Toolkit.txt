@@ -334,6 +334,9 @@
 'Toolkit.Foundations.Topology.polishSpace_of_continuous_open_surjection' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Topology.exists_open_eventually_eq_of_countable_smallTranslations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.IsCStarSeminorm.sum_tmul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_comm' depends on axioms: [propext,
  Classical.choice,

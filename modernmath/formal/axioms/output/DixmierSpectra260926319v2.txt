@@ -28,6 +28,28 @@
 'Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.continuous_productPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.ellTwoRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_continuous_reduction_ellTwoRelation_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_le_prod_cos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.productPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.productPureState_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_productPureState_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.summable_sq_of_le_prod_cos_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.continuous_cantorPureState' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -182,6 +204,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.map' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not_borelReduces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not_borelReduces_restrict' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -249,6 +274,30 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_separableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.borelReduces_ellTwoRelation_of_not_isTypeI' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.collapsingMeasure_ellTwoRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_ellTwoRelation_of_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_paperEInfinity_ellTwoRelation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_pureState_of_countable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureState_incomparable_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureState_incomparable_paperEInfinity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.minimalCStarTensorMap_shortExact_iff' depends on axioms: [propext,
