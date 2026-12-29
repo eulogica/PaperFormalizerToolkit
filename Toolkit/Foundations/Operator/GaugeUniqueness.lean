@@ -49,27 +49,33 @@ namespace CreationSystem
 
 variable {F : B →⋆ₐ[ℂ] Q} {P : Q}
 
+/-- For [a vacuum projection P](hyp:hP), [the *-homomorphism m ↦ F(m) P on the coefficients](goal).
+-/
+def vacuumCompression (hP : IsVacuumProjection M S F P) : M →⋆ₙₐ[ℂ] Q where
+  toFun m := F m * P
+  map_smul' c m := by simp
+  map_zero' := by simp
+  map_add' a b := by simp [add_mul]
+  map_mul' a b := by
+    change F (a * b) * P = F a * P * (F b * P)
+    rw [map_mul, mul_assoc, mul_assoc, ← mul_assoc P, ← (hP.commute b b.2).eq, mul_assoc,
+      hP.isStarProjection.isIdempotentElem.eq]
+  map_star' a := by
+    change F (star (a : B)) * P = star (F a * P)
+    rw [star_mul, hP.isStarProjection.isSelfAdjoint.star_eq, ← map_star,
+      (hP.commute _ (star_mem a.2)).eq]
+
+/-- [The compression to the vacuum is injective on the coefficients](goal). -/
+lemma vacuumCompression_injective (hP : IsVacuumProjection M S F P) :
+    Function.Injective (vacuumCompression hP) :=
+  (injective_iff_map_eq_zero _).mpr fun a ha ↦ Subtype.ext (hP.separates a a.2 ha)
+
 /-- [The compression to the vacuum is isometric on the coefficients](goal). -/
 lemma norm_coeff_mul_vacuum (hP : IsVacuumProjection M S F P) (hM : IsClosed (M : Set B)) {m : B}
     (hm : m ∈ M) : ‖F m * P‖ = ‖m‖ := by
-  let G : M →⋆ₙₐ[ℂ] Q :=
-    { toFun := fun m ↦ F m * P
-      map_smul' := fun c m ↦ by simp
-      map_zero' := by simp
-      map_add' := fun a b ↦ by simp [add_mul]
-      map_mul' := fun a b ↦ by
-        change F (a * b) * P = F a * P * (F b * P)
-        rw [map_mul, mul_assoc, mul_assoc, ← mul_assoc P, ← (hP.commute b b.2).eq, mul_assoc,
-          hP.isStarProjection.isIdempotentElem.eq]
-      map_star' := fun a ↦ by
-        change F (star (a : B)) * P = star (F a * P)
-        rw [star_mul, hP.isStarProjection.isSelfAdjoint.star_eq, ← map_star,
-          (hP.commute _ (star_mem a.2)).eq] }
-  have hG : Function.Injective G := by
-    refine (injective_iff_map_eq_zero G).mpr fun a ha ↦ Subtype.ext ?_
-    exact hP.separates a a.2 ha
   have : IsClosed (M : Set B) := hM
-  exact (NonUnitalStarAlgHom.isometry G hG).norm_map_of_map_zero (map_zero G) ⟨m, hm⟩
+  exact (NonUnitalStarAlgHom.isometry _ (vacuumCompression_injective hP)).norm_map_of_map_zero
+    (map_zero (vacuumCompression hP)) ⟨m, hm⟩
 
 lemma map_sandwich_mul_vacuum (hP : IsVacuumProjection M S F P) {N : Submodule ℂ B} {s : B}
     (hs : s ∈ sandwich S N) : F s * P = 0 := by
