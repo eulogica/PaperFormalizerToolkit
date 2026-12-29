@@ -138,6 +138,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.External.TauCeti.Topology.Se
 public import Papers.PedersenFellMooreRanks.Helpers.FCSubgroup
 public import Papers.PedersenFellMooreRanks.Helpers.FellHomogeneousDerivativeReading
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteCountingHilbert
+public import Papers.PedersenFellMooreRanks.Helpers.FiniteDimensionalKernels
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteExtensionExamples
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteFiltrationRanks
 public import Papers.PedersenFellMooreRanks.Helpers.FiniteGroupDual
@@ -307,6 +308,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.StarHomFamily
 public import Papers.PedersenFellMooreRanks.Helpers.TakahashiMoore
 public import Papers.PedersenFellMooreRanks.Helpers.TensorIrreducible
 public import Papers.PedersenFellMooreRanks.Helpers.TensorOperatorRanks
+public import Papers.PedersenFellMooreRanks.Helpers.TraceMaximum
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiber
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterFiberHomeomorph
 public import Papers.PedersenFellMooreRanks.Helpers.TrivialCharacterRestriction
