@@ -5,20 +5,21 @@ Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/to
 ```
 commit: acd74a46de479440dfc91f5da8ca53ea11dd6b41
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 17:13 UTC
+date: 2026-12-29 17:23 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 140 of 140 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 169 of 169 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 239 of 239 printed together (lean exit code 0)
+  Toolkit : 258 of 258 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/02-constructible-classes-models-zfc` | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -58,6 +59,11 @@ groups, run by hand:
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
+
+No problems.
+
+
+## `03-mathematical-logic/02-constructible-classes-models-zfc`
 
 No problems.
 

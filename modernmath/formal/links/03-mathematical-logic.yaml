@@ -1143,3 +1143,194 @@ thm:cps-banach-classification:
       Stated for real Banach spaces. Marker: `-- @node: thm:corollary-complexity-banachable`.
       No axioms beyond Lean's.
     checked: 2026-12-29
+
+# 02-constructible-classes-models-zfc
+
+def:cst-model:
+  - decl: [Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel, Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel.SatisfiesZFC, Toolkit.Foundations.SetTheory.ModelZF.SatisfiesZF, Toolkit.Foundations.SetTheory.MembershipDefinability.Definable]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:cst-recursion:
+  - decl: [Toolkit.Foundations.SetTheory.MembershipRecursion.exists_recursion, Toolkit.Foundations.SetTheory.MembershipRecursion.IsPartialSolution.agree]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Existence and uniqueness. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.jech2003_corollary_2_16_ordinal_sequence_recursion
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      Sequences indexed by an ordinal, with values in a given set. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-induction:
+  - decl: [Toolkit.Foundations.SetTheory.MembershipRank.exists_isTransitive, Toolkit.Foundations.SetTheory.MembershipRank.membership_induction]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-rank:
+  - decl: [Toolkit.Foundations.SetTheory.MembershipRank.uniformlyDefinable_isRank, Toolkit.Foundations.SetTheory.MembershipRank.exists_isRank, Toolkit.Foundations.SetTheory.MembershipRank.IsRank.unique, Toolkit.Foundations.SetTheory.MembershipRank.IsRank.isOrdinal, Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem_iff, Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-reals-onto:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_theorem_4_11_reals_surject_omegaOne
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for an arbitrary model of ZF. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-specker:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_proposition_4_12_specker
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Stated for an arbitrary model of ZF. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:cst-large-quotient:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.internalQuotientCardinalityObstruction_of_countableCover
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The declaration takes the surjection onto the first uncountable ordinal as a hypothesis; the
+      theorem halbeisen2012_theorem_4_11_reals_surject_omegaOne supplies it. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cst-constructible:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeDef, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeStage, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeConstructibleClass]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:cst-reflection:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.Reflection.exists_reflecting_stage
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-inner-model:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_theorem_13_22_i_relative_inner_model, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_lemma_13_23_oracle_inter_mem]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cst-condensing:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:cst-condensation:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_injOn, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_mem_iff, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.isOrdinal_setCollapse, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.ordinalCollapse_lt_omega_one, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.mem_relativeStage_iff, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_isCondensing, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.setCollapse_eq_self]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cst-countable-stages:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_mem_countable_stage
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cst-list:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-ch:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_constructibleModel_CH
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:cst-elementary:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.satisfiesZFC_of_elementaryEmbedding, Papers.DixmierSpectra260926319v2.Certificate.satisfiesInternalCH_of_elementaryEmbedding, Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:cst-countable-model:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-absoluteness:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.holds_of_forall_containedBaire, Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two equivalent forms; the second one is stated for models of ZFC. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-rasiowa-sikorski:
+  - decl: Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cst-boolean-valued:
+  - decl: [Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership, Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue, Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull, Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:cst-boolean-truth:
+  - decl: Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cst-corazza:
+  - decl: Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

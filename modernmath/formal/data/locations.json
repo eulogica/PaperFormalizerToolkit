@@ -3326,6 +3326,114 @@
    "end": 14,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/PaperCantorBernsteinLifts.lean#L12-L14"
   },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 153,
+   "end": 163,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L153-L163"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.mem_relativeStage_iff": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 411,
+   "end": 433,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L411-L433"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_injOn": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 260,
+   "end": 270,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L260-L270"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_mem_iff": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 274,
+   "end": 278,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L274-L278"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_constructibleModel_CH": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCH.lean",
+   "line": 381,
+   "end": 384,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCH.lean#L381-L384"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/BorelCodeAnalyticDownwardAbsoluteness.lean",
+   "line": 22,
+   "end": 43,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/BorelCodeAnalyticDownwardAbsoluteness.lean#L22-L43"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_isCondensing": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 183,
+   "end": 253,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L183-L253"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_mem_countable_stage": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean",
+   "line": 63,
+   "end": 106,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L63-L106"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean",
+   "line": 334,
+   "end": 369,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L334-L369"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.holds_of_forall_containedBaire": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/OmegaModelAbsoluteness.lean",
+   "line": 153,
+   "end": 196,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/OmegaModelAbsoluteness.lean#L153-L196"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.isOrdinal_setCollapse": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 281,
+   "end": 290,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L281-L290"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_lemma_13_23_oracle_inter_mem": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean",
+   "line": 33,
+   "end": 35,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L33-L35"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_theorem_13_22_i_relative_inner_model": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean",
+   "line": 24,
+   "end": 28,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L24-L28"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.ordinalCollapse_lt_omega_one": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 312,
+   "end": 321,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L312-L321"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeConstructibleClass": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean",
+   "line": 163,
+   "end": 164,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L163-L164"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeDef": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean",
+   "line": 75,
+   "end": 76,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L75-L76"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeStage": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean",
+   "line": 105,
+   "end": 108,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L105-L108"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.setCollapse_eq_self": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean",
+   "line": 437,
+   "end": 447,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L437-L447"
+  },
   "Papers.DixmierSpectra260926319v2.Certificate.BorelReduces": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/StrictBorelComparison.lean",
    "line": 24,
@@ -3505,6 +3613,12 @@
    "line": 31,
    "end": 31,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ReducedRegularGroupAlgebra.lean#L31-L31"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.Reflection.exists_reflecting_stage": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ReflectionPrinciple.lean",
+   "line": 154,
+   "end": 164,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ReflectionPrinciple.lean#L154-L164"
   },
   "Papers.DixmierSpectra260926319v2.Certificate.RegularDiscreteGroupExact": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/RegularDiscreteGroupExactness.lean",
@@ -3704,6 +3818,18 @@
    "end": 122,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/CARSubquotientReduction.lean#L89-L122"
   },
+  "Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean",
+   "line": 214,
+   "end": 242,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L214-L242"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/GodelConsistencyCH.lean",
+   "line": 30,
+   "end": 43,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/GodelConsistencyCH.lean#L30-L43"
+  },
   "Papers.DixmierSpectra260926319v2.Certificate.exists_dominatedSubquotient_CAR": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/CARSubquotientReduction.lean",
    "line": 128,
@@ -3776,17 +3902,41 @@
    "end": 104,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/LinearGroupExactness.lean#L101-L104"
   },
+  "Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_proposition_4_12_specker": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/InternalSpeckerCountableCover.lean",
+   "line": 46,
+   "end": 104,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/InternalSpeckerCountableCover.lean#L46-L104"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_theorem_4_11_reals_surject_omegaOne": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean",
+   "line": 109,
+   "end": 178,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L109-L178"
+  },
   "Papers.DixmierSpectra260926319v2.Certificate.injective_reducedPointCrossedPureState": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/ReducedPointCrossedPureState.lean",
    "line": 75,
    "end": 83,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ReducedPointCrossedPureState.lean#L75-L83"
   },
+  "Papers.DixmierSpectra260926319v2.Certificate.internalQuotientCardinalityObstruction_of_countableCover": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean",
+   "line": 184,
+   "end": 195,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L184-L195"
+  },
   "Papers.DixmierSpectra260926319v2.Certificate.isIrreducibleRep_reducedPointCrossedRepresentation": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/CrossedRegularIrreducibility.lean",
    "line": 116,
    "end": 120,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/CrossedRegularIrreducibility.lean#L116-L120"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.jech2003_corollary_2_16_ordinal_sequence_recursion": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/JechOrdinalSequenceRecursion.lean",
+   "line": 42,
+   "end": 127,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/JechOrdinalSequenceRecursion.lean#L42-L127"
   },
   "Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/CollapseStrongUnitaryStandardBorel.lean",
@@ -4064,6 +4214,18 @@
    "end": 345,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/KernelExactness.lean#L319-L345"
   },
+  "Papers.DixmierSpectra260926319v2.Certificate.satisfiesInternalCH_of_elementaryEmbedding": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean",
+   "line": 199,
+   "end": 206,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L199-L206"
+  },
+  "Papers.DixmierSpectra260926319v2.Certificate.satisfiesZFC_of_elementaryEmbedding": {
+   "file": "Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean",
+   "line": 180,
+   "end": 196,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L180-L196"
+  },
   "Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCompactAction": {
    "file": "Papers/DixmierSpectra260926319v2/Certificate/SL3DyadicCompactAction.lean",
    "line": 57,
@@ -4147,6 +4309,18 @@
    "line": 389,
    "end": 396,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/PaperCantorBernsteinLifts.lean#L389-L396"
+  },
+  "Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel": {
+   "file": "Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean",
+   "line": 60,
+   "end": 62,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean#L60-L62"
+  },
+  "Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel.SatisfiesZFC": {
+   "file": "Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean",
+   "line": 79,
+   "end": 101,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean#L79-L101"
   },
   "Papers.DixmierSpectra260926319v2.paper_lem_cb_measurable_clause": {
    "file": "Papers/DixmierSpectra260926319v2/PaperCantorBernstein.lean",
@@ -9601,6 +9775,120 @@
    "line": 35,
    "end": 43,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/WordToeplitzInduction.lean#L35-L43"
+  },
+  "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership": {
+   "file": "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean",
+   "line": 62,
+   "end": 69,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L62-L69"
+  },
+  "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull": {
+   "file": "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean",
+   "line": 109,
+   "end": 113,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L109-L113"
+  },
+  "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue": {
+   "file": "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean",
+   "line": 100,
+   "end": 106,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L100-L106"
+  },
+  "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes": {
+   "file": "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean",
+   "line": 158,
+   "end": 163,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L158-L163"
+  },
+  "Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes_iff": {
+   "file": "Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean",
+   "line": 206,
+   "end": 251,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L206-L251"
+  },
+  "Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11": {
+   "file": "Toolkit/Foundations/SetTheory/CorazzaForcing.lean",
+   "line": 1666,
+   "end": 1720,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/CorazzaForcing.lean#L1666-L1720"
+  },
+  "Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets": {
+   "file": "Toolkit/Foundations/SetTheory/CountableGenericFilter.lean",
+   "line": 33,
+   "end": 45,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/CountableGenericFilter.lean#L33-L45"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipDefinability.Definable": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipDefinability.lean",
+   "line": 35,
+   "end": 36,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipDefinability.lean#L35-L36"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.IsRank.isOrdinal": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 366,
+   "end": 379,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L366-L379"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 361,
+   "end": 363,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L361-L363"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem_iff": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 350,
+   "end": 358,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L350-L358"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.IsRank.unique": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 342,
+   "end": 346,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L342-L346"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.exists_isRank": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 281,
+   "end": 313,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L281-L313"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.exists_isTransitive": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 129,
+   "end": 179,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L129-L179"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.membership_induction": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 190,
+   "end": 195,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L190-L195"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRank.uniformlyDefinable_isRank": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRank.lean",
+   "line": 266,
+   "end": 278,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRank.lean#L266-L278"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRecursion.IsPartialSolution.agree": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRecursion.lean",
+   "line": 207,
+   "end": 231,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L207-L231"
+  },
+  "Toolkit.Foundations.SetTheory.MembershipRecursion.exists_recursion": {
+   "file": "Toolkit/Foundations/SetTheory/MembershipRecursion.lean",
+   "line": 237,
+   "end": 335,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L237-L335"
+  },
+  "Toolkit.Foundations.SetTheory.ModelZF.SatisfiesZF": {
+   "file": "Toolkit/Foundations/SetTheory/ModelZF.lean",
+   "line": 21,
+   "end": 38,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/SetTheory/ModelZF.lean#L21-L38"
   },
   "Toolkit.Foundations.Topology.OnePoint.secondCountableTopology": {
    "file": "Toolkit/Foundations/Topology/LocallyCompact.lean",

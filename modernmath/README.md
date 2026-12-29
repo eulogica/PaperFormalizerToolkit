@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds thirty-nine encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-one, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds forty encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-two, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -32,6 +32,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 
 | page | used by the paper on | LaTeX / MyST stem | statements | proofs | linked |
 | --- | --- | --- | ---: | ---: | ---: |
+| Constructible classes and models of set theory | Dixmier's problem | `03-mathematical-logic/02-constructible-classes-models-zfc` | 23 | 18 | 22 |
 | Integrated forms and the full group C*-algebra | Moore groups | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 19 | 15 | 18 |
 | Weak containment and approximation of coefficients | Moore groups | `22-topological-groups/05-weak-containment-coefficients` | 9 | 8 | 8 |
 | Duals of compact groups and Schur's lemma | Moore groups | `22-topological-groups/06-duals-compact-groups` | 8 | 8 | 8 |
@@ -168,7 +169,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `acd74a4`, the commit that the pages link to. Lean checked all 1315 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `acd74a4`, the commit that the pages link to. Lean checked all 1363 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

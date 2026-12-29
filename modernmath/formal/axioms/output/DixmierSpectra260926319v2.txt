@@ -1,3 +1,6 @@
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -113,6 +116,39 @@
 'Papers.DixmierSpectra260926319v2.Certificate.CommonState.paper_lem_common_state' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_constructibleModel_CH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.mem_relativeStage_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_injOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_mem_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_isCondensing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.isOrdinal_setCollapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.ordinalCollapse_lt_omega_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.setCollapse_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_mem_countable_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_2_3_feldmanMoore' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -167,8 +203,17 @@
 'Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a3_a5' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.Idealistic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.kechrisMacdonald2016_lemma_3_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_proposition_4_12_specker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.jech2003_corollary_2_16_ordinal_sequence_recursion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz_exact' depends on axioms: [propext,
@@ -196,6 +241,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.specialLinearGroup_int_regularExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.holds_of_forall_containedBaire' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_16_1_comeager_sections' depends on axioms: [propext,
@@ -232,6 +280,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.not_hasUniqueCStarTensorNorm_of_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_lemma_13_23_oracle_inter_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_theorem_13_22_i_relative_inner_model' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_corollary_5_1_6' depends on axioms: [propext,
@@ -310,6 +364,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.ReducedRegularGroupAlgebra' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.Reflection.exists_reflecting_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.cstarExact_algebra' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -335,6 +392,14 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.norm_regularHilbertFiniteOperator_mapRange_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeConstructibleClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeDef' depends on axioms: [propext,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeStage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_canonical_simple_separation' depends on axioms: [propext,
@@ -384,6 +449,23 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.paperEInfinity' depends on axioms: [propext, Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.satisfiesInternalCH_of_elementaryEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.satisfiesZFC_of_elementaryEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_theorem_4_11_reals_surject_omegaOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.internalQuotientCardinalityObstruction_of_countableCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel' does not depend on any axioms
+'Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel.SatisfiesZFC' depends on axioms: [propext]
 'Papers.DixmierSpectra260926319v2.paper_lem_cb_measurable_clause' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

@@ -51,6 +51,13 @@ import Toolkit.Foundations.Operator.WordColumnCompactPreimage
 import Toolkit.Foundations.Operator.WordToeplitzCompression
 import Toolkit.Foundations.Operator.WordToeplitzInduction
 import Toolkit.Foundations.Operator.WordToeplitzUniqueness
+import Toolkit.Foundations.SetTheory.BooleanValuedTruth
+import Toolkit.Foundations.SetTheory.CorazzaForcing
+import Toolkit.Foundations.SetTheory.CountableGenericFilter
+import Toolkit.Foundations.SetTheory.MembershipDefinability
+import Toolkit.Foundations.SetTheory.MembershipRank
+import Toolkit.Foundations.SetTheory.MembershipRecursion
+import Toolkit.Foundations.SetTheory.ModelZF
 import Toolkit.Foundations.Topology.BeckerKechris
 import Toolkit.Foundations.Topology.CategoryQuantifier
 import Toolkit.Foundations.Topology.EventualEqualityEmbedding
@@ -235,6 +242,25 @@ import Toolkit.Staging.PedersenFellMooreRanksAThmRobertson.MooreGroups
 #print axioms Toolkit.Foundations.Operator.exists_star_mul_mul_eq_one_word -- Toolkit.Foundations.Operator.WordToeplitzCompression
 #print axioms Toolkit.Foundations.Operator.wordToeplitzCorrespondence -- Toolkit.Foundations.Operator.WordToeplitzInduction
 #print axioms Toolkit.Foundations.Operator.injective_wordToeplitzInduced -- Toolkit.Foundations.Operator.WordToeplitzUniqueness
+#print axioms Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership -- Toolkit.Foundations.SetTheory.BooleanValuedTruth
+#print axioms Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull -- Toolkit.Foundations.SetTheory.BooleanValuedTruth
+#print axioms Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue -- Toolkit.Foundations.SetTheory.BooleanValuedTruth
+#print axioms Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes -- Toolkit.Foundations.SetTheory.BooleanValuedTruth
+#print axioms Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes_iff -- Toolkit.Foundations.SetTheory.BooleanValuedTruth
+#print axioms Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11 -- Toolkit.Foundations.SetTheory.CorazzaForcing
+#print axioms Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets -- Toolkit.Foundations.SetTheory.CountableGenericFilter
+#print axioms Toolkit.Foundations.SetTheory.MembershipDefinability.Definable -- Toolkit.Foundations.SetTheory.MembershipDefinability
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.IsRank.isOrdinal -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem_iff -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.IsRank.unique -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.exists_isRank -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.exists_isTransitive -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.membership_induction -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRank.uniformlyDefinable_isRank -- Toolkit.Foundations.SetTheory.MembershipRank
+#print axioms Toolkit.Foundations.SetTheory.MembershipRecursion.IsPartialSolution.agree -- Toolkit.Foundations.SetTheory.MembershipRecursion
+#print axioms Toolkit.Foundations.SetTheory.MembershipRecursion.exists_recursion -- Toolkit.Foundations.SetTheory.MembershipRecursion
+#print axioms Toolkit.Foundations.SetTheory.ModelZF.SatisfiesZF -- Toolkit.Foundations.SetTheory.ModelZF
 #print axioms Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen -- Toolkit.Foundations.Topology.BeckerKechris
 #print axioms Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action -- Toolkit.Foundations.Topology.BeckerKechris
 #print axioms Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant -- Toolkit.Foundations.Topology.CategoryQuantifier
