@@ -3,7 +3,7 @@ module
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchActionClassificationCosets
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchAdditiveCollapse
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiExactAmbientPointclass
-public import Papers.ComplexityPolishSubgroups20261115.Literature.CountableStructurePublishedInputs
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.CountableStructureDirectCollapse
 
 @[expose] public section
 

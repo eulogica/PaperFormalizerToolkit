@@ -37,6 +37,33 @@ theorem subgroup_eq_top_of_subset_dense_isGδ {G : Type*} [Group G] [Topological
   have h : (g * x) * x⁻¹ ∈ S := S.mul_mem (hES hgx) (S.inv_mem (hES hx))
   simpa only [mul_inv_cancel_right] using h
 
+/-- The range of a continuous homomorphism of Polish groups is of additive class two if it contains
+a closed set whose preimage is a neighbourhood of the identity. -/
+theorem isSigma_two_range_of_isClosed_subset {N K : Type*} [Group N] [TopologicalSpace N]
+    [IsTopologicalGroup N] [SeparableSpace N] [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
+    (φ : N →* K) {L : Set K} (hL : IsClosed L) (hLφ : L ⊆ φ.range)
+    (h1 : φ ⁻¹' L ∈ 𝓝 (1 : N)) : IsSigma K 2 (φ.range : Set K) := by
+  have hcos : (⋃ i : ℕ, (fun x : K ↦ (φ (denseSeq N i))⁻¹ * x) ⁻¹' L) = (φ.range : Set K) := by
+    refine subset_antisymm (iUnion_subset fun i x hx ↦ ?_) ?_
+    · have h1 := φ.range.mul_mem ⟨denseSeq N i, rfl⟩ (hLφ hx)
+      rwa [mul_inv_cancel_left] at h1
+    · rintro _ ⟨x, rfl⟩
+      have hopen : IsOpen ((fun y : N ↦ y⁻¹ * x) ⁻¹' interior (φ ⁻¹' L)) :=
+        isOpen_interior.preimage (continuous_inv.mul continuous_const)
+      obtain ⟨i, hi⟩ := (denseRange_denseSeq N).exists_mem_open hopen
+        ⟨x, by
+          change x⁻¹ * x ∈ interior (φ ⁻¹' L)
+          rw [inv_mul_cancel]
+          exact mem_interior_iff_mem_nhds.mpr h1⟩
+      refine mem_iUnion.mpr ⟨i, ?_⟩
+      have h2 : (denseSeq N i)⁻¹ * x ∈ φ ⁻¹' L := interior_subset (s := φ ⁻¹' L) hi
+      change (φ (denseSeq N i))⁻¹ * φ x ∈ L
+      rw [← map_inv, ← map_mul]
+      exact h2
+  rw [← hcos]
+  exact isSigma_two_iUnion_of_isClosed _ fun i ↦
+    hL.preimage (continuous_const.mul continuous_id)
+
 /-- The range of a continuous homomorphism from a non-Archimedean Polish group is of additive class
 two if it is of additive class three. -/
 theorem isSigma_two_range_of_isSigma_three {N K : Type*} [Group N] [TopologicalSpace N]
@@ -93,21 +120,9 @@ theorem isSigma_two_range_of_isSigma_three {N K : Type*} [Group N] [TopologicalS
   have hC : C ≤ φ.range := fun x hx ↦ by
     have h1 : (⟨x, hx⟩ : C) ∈ φ.range.comap C.subtype := htop ▸ Subgroup.mem_top _
     exact h1
-  have hcos : (⋃ i : ℕ, (fun x : K ↦ (φ (denseSeq N i))⁻¹ * x) ⁻¹' (C : Set K)) =
-      (φ.range : Set K) := by
-    refine subset_antisymm (iUnion_subset fun i x hx ↦ ?_) ?_
-    · have h1 := φ.range.mul_mem ⟨denseSeq N i, rfl⟩ (hC hx)
-      rwa [mul_inv_cancel_left] at h1
-    · rintro _ ⟨x, rfl⟩
-      have hopen : IsOpen ((fun y : N ↦ y⁻¹ * x) ⁻¹' (V : Set N)) :=
-        V.isOpen.preimage (continuous_inv.mul continuous_const)
-      obtain ⟨i, hi⟩ := (denseRange_denseSeq N).exists_mem_open hopen
-        ⟨x, by change x⁻¹ * x ∈ V; rw [inv_mul_cancel]; exact V.one_mem⟩
-      refine mem_iUnion.mpr ⟨i, Subgroup.le_topologicalClosure _ ⟨(denseSeq N i)⁻¹ * x, hi, ?_⟩⟩
-      rw [map_mul, map_inv]
-  rw [← hcos]
-  exact isSigma_two_iUnion_of_isClosed _ fun i ↦
-    (Subgroup.isClosed_topologicalClosure _).preimage (continuous_const.mul continuous_id)
+  exact isSigma_two_range_of_isClosed_subset φ (Subgroup.isClosed_topologicalClosure _) hC
+    (Filter.mem_of_superset V.mem_nhds_one fun v hv ↦
+      Subgroup.le_topologicalClosure _ ⟨v, hv, rfl⟩)
 
 /-- The relative form for two Polish subgroups, the smaller one non-Archimedean. -/
 theorem relative_isSigma_two_of_nonarchimedean {G : Type*} [Group G] [TopologicalSpace G]

@@ -11,7 +11,7 @@ open FirstOrder Set Filter Topology TopologicalSpace
 universe u v
 
 /-- One fixed relation per finite tuple orbit presentation, and one unary
-relation per basic open of the original action space. -/
+relation per label. -/
 inductive ActionRelationSymbol : ℕ → Type
   | orbit {n : ℕ} (tuple : Fin n → ℕ) : ActionRelationSymbol n
   | label (j : ℕ) : ActionRelationSymbol 1
@@ -79,7 +79,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 /-- The input point changes only the unary predicates. The tuple-orbit relations
 impose the exact closed subgroup of permitted relabelings. -/
 noncomputable def actionCode [SecondCountableTopology G]
-    (U : ℕ → OpenSubgroup G) (B : ℕ → Set X) (x : X) :
+    (U : ℕ → OpenSubgroup G) (Λ : ℕ → Cosets U → Set X) (x : X) :
     LanguageCode actionLanguage := by
   classical
   refine ⟨fun _ f ↦ Empty.elim f, ?_⟩
@@ -87,35 +87,37 @@ noncomputable def actionCode [SecondCountableTopology G]
   change ActionRelationSymbol n at r
   cases r with
   | orbit s => exact decide (∃ g : G, ∀ i, cosetRepresentation U g (s i) = t i)
-  | label j => exact decide (x ∈ cosetOpenLabel (B j) ((cosetEnumeration U).symm (t 0)))
+  | label j => exact decide (x ∈ Λ j ((cosetEnumeration U).symm (t 0)))
 
+omit [MulAction G X] in
 theorem actionCode_orbit_eq_true [SecondCountableTopology G]
-    (U : ℕ → OpenSubgroup G) (B : ℕ → Set X) (x : X)
+    (U : ℕ → OpenSubgroup G) (Λ : ℕ → Cosets U → Set X) (x : X)
     {n : ℕ} (s t : Fin n → ℕ) :
-    (actionCode U B x).2 n (.orbit s) t = true ↔
+    (actionCode U Λ x).2 n (.orbit s) t = true ↔
       ∃ g : G, ∀ i, cosetRepresentation U g (s i) = t i := by
   classical
   exact of_eq decide_eq_true_eq
 
+omit [MulAction G X] in
 theorem actionCode_label_eq_true [SecondCountableTopology G]
-    (U : ℕ → OpenSubgroup G) (B : ℕ → Set X) (x : X)
+    (U : ℕ → OpenSubgroup G) (Λ : ℕ → Cosets U → Set X) (x : X)
     (j : ℕ) (t : Fin 1 → ℕ) :
-    (actionCode U B x).2 1 (.label j) t = true ↔
-      x ∈ cosetOpenLabel (B j) ((cosetEnumeration U).symm (t 0)) := by
+    (actionCode U Λ x).2 1 (.label j) t = true ↔
+      x ∈ Λ j ((cosetEnumeration U).symm (t 0)) := by
   classical
   exact of_eq decide_eq_true_eq
 
-theorem measurable_actionCode [SecondCountableTopology G] [TopologicalSpace X]
-    [MeasurableSpace X] [BorelSpace X] [ContinuousSMul G X]
-    (U : ℕ → OpenSubgroup G) (B : ℕ → Set X) (hB : ∀ j, IsOpen (B j)) :
-    @Measurable X (LanguageCode actionLanguage) inferInstance (borel _) (actionCode U B) := by
+omit [MulAction G X] in
+theorem measurable_actionCode [SecondCountableTopology G] [MeasurableSpace X]
+    (U : ℕ → OpenSubgroup G) (Λ : ℕ → Cosets U → Set X) (hΛ : ∀ j q, MeasurableSet (Λ j q)) :
+    @Measurable X (LanguageCode actionLanguage) inferInstance (borel _) (actionCode U Λ) := by
   classical
   let I := Σ n : ℕ, ActionRelationSymbol n × (Fin n → ℕ)
   let _ : Countable I := by
     let _ : ∀ n, Countable (Fin n → ℕ) := fun _ ↦ inferInstance
     change Countable (Σ n : ℕ, ActionRelationSymbol n × (Fin n → ℕ))
     infer_instance
-  let labels : X → I → Bool := fun x s ↦ (actionCode U B x).2 s.1 s.2.1 s.2.2
+  let labels : X → I → Bool := fun x s ↦ (actionCode U Λ x).2 s.1 s.2.1 s.2.2
   let decode : (I → Bool) → LanguageCode actionLanguage := fun z ↦
     ⟨fun _ f ↦ Empty.elim f, fun n r t ↦ z ⟨n, r, t⟩⟩
   have hDecode : Continuous decode :=
@@ -128,8 +130,7 @@ theorem measurable_actionCode [SecondCountableTopology G] [TopologicalSpace X]
     cases r with
     | orbit s => exact measurable_const
     | label j =>
-      exact measurable_decide_predicate (isOpen_cosetOpenLabel (hB j)
-        ((cosetEnumeration U).symm (t 0))).measurableSet
+      exact measurable_decide_predicate (hΛ j ((cosetEnumeration U).symm (t 0)))
   exact hDecode.borel_measurable.comp hLabels
 
 private theorem decode_cosetRepresentation [SecondCountableTopology G]
@@ -139,13 +140,16 @@ private theorem decode_cosetRepresentation [SecondCountableTopology G]
   rw [Equiv.apply_symm_apply] at h
   rw [h, Equiv.symm_apply_apply]
 
-theorem orbit_iff_actionCode_isomorphic [PolishSpace G] [TopologicalSpace X]
-    [ContinuousSMul G X] [T1Space X]
+/-- If the labels are equivariant and separate the points, then the orbit relation is the
+isomorphism relation of the codes. -/
+theorem orbit_iff_actionCode_isomorphic [PolishSpace G]
     (U : ℕ → OpenSubgroup G) (hU : ∀ V ∈ 𝓝 (1 : G), ∃ n, (U n : Set G) ⊆ V)
-    (B : ℕ → Set X) (hB : ∀ (x : X) W, W ∈ 𝓝 x → ∃ j, x ∈ B j ∧ B j ⊆ W)
-    (x y : X) : (∃ g : G, g • x = y) ↔ StructureIsomorphic (actionCode U B x) (actionCode U B y) := by
+    (Λ : ℕ → Cosets U → Set X) (hΛ : ∀ j (g : G) q x, g • x ∈ Λ j (g • q) ↔ x ∈ Λ j q)
+    (hsep : ∀ x y, (∀ j q, x ∈ Λ j q ↔ y ∈ Λ j q) → x = y)
+    (x y : X) :
+    (∃ g : G, g • x = y) ↔ StructureIsomorphic (actionCode U Λ x) (actionCode U Λ y) := by
   change _ ↔ Nonempty (@Language.Equiv actionLanguage ℕ ℕ
-    (actionCode U B x).toStructure (actionCode U B y).toStructure)
+    (actionCode U Λ x).toStructure (actionCode U Λ y).toStructure)
   rw [← LanguageCode.relabelOrbit_iff_structureEquiv]
   constructor
   · rintro ⟨g, rfl⟩
@@ -158,32 +162,32 @@ theorem orbit_iff_actionCode_isomorphic [PolishSpace G] [TopologicalSpace X]
       exact (fixedTupleOrbit_smul_iff (cosetRepresentation U) s t g).symm
     | label j =>
       rw [actionCode_label_eq_true, actionCode_label_eq_true, decode_cosetRepresentation]
-      exact (mem_cosetOpenLabel_smul_iff (B j) g ((cosetEnumeration U).symm (t 0)) x).symm
+      exact (hΛ j g ((cosetEnumeration U).symm (t 0)) x).symm
   · rintro ⟨σ, hσ⟩
     have hR := (actionCode_relabel_iff _ _ _).mp hσ
     have hApprox (n : ℕ) : ∃ g : G, ∀ i : Fin n, cosetRepresentation U g i.val = σ i.val := by
       let t : Fin n → ℕ := Fin.val
-      have hTrue : (actionCode U B x).2 n (.orbit t) t = true :=
-        (actionCode_orbit_eq_true U B x t t).mpr ⟨1, fun _ ↦ by simp⟩
-      have hY : (actionCode U B y).2 n (.orbit t) (fun i ↦ σ (t i)) = true :=
+      have hTrue : (actionCode U Λ x).2 n (.orbit t) t = true :=
+        (actionCode_orbit_eq_true U Λ x t t).mpr ⟨1, fun _ ↦ by simp⟩
+      have hY : (actionCode U Λ y).2 n (.orbit t) (fun i ↦ σ (t i)) = true :=
         (hR n (.orbit t) t).symm.trans hTrue
-      exact (actionCode_orbit_eq_true U B y t (fun i ↦ σ (t i))).mp hY
+      exact (actionCode_orbit_eq_true U Λ y t (fun i ↦ σ (t i))).mp hY
     obtain ⟨g, hg⟩ := mem_closedPermRange_of_initial_segments (cosetRepresentation U)
       (cosetRepresentation_isClosedEmbedding U hU).isClosed_range hApprox
     subst σ
-    refine ⟨g, eq_of_baseCoset_labels U hU B hB ?_⟩
-    intro n j
-    let q := g⁻¹ • baseCoset U n
+    refine ⟨g, hsep _ _ ?_⟩
+    intro j q'
+    let q := g⁻¹ • q'
     let t : Fin 1 → ℕ := fun _ ↦ cosetEnumeration U q
-    have hLabel : x ∈ cosetOpenLabel (B j) q ↔ y ∈ cosetOpenLabel (B j) (g • q) := by
+    have hLabel : x ∈ Λ j q ↔ y ∈ Λ j (g • q) := by
       have h := hR 1 (.label j) t
-      have hIff : (actionCode U B x).2 1 (.label j) t = true ↔
-          (actionCode U B y).2 1 (.label j) (fun i ↦ cosetRepresentation U g (t i)) = true := by
+      have hIff : (actionCode U Λ x).2 1 (.label j) t = true ↔
+          (actionCode U Λ y).2 1 (.label j) (fun i ↦ cosetRepresentation U g (t i)) = true := by
         rw [h]
       rw [actionCode_label_eq_true, actionCode_label_eq_true, decode_cosetRepresentation] at hIff
       simpa only [t, Equiv.symm_apply_apply] using hIff
-    have hEquiv := mem_cosetOpenLabel_smul_iff (B j) g q x
-    have hFix : g • q = baseCoset U n := smul_inv_smul g _
+    have hEquiv := hΛ j g q x
+    have hFix : g • q = q' := smul_inv_smul g _
     simpa only [hFix] using hEquiv.trans hLabel
 
 /-- Every continuous action of a non-Archimedean Polish group on a Polish
@@ -196,6 +200,9 @@ theorem countableStructuresClassifiability_of_nonarchimedean_action
   obtain ⟨U, hU⟩ := exists_openSubgroup_sequence (G := G)
   obtain ⟨B, hOpen, hB⟩ := exists_open_basis_sequence X
   exact ⟨actionLanguage, fun _ ↦ inferInstanceAs (Countable Empty), actionRelationSymbol_countable,
-    actionCode U B, measurable_actionCode U B hOpen, orbit_iff_actionCode_isomorphic U hU B hB⟩
+    actionCode U fun j ↦ cosetOpenLabel (B j),
+    measurable_actionCode U _ fun j q ↦ (isOpen_cosetOpenLabel (hOpen j) q).measurableSet,
+    orbit_iff_actionCode_isomorphic U hU _ (fun j ↦ mem_cosetOpenLabel_smul_iff (B j))
+      fun _ _ h ↦ eq_of_baseCoset_labels U hU B hB fun n j ↦ h j (baseCoset U n)⟩
 
 end Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction
