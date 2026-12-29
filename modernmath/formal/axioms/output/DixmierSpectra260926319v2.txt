@@ -263,6 +263,39 @@
 'Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonempty_fockAlgebra_classwiseEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockGNSCodeInduction_unitaryEquivalent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurable_fockGNSCodeInduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockGNSCodeCompression_recovers_inducing_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockGNSCode_nonzeroVacuum_iff_induced_up_to_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockGNSInduction_compressionCodeMap_equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurableSet_fockSector_vacuum_ne_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurable_fockSectorCompressionCodeMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockSectorVacuumRepresentation_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockSector_exists_unitary_intertwining_induced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.fockSector_vacuum_ne_bot_of_induced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_starAlgRetract' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -533,6 +566,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.paperEInfinity' depends on axioms: [propext, Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.GroupIrreducibleCode' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -570,6 +606,42 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_strictBorelReduces_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.UniversalSimpleAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurable_dixmier_tfae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_freeCStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_universalSimpleAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEquiv_universalSimpleAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.spectrumMeasurableEquiv_car_of_embeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.universalSimpleAlgebra_not_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.universalSimpleAlgebra_not_isTypeI' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.universalSimpleAlgebra_purelyInfinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.universalSimpleAlgebra_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.isIrreducibleRep_wordToeplitzInduced_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding' depends on axioms: [propext,

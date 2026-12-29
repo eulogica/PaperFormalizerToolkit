@@ -129,6 +129,7 @@
 'Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.orthogonalIsometryVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.isCompactOperator' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -244,7 +245,14 @@
 'Toolkit.Foundations.Operator.exists_star_mul_mul_eq_one_word' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.wordToeplitzInduced_intertwiner_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.wordToeplitzInduced_unitaryEquiv_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.wordToeplitzCorrespondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.wordToeplitzInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.injective_wordToeplitzInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership' does not depend on any axioms
 'Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull' depends on axioms: [propext]
@@ -331,6 +339,9 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.Nuclearity.le_leastTensorNorm_of_creationSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.exists_faithful_essential_representation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map_eq' depends on axioms: [propext,

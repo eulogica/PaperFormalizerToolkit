@@ -23,7 +23,7 @@ A \emph{C*-seminorm} on a complex $*$-algebra $R$ is a seminorm $p$ with $p(xy)\
 \uses{def:bgc-c-star-seminorm}
 Let $C$ be a unital C*-algebra and let $C$ act on a $*$-algebra $R$ by linear maps, so that $R$ is a unital left module over $C$, with $(cx)^*y=x^*(c^*y)$ for $c\in C$ and $x,y\in R$. Then $p(cx)\leq\|c\|\,p(x)$ for every C*-seminorm $p$ on $R$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L43-L99}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.apply\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L43-L99}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.apply\_le}}.
 \end{lemma}
 
 \begin{proof}
@@ -38,7 +38,7 @@ p(cx)^2=p(x^*(c^*cx))\leq p(x)\,p(c^*cx)\leq\|c^*c\|\,p(x)^2 .
 \uses{def:bgc-c-star-seminorm}
 Let $p$ be a C*-seminorm on a C*-algebra $A$. Then $p(a)\leq\|a\|$ for all $a\in A$. If $p$ is a norm, then $p(a)=\|a\|$ for all $a\in A$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L191-L200}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_norm}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L204-L224}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.eq\_norm}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L191-L200}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_norm}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CStarSeminormAction.lean#L204-L224}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.eq\_norm}}.
 \end{theorem}
 
 \begin{proof}
@@ -58,7 +58,7 @@ Let $p$ and $q$ be C*-seminorms on a $*$-algebra $R$.
 \item[(b)] Let $x\in R$. If there is a constant $C$ with $q\bigl((x^*x)^{2^k}\bigr)\leq C(2^{k+1}+1)\,p\bigl((x^*x)^{2^k}\bigr)$ for all $k\geq0$, then $q(x)\leq p(x)$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/SubspaceNorm.lean#L71-L82}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_of\_le\_mul}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/SubspaceNorm.lean#L54-L66}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_of\_growth}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/SubspaceNorm.lean#L71-L82}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_of\_le\_mul}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/SubspaceNorm.lean#L54-L66}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.le\_of\_growth}}.
 \end{lemma}
 
 \begin{proof}
@@ -74,7 +74,7 @@ Let $A$ and $D$ be C*-algebras. The unitisations of $A$ and $D$ act on $A\odot D
 \uses{def:bgc-c-star-seminorm}
 Let $p$ be a C*-seminorm on $A\odot D$. Then $p(a\otimes d)\leq\|a\|\,\|d\|$ for $a\in A$ and $d\in D$. If $p$ is a norm, then $p(a\otimes d)=\|a\|\,\|d\|$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CStarCrossNorm.lean#L99-L114}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.tmul\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CStarCrossNorm.lean#L118-L177}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.tmul\_eq}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CStarCrossNorm.lean#L99-L114}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.tmul\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CStarCrossNorm.lean#L118-L177}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.tmul\_eq}}.
 \end{theorem}
 
 \begin{proof}
@@ -92,7 +92,7 @@ Let $\pi$ and $\rho$ be representations of $A$ and $D$ on Hilbert spaces $H$ and
 \uses{def:bgc-c-star-seminorm}
 The \emph{spatial seminorm} of $\pi$ and $\rho$ is the C*-seminorm $\|z\|_{\pi,\rho}=\|(\pi\otimes\rho)(z)\|$ on $A\odot D$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L128-L137}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L144-L151}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm\_spatialSeminorm}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L209-L213}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialNorm}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L128-L137}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L144-L151}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm\_spatialSeminorm}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L209-L213}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialNorm}}.
 \end{definition}
 
 If $\pi$ and $\rho$ are faithful, then it is a norm. For let $z=\sum_ia_i\otimes d_i$ with linearly independent $d_i$ and $(\pi\otimes\rho)(z)=0$. For $\xi,\xi'\in H$ we get $\sum_i\langle\pi(a_i)\xi,\xi'\rangle\rho(d_i)=0$, so all $\langle\pi(a_i)\xi,\xi'\rangle$ vanish, and $a_i=0$. Faithful representations exist by the theorem of Gelfand and Naimark: the direct sum of the cyclic representations of all states is faithful.
@@ -101,7 +101,7 @@ If $\pi$ and $\rho$ are faithful, then it is a norm. For let $z=\sum_ia_i\otimes
 \uses{def:tnn-spatial}
 Let $p$ be a C*-seminorm on $A\odot D$. If for every $\zeta\in H\odot K$ there is a constant $C_\zeta$ with $|\langle(\pi\otimes\rho)(z)\zeta,\zeta\rangle|\leq C_\zeta\,p(z)$ for all $z\in A\odot D$, then $\|z\|_{\pi,\rho}\leq p(z)$ for all $z\in A\odot D$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L235-L286}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/SpatialTensorNorm.lean#L235-L286}{\texttt{Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm\_le}}.
 \end{lemma}
 
 \begin{proof}
@@ -117,7 +117,7 @@ Take roots and let $k\to\infty$.
 \uses{def:kte-irreducible}
 Let $\rho$ be an irreducible representation of $A$ on $H$, $\xi\in H$ a unit vector and $\varphi(x)=\langle\rho(x)\xi,\xi\rangle$. For every finite set $F\subseteq A$ and $\varepsilon>0$ there is a self-adjoint $e\in A$ with $\|e\|=1$ and $\|exe-\varphi(x)e^2\|\leq\varepsilon$ for all $x\in F$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/NormExcision.lean#L211-L222}{\texttt{Toolkit.Foundations.Operator.Nuclearity.exists\_norm\_excision}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/NormExcision.lean#L211-L222}{\texttt{Toolkit.Foundations.Operator.Nuclearity.exists\_norm\_excision}}.
 \end{lemma}
 
 \begin{proof}
@@ -129,7 +129,7 @@ Choose $b$ as in Theorem~\ref{thm:kte-excision} for $F$ and $\varepsilon/2$, and
 \uses{def:tnn-spatial}
 Let $p$ be a C*-norm on $A\odot D$, and let $\pi$ and $\rho$ be representations of $A$ and $D$. Then $\|z\|_{\pi,\rho}\leq p(z)$ for all $z\in A\odot D$. Consequently the spatial norm of a pair of faithful representations does not depend on the pair, and it is the least C*-norm on $A\odot D$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L419-L423}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsCStarTensorNorm.spatialSeminorm\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L427-L431}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isLeast\_spatialNorm}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PublishedSpatialTensorNorm.lean#L17-L20}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.murphy1990\_theorem\_6\_4\_18\_exists\_least\_cstar\_tensor\_norm}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L419-L423}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsCStarTensorNorm.spatialSeminorm\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L427-L431}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isLeast\_spatialNorm}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PublishedSpatialTensorNorm.lean#L17-L20}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.murphy1990\_theorem\_6\_4\_18\_exists\_least\_cstar\_tensor\_norm}}.
 \end{theorem}
 
 \begin{proof}
@@ -151,7 +151,7 @@ The least C*-norm is written $\|z\|_{\min}$, and the completion of $A\odot D$ fo
 \uses{thm:tnn-takesaki}
 Let $\varphi\colon A\to A'$ and $\psi\colon D\to D'$ be $*$-homomorphisms. Then $\|(\varphi\otimes\psi)(z)\|_{\min}\leq\|z\|_{\min}$ for $z\in A\odot D$, with equality if $\varphi$ and $\psi$ are injective.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L535-L549}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L66-L70}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map\_eq}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/LeastNorm.lean#L535-L549}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L66-L70}{\texttt{Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map\_eq}}.
 \end{theorem}
 
 \begin{proof}
@@ -165,7 +165,7 @@ Let $\pi'$ and $\rho'$ be faithful representations of $A'$ and $D'$. The left-ha
 \uses{def:bgc-c-star-seminorm}
 A C*-algebra $A$ is \emph{nuclear} if for every C*-algebra $D$ there is only one C*-norm on $A\odot D$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/NuclearTensorNorm.lean#L34-L36}{\texttt{Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/NuclearTensorNorm.lean#L34-L36}{\texttt{Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm}}.
 \end{definition}
 
 \begin{lemma}[Quotient seminorms]\label{lem:tnn-quotient}
@@ -176,7 +176,7 @@ Let $I$ be a closed ideal of $D$, $q\colon D\to D/I$ the quotient map and $p$ a 
 \]
 is a C*-seminorm on $A\odot(D/I)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/QuotientNorm.lean#L231-L319}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm\_tensorQuotient}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/QuotientNorm.lean#L231-L319}{\texttt{Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm\_tensorQuotient}}.
 \end{lemma}
 
 \begin{proof}
@@ -196,7 +196,7 @@ Let $I$ be a closed ideal of a C*-algebra $D$ with quotient map $q\colon D\to D/
 \]
 is exact.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PublishedExactnessInputs.lean#L30-L62}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.murphy1990\_theorem\_6\_5\_2\_exact\_of\_nuclear}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L82-L107}{\texttt{Toolkit.Foundations.Operator.Nuclearity.exists\_lift\_lt}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L168-L178}{\texttt{Toolkit.Foundations.Operator.Nuclearity.completion\_shortExact}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PublishedExactnessInputs.lean#L30-L62}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.murphy1990\_theorem\_6\_5\_2\_exact\_of\_nuclear}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L82-L107}{\texttt{Toolkit.Foundations.Operator.Nuclearity.exists\_lift\_lt}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/Exactness.lean#L168-L178}{\texttt{Toolkit.Foundations.Operator.Nuclearity.completion\_shortExact}}.
 \end{theorem}
 
 \begin{proof}
@@ -212,7 +212,7 @@ The second map is surjective, because an element of $A\otimes_{\min}(D/I)$ is th
 \uses{def:bgc-c-star-seminorm}
 Let $A$ be a unital commutative C*-algebra, $g_1,\dots,g_n$ positive elements of $A$ with $\sum_jg_j=1$, $D$ a C*-algebra and $p$ a C*-seminorm on $A\odot D$. If $y_1,\dots,y_n\in D$ have norm at most $M$, then $p\bigl(\sum_jg_j\otimes y_j\bigr)\leq M$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/Commutative.lean#L190-L224}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.sum\_tmul\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/Commutative.lean#L190-L224}{\texttt{Toolkit.Foundations.Operator.IsCStarSeminorm.sum\_tmul\_le}}.
 \end{lemma}
 
 \begin{proof}
@@ -228,7 +228,7 @@ because $|W_\kappa|\,g^\kappa$ is one of the summands of the multinomial expansi
 \uses{def:tnn-nuclear}
 Unital commutative C*-algebras are nuclear.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/Commutative.lean#L409-L414}{\texttt{Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm\_of\_comm}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/Commutative.lean#L409-L414}{\texttt{Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm\_of\_comm}}.
 \end{theorem}
 
 \begin{proof}
@@ -248,7 +248,7 @@ Let $A$ be a C*-algebra.
 \item[(b)] If $A$ is unital and the union of a family of C*-subalgebras that contain the unit of $A$ and are isomorphic to full matrix algebras is dense in $A$, then $0$ and $A$ are the only two-sided ideals of $A$, closed or not.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms/MatrixStages.lean#L139-L194}{\texttt{Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm\_of\_matrix\_approximation}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/MatrixStagesSimple.lean#L105-L124}{\texttt{Toolkit.Foundations.Operator.eq\_bot\_or\_eq\_top\_of\_dense\_matrix\_stages}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms/MatrixStages.lean#L139-L194}{\texttt{Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm\_of\_matrix\_approximation}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/MatrixStagesSimple.lean#L105-L124}{\texttt{Toolkit.Foundations.Operator.eq\_bot\_or\_eq\_top\_of\_dense\_matrix\_stages}}.
 \end{theorem}
 
 \begin{proof}
@@ -265,4 +265,4 @@ so $e\in I$. Then $1\in I$, because the matrix algebra $M$ is simple, a contradi
 The algebra of canonical anticommutation relations is a limit of matrix algebras of sizes $2^n$, so it is simple and nuclear. In Section~\ref{sec:nex-free-groups-not-exact} we shall see a C*-algebra for which the conclusion of Theorem~\ref{thm:tnn-exactness} fails.
 
 % formalisation-note
-\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Staging/CStarTensorNorms}{commit \texttt{4a4a2a5}}, Lean 4.33.0 with Mathlib), in the files \texttt{CStarSeminormAction}, \texttt{CStarCrossNorm}, \texttt{SpatialTensorNorm} and \texttt{MatrixStagesSimple} of \texttt{Toolkit/Foundations/Operator} and in the folder \texttt{Toolkit/Staging/CStarTensorNorms}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, and an exact sequence of C*-algebras is given by an injective and a surjective $*$-homomorphism instead of an ideal. Nuclearity refers there to all C*-algebras $D$ of a universe. Exactness of the completed sequence is proved for a general isometric map and a general map that lifts elements without increase of the norm, and for the least norms in \texttt{murphy1990\_theorem\_6\_5\_2\_exact\_of\_nuclear}. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, where the results are quoted in Theorems~\ref{thm:dsp-exactness-inputs}(d) and~\ref{thm:dsp-matrix-limits}.
+\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Staging/CStarTensorNorms}{commit \texttt{fdb6f38}}, Lean 4.33.0 with Mathlib), in the files \texttt{CStarSeminormAction}, \texttt{CStarCrossNorm}, \texttt{SpatialTensorNorm} and \texttt{MatrixStagesSimple} of \texttt{Toolkit/Foundations/Operator} and in the folder \texttt{Toolkit/Staging/CStarTensorNorms}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, and an exact sequence of C*-algebras is given by an injective and a surjective $*$-homomorphism instead of an ideal. Nuclearity refers there to all C*-algebras $D$ of a universe. Exactness of the completed sequence is proved for a general isometric map and a general map that lifts elements without increase of the norm, and for the least norms in \texttt{murphy1990\_theorem\_6\_5\_2\_exact\_of\_nuclear}. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, where the results are quoted in Theorems~\ref{thm:dsp-exactness-inputs}(d) and~\ref{thm:dsp-matrix-limits}.

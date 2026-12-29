@@ -34,7 +34,7 @@ This entry contains:
 
 Let $\varphi\colon A\to B$ be a $*$-homomorphism between C*-algebras and $x\in A$. There is $y\in A$ with $\varphi(y)=\varphi(x)$ and $\|y\|=\|\varphi(x)\|$. The range of $\varphi$ is closed in $B$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_apply_eq_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/StarHomLift.lean#L48-L99); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isClosed_range_starHom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/StarHomLift.lean#L102-L115).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_apply_eq_norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/StarHomLift.lean#L48-L99); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.isClosed_range_starHom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/StarHomLift.lean#L102-L115).
 :::
 
 :::{prf:proof}
@@ -56,7 +56,7 @@ Let $\mathcal{S}$ be a set of bounded operators on a Hilbert space $H$. A bounde
 
 Let $\rho$ be a representation of a C*-algebra $A$ on $H$ such that $\rho(A)\xi=0$ only for $\xi=0$. If a bounded operator $S$ commutes with every bounded operator that commutes with $\rho(A)$, then $S$ is a strong limit of $\rho(A)$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_sub_lt_of_bicommutant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/Bicommutant.lean#L34-L125).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_sub_lt_of_bicommutant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/Bicommutant.lean#L34-L125).
 :::
 
 :::{prf:proof}
@@ -71,7 +71,7 @@ For irreducible representations the commutant consists of scalars, and the theor
 
 Let $\mathcal{S}$ be a $*$-algebra of bounded operators on $H$, $B$ a strong limit of $\mathcal{S}$, $F\subseteq H$ finite and $\varepsilon>0$. There is $s\in\mathcal{S}$ with $\|s\xi-B\xi\|<\varepsilon$ and $\|s^*\xi-B^*\xi\|<\varepsilon$ for all $\xi\in F$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsStrongLimit.exists_approx_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L46-L118); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.strongClosure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L121-L155).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsStrongLimit.exists_approx_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L46-L118); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.strongClosure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L121-L155).
 :::
 
 :::{prf:proof}
@@ -92,7 +92,7 @@ It follows that the strong limits of a $*$-algebra $\mathcal{S}$ of operators fo
 
 Let $\mathcal{S}$ be a norm-closed $*$-algebra of bounded operators on $H$ with $1\in\mathcal{S}$, and let $T$ be a strong limit of $\mathcal{S}$ with $\|T\|\leq1$. Then $T$ is a strong limit of the set of all $s\in\mathcal{S}$ with $\|s\|\leq1$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_le_one_approx`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L210-L333).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_le_one_approx`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L210-L333).
 :::
 
 :::{prf:proof}
@@ -126,7 +126,7 @@ for $\xi\in H$. By {prf:ref}`lem-ueq-adjoint` there is $A\in\mathcal{S}$ for whi
 
 Let $\pi$ and $\rho$ be representations of a C*-algebra $A$ on $H$ and $K$, and let $\xi\in H$ and $\eta\in K$ be vectors for which $\pi(A)\xi$ is dense in $H$ and $\rho(A)\eta$ is dense in $K$. If $\langle\pi(a)\xi,\xi\rangle=\langle\rho(a)\eta,\eta\rangle$ for all $a\in A$, then there is a unitary $U\colon H\to K$ with $U\xi=\eta$ and $U\pi(a)=\rho(a)U$ for all $a\in A$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_of_cyclic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/Intertwiners.lean#L34-L99).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_of_cyclic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/Intertwiners.lean#L34-L99).
 :::
 
 :::{prf:proof}
@@ -139,7 +139,7 @@ Since $\|\pi(a)\xi\|^2=\langle\pi(a^*a)\xi,\xi\rangle=\|\rho(a)\eta\|^2$, the ma
 
 Let $\pi$ and $\rho$ be irreducible representations of a C*-algebra $A$ on $H$ and $K$. The space of bounded operators $T\colon H\to K$ with $T\pi(a)=\rho(a)T$ for all $a\in A$ is $0$, or it is $\mathbb{C}U$ for a unitary $U$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/Intertwiners.lean#L128-L196).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/Intertwiners.lean#L128-L196).
 :::
 
 :::{prf:proof}
@@ -155,7 +155,7 @@ Suppose that $T\neq0$ belongs to the space. Its adjoint intertwines $\rho$ and $
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$. If $\rho(A)$ contains a nonzero compact operator, then it contains all compact operators on $H$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CompactsInRange.lean#L168-L180).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/CompactsInRange.lean#L168-L180).
 :::
 
 :::{prf:proof}
@@ -173,7 +173,7 @@ Choose $w\in H$ with $v=\rho(b)w\neq0$. Then $\theta_{v,v}=\rho(b)\theta_{w,w}\r
 
 Let $\pi$ and $\rho$ be irreducible representations of a unital C*-algebra $A$ on $H$ and $K$ that are not unitarily equivalent, $X\in B(H)$ and $Y\in B(K)$ with $\|X\|\leq1$ and $\|Y\|\leq1$, $\xi\in H$, $\eta\in K$ and $\varepsilon>0$. There is $a\in A$ with $\|a\|\leq1$, $\|\pi(a)\xi-X\xi\|<\varepsilon$ and $\|\rho(a)\eta-Y\eta\|<\varepsilon$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_le_one_of_disjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/DisjointRepresentations.lean#L99-L197).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_norm_le_one_of_disjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator/DisjointRepresentations.lean#L99-L197).
 :::
 
 :::{prf:proof}
@@ -190,7 +190,7 @@ Let $f$ and $g$ be pure states of a unital C*-algebra $A$.
 
 - (b) If they are not unitarily equivalent, then $\|f-g\|=2$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L76-L113); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_9_pure_state_norm_lt_two`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L119-L145); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.pureState_norm_sub_eq_two_of_not_gns_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L276-L287).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L76-L113); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_9_pure_state_norm_lt_two`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L119-L145); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.pureState_norm_sub_eq_two_of_not_gns_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L276-L287).
 :::
 
 :::{prf:proof}
@@ -213,7 +213,7 @@ A C*-algebra $A$ without unit is treated through its unitisation. A pure state $
 
 Let $A$ be a separable C*-algebra, with unit or not, and $P(A)$ the space of its pure states with the weak* topology. The set of all $(f,g)\in P(A)\times P(A)$ with unitarily equivalent Gelfand–Naimark–Segal representations is a countable union of closed subsets of $P(A)\times P(A)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L210-L234).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover`](https://github.com/eulogica/PaperFormalizerToolkit/blob/fdb6f38a49b764ef5e150450295fe4858770b9ba/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L210-L234).
 :::
 
 :::{prf:proof}
@@ -232,4 +232,4 @@ so $(f,g)\in C_n$.
 The unitary group of a separable unital C*-algebra is a Polish group for the norm, and it acts continuously on the Polish space of pure states. By {prf:ref}`thm-ueq-glimm-kadison` and {prf:ref}`thm-ueq-farah` equivalence of pure states is an $F_\sigma$ orbit relation of this action. In this form the relation enters the proof of {prf:ref}`thm-dsp-ch-spectra`.
 
 % formalisation-note
-Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator) (commit `4a4a2a5`, Lean 4.33.0 with Mathlib), in the files `StarHomLift`, `Bicommutant`, `KaplanskyDensity`, `Intertwiners`, `CompactsInRange` and `DisjointRepresentations` of `Toolkit/Foundations/Operator`, and the theorems of Glimm, Kadison and Farah in `PureStateOrbitPublishedResults`, in the folder of the paper on Dixmier's problem. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and unitary equivalence of two irreducible representations enters {prf:ref}`lem-ueq-disjoint-density` as the existence of a nonzero intertwining operator, which is the same by {prf:ref}`thm-ueq-schur`. The proofs replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where the results are quoted as {prf:ref}`thm-dsp-gns-uniqueness`, {prf:ref}`thm-dsp-schur-intertwiners`, {prf:ref}`thm-dsp-glimm-kadison-conjugacy` and {prf:ref}`thm-dsp-farah-fsigma`.
+Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/fdb6f38a49b764ef5e150450295fe4858770b9ba/Toolkit/Foundations/Operator) (commit `fdb6f38`, Lean 4.33.0 with Mathlib), in the files `StarHomLift`, `Bicommutant`, `KaplanskyDensity`, `Intertwiners`, `CompactsInRange` and `DisjointRepresentations` of `Toolkit/Foundations/Operator`, and the theorems of Glimm, Kadison and Farah in `PureStateOrbitPublishedResults`, in the folder of the paper on Dixmier's problem. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and unitary equivalence of two irreducible representations enters {prf:ref}`lem-ueq-disjoint-density` as the existence of a nonzero intertwining operator, which is the same by {prf:ref}`thm-ueq-schur`. The proofs replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where the results are quoted as {prf:ref}`thm-dsp-gns-uniqueness`, {prf:ref}`thm-dsp-schur-intertwiners`, {prf:ref}`thm-dsp-glimm-kadison-conjugacy` and {prf:ref}`thm-dsp-farah-fsigma`.

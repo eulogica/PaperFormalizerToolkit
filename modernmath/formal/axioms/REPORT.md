@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806
+commit: fdb6f38a49b764ef5e150450295fe4858770b9ba
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 19:08 UTC
+date: 2026-12-29 19:34 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 210 of 210 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 234 of 234 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 259 of 259 printed together (lean exit code 0)
+  Toolkit : 264 of 264 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -58,6 +58,7 @@ groups, run by hand:
 | `46-functional-analysis/17-toeplitz-algebras-creation-operators` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/18-glimm-dichotomy` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/19-averaging-irreducible-representations` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/20-universal-simple-spectrum` | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
@@ -256,6 +257,11 @@ No problems.
 
 
 ## `46-functional-analysis/19-averaging-irreducible-representations`
+
+No problems.
+
+
+## `46-functional-analysis/20-universal-simple-spectrum`
 
 No problems.
 
