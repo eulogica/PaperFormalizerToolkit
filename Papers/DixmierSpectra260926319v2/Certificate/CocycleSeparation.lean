@@ -153,17 +153,44 @@ theorem pureState_borelReduces_cocycleRelationEInfinity (D : Type u) [NonUnitalC
     (pureState_borelReduces_unitaryDualEquivalent (ULift.{0} (FreeGroup ℕ)))).trans h1).trans
       unitaryDual_free_borelReduces_cocycleRelationEInfinity
 
+section Arbitrary
+
+variable {X : Type u} [MeasurableSpace X] [StandardBorelSpace X] (μ : Measure X)
+  [IsProbabilityMeasure μ] (G : Type) [Group G] [Countable G] [MulAction G X]
+  [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ]
+
+/-- [The equivalence of the irreducible cocycles of the orbit equivalence relation of every
+measure-preserving Borel action of a countable group on a standard Borel probability space reduces
+to the unitary dual of the free group of infinite rank](goal). -/
+theorem unitaryCocycle_borelReduces_unitaryDual_free :
+    BorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
+      (H := FixedHilbert none)) (UnitaryDualEquivalent (G := FreeGroup ℕ)) := by
+  obtain ⟨K, _, _, -, h⟩ := unitaryCocycle_exists_reduction (μ := μ) (G := G)
+  obtain ⟨f, hf, -, hfQ⟩ := unitaryDual_exists_reduction_to_free K
+  exact h.trans ⟨f, hf, hfQ⟩
+
 /-- [The equivalence of the irreducible cocycles of the orbit equivalence relation of every
 measure-preserving Borel action of a countable group on a standard Borel probability space reduces
 to that of E∞](goal). -/
-theorem unitaryCocycle_borelReduces_cocycleRelationEInfinity {X : Type u} [MeasurableSpace X]
-    [StandardBorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (G : Type) [Group G]
-    [Countable G] [MulAction G X] [MeasurableConstSMul G X] [SMulInvariantMeasure G X μ] :
+theorem unitaryCocycle_borelReduces_cocycleRelationEInfinity :
     BorelReduces (IrreducibleCocycle.Equivalent (E := OrbitPair G) (μ := μ)
-      (H := FixedHilbert none)) cocycleRelationEInfinity := by
-  obtain ⟨K, _, _, -, h⟩ := unitaryCocycle_exists_reduction (μ := μ) (G := G)
-  obtain ⟨f, hf, -, hfQ⟩ := unitaryDual_exists_reduction_to_free K
-  exact (h.trans ⟨f, hf, hfQ⟩).trans unitaryDual_free_borelReduces_cocycleRelationEInfinity
+      (H := FixedHilbert none)) cocycleRelationEInfinity :=
+  (unitaryCocycle_borelReduces_unitaryDual_free μ G).trans
+    unitaryDual_free_borelReduces_cocycleRelationEInfinity
+
+end Arbitrary
+
+attribute [local instance] arrowAction in
+/-- **The cocycles of E∞**: [the equivalence of the irreducible unitary cocycles of E∞ and the
+unitary dual of the free group of infinite rank reduce to each other](goal). -/
+theorem cocycleRelationEInfinity_borelBireducible_free :
+    BorelReduces cocycleRelationEInfinity (UnitaryDualEquivalent (G := FreeGroup ℕ)) ∧
+      BorelReduces (UnitaryDualEquivalent (G := FreeGroup ℕ)) cocycleRelationEInfinity := by
+  refine ⟨?_, unitaryDual_free_borelReduces_cocycleRelationEInfinity⟩
+  have := measurableConstSMul_shift (G := FreeGroup (Fin 2)) (A := Bool)
+  have := smulInvariantMeasure_shift (G := FreeGroup (Fin 2)) fairCoin
+  exact unitaryCocycle_borelReduces_unitaryDual_free
+    (Measure.infinitePi fun _ : FreeGroup (Fin 2) ↦ fairCoin) (FreeGroup (Fin 2))
 
 /-- [The equivalence of the irreducible cocycles of E∞ does not reduce to the equivalence of the
 pure states of the CAR algebra](goal). -/
