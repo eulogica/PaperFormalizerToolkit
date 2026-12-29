@@ -121,6 +121,7 @@ public import Toolkit.Foundations.Topology.IdealUniformization
 public import Toolkit.Foundations.Topology.LocallyCompact
 public import Toolkit.Foundations.Topology.LusinNovikov
 public import Toolkit.Foundations.Topology.PolishOpenImage
+public import Toolkit.Foundations.Topology.SmallTranslations
 public import Toolkit.Foundations.External.TauCeti.Topology.Baire.KuratowskiUlam
 
 /-!
