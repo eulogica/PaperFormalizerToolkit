@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds twenty-three encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Fifteen, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds twenty-four encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Sixteen, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -23,7 +23,7 @@ Results of the papers:
 | --- | --- | --- | ---: | ---: | ---: |
 | Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 128 | 88 | 128 |
 | Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 18 | 55 |
-| Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 56 | 88 |
+| Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 58 | 88 |
 | Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 18 | 46 |
 | A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 45 | 69 |
 
@@ -39,6 +39,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | The Archbold–Kaniuth formula for upper multiplicity | Moore groups | `22-topological-groups/09-archbold-kaniuth-formula` | 24 | 22 | 23 |
 | Unitary representations of direct products | Moore groups | `22-topological-groups/10-duals-direct-products` | 19 | 17 | 18 |
 | Compact normal subgroups with Abelian quotient | Moore groups | `22-topological-groups/11-compact-by-abelian-groups` | 11 | 9 | 10 |
+| The structure of Moore groups | Moore groups | `22-topological-groups/12-structure-moore-groups` | 32 | 28 | 31 |
 | Pure states, ideals and the primitive ideal space | Moore groups; liminary C*-algebras | `46-functional-analysis/04-primitive-ideal-space` | 16 | 15 | 15 |
 | Hereditary subalgebras and their representations | Moore groups; liminary C*-algebras | `46-functional-analysis/05-hereditary-subalgebras` | 13 | 10 | 12 |
 | Traces and ranks along convergent representations | Moore groups; liminary C*-algebras | `46-functional-analysis/06-trace-estimate-rank-functions` | 11 | 10 | 10 |
@@ -59,13 +60,13 @@ Background from the libraries:
 
 "Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
 
-Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisation of universal valued Abelian groups declares no axioms, but some cited results are hypotheses of its theorems. The formalisation of the paper on Moore groups still assumes three published results as axioms, and one of them is used in its main theorem. In the other two papers some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisation of universal valued Abelian groups declares no axioms, but some cited results are hypotheses of its theorems. In the formalisation of the paper on Moore groups, every result of the paper is proved from Lean's standard axioms alone; two published results, quoted on its page but not used in these proofs, are still assumed as axioms. In the other two papers some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
 
 ## Pinned commits
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `a8d9e3fee874905d371d4344012214cbc0c5acd7` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `458859ded86ec3c0997042062505920b947dcf1e` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -150,7 +151,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` for the papers on universal valued Abelian groups and on complexity classes of Polish subgroups comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. The output for the papers on Dixmier's problem and on liminary and preliminary C*-algebras comes from a run of 28 December 2026 on commit `4cbfaac`. The Lean sources of these four papers are the same in the commit `a8d9e3f` that the pages link to. The output for the paper on Moore groups and for `Toolkit/` comes from a run of 28 December 2026 on that commit. Lean checked all 925 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` for the papers on universal valued Abelian groups and on complexity classes of Polish subgroups comes from a run of 27 December 2026 on toolkit commit `6f9bef5`. The output for the papers on Dixmier's problem and on liminary and preliminary C*-algebras comes from a run of 28 December 2026 on commit `4cbfaac`. The Lean sources of these four papers are the same in the commit `458859d` that the pages link to. The output for the paper on Moore groups and for `Toolkit/` comes from a run of 29 December 2026 on that commit. Lean checked all 977 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

@@ -22,8 +22,8 @@ run again, by hand:
   date: 2026-12-28 21:51 UTC
 
 run again, by hand:
-  PedersenFellMooreRanks : 340 of 340 printed together (lean exit code 0)
-  Toolkit : 71 of 71 printed together (lean exit code 0)
-  commit: a8d9e3fee874905d371d4344012214cbc0c5acd7
+  PedersenFellMooreRanks : 387 of 387 printed together (lean exit code 0)
+  Toolkit : 76 of 76 printed together (lean exit code 0)
+  commit: 458859ded86ec3c0997042062505920b947dcf1e
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-28 22:54 UTC
+  date: 2026-12-29 00:02 UTC

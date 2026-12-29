@@ -157,11 +157,24 @@
 'Toolkit.Tricks.Topology.StructuralSupport.finite_commutator_of_center_finiteIndex' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Tricks.Topology.StructuralSupport.dense_compact_derivedClosure_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Topology.StructuralSupport.dense_compact_embedding_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Tricks.Topology.exists_irreducible_unitary_separating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.robertsonStatement]
+ Quot.sound]
+'Toolkit.Tricks.Topology.isMaximallyAlmostPeriodic_of_isMoore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.PedersenFellMooreRanks.robertsonStatement]
+ Quot.sound]
+'Toolkit.Tricks.Topology.isTopologicallyCharacteristic_relativelyCompactConjugacySubgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

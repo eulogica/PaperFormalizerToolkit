@@ -1215,18 +1215,15 @@ cor:fmr-fell-rank-form:
       Hypotheses: separable Type I algebra and existence of a positive local section at the point; the value lies in the ordinals with a top element. Lean marker `-- @node: thm:frank-form`. Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-20
 thm:fmr-robertson:
-  - decl: Papers.PedersenFellMooreRanks.CitedClaims.robertsonStatement
+  - decl: [Papers.PedersenFellMooreRanks.robertsonStatement, Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The compact-target map is a continuous injective homomorphism. The formalisation assumes it: axiom `robertsonStatement` (Robertson 1969, Theorem 1). Lean marker `-- @node: thm:robertson`.
-    checked: 2026-12-20
-  - decl: Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex
-    source: paperformalizertoolkit
-    match: related
-    note: >-
-      Robertson's Theorem 1 restated in the Toolkit staging run `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson` (module `MooreGroups`), for locally compact Hausdorff groups, with the Takahashi condition written out as a continuous injective homomorphism into a compact Hausdorff group together with compact closure of the commutator subgroup; the Moore property is defined there directly (every irreducible strongly continuous unitary representation on a complex Hilbert space is finite dimensional). It is not a proof of the theorem: Lean's `#print axioms` shows that it depends on the axiom `robertsonStatement`, which states the theorem and which the staging modules import from the paper's formalisation. The paper's formalisation does not use it.
-    checked: 2026-12-27
+      Characteristic means invariant under all automorphisms of the topological group, as in the
+      cited paper. The second declaration states the theorem in the terms of the toolkit; the first
+      is derived from it. Lean marker `-- @quoted-node: thm:robertson`. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:fmr-moore-finite-index:
   - decl: Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source
     source: paperformalizertoolkit
@@ -1272,15 +1269,15 @@ thm:fmr-pedersen-length-bound:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-length-bound`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-length-bound`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 thm:fmr-pedersen-rank-bound:
   - decl: Papers.PedersenFellMooreRanks.pedersenRank_lt_omega_sq
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-rank-bound`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Hypothesis: second countable Moore group. Lean marker `-- @node: thm:pedersen-rank-bound`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 prop:fmr-fell-below-pedersen:
   - decl: Papers.PedersenFellMooreRanks.fellRank_le_pedersenRank
     source: paperformalizertoolkit
@@ -1319,8 +1316,8 @@ cor:fmr-fell-rank-moore-form:
     source: paperformalizertoolkit
     match: same
     note: >-
-       No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+       No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 def:fmr-fc-subgroup:
   - decl: Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup
     source: paperformalizertoolkit
@@ -1333,8 +1330,8 @@ lem:fmr-fc-subgroup-open:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Proved in Lean from Robertson's theorem. Lean marker `-- @node: lem:fc-subgroup-open-finite-index`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Proved in Lean from Robertson's theorem. Lean marker `-- @node: lem:fc-subgroup-open-finite-index`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 lem:fmr-archbold-kaniuth:
   - decl: [Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement, Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert]
     source: paperformalizertoolkit
@@ -1343,9 +1340,9 @@ lem:fmr-archbold-kaniuth:
       The second declaration proves the statement
       `CitedClaims.archboldKaniuthMultiplicityStatement` used in the proof of the Fell
       constraint (Lean marker `-- @node: lem:archbold-kaniuth-upper-multiplicity`), with
-      induction from the open subgroup of finite index. Its proof rests on the axiom
-      `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-28
+      induction from the open subgroup of finite index. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:fmr-frobenius-bound:
   - decl: Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound
     source: paperformalizertoolkit
@@ -1358,8 +1355,8 @@ prop:fmr-fell-constraint:
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: prop:fell-constraint`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+       Lean marker `-- @node: prop:fell-constraint`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 lem:fmr-product-duals:
   - decl: Papers.PedersenFellMooreRanks.productDualIdentification
     source: paperformalizertoolkit
@@ -1393,8 +1390,8 @@ lem:fmr-product-pedersen:
     source: paperformalizertoolkit
     match: same
     note: >-
-       Lean marker `-- @node: lem:product-p`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+       Lean marker `-- @node: lem:product-p`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 lem:fmr-compact-groups:
   - decl: [Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional, Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds]
     source: paperformalizertoolkit
@@ -1455,8 +1452,8 @@ prop:fmr-dihedral-ranks:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 prop:fmr-fell-rank-one-products:
   - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank
     source: paperformalizertoolkit
@@ -1468,8 +1465,8 @@ prop:fmr-fell-rank-one-products:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2
     source: paperformalizertoolkit
     match: related
@@ -1619,8 +1616,8 @@ prop:fmr-second-family:
     source: paperformalizertoolkit
     match: same
     note: >-
-      States the result for every prime k > m and admissible p and r, with the convention hypotheses for both families. Lean marker `-- @node: prop:proposition-6`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      States the result for every prime k > m and admissible p and r, with the convention hypotheses for both families. Lean marker `-- @node: prop:proposition-6`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 prop:fmr-remaining-pairs:
   - decl: Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks
     source: paperformalizertoolkit
@@ -1632,21 +1629,21 @@ prop:fmr-remaining-pairs:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 2. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Item 2. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Item 3. No paper-level marker (auxiliary declaration). Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Item 3. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 thm:fmr-classification:
   - decl: Papers.PedersenFellMooreRanks.classification
     source: paperformalizertoolkit
     match: same
     note: >-
-      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-20
+      Ordinals in Ordinal.{1}; a Moore group is required to be a second countable locally compact Hausdorff group with a separable Type I group algebra, which is proved for Moore groups; the realising products are finite products of finite discrete groups, SU(2), the infinite dihedral group and semidirect products of C^d by finite discrete groups. The hypothesis `classification_ordinals` is trivial, and the convention hypotheses of Propositions 6.10-6.12 are discharged in the proof. Lean marker `-- @node: thm:classification`. Its proof uses no axiom beyond those of Lean and Mathlib.
+    checked: 2026-12-29
 
 # 03-compact-groups-representations
 def:bgg-haar-measure:
@@ -2776,8 +2773,8 @@ prop:akm-moore-commutators:
     source: paperformalizertoolkit
     match: same
     note: >-
-      Its proof rests on the axiom `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-28
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 
 lem:akm-orthonormal:
   - decl: Papers.PedersenFellMooreRanks.exists_orthonormal_intertwiners
@@ -2811,9 +2808,9 @@ thm:akm-formula:
     match: same
     note: >-
       The first declaration measures the multiplicity by coinduction and the second by the
-      Hilbert space of the induced representation. Its proof rests on the axiom
-      `robertsonStatement` (Robertson 1969, Theorem 1).
-    checked: 2026-12-28
+      Hilbert space of the induced representation. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 
 lem:pdp-fubini:
   - decl: Papers.PedersenFellMooreRanks.HaarProduct.exists_iterated_eq
@@ -3067,3 +3064,281 @@ thm:cba-pahor:
       of the group. No `sorry` and no axioms other than `propext`, `Classical.choice` and
       `Quot.sound`.
     checked: 2026-12-28
+
+# 12-structure-moore-groups
+def:rob-separated:
+  - decl: [Papers.PedersenFellMooreRanks.SeparatesConjugates, Papers.PedersenFellMooreRanks.CoversConjugates, Papers.PedersenFellMooreRanks.IsBoundedInvariantNhd]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The three definitions of the page. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-covering:
+  - decl: [Papers.PedersenFellMooreRanks.exists_separatesConjugates_or_coversConjugates, Papers.PedersenFellMooreRanks.CoversConjugates.not_separatesConjugates, Papers.PedersenFellMooreRanks.CoversConjugates.inv, Papers.PedersenFellMooreRanks.CoversConjugates.mul, Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isCompact, Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_invariant]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a), (b), the two assertions of (c), and the two assertions of (d); the last
+      declaration treats every relatively compact set that is invariant under conjugation. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-sequence:
+  - decl: Papers.PedersenFellMooreRanks.exists_subgroup_of_sequence
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-colouring:
+  - decl: Papers.PedersenFellMooreRanks.exists_coloring_commutator
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The partition is given by a map to a finite set. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-neumann:
+  - decl: Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_not_separates
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_covers
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      Step 2 of the proof as a statement of its own. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-squares:
+  - decl: Papers.PedersenFellMooreRanks.sum_norm_sq_le_of_kernel
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-approximate-vector:
+  - decl: Papers.PedersenFellMooreRanks.exists_approximate_vector
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The representations are those of a family that satisfy a given condition. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-almost-orthonormal:
+  - decl: Papers.PedersenFellMooreRanks.exists_linearIsometryEquiv_of_inner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-approximate-equivalence:
+  - decl: Papers.PedersenFellMooreRanks.exists_approximate_unitaryEquivalence
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The hypothesis on the representation is that it maps the algebra onto all operators of a
+      finite-dimensional space, which `irreducible_surjective` proves for the irreducible ones.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-dimension:
+  - decl: [Papers.PedersenFellMooreRanks.isClosed_finrank_le, Papers.PedersenFellMooreRanks.exists_irreducible_locally_maximal_finrank]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:rob-multiplier:
+  - decl: Papers.PedersenFellMooreRanks.IsGroupMultiplier
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-multipliers:
+  - decl: [Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_algebra, Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_group, Papers.PedersenFellMooreRanks.IsGroupMultiplier.add, Papers.PedersenFellMooreRanks.IsGroupMultiplier.mul, Papers.PedersenFellMooreRanks.IsGroupMultiplier.smul, Papers.PedersenFellMooreRanks.exists_continuous_translate]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The last declaration is part (b), the others are part (a). No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-transfer:
+  - decl: Papers.PedersenFellMooreRanks.sum_norm_sq_multiplier_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-frame:
+  - decl: Papers.PedersenFellMooreRanks.exists_group_frame
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-traces:
+  - decl: [Papers.PedersenFellMooreRanks.sum_inner_smul_eq_trace_smul, Papers.PedersenFellMooreRanks.exists_one_div_le_norm_trace]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:rob-trace-operator:
+  - decl: Papers.PedersenFellMooreRanks.traceOperator
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-trace-frame:
+  - decl: Papers.PedersenFellMooreRanks.exists_trace_frame
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-regular:
+  - decl: Papers.PedersenFellMooreRanks.exists_isCompact_regular_coefficient_lt
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-long-classes:
+  - decl: Papers.PedersenFellMooreRanks.exists_isCompact_norm_traceOperator_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-conjugacy:
+  - decl: [Papers.PedersenFellMooreRanks.exists_isCompact_not_separatesConjugates, Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isMoore]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+cor:rob-fc:
+  - decl: [Papers.PedersenFellMooreRanks.isOpen_relativelyCompactConjugacySubgroup, Papers.PedersenFellMooreRanks.finiteIndex_relativelyCompactConjugacySubgroup]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The subgroup is open, and it has finite index. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-burnside:
+  - decl: Papers.PedersenFellMooreRanks.mem_span_range_op
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-three:
+  - decl: [Papers.PedersenFellMooreRanks.exists_norm_sub_smul_one_le, Papers.PedersenFellMooreRanks.exists_norm_sub_one_le, Papers.PedersenFellMooreRanks.exists_norm_det_sub_lt]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a), (b) and (c). No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-rigidity:
+  - decl: Papers.PedersenFellMooreRanks.exists_commutator_rigidity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-compact-commutators:
+  - decl: Papers.PedersenFellMooreRanks.isCompact_closure_commutator_of_isCompact
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-necessity:
+  - decl: Papers.PedersenFellMooreRanks.exists_closed_normal_finiteIndex_isCompact_commutator
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rob-nonzero-integral:
+  - decl: Papers.PedersenFellMooreRanks.exists_irreducible_integral_ne_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-sufficiency:
+  - decl: Papers.PedersenFellMooreRanks.isMooreGroup_of_compact_commutator_closure
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-embedding:
+  - decl: [Toolkit.Tricks.Topology.exists_irreducible_unitary_separating, Toolkit.Tricks.Topology.isMaximallyAlmostPeriodic_of_isMoore]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+prop:rob-dense:
+  - decl: [Toolkit.Tricks.Topology.StructuralSupport.dense_compact_derivedClosure_le, Toolkit.Tricks.Topology.StructuralSupport.dense_compact_embedding_product]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The first declaration treats the commutator subgroup, the second the homomorphism into a
+      compact group. In the second, an injective continuous homomorphism of the quotient of G by
+      the closure of its commutator subgroup into a compact group is a hypothesis; it is
+      verified where the proposition is used, in the proof of
+      `isMoore_of_finiteIndex_isTakahashi`. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rob-robertson:
+  - decl: [Papers.PedersenFellMooreRanks.robertsonStatement, Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex, Toolkit.Tricks.Topology.isTopologicallyCharacteristic_relativelyCompactConjugacySubgroup, Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first two declarations are the equivalence, in the terms of the paper on Moore groups
+      and in those of the toolkit. The other two are the properties of the subgroup of the
+      elements with relatively compact conjugacy class. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
