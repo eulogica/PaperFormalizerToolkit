@@ -132,90 +132,103 @@ def:uvg-admissible:
     checked: 2026-12-20
 
 thm:uvg-niemiec-characterisation:
-  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily, Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Stated as a `Sort 0` definition and assumed, as a hypothesis, by every theorem on
-      G_r(N); the formalisation does not prove it (Niemiec, Theorem 1.1, in the form of
-      the paper's Theorem 2.1). For valid r and N it asserts a valued group satisfying
-      `UniversalGroupSpecification` (the four conditions; condition (4), required at
-      N = 0 only, through `DenseFiniteOrderElements`, marker
-      `-- @node: ass:characterizing-niemiec-groups-dense-torsion`), isometrically
-      isomorphic to the family member `WithValue (U r N) (v r N)`, and isometrically
-      isomorphic to every group satisfying the specification. Finite groups in conditions
-      (2) are those of the universe u. Lean marker `-- @node: thm:niemiec-characterization`;
-      parameter predicates `-- @node: ass:niemiec-characterization-r` and
-      `-- @node: ass:niemiec-characterization-n`. No axioms.
-    checked: 2026-12-20
-  - decl: Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification
+      The first declaration gives, for all r and N at once, a family of valued groups with
+      `niemiecCharacterization`: the member at (r, N) satisfies the four conditions, and so
+      does, up to isometric isomorphism, no other group. The second is the uniqueness for a
+      single pair (r, N). Finite groups in condition (2) are those of the universe u. No
+      axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification, Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization]
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      The four conditions of the theorem for a valued group (G, p); condition (3) extends
-      an isometric homomorphism between finite subgroups to an isometric additive
-      automorphism. Unlabelled helper with no `@node` marker. No axioms.
-    checked: 2026-12-20
+      The definitions used in the statement. The first lists the four conditions for a
+      valued group (G, p); condition (3) extends an isometric homomorphism between finite
+      subgroups to an isometric additive automorphism, and condition (4) is required at N =
+      0 only. The second says that the members of a family of valued groups, indexed by r
+      and N, satisfy these conditions and are determined by them up to isometric
+      isomorphism; the later theorems are stated for such a family. Lean marker of the
+      second `-- @node: thm:niemiec-characterization`. No axioms.
+    checked: 2026-12-29
 
 def:uvg-niemiec-group:
   - decl: Papers.NiemiecUniversalGroups260925151v1.rootGroup
     source: paperformalizertoolkit
     match: definition
     note: >-
-      The valued group `WithValue (U r 0) (v r 0)`, the member of the family at N = 0,
-      given the hypothesis `niemiecCharacterization U v`; the members for N ≥ 2 are used
-      directly as `WithValue (U r N) (v r N)`. Lean marker
-      `-- @node: def:exact-halves-in-g-r-0-local-group`. No axioms.
-    checked: 2026-12-20
+      The valued group `WithValue (U r 0) (v r 0)`, the member at N = 0 of a family of
+      valued groups with `niemiecCharacterization U v`; the members for N ≥ 2 are used
+      directly as `WithValue (U r N) (v r N)`. Such a family exists by
+      `exists_niemiecFamily`. Lean marker `-- @node: def:exact-halves-in-g-r-0-local-group`.
+      No axioms.
+    checked: 2026-12-29
 
 thm:uvg-extension-property:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For (H, q) in the class, a subgroup K closed in the metric of q and a continuous
+      additive map with compact closure of its range, it gives a continuous extension with
+      the same kernel, and continuous extensions that are topological embeddings or
+      isometries when the map is. The group is the member at (r, N) of a family with
+      `niemiecCharacterization` (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a
+      family exists by `exists_niemiecFamily`, and no other hypothesis is made. No axioms
+      beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
-      not prove it (Niemiec, Theorem 1.2(a)). For (H, q) in the class, a subgroup K closed
-      in the metric of q (`ExtensionClosedSubgroup`, marker
-      `-- @node: ass:extension-property-for-g-r-n-closed-subgroup`) and a continuous
-      additive map with compact closure of its range (`ExtensionCompactRangeHom`, marker
-      `-- @node: ass:extension-property-for-g-r-n-homomorphism`), it gives
-      `ExtensionConclusion`: a continuous extension with the same kernel, and continuous
-      extensions that are topological embeddings or isometries when the map is
-      (`ExtensionEmbeddingCase`, marker
-      `-- @node: ass:extension-property-for-g-r-n-embedding-case`). Lean marker
-      `-- @node: thm:extension-property-for-g-r-n`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition. Lean marker `--
+      @node: thm:extension-property-for-g-r-n`. No axioms.
+    checked: 2026-12-29
 
 prop:uvg-approximate-criterion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The conclusion is an isometric additive equivalence between `valuedCompletion G p` and
+      the member of the family. The group is the member at (r, N) of a family with
+      `niemiecCharacterization` (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a
+      family exists by `exists_niemiecFamily`, and no other hypothesis is made. No axioms
+      beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
-      not prove it (Niemiec, Proposition 3.10(C)). Condition (1) is
-      `ApproximateExtensionProperty` (marker
-      `-- @node: ass:characterizing-niemiec-groups-approximate-extension`), which asks for
-      an injective ε-almost isometric homomorphism ψ with p (ψ k - φ k) ≤ ε on K; condition
-      (2) is `DenseFiniteOrderElements`. The conclusion is an isometric additive
-      equivalence between `valuedCompletion G p` and the family member. Lean marker
-      `-- @node: prop:characterizing-niemiec-groups-in-terms-of-approximate-extension-property`.
-      No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition. Condition (1) is
+      `ApproximateExtensionProperty`, which asks for an injective ε-almost isometric
+      homomorphism ψ with p (ψ k - φ k) ≤ ε on K; condition (2) is
+      `DenseFiniteOrderElements`. Lean marker `-- @node:
+      prop:characterizing-niemiec-groups-in-terms-of-approximate-extension-property`. No
+      axioms.
+    checked: 2026-12-29
 
 lem:uvg-amalgamation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The amalgam is the quotient of the product by the elements of value zero, for the
+      largest semivalue that extends both values and vanishes on the elements to be
+      identified, truncated at 1 when r = 1. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
-      not prove it (Niemiec, Lemma 2.19). Its three clauses are the general amalgam, the
-      finite Q-valued amalgam (`AmalgamationFiniteValueCase`: 0 ∈ Q, Q dense, Q + Q ⊆ Q,
-      both groups finite and Q-valued; marker
-      `-- @node: ass:amalgamation-finite-q-valued-case`) and the finite amalgam; the
-      embeddings are isometric (`AmalgamationIsometricEmbeddings`, marker
-      `-- @node: ass:amalgamation-isometric-embeddings`). Lean marker
-      `-- @node: lem:amalgamation`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition. Its three clauses
+      are the general amalgam, the finite Q-valued amalgam (0 ∈ Q, Q dense, Q + Q ⊆ Q, both
+      groups finite and Q-valued) and the finite amalgam. Lean marker `-- @node:
+      lem:amalgamation`. No axioms.
+    checked: 2026-12-29
 
 def:uvg-extremely-amenable:
   - decl: Papers.NiemiecUniversalGroups260925151v1.Amenable
@@ -246,16 +259,13 @@ def:uvg-whirly-amenable:
     checked: 2026-12-20
 
 lem:uvg-whirly-extremely-amenable:
-  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications
+  - decl: Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable.extremelyAmenable
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The second conjunct states that every whirly amenable topological additive group is
-      extremely amenable. It is assumed as a hypothesis (of Corollary~\ref{cor:uvg-extremely-amenable-levy}
-      and Corollary~\ref{cor:uvg-extremely-amenable-exotic}) and not proved, although the
-      paper proves it in its text, as the entry does. Lean marker
-      `-- @node: ass:levy-whirly-extreme-amenability-implications`. No axioms.
-    checked: 2026-12-20
+      Stated for additive topological groups that need not be commutative. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
 
 lem:uvg-dense-torsion-amenable:
   - decl: Papers.NiemiecUniversalGroups260925151v1.amenable_of_denseFiniteOrder
@@ -338,36 +348,36 @@ def:uvg-exponent-condition:
     checked: 2026-12-20
 
 thm:uvg-melleray-tsankov:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The set of the values on a countable Abelian group whose completion is extremely
+      amenable is dense and G-delta, if the group has no exponent or satisfies the exponent
+      condition. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; the formalisation does
-      not prove it (Melleray and Tsankov, Theorem 6.4, in the completion form of the
-      paper's Theorem 2.5). For countable Abelian G (`CriterionCountableAbelian`, marker
-      `-- @node: ass:criterion-for-extreme-amenability-countable-abelian`) with no exponent,
-      or an exponent and the exponent condition (`CriterionExponentAlternative`, marker
-      `-- @node: ass:criterion-for-extreme-amenability-alternatives`), the set
-      `ExtremelyAmenableCompletionValues G ⊤` of values whose completion is extremely
-      amenable is dense and G-delta. Lean marker
-      `-- @node: thm:criterion-for-extreme-amenability`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition, in the completion
+      form of the paper's Theorem 2.5. Lean marker `-- @node:
+      thm:criterion-for-extreme-amenability`. No axioms.
+    checked: 2026-12-29
 
 thm:uvg-bounded-criterion:
   - decl: Papers.NiemiecUniversalGroups260925151v1.genericBoundedCompletionExtremelyAmenable
     source: paperformalizertoolkit
     match: same
     note: >-
-      Dense and G-delta for `ExtremelyAmenableCompletionValues G 1`. The hypotheses on G
-      are `BoundedCompletionCountableAbelian` and `BoundedCompletionExponentAlternative`
-      (markers `-- @node: ass:generic-bounded-completion-countable-abelian` and
-      `-- @node: ass:generic-bounded-completion-alternatives`), and the declaration assumes
-      `genericExtremeAmenabilityCriterion` (Theorem~\ref{thm:uvg-melleray-tsankov}). The
-      G-delta part is a preimage under the inclusion of bounded values; density uses the
-      truncation min(1, μ). Lean marker
+      Dense and G-delta for `ExtremelyAmenableCompletionValues G 1`. The hypotheses on G are
+      `BoundedCompletionCountableAbelian` and `BoundedCompletionExponentAlternative`
+      (markers `-- @node: ass:generic-bounded-completion-countable-abelian` and `-- @node:
+      ass:generic-bounded-completion-alternatives`). The G-delta part is a preimage under
+      the inclusion of bounded values; density uses the truncation min(1, μ). Lean marker
       `-- @node: thm:generic-bounded-completion-is-extremely-amenable`. No axioms beyond
       Lean's.
-    checked: 2026-12-20
+    checked: 2026-12-29
 
 def:uvg-finite-classes:
   - decl: Papers.NiemiecUniversalGroups260925151v1.FiniteAbelianClass
@@ -490,25 +500,26 @@ thm:uvg-generic-completion:
       `Dense (NiemiecCompletionValues U v r N)` and membership in the residual filter of
       `invariantValues (gammaFraisse N) r`, where `NiemiecCompletionValues` is the set
       F_{r,N} of values whose completion is isometrically additively equivalent to G_r(N).
-      Hypotheses: `niemiecCharacterization` (Theorem~\ref{thm:uvg-niemiec-characterisation}),
-      `niemiecApproximateCharacterization` (Proposition~\ref{prop:uvg-approximate-criterion})
-      and `valuedAmalgamation` (Lemma~\ref{lem:uvg-amalgamation}). Lean marker
-      `-- @node: thm:generic-metric-completion-is-isomorphic-to-niemiecs-universal-group`.
-      No axioms beyond Lean's.
-    checked: 2026-12-20
+      The group is the member at (r, N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      thm:generic-metric-completion-is-isomorphic-to-niemiecs-universal-group`. No axioms
+      beyond Lean's.
+    checked: 2026-12-29
 
 thm:uvg-extremely-amenable:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtremelyAmenable
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypotheses: `niemiecCharacterization`, `niemiecApproximateCharacterization`,
-      `genericExtremeAmenabilityCriterion` (Theorem~\ref{thm:uvg-melleray-tsankov}) and
-      `valuedAmalgamation`. The proof intersects the residual sets of
-      Theorem~\ref{thm:uvg-generic-completion} and of Theorem~\ref{thm:uvg-melleray-tsankov}
-      or Theorem~\ref{thm:uvg-bounded-criterion}, after transporting Γ_N to the universe u.
-      Lean marker `-- @node: thm:extreme-amenability-of-g-r-n`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      The proof intersects the residual sets of Theorem~\ref{thm:uvg-generic-completion} and
+      of Theorem~\ref{thm:uvg-melleray-tsankov} or Theorem~\ref{thm:uvg-bounded-criterion},
+      after transporting Γ_N to the universe u. The group is the member at (r, N) of a
+      family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      thm:extreme-amenability-of-g-r-n`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 def:uvg-concentration-function:
   - decl: Papers.NiemiecUniversalGroups260925151v1.concentrationFunction
@@ -544,43 +555,44 @@ def:uvg-levy-group:
     checked: 2026-12-20
 
 thm:uvg-talagrand:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a countable X with all sets measurable, a probability measure and product laws on
+      the powers X^n with the normalised Hamming metric: the bound 2 exp(-ε² n) on the
+      concentration function and the L\'evy property. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Prop` and assumed as a hypothesis (of Theorem~\ref{thm:uvg-levy} and its
-      consequences); the formalisation does not prove it. For a countable X with all sets
-      measurable, a probability measure and product laws on the powers X^n with the
-      normalised Hamming metric, it states the bound 2 exp(-ε² n) on the concentration
-      function and the L\'evy property. Its docstring gives no source; the paper cites
-      Talagrand, Proposition 2.1.1, through Pestov and Schneider, Example 3.3. Lean marker
-      `-- @node: ass:discrete-product-concentration`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition. Lean marker `--
+      @node: ass:discrete-product-concentration`. No axioms.
+    checked: 2026-12-29
 
 thm:uvg-levy-whirly:
-  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      The first conjunct states that every additive group with a metric that is a L\'evy
-      group is whirly amenable; assumed as a hypothesis, not proved (Glasner, Tsirelson and
-      Weiss, Remark 1.4). Lean marker
-      `-- @node: ass:levy-whirly-extreme-amenability-implications`. No axioms.
-    checked: 2026-12-20
+      For additive groups with a metric that are L\'evy groups; the group need not be
+      commutative. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 thm:uvg-levy:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecLevy
     source: paperformalizertoolkit
     match: same
     note: >-
-      `LevyGroup (WithValue (U r N) (v r N))`. Hypotheses: `niemiecCharacterization`,
-      `niemiecExtensionProperty` (Theorem~\ref{thm:uvg-extension-property}) and
-      `DiscreteProductConcentration` (Theorem~\ref{thm:uvg-talagrand}). The chain of finite
-      subgroups is built by `exists_finite_levy_chain` (Helpers/LevyConstruction.lean) and
-      the estimate by `finiteUniform_hamming_gaussian` and
-      `levySequence_of_gaussian_bound`. Lean marker `-- @node: thm:niemiec-groups-are-levy`.
-      No axioms beyond Lean's.
-    checked: 2026-12-20
+      `LevyGroup (WithValue (U r N) (v r N))`. The chain of finite subgroups is built by
+      `exists_finite_levy_chain` (Helpers/LevyConstruction.lean) and the estimate by
+      `finiteUniform_hamming_gaussian` and `levySequence_of_gaussian_bound`. The group is
+      the member at (r, N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      thm:niemiec-groups-are-levy`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 cor:uvg-extremely-amenable-levy:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecWhirlyAndExtremelyAmenable
@@ -615,15 +627,13 @@ def:uvg-strongly-exotic:
     checked: 2026-12-20
 
 thm:uvg-exotic-implications:
-  - decl: Papers.NiemiecUniversalGroups260925151v1.ExoticWhirlyImplications
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic, Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic]
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Both implications, for topological additive groups; assumed as a hypothesis, not
-      proved (Schneider and Solecki, Remark 5.7, as cited by the paper; the first
-      implication is immediate from the definitions). Lean marker
-      `-- @node: ass:exotic-whirly-amenability-implications`. No axioms.
-    checked: 2026-12-20
+      One declaration for each implication, for additive topological groups that need not be
+      commutative. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 def:uvg-submeasure:
   - decl: Papers.NiemiecUniversalGroups260925151v1.BooleanSubmeasure
@@ -653,51 +663,61 @@ def:uvg-l-zero:
     checked: 2026-12-20
 
 thm:uvg-herer-christensen:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Boolean algebra is the algebra of the events that depend on finitely many factors
+      of an infinite product of finite sets, and the submeasure of an event is the least
+      total weight of a cover by basic events. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved (Herer and
-      Christensen, Corollary, p. 205; Schneider and Solecki, Corollary A.9). Lean marker
-      `-- @node: lem:pathological-submeasure-existence-herer-christensen`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the previous declaration, as a definition. Lean marker `--
+      @node: lem:pathological-submeasure-existence-herer-christensen`. No axioms.
+    checked: 2026-12-29
 
 thm:uvg-schneider-solecki:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For every pathological submeasure, on a Boolean algebra that need not be countable,
+      and every N ≥ 1; the Hilbert spaces are complex. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved (Schneider and
-      Solecki, Theorem 5.5). It is stated for non-zero pathological submeasures on countable
-      Boolean algebras and N ≥ 2 (`SubmeasureExponentParameter`, marker
-      `-- @node: ass:properties-of-g-n-exponent`), the case used. Lean marker
-      `-- @node: lem:strong-exoticity-submeasure-groups-schneider-solecki`. No axioms.
-    checked: 2026-12-20
+      The case of non-zero pathological submeasures on countable Boolean algebras and N ≥ 2,
+      as a definition. Lean marker `-- @node:
+      lem:strong-exoticity-submeasure-groups-schneider-solecki`. No axioms.
+    checked: 2026-12-29
 
 prop:uvg-l-zero-properties:
   - decl: Papers.NiemiecUniversalGroups260925151v1.propertiesOfSubmeasureGroup
     source: paperformalizertoolkit
     match: same
     note: >-
-      The four properties, with (2) as a closed embedding `submeasureConstantMap` of
-      `ZMod N` and (4) as N • g = 0 and class O_0 for the norm of the completion. Parts (1),
-      (2) and (4) are proved; part (3) comes from the hypothesis
-      `submeasureGroupStrongExoticity` (Theorem~\ref{thm:uvg-schneider-solecki}); the
-      declaration also takes `pathologicalSubmeasureExists` as a hypothesis, unused in the
-      statement. Lean marker `-- @node: prop:properties-of-g-n`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      The four properties, with (2) as a closed embedding `submeasureConstantMap` of `ZMod
+      N` and (4) as N • g = 0 and class O_0 for the norm of the completion. No hypotheses
+      beyond the statement. Lean marker `-- @node: prop:properties-of-g-n`. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
 
 thm:uvg-strongly-exotic:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecStronglyExotic
     source: paperformalizertoolkit
     match: same
     note: >-
-      Hypotheses: `niemiecCharacterization`, `niemiecExtensionProperty`,
-      `pathologicalSubmeasureExists` (Theorem~\ref{thm:uvg-herer-christensen}) and
-      `submeasureGroupStrongExoticity` (Theorem~\ref{thm:uvg-schneider-solecki}). The
-      bounded value on L^0 is the truncation of its norm (`boundedNormValue_homeomorph`).
-      Lean marker `-- @node: thm:g-r-n-is-strongly-exotic`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      The bounded value on L^0 is the truncation of its norm
+      (`boundedNormValue_homeomorph`). The group is the member at (r, N) of a family with
+      `niemiecCharacterization` (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a
+      family exists by `exists_niemiecFamily`, and no other hypothesis is made. Lean marker
+      `-- @node: thm:g-r-n-is-strongly-exotic`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 cor:uvg-extremely-amenable-exotic:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExoticWhirlyAndExtremelyAmenable
@@ -735,23 +755,27 @@ lem:uvg-exact-halves:
     match: same
     note: >-
       An alias of `exactHalves` (Helpers/ExactHalves.lean), for r with
-      `ExactHalvesDiameterParameter r` (marker `-- @node: ass:exact-halves-in-g-r-0-r`).
-      Hypotheses: `niemiecCharacterization` and `niemiecExtensionProperty`. The value on the
-      extension by a half t of a is given by the explicit formula q(k) = p(k),
-      q(k + t) = p(a)/2 + min(p(k), p(k + a)) (`halfWordValue`), truncated at 1 when r = 1;
-      the proof in the entry uses the same formula. Lean marker
-      `-- @node: lem:exact-halves-in-g-r-0`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      `ExactHalvesDiameterParameter r` (r = 1 or r = ⊤; marker `-- @node:
+      ass:exact-halves-in-g-r-0-r`). The value on the extension by a half t of a is given by
+      the explicit formula q(k) = p(k), q(k + t) = p(a)/2 + min(p(k), p(k + a))
+      (`halfWordValue`), truncated at 1 when r = 1; the proof in the entry uses the same
+      formula. The group is the member at (r, N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      lem:exact-halves-in-g-r-0`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 cor:uvg-dyadic-roots:
   - decl: Papers.NiemiecUniversalGroups260925151v1.dyadicRoots
     source: paperformalizertoolkit
     match: same
     note: >-
-      Stated for finite-order a in `rootGroup` and every n. Hypotheses:
-      `niemiecCharacterization` and `niemiecExtensionProperty`. Lean marker
-      `-- @node: thm:dyadic-roots`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      Stated for finite-order a in `rootGroup` and every n. The group is the member at (r,
+      N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      thm:dyadic-roots`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 thm:uvg-generically-monothetic:
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecGenericallyMonothetic
@@ -760,40 +784,57 @@ thm:uvg-generically-monothetic:
     note: >-
       `topologicalGenerators (rootGroup ...) ∈ residual (rootGroup ...)`: the comeagerness
       of Gen; the consequence that G_r(0) is monothetic is not a separate declaration (it is
-      drawn inside the proof of Corollary~\ref{cor:uvg-urysohn}). Hypotheses: `niemiecCharacterization` and
-      `niemiecExtensionProperty`. Lean marker
-      `-- @node: thm:g-r-0-is-generically-monothetic`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      drawn inside the proof of Corollary~\ref{cor:uvg-urysohn}). The group is the member at
+      (r, N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. Lean marker `-- @node:
+      thm:g-r-0-is-generically-monothetic`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 def:uvg-urysohn:
   - decl: Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification
     source: paperformalizertoolkit
     match: definition
     note: >-
-      For a family of metric spaces indexed by r: nonempty, complete, separable, of
-      diameter exactly 1 when r = 1, universal for separable metric spaces (bounded by 1
-      when r = 1) of the same universe, and ultrahomogeneous. The existence and uniqueness
-      of U_r are not formalised. Unlabelled helper with no `@node` marker. No axioms.
-    checked: 2026-12-20
+      For a family of metric spaces indexed by r: nonempty, complete, separable, of diameter
+      exactly 1 when r = 1, universal for separable metric spaces (bounded by 1 when r = 1)
+      of the same universe, and ultrahomogeneous. Unlabelled helper with no `@node` marker.
+      No axioms.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces
     source: paperformalizertoolkit
     match: definition
     note: >-
-      The member at r of a family satisfying the specification at every valid r. Lean
-      marker `-- @node: def:group-structure-on-urysohn-sphere-spaces`. No axioms.
-    checked: 2026-12-20
+      The member at r of a family satisfying the specification at every valid r. Lean marker
+      `-- @node: def:group-structure-on-urysohn-sphere-spaces`. No axioms.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The existence of the Urysohn spaces of diameter 1 and of infinite diameter, obtained
+      from the groups G_r(0). Their uniqueness is part of
+      Theorem~\ref{thm:uvg-niemiec-urysohn}. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 thm:uvg-niemiec-urysohn:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification, Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration is the first assertion, for N = 0 and N = 2. The second says
+      that every metric space satisfying `UrysohnSpecification` at r is isometric to G_r(0).
+      The group is the member at (r, N) of a family with `niemiecCharacterization`
+      (Theorem~\ref{thm:uvg-niemiec-characterisation}); such a family exists by
+      `exists_niemiecFamily`, and no other hypothesis is made. No axioms beyond Lean's.
+    checked: 2026-12-29
   - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry
     source: paperformalizertoolkit
-    match: statement
+    match: related
     note: >-
-      Stated as a `Sort 0` definition and assumed as a hypothesis; not proved. Only the
-      consequence for N = 0 is stated: for valid r, every metric space satisfying
-      `UrysohnSpecification` at r is isometric to G_r(0). This combines Niemiec's
-      Theorem 5.1 with the uniqueness of Urysohn spaces of a given diameter. Lean marker
-      `-- @node: lem:urysohn-isometry-niemiec-theorem-5-1`. No axioms.
-    checked: 2026-12-20
+      The statement proved by the second declaration, as a definition. Lean marker `--
+      @node: lem:urysohn-isometry-niemiec-theorem-5-1`. No axioms.
+    checked: 2026-12-29
 
 cor:uvg-urysohn:
   - decl: Papers.NiemiecUniversalGroups260925151v1.urysohnMonotheticLevyStronglyExotic
@@ -801,15 +842,12 @@ cor:uvg-urysohn:
     match: same
     note: >-
       For r with `ExactHalvesDiameterParameter r` (r = 1 or r = ⊤) and a metric space
-      satisfying `UrysohnSpecification` at r, there is an
-      `AddCommGroup` structure, so the group is moreover Abelian, making it a topological
-      group with invariant metric that is `Monothetic`, a `LevyGroup` and `StronglyExotic`.
-      Hypotheses: `niemiecCharacterization`, `niemiecExtensionProperty`,
-      `niemiecUrysohnIsometry` (Theorem~\ref{thm:uvg-niemiec-urysohn}),
-      `pathologicalSubmeasureExists`, `submeasureGroupStrongExoticity` and
-      `DiscreteProductConcentration`. Lean marker
-      `-- @node: thm:group-structure-on-urysohn-sphere`. No axioms beyond Lean's.
-    checked: 2026-12-20
+      satisfying `UrysohnSpecification` at r, there is an `AddCommGroup` structure, so the
+      group is moreover Abelian, making it a topological group with invariant metric that is
+      `Monothetic`, a `LevyGroup` and `StronglyExotic`. No other hypotheses; spaces with
+      this specification exist by `exists_urysohnSpaces`. Lean marker `-- @node:
+      thm:group-structure-on-urysohn-sphere`. No axioms beyond Lean's.
+    checked: 2026-12-29
 
 # 02-ranks-moore-groups
 def:fmr-unitary-dual:

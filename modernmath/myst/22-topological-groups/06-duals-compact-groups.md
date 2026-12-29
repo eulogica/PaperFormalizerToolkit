@@ -30,7 +30,7 @@ On a finite-dimensional space an operator commuting with an irreducible represen
 
 Let $\mathcal{R}$ be a set of bounded operators on a nonzero Hilbert space $H$ that is closed under adjoints and has no closed invariant subspace other than $0$ and $H$. Then every bounded operator on $H$ that commutes with $\mathcal{R}$ is a scalar multiple of the identity. In particular, a bounded operator commuting with an irreducible unitary representation of a group is a scalar.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_isSelfAdjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L28-L94); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L99-L120); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.exists_eq_smul_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L162-L168).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_isSelfAdjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L28-L94); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_eq_smul_one_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L99-L120); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.exists_eq_smul_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L162-L168).
 :::
 
 :::{prf:proof}
@@ -45,7 +45,7 @@ In general let $T$ commute with $\mathcal{R}$. As $\mathcal{R}$ is closed under 
 
 Let $\pi$ and $\sigma$ be irreducible unitary representations of a topological group $G$ and $T\colon H_\pi\to H_\sigma$ a nonzero bounded operator with $T\pi(x)=\sigma(x)T$ for all $x\in G$. Then $T$ is a scalar multiple of a unitary operator, and $\pi$ and $\sigma$ are equivalent.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.unitaryEquivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L172-L216).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.unitaryEquivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L172-L216).
 :::
 
 :::{prf:proof}
@@ -58,7 +58,7 @@ Taking adjoints, $T^*\sigma(x)=\pi(x)T^*$. So $T^*T$ commutes with $\pi$ and $TT
 
 If every operator of an irreducible unitary representation is a scalar, the representation has dimension one. In particular every irreducible unitary representation of an Abelian topological group has dimension one.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L220-L231); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L235-L239).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L220-L231); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.StronglyContinuousUnitaryRepresentation.IsIrreducible.finrank_eq_one_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SchurLemma.lean#L235-L239).
 :::
 
 :::{prf:proof}
@@ -88,7 +88,7 @@ $$
 
 and this number is positive for $\xi=v\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L30-L32); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average_op`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L56-L64); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.inner_average_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L78-L84); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.integral_norm_inner_sq_pos`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L87-L95).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L30-L32); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average_op`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L56-L64); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.inner_average_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L78-L84); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.integral_norm_inner_sq_pos`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L87-L95).
 :::
 
 :::{prf:proof}
@@ -101,7 +101,7 @@ The integrand is a continuous function of $x$ of norm at most $\|\xi\|\|v\|\|w\|
 
 Every irreducible unitary representation of a compact group is finite dimensional.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L99-L140); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L99-L140); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54).
 :::
 
 :::{prf:proof}
@@ -124,7 +124,7 @@ $$
 \int_G\langle\sigma(x)w,\eta\rangle\,\overline{\langle\pi(x)v,\xi\rangle}\,dx=0 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L145-L150); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.inner_average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L68-L74).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.average_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L145-L150); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CompactAverage.inner_average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L68-L74).
 :::
 
 :::{prf:proof}
@@ -137,7 +137,7 @@ By {prf:ref}`lem-cpd-average`, $A$ intertwines $\pi$ and $\sigma$, so it is zero
 
 The unitary dual of a compact group, with the Fell topology, is discrete.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactGroup_discreteTopology_unitaryDual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L176-L212); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactDual_discrete`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L67-L70).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactGroup_discreteTopology_unitaryDual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CompactGroupRepresentations.lean#L176-L212); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactDual_discrete`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L67-L70).
 :::
 
 :::{prf:proof}
@@ -156,7 +156,7 @@ where $A$ is the operator of {prf:ref}`lem-cpd-average`. If $\sigma$ is irreduci
 
 Every compact group is a Moore group, that is, all its irreducible unitary representations are finite dimensional, and its dual is a discrete space.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactGroup_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L34-L37).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactGroup_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L34-L37).
 :::
 
 :::{prf:proof}
@@ -165,4 +165,4 @@ This combines {prf:ref}`thm-cpd-finite-dimensional` and {prf:ref}`thm-cpd-discre
 :::
 
 % formalisation-note
-Every result of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers) (commit `5063f74`, Lean 4.33.0 with Mathlib), in the files `SchurLemma`, `CompactGroupRepresentations` and `CitedCompactGroups` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The group is any compact Hausdorff group, without countability assumptions. Mathlib's inner products are linear in the second variable, which conjugates the coefficients written here. In the formalisation of {cite}`CodenottiLupiniMilizia2026` these theorems prove {prf:ref}`lem-fmr-compact-groups`, of which the discreteness part was an axiom in an earlier version; the decomposition of an arbitrary unitary representation of a compact group into irreducible ones ({prf:ref}`thm-bgg-compact-finite-dimensional`) is not needed there and is not formalised.
+Every result of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers) (commit `8469243`, Lean 4.33.0 with Mathlib), in the files `SchurLemma`, `CompactGroupRepresentations` and `CitedCompactGroups` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The group is any compact Hausdorff group, without countability assumptions. Mathlib's inner products are linear in the second variable, which conjugates the coefficients written here. In the formalisation of {cite}`CodenottiLupiniMilizia2026` these theorems prove {prf:ref}`lem-fmr-compact-groups`, of which the discreteness part was an axiom in an earlier version; the decomposition of an arbitrary unitary representation of a compact group into irreducible ones ({prf:ref}`thm-bgg-compact-finite-dimensional`) is not needed there and is not formalised.

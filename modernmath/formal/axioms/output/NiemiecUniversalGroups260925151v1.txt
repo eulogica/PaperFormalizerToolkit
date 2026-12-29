@@ -20,6 +20,9 @@
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.pruferMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.gamma_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.torsion_classOZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.codedEmbeddingConditions' depends on axioms: [propext,
@@ -39,17 +42,38 @@
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Amenable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.NiemiecUniversalGroups260925151v1.ExoticWhirlyImplications' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.ExtremelyAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Monothetic' depends on axioms: [propext]
 'Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators' depends on axioms: [propext]
+'Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.finiteValue_inClassZero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications' depends on axioms: [propext,
+'Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Exotic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -59,6 +83,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.submeasureGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -72,6 +99,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -99,6 +132,15 @@
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.valueMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.valuedCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable.extremelyAmenable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.exactHalvesAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.gammaExponentHypothesesAnchor' depends on axioms: [propext,
  Classical.choice,

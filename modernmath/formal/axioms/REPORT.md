@@ -12,7 +12,7 @@ groups:
   ComplexityPolishSubgroups20261115 : 158 of 158 printed together (lean exit code 0)
   DixmierSpectra260926319v2 : run again later, see below
   LiminaryCharacterization20261113 : run again later, see below
-  NiemiecUniversalGroups260925151v1 : 76 of 76 printed together (lean exit code 0)
+  NiemiecUniversalGroups260925151v1 : run again later, see below
   PedersenFellMooreRanks : run again later, see below
   Toolkit : run again later, see below
 
@@ -32,12 +32,18 @@ run again, by hand:
   commit: 5063f74a683add89518ee867b6aeb6c8f6b67237
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
   date: 2026-12-29 00:37 UTC
+
+run again, by hand:
+  NiemiecUniversalGroups260925151v1 : 90 of 90 printed together (lean exit code 0)
+  commit: 846924398b2452b11d0236d641fa1370df594e3f
+  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+  date: 2026-12-29 01:54 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
-| `22-topological-groups/01-universal-valued-abelian-groups` | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 13 |
+| `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -87,21 +93,7 @@ Axioms beyond the standard ones, with the number of linked declarations that dep
 
 ## `22-topological-groups/01-universal-valued-abelian-groups`
 
-Links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis (the page should say so):
-
-* `Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation` (lem:uvg-amalgamation)
-* `Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications` (lem:uvg-whirly-extremely-amenable)
-* `Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization` (prop:uvg-approximate-criterion)
-* `Papers.NiemiecUniversalGroups260925151v1.ExoticWhirlyImplications` (thm:uvg-exotic-implications)
-* `Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty` (thm:uvg-extension-property)
-* `Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists` (thm:uvg-herer-christensen)
-* `Papers.NiemiecUniversalGroups260925151v1.LevyWhirlyExtremeImplications` (thm:uvg-levy-whirly)
-* `Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion` (thm:uvg-melleray-tsankov)
-* `Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization` (thm:uvg-niemiec-characterisation)
-* `Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification` (thm:uvg-niemiec-characterisation)
-* `Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry` (thm:uvg-niemiec-urysohn)
-* `Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity` (thm:uvg-schneider-solecki)
-* `Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration` (thm:uvg-talagrand)
+No problems.
 
 
 ## `22-topological-groups/02-ranks-moore-groups`

@@ -21,7 +21,7 @@ This entry contains:
 \item two families of semidirect products with higher Fell rank (Section~\ref{sec:fmr-families});
 \item the classification of the pairs of Fell and Pedersen ranks (Section~\ref{sec:fmr-classification}).
 \end{itemize}
-The results are formalised in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks}{PaperFormalizer toolkit}, and each statement links to its declaration.
+The results are formalised in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks}{PaperFormalizer toolkit}, and each statement links to its declaration.
 
 \subsection{Unitary duals and their topology}\label{sec:fmr-duals}
 
@@ -31,28 +31,28 @@ Groups are assumed locally compact and Hausdorff. Their representation theory is
 \uses{}
 Let $G$ be a topological group. A \emph{unitary representation} $\pi$ of $G$ is a complex Hilbert space $H_\pi$ together with a continuous homomorphism $\pi\colon G\to U(H_\pi)$, where the unitary group $U(H_\pi)$ carries the strong operator topology. Its \emph{dimension} $\dim(\pi)$ is the Hilbert dimension of $H_\pi$, a natural number or $\infty$. Two unitary representations are \emph{equivalent} if there is a $G$-equivariant unitary isomorphism between their spaces. A \emph{subrepresentation} is given by a closed $G$-invariant subspace, and $\pi$ is \emph{irreducible} if $H_\pi\neq\{0\}$ and its only subrepresentations are $\{0\}$ and $H_\pi$. The \emph{unitary dual} $\widehat G$ is the set of equivalence classes of irreducible unitary representations of $G$. For a C*-algebra $A$, representations are $*$-homomorphisms $\pi\colon A\to B(H_\pi)$, and equivalence, irreducibility and the dual $\widehat A$ are defined in the same way.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L52-L53}{\texttt{Papers.PedersenFellMooreRanks.GroupUnitaryRepresentation}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L44-L47}{\texttt{Papers.PedersenFellMooreRanks.UnitaryDual}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Representations.lean#L202-L203}{\texttt{Papers.PedersenFellMooreRanks.AlgebraDual}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L52-L53}{\texttt{Papers.PedersenFellMooreRanks.GroupUnitaryRepresentation}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L44-L47}{\texttt{Papers.PedersenFellMooreRanks.UnitaryDual}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Representations.lean#L202-L203}{\texttt{Papers.PedersenFellMooreRanks.AlgebraDual}}.
 \end{definition}
 
 \begin{lemma}[{\cite[I.3.1.1 and I.3.2.9]{Blackadar2006}}]\label{lem:fmr-unitary-topologies}
 \uses{def:fmr-unitary-dual}
 On the unitary group of a Hilbert space, the strong and the weak operator topologies coincide.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/UnitaryOperatorTopologies.lean#L93-L98}{\texttt{Papers.PedersenFellMooreRanks.unitaryStrongOperatorTopology\_eq\_weakOperatorTopology}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/UnitaryOperatorTopologies.lean#L93-L98}{\texttt{Papers.PedersenFellMooreRanks.unitaryStrongOperatorTopology\_eq\_weakOperatorTopology}}.
 \end{lemma}
 
 \begin{definition}[Full group C*-algebra]\label{def:fmr-group-cstar-algebra}
 \uses{def:fmr-unitary-dual}
 Let $G$ be a locally compact group with a left Haar measure. Every unitary representation $\pi$ of $G$ integrates to a $*$-representation of the convolution algebra $L^1(G)$, given by $\pi(f)=\int_G f(g)\pi(g)\,dg$. The \emph{full group C*-algebra} $C^*(G)$ is the completion of $L^1(G)$ for the norm $\|f\|=\sup_\pi\|\pi(f)\|$, the supremum being over all unitary representations of $G$; each unitary representation $\pi$ of $G$ extends to a representation of $C^*(G)$, its \emph{integrated form}, still denoted by $\pi$ \cite[II.10.2]{Blackadar2006}.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L27-L30}{\texttt{Papers.PedersenFellMooreRanks.GroupAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L75-L75}{\texttt{Papers.PedersenFellMooreRanks.groupAlgebraIdentification}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L27-L30}{\texttt{Papers.PedersenFellMooreRanks.GroupAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L75-L75}{\texttt{Papers.PedersenFellMooreRanks.groupAlgebraIdentification}}.
 \end{definition}
 
 \begin{lemma}[{\cite[II.10.2.2--II.10.2.4]{Blackadar2006}}]\label{lem:fmr-group-cstar-representations}
 \uses{def:fmr-group-cstar-algebra}
 Let $G$ be a locally compact group. The image of $L^1(G)$ is dense in $C^*(G)$, the integrated form of a unitary representation of $G$ is nondegenerate, and $\pi\mapsto\pi$ is a bijection from unitary representations of $G$ to nondegenerate representations of $C^*(G)$ that preserves equivalence, subrepresentations and irreducibility. In particular, the unitary duals $\widehat G$ and $\widehat{C^*(G)}$ are naturally identified.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAnalyticClaims.lean#L110-L129}{\texttt{Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic\_source}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAlgebra.lean#L237-L248}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_integrated\_form\_nondegenerate}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAlgebra.lean#L364-L386}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_full\_group\_representation\_classes\_equiv\_exists}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAnalyticClaims.lean#L110-L129}{\texttt{Papers.PedersenFellMooreRanks.blackadarFullGroupCStarAnalytic\_source}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAlgebra.lean#L237-L248}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_integrated\_form\_nondegenerate}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FullGroupCStarAlgebra.lean#L364-L386}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_full\_group\_representation\_classes\_equiv\_exists}}.
 \end{lemma}
 
 \begin{proof}
@@ -68,7 +68,7 @@ Let $A$ be a C*-algebra. A closed two-sided ideal of $A$ is \emph{primitive} if 
 \]
 \cite{Fell1960}. This relation defines a closure operation, hence a topology, both on $\widehat A$ and on $\operatorname{Prim}(A)$, the \emph{Fell topology}, and the map $\widehat A\to\operatorname{Prim}(A)$ sending the class of $\pi$ to $\ker(\pi)$ is continuous, open and surjective. For a locally compact group $G$, the dual $\widehat G$ receives the topology of $\widehat{C^*(G)}$, through the identification of Lemma~\ref{lem:fmr-group-cstar-representations}.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/DualTopology.lean#L104-L107}{\texttt{Papers.PedersenFellMooreRanks.weakContainmentData}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/DualTopology.lean#L104-L107}{\texttt{Papers.PedersenFellMooreRanks.weakContainmentData}}.
 \end{definition}
 
 Weak containment can also be defined within the representation theory of $G$, without C*-algebras \cite[Definition~F.1.1]{BekkaHarpeValette2008}; the two definitions agree.
@@ -77,7 +77,7 @@ Weak containment can also be defined within the representation theory of $G$, wi
 \uses{def:fmr-weak-containment}
 Let $G$ be a locally compact group, $\pi$ a unitary representation of $G$ and $\mathcal{S}$ a set of unitary representations of $G$. Then $\pi$ is weakly contained in $\mathcal{S}$, as a representation of $C^*(G)$, if and only if every function $g\mapsto\langle\pi(g)\xi,\xi\rangle$ with $\xi\in H_\pi$ is the limit, uniformly on compact subsets of $G$, of finite sums of functions $g\mapsto\langle\sigma(g)\eta,\eta\rangle$ with $\sigma\in\mathcal{S}$ and $\eta\in H_\sigma$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CoefficientKernelWeakContainment.lean#L106-L108}{\texttt{Papers.PedersenFellMooreRanks.coefficientKernelWeakContainment\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CoefficientKernelWeakContainment.lean#L106-L108}{\texttt{Papers.PedersenFellMooreRanks.coefficientKernelWeakContainment\_holds}}.
 \end{lemma}
 
 \begin{proof}
@@ -89,14 +89,14 @@ This is Theorem~\ref{thm:wkc-coefficients}.
 \uses{def:fmr-unitary-dual, lem:fmr-group-cstar-representations}
 A C*-algebra $A$ is \emph{Type I} (also called postliminal, or GCR) if $\pi(A)$ contains all compact operators on $H_\pi$ for every irreducible representation $\pi$ of $A$ \cite[Section~9.1]{Dixmier1977}, \cite[IV.1]{Blackadar2006}. It is \emph{preliminary} if all its irreducible representations are finite dimensional \cite{LupiniPreliminary2026}; such algebras are also called FDI. A locally compact group $G$ is a \emph{Moore group} if all its irreducible unitary representations are finite dimensional, that is, if $C^*(G)$ is preliminary, and it is \emph{Type I} if $C^*(G)$ is Type I.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L50-L51}{\texttt{Papers.PedersenFellMooreRanks.IsTypeIAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L55-L56}{\texttt{Papers.PedersenFellMooreRanks.IsPreliminaryAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L99-L100}{\texttt{Papers.PedersenFellMooreRanks.IsMooreGroup}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L104-L104}{\texttt{Papers.PedersenFellMooreRanks.IsTypeIGroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L50-L51}{\texttt{Papers.PedersenFellMooreRanks.IsTypeIAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L55-L56}{\texttt{Papers.PedersenFellMooreRanks.IsPreliminaryAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L99-L100}{\texttt{Papers.PedersenFellMooreRanks.IsMooreGroup}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupAlgebras.lean#L104-L104}{\texttt{Papers.PedersenFellMooreRanks.IsTypeIGroup}}.
 \end{definition}
 
 \begin{lemma}[{\cite[IV.1.3.3]{Blackadar2006}}]\label{lem:fmr-preliminary-liminal}
 \uses{def:fmr-type-i-preliminary}
 If every irreducible representation of a C*-algebra $A$ is finite dimensional, then $\pi(A)=B(H_\pi)$ for every irreducible representation $\pi$ of $A$. In particular, every preliminary C*-algebra is Type I, and every Moore group is Type I.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L90-L93}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_finiteIrreducibles\_are\_liminal}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L129-L162}{\texttt{Papers.LiminaryCharacterization20261113.finiteDimensional\_representation\_surjective}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L90-L93}{\texttt{Papers.PedersenFellMooreRanks.blackadar\_finiteIrreducibles\_are\_liminal}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/LiminaryCharacterization20261113/Helpers/FiniteRepresentationImage.lean#L129-L162}{\texttt{Papers.LiminaryCharacterization20261113.finiteDimensional\_representation\_surjective}}.
 \end{lemma}
 
 \begin{proof}
@@ -108,7 +108,7 @@ The first sentence is Theorem~\ref{thm:prm-finite-dimensional}, and it implies t
 \uses{def:fmr-type-i-preliminary, def:fmr-weak-containment}
 If a C*-algebra $A$ is Type I, then the map $\widehat A\to\operatorname{Prim}(A)$ is injective, hence a homeomorphism. Conversely, if $A$ is separable and this map is injective, then $A$ is Type I.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L62-L68}{\texttt{Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L71-L73}{\texttt{Papers.PedersenFellMooreRanks.typeIKernelCharacterization\_holds}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L34-L42}{\texttt{Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L62-L68}{\texttt{Papers.PedersenFellMooreRanks.typeIKernelCharacterizationStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L71-L73}{\texttt{Papers.PedersenFellMooreRanks.typeIKernelCharacterization\_holds}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L34-L42}{\texttt{Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph}}.
 \end{lemma}
 
 \begin{proof}
@@ -122,7 +122,7 @@ For a second countable Moore group $G$, Lemma~\ref{lem:fmr-preliminary-liminal} 
 \uses{def:fmr-type-i-preliminary}
 Every Moore group $G$ is the projective limit of its quotients $G/K$ by a directed family of compact normal subgroups $K$, where each $G/K$ has an open subgroup of finite index whose quotient by its centre is compact.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L195-L200}{\texttt{Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L205-L217}{\texttt{Papers.PedersenFellMooreRanks.mooreInverseLimitStructure\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L195-L200}{\texttt{Papers.PedersenFellMooreRanks.mooreInverseLimitStructureStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L205-L217}{\texttt{Papers.PedersenFellMooreRanks.mooreInverseLimitStructure\_holds}}.
 \end{lemma}
 
 \begin{proof}
@@ -138,7 +138,7 @@ The dual of a separable C*-algebra need not be Hausdorff, but it is locally comp
 \uses{}
 A \emph{Fell space} is a $T_0$ topological space that is second countable, locally compact (every point has a neighbourhood basis of compact sets) and hereditarily Baire (every closed subspace is a Baire space). A Fell space is not required to be Hausdorff. Open and closed subspaces of Fell spaces are Fell spaces.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L56-L60}{\texttt{Papers.PedersenFellMooreRanks.FellSpace}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L56-L60}{\texttt{Papers.PedersenFellMooreRanks.FellSpace}}.
 \end{definition}
 
 \begin{definition}[Weights {\cite[Definition~3.2]{CodenottiLupiniMilizia2026}}]\label{def:fmr-weight}
@@ -149,7 +149,7 @@ A \emph{weight} on a second countable topological space $X$ is a function $w\col
 \]
 The \emph{support} of $w$ is $\{x\in X: w(x)>0\}$; the weight is \emph{finite} if it takes values in $\mathbb{N}$, and \emph{fully supported} if its support is $X$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L139-L140}{\texttt{Papers.PedersenFellMooreRanks.Weight}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L147-L148}{\texttt{Papers.PedersenFellMooreRanks.weightSupportData}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L139-L140}{\texttt{Papers.PedersenFellMooreRanks.Weight}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L147-L148}{\texttt{Papers.PedersenFellMooreRanks.weightSupportData}}.
 \end{definition}
 
 A weight is lower semicontinuous, and the restriction of a finite weight to a subspace is a finite weight on it.
@@ -163,14 +163,14 @@ It suffices to require the inequality for sequences all of whose accumulation po
 \uses{def:fmr-fell-space, def:fmr-weight}
 A \emph{preliminary space} is a Fell space $X$ with a fully supported finite weight $w_X$. Open and closed subsets of a preliminary space are preliminary spaces with the subspace topology and the restricted weight.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L152-L155}{\texttt{Papers.PedersenFellMooreRanks.PreliminarySpace}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L152-L155}{\texttt{Papers.PedersenFellMooreRanks.PreliminarySpace}}.
 \end{definition}
 
 \begin{lemma}[{\cite[Lemma~2.2]{LupiniPreliminary2026}}]\label{lem:fmr-locally-constant-polish}
 \uses{def:fmr-preliminary-space}
 If $X$ is a preliminary space whose weight is locally constant, then $X$ is Polish.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L198-L227}{\texttt{Papers.PedersenFellMooreRanks.polish\_of\_locallyConstant}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedSpaces.lean#L198-L227}{\texttt{Papers.PedersenFellMooreRanks.polish\_of\_locallyConstant}}.
 \end{lemma}
 
 \begin{proof}
@@ -186,14 +186,14 @@ Let $X$ be a preliminary space. For a subspace $Y\subseteq X$, write $w_Y$ for t
 \]
 The \emph{strata} are $\sigma_\alpha X=\partial_\alpha X\setminus\partial_{\alpha+1}X=(\partial_\alpha X)_{\mathrm{lc}}$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L36-L38}{\texttt{Papers.PedersenFellMooreRanks.localConstancyLocus}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L60-L63}{\texttt{Papers.PedersenFellMooreRanks.weightDerivative}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L69-L71}{\texttt{Papers.PedersenFellMooreRanks.weightStratum}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L36-L38}{\texttt{Papers.PedersenFellMooreRanks.localConstancyLocus}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L60-L63}{\texttt{Papers.PedersenFellMooreRanks.weightDerivative}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L69-L71}{\texttt{Papers.PedersenFellMooreRanks.weightStratum}}.
 \end{definition}
 
 \begin{lemma}[{\cite[Section~3.1]{CodenottiLupiniMilizia2026}}]\label{lem:fmr-derivative-exhaustion}
 \uses{def:fmr-derivatives, lem:fmr-locally-constant-polish}
 Let $X$ be a preliminary space. The derivatives $\partial_\alpha X$ form a descending chain of closed subsets; whenever $\partial_\alpha X$ is nonempty, $(\partial_\alpha X)_{\mathrm{lc}}$ is a nonempty open subset of it; every stratum is Polish; and $\partial_\alpha X=\emptyset$ for some countable ordinal $\alpha$ \cite[Lemma~2.3]{LupiniPreliminary2026}.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L348-L442}{\texttt{Papers.PedersenFellMooreRanks.preliminary\_derivative\_exhausts}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L513-L591}{\texttt{Papers.PedersenFellMooreRanks.preliminary\_stratum\_polish}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L348-L442}{\texttt{Papers.PedersenFellMooreRanks.preliminary\_derivative\_exhausts}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L513-L591}{\texttt{Papers.PedersenFellMooreRanks.preliminary\_stratum\_polish}}.
 \end{lemma}
 
 \begin{proof}
@@ -205,7 +205,7 @@ If $Y=\partial_\alpha X$ is nonempty, the closed sets $\{w_Y\leq n\}$ cover the 
 \uses{def:fmr-derivatives, lem:fmr-derivative-exhaustion}
 Let $X$ be a preliminary space. The \emph{order} $o_X(x)$ of a point $x\in X$ is the ordinal $\alpha$ with $x\in\sigma_\alpha X$, and its \emph{rank} is $r_X(x)=\omega\, o_X(x)+w_X(x)$, where $\omega$ is the least infinite ordinal and multiplication is on the left. The \emph{order} $o(X)$ of $X$ is the least $\alpha$ with $\partial_\alpha X=\emptyset$, equivalently the least ordinal greater than every $o_X(x)$, and the \emph{rank} of $X$ is $r(X)=\sup\{r_X(x): x\in X\}$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L291-L293}{\texttt{Papers.PedersenFellMooreRanks.orderRankData}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Derivatives.lean#L291-L293}{\texttt{Papers.PedersenFellMooreRanks.orderRankData}}.
 \end{definition}
 
 Orders and ranks are countable ordinals, and they are nonzero unless $X$ is empty. If $o(X)$ is a limit ordinal, then $r(X)=\omega\,o(X)$; if $o(X)=\beta+1$, then $r(X)=\omega\beta+\sup\{n<\omega:\sigma_\beta X\cap\{w_X=n\}\neq\emptyset\}$.
@@ -214,7 +214,7 @@ Orders and ranks are countable ordinals, and they are nonzero unless $X$ is empt
 \uses{def:fmr-order-rank}
 Let $X$ be a preliminary space. Then $r(X)\leq\omega\,o(X)$, and if $o(X)=\beta+1$, then $\omega\beta+1\leq r(X)\leq\omega(\beta+1)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedRanks.lean#L29-L58}{\texttt{Papers.PedersenFellMooreRanks.spaceRank\_le\_omega\_order}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedRanks.lean#L29-L58}{\texttt{Papers.PedersenFellMooreRanks.spaceRank\_le\_omega\_order}}.
 \end{lemma}
 
 \begin{proof}
@@ -226,7 +226,7 @@ Every point $x$ has $o_X(x)<o(X)$ and finite weight, so $r_X(x)<\omega(o_X(x)+1)
 \uses{def:fmr-order-rank}
 Let $X$ be a preliminary space and $U\subseteq X$ an open subset, a preliminary space with the restricted weight. Then $\partial_\alpha U=U\cap\partial_\alpha X$ and $\sigma_\alpha U=U\cap\sigma_\alpha X$ for every ordinal $\alpha$. In particular, $o_U(u)=o_X(u)$ and $r_U(u)=r_X(u)$ for every $u\in U$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/OpenRestriction.lean#L137-L155}{\texttt{Papers.PedersenFellMooreRanks.openRestriction}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/OpenRestriction.lean#L137-L155}{\texttt{Papers.PedersenFellMooreRanks.openRestriction}}.
 \end{lemma}
 
 \begin{proof}
@@ -243,7 +243,7 @@ If $X$ is a preliminary space and $Y\subseteq X$ is a subspace that is itself a 
 \uses{def:fmr-order-rank}
 Let $X$ be a preliminary space and $x\in X$. There is an open neighbourhood $U$ of $x$ with $r_X(x)=r(U)$, where $U$ carries the restricted weight.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WeightedRanks.lean#L64-L95}{\texttt{Papers.PedersenFellMooreRanks.exists\_open\_rank\_eq\_pointRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WeightedRanks.lean#L64-L95}{\texttt{Papers.PedersenFellMooreRanks.exists\_open\_rank\_eq\_pointRank}}.
 \end{lemma}
 
 \begin{proof}
@@ -255,7 +255,7 @@ Let $\alpha=o_X(x)$ and $n=w_X(x)$. Then $x\in\sigma_\alpha X=(\partial_\alpha X
 \uses{def:fmr-order-rank}
 Let $X$ be a preliminary space whose weight takes values in a finite set $\{v_1<v_2<\dots<v_N\}\subseteq\mathbb{N}$. Then $o(X)\leq N$ and $r(X)\leq\omega(N-1)+v_1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FiniteWeights.lean#L122-L165}{\texttt{Papers.PedersenFellMooreRanks.finiteWeight\_rank\_bounds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FiniteWeights.lean#L122-L165}{\texttt{Papers.PedersenFellMooreRanks.finiteWeight\_rank\_bounds}}.
 \end{lemma}
 
 \begin{proof}
@@ -267,7 +267,7 @@ By lower semicontinuity of the weight, for every subspace $Y\subseteq X$ the set
 \uses{def:fmr-order-rank}
 Let $X$ be a preliminary space that is the disjoint union of open subsets on each of which $w_X$ takes at most $N$ values. Then $o(X)\leq N$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FiniteWeights.lean#L171-L200}{\texttt{Papers.PedersenFellMooreRanks.disjointOpen\_order\_bound}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FiniteWeights.lean#L171-L200}{\texttt{Papers.PedersenFellMooreRanks.disjointOpen\_order\_bound}}.
 \end{lemma}
 
 \begin{proof}
@@ -283,7 +283,7 @@ The dual of a separable Type I C*-algebra is a Fell space, and it carries two ki
 \uses{def:fmr-fell-space, def:fmr-weak-containment, def:fmr-type-i-preliminary}
 For every separable C*-algebra $A$, the primitive dual $\operatorname{Prim}(A)$ is a Fell space. If $A$ is moreover Type I, then $\widehat A\to\operatorname{Prim}(A)$ is a homeomorphism, and $\widehat A$ is a Fell space.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedPrimitiveDual.lean#L49-L55}{\texttt{Papers.PedersenFellMooreRanks.primitiveDualFellSpace\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedPrimitiveDual.lean#L49-L55}{\texttt{Papers.PedersenFellMooreRanks.primitiveDualFellSpace\_holds}}.
 \end{lemma}
 
 \begin{proof}
@@ -301,7 +301,7 @@ Let $A$ be a separable C*-algebra.
 \item If $A$ is Type I, then for every positive element $a\in A_+$ the function $[\pi]\mapsto\operatorname{rank}(\pi(a))=\dim\bigl(\overline{\pi(a)H_\pi}\bigr)$ is a weight on $\widehat A$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L361-L388}{\texttt{Papers.PedersenFellMooreRanks.naturalAlgebraDimension\_weight\_inequality}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L398-L407}{\texttt{Papers.PedersenFellMooreRanks.positiveElementWeight\_weight\_inequality}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L361-L388}{\texttt{Papers.PedersenFellMooreRanks.naturalAlgebraDimension\_weight\_inequality}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L398-L407}{\texttt{Papers.PedersenFellMooreRanks.positiveElementWeight\_weight\_inequality}}.
 \end{lemma}
 
 \begin{proof}
@@ -315,28 +315,28 @@ The derivation of both inequalities from the trace and dimension estimates of Ar
 \uses{lem:fmr-weight-inequalities, def:fmr-preliminary-space, lem:fmr-preliminary-liminal}
 Let $A$ be a separable preliminary C*-algebra. The \emph{Pedersen weight} of $A$ is the function $w_A\colon\widehat A\to\mathbb{N}$, $w_A([\pi])=\dim(\pi)$. It is a fully supported finite weight on the Fell space $\widehat A$, which makes $\widehat A$ a preliminary space.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L122-L125}{\texttt{Papers.PedersenFellMooreRanks.pedersenWeight}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L122-L125}{\texttt{Papers.PedersenFellMooreRanks.pedersenWeight}}.
 \end{definition}
 
 \begin{definition}[Pedersen length and rank {\cite[Definition~3.13]{CodenottiLupiniMilizia2026}}]\label{def:fmr-pedersen-rank}
 \uses{def:fmr-pedersen-weight, def:fmr-order-rank}
 Let $A$ be a separable preliminary C*-algebra, and give $\widehat A$ its Pedersen weight. The \emph{Pedersen length} and the \emph{Pedersen rank} of $A$ are $\ell_P(A)=o(\widehat A)$ and $\operatorname{rk}_P(A)=r(\widehat A)$; at a point $t\in\widehat A$ they are $\ell_P(t,A)=o_{\widehat A}(t)$ and $\operatorname{rk}_P(t,A)=r_{\widehat A}(t)$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L131-L133}{\texttt{Papers.PedersenFellMooreRanks.algebraPedersenData}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L131-L133}{\texttt{Papers.PedersenFellMooreRanks.algebraPedersenData}}.
 \end{definition}
 
 \begin{definition}[Weight of a positive element {\cite[Definition~3.14]{CodenottiLupiniMilizia2026}}]\label{def:fmr-positive-element-weight}
 \uses{lem:fmr-weight-inequalities}
 Let $A$ be a separable Type I C*-algebra. For a positive element $a\in A_+$, the function $w_a\colon\widehat A\to\mathbb{N}\cup\{\infty\}$, $w_a([\pi])=\operatorname{rank}(\pi(a))=\dim\bigl(\overline{\pi(a)H_\pi}\bigr)$, is a weight on $\widehat A$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L147-L149}{\texttt{Papers.PedersenFellMooreRanks.positiveElementWeight}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L147-L149}{\texttt{Papers.PedersenFellMooreRanks.positiveElementWeight}}.
 \end{definition}
 
 \begin{definition}[Positive local sections {\cite[Definition~3.15]{CodenottiLupiniMilizia2026}}]\label{def:fmr-positive-local-section}
 \uses{def:fmr-positive-element-weight, def:fmr-order-rank}
 Let $A$ be a separable Type I C*-algebra and $t\in\widehat A$. A \emph{positive local section} around $t$ is a pair $(U,a)$ of an open neighbourhood $U$ of $t$ in $\widehat A$ and a positive element $a\in A_+$ such that the restriction of $w_a$ to $U$ is a fully supported finite weight, that is, $0<w_a<\infty$ on $U$. Its rank $r(U,a)$ and order $o(U,a)$ are those of the preliminary space $U$ with the weight $w_a$, and $o_{(U,a)}(t)$ denotes the order of $t$ in this space.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L25-L33}{\texttt{Papers.PedersenFellMooreRanks.PositiveLocalSection}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L59-L60}{\texttt{Papers.PedersenFellMooreRanks.localSectionOrderRank}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L25-L33}{\texttt{Papers.PedersenFellMooreRanks.PositiveLocalSection}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L59-L60}{\texttt{Papers.PedersenFellMooreRanks.localSectionOrderRank}}.
 \end{definition}
 
 \begin{definition}[Fell rank {\cite[Definition~3.16]{CodenottiLupiniMilizia2026}}]\label{def:fmr-fell-rank}
@@ -347,7 +347,7 @@ Let $A$ be a separable Type I C*-algebra. The \emph{Fell rank} of $A$ at $t\in\w
 \]
 with $\operatorname{rk}_F(t,A)=\infty$ if there is no positive local section around $t$; here $\infty$ is an additional symbol, not an ordinal. The \emph{Fell rank} of $A$ is $\operatorname{rk}_F(A)=\sup\{\operatorname{rk}_F(t,A): t\in\widehat A\}$, with $\operatorname{rk}_F(A)=\infty$ if $\operatorname{rk}_F(t,A)=\infty$ for some $t$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L93-L96}{\texttt{Papers.PedersenFellMooreRanks.pointFellRank}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L101-L105}{\texttt{Papers.PedersenFellMooreRanks.algebraFellRank}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L111-L112}{\texttt{Papers.PedersenFellMooreRanks.fellRankData}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L93-L96}{\texttt{Papers.PedersenFellMooreRanks.pointFellRank}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L101-L105}{\texttt{Papers.PedersenFellMooreRanks.algebraFellRank}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Sections.lean#L111-L112}{\texttt{Papers.PedersenFellMooreRanks.fellRankData}}.
 \end{definition}
 
 \begin{definition}[Ranks of groups {\cite[Sections~3.2 and~3.3]{CodenottiLupiniMilizia2026}}]\label{def:fmr-group-ranks}
@@ -358,7 +358,7 @@ Let $G$ be a second countable locally compact group and $A=C^*(G)$, a separable 
 \]
 for $t\in\widehat G$. If $G$ is Type I, its Fell ranks are $\operatorname{rk}_F(t,G)=\operatorname{rk}_F(t,A)$ and $\operatorname{rk}_F(G)=\operatorname{rk}_F(A)$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupRanks.lean#L31-L32}{\texttt{Papers.PedersenFellMooreRanks.groupPedersenData}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/GroupRanks.lean#L157-L158}{\texttt{Papers.PedersenFellMooreRanks.groupFellRank}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupRanks.lean#L31-L32}{\texttt{Papers.PedersenFellMooreRanks.groupPedersenData}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/GroupRanks.lean#L157-L158}{\texttt{Papers.PedersenFellMooreRanks.groupFellRank}}.
 \end{definition}
 
 \begin{lemma}[{\cite[Lemma~3.17]{CodenottiLupiniMilizia2026}}]\label{lem:fmr-fell-rank-at-point}
@@ -368,7 +368,7 @@ Let $A$ be a separable Type I C*-algebra and $t\in\widehat A$. Then
 \operatorname{rk}_F(t,A)=\inf\{\omega\,o_{(U,a)}(t)+w_a(t): (U,a)\text{ a positive local section around }t\}.
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SectionComparison.lean#L141-L158}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_eq\_inf\_pointSectionRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SectionComparison.lean#L141-L158}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_eq\_inf\_pointSectionRank}}.
 \end{lemma}
 
 \begin{proof}
@@ -382,7 +382,7 @@ A positive local section is the dual of a C*-algebra with its Pedersen weight. T
 \uses{}
 For a positive element $a$ of a C*-algebra $A$, the closure $\overline{aAa}$ is the smallest hereditary C*-subalgebra of $A$ containing $a$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L83-L92}{\texttt{Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L45-L54}{\texttt{Papers.PedersenFellMooreRanks.isHereditary\_hereditarySubalgebra}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L67-L106}{\texttt{Papers.PedersenFellMooreRanks.hereditarySubalgebra\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L83-L92}{\texttt{Papers.PedersenFellMooreRanks.blackadarHereditaryGeneratedStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L45-L54}{\texttt{Papers.PedersenFellMooreRanks.isHereditary\_hereditarySubalgebra}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L67-L106}{\texttt{Papers.PedersenFellMooreRanks.hereditarySubalgebra\_le}}.
 \end{lemma}
 
 \begin{proof}
@@ -394,7 +394,7 @@ This is Theorem~\ref{thm:her-generated}.
 \uses{}
 Let $B$ be a hereditary C*-subalgebra of a C*-algebra $A$, and $J_B$ the closed ideal of $A$ generated by $B$. Then $I\mapsto I\cap B$ is a bijection from the closed ideals of $A$ contained in $J_B$ onto the closed ideals of $B$, whose inverse sends a closed ideal of $B$ to the closed ideal of $A$ that it generates.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L98-L109}{\texttt{Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L313-L369}{\texttt{Papers.PedersenFellMooreRanks.exists\_hereditaryIdealEquiv}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L98-L109}{\texttt{Papers.PedersenFellMooreRanks.blackadarHereditaryIdealCorrespondenceStatement}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/HereditaryIdeals.lean#L313-L369}{\texttt{Papers.PedersenFellMooreRanks.exists\_hereditaryIdealEquiv}}.
 \end{lemma}
 
 \begin{proof}
@@ -406,7 +406,7 @@ This is Theorem~\ref{thm:her-ideals}.
 \uses{def:fmr-weak-containment}
 Every closed ideal $I$ of a C*-algebra $A$ is the intersection of the kernels of the irreducible representations of $A$ that vanish on $I$. Consequently, $I\mapsto\{[\pi]\in\widehat A:\pi(I)\neq0\}$ is a bijection from the closed ideals of $A$ onto the open subsets of $\widehat A$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L116-L121}{\texttt{Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/LiminaryCharacterization20261113/Helpers/SpectrumFellSpace.lean#L54-L69}{\texttt{Papers.LiminaryCharacterization20261113.idealOfSet\_idealOpenSet\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/LiminaryCharacterization20261113/Helpers/IdealOpenSets.lean#L144-L150}{\texttt{Papers.LiminaryCharacterization20261113.idealOpenSet\_idealOfSet\_eq}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L116-L121}{\texttt{Papers.PedersenFellMooreRanks.blackadarClosedIdealHullKernelStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/LiminaryCharacterization20261113/Helpers/SpectrumFellSpace.lean#L54-L69}{\texttt{Papers.LiminaryCharacterization20261113.idealOfSet\_idealOpenSet\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/LiminaryCharacterization20261113/Helpers/IdealOpenSets.lean#L144-L150}{\texttt{Papers.LiminaryCharacterization20261113.idealOpenSet\_idealOfSet\_eq}}.
 \end{lemma}
 
 \begin{proof}
@@ -418,7 +418,7 @@ This is Theorem~\ref{thm:prm-ideals-open-sets}(a) and~(b).
 \uses{def:fmr-unitary-dual}
 Let $B$ be a hereditary C*-subalgebra of a C*-algebra $A$ and $\pi$ an irreducible representation of $A$. Then $\pi(B)H_\pi$ is a closed subspace of $H_\pi$, and if $\pi(B)\neq0$ the representation $b\mapsto\pi(b)|_{\pi(B)H_\pi}$ of $B$ is irreducible.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L145-L159}{\texttt{Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/HereditaryRepresentations.lean#L161-L175}{\texttt{Papers.PedersenFellMooreRanks.compressedAction\_irreducible}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L145-L159}{\texttt{Papers.PedersenFellMooreRanks.murphyHereditaryRepresentationStatement}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/HereditaryRepresentations.lean#L161-L175}{\texttt{Papers.PedersenFellMooreRanks.compressedAction\_irreducible}}.
 \end{lemma}
 
 \begin{proof}
@@ -430,7 +430,7 @@ That $\pi(B)H_\pi$ is closed follows from the factorisation theorem of Cohen and
 \uses{lem:fmr-hereditary-representation, lem:fmr-ideals-open-sets}
 Let $B$ be a hereditary C*-subalgebra of a C*-algebra $A$ and $I$ the closed ideal of $A$ generated by $B$. Sending the class of $\pi$ to the class of $b\mapsto\pi(b)|_{\pi(B)H_\pi}$ is a homeomorphism from the open set $\{[\pi]\in\widehat A:\pi(I)\neq0\}$ onto $\widehat B$.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L127-L140}{\texttt{Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedHereditary.lean#L127-L140}{\texttt{Papers.PedersenFellMooreRanks.murphyHereditaryDualStatement}}.
 \end{lemma}
 
 \begin{proof}
@@ -442,7 +442,7 @@ This is Theorem~\ref{thm:her-dual}.
 \uses{def:fmr-positive-local-section, lem:fmr-ideals-open-sets, def:fmr-pedersen-weight}
 Let $A$ be a separable Type I C*-algebra and $(U,a)$ a positive local section. Let $I$ be the closed ideal of $A$ corresponding to the open set $U\subseteq\widehat A\cong\operatorname{Prim}(A)$, and $B=I\cap\overline{aAa}$. Then $\widehat B$ is homeomorphic to $U$, and the Pedersen weight $w_B$ corresponds to the restriction of $w_a$ to $U$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SectionComparison.lean#L413-L652}{\texttt{Papers.PedersenFellMooreRanks.sectionSubalgebra\_weightedDual}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SectionComparison.lean#L413-L652}{\texttt{Papers.PedersenFellMooreRanks.sectionSubalgebra\_weightedDual}}.
 \end{lemma}
 
 The lemma is \cite[Lemma~3.3]{LupiniPreliminary2026}; version~3 of the preprint cites it there, and the argument below is the one written out in its source.
@@ -463,7 +463,7 @@ The estimate for Fell ranks replaces a positive local section by one of weight o
 \uses{lem:fmr-ideals-open-sets}
 Let $B$ be a separable C*-algebra, $n\geq1$, and $W\subseteq\widehat B$ an open set on which all irreducible representations have dimension $n$. Every point of $W$ has an open neighbourhood $V\subseteq W$ whose corresponding closed ideal of $B$ is isomorphic to $C_0(V,M_n(\mathbb{C}))$, the irreducible representations of the ideal corresponding to evaluations at points of $V$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/HomogeneousLocalForm.lean#L82-L181}{\texttt{Papers.PedersenFellMooreRanks.exists\_locallyTrivial\_ideal}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FellHomogeneousDerivativeReading.lean#L68-L73}{\texttt{Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalForm}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/HomogeneousLocalForm.lean#L82-L181}{\texttt{Papers.PedersenFellMooreRanks.exists\_locallyTrivial\_ideal}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FellHomogeneousDerivativeReading.lean#L68-L73}{\texttt{Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalForm}}.
 \end{lemma}
 
 \begin{proof}
@@ -475,7 +475,7 @@ This is Corollary~\ref{cor:hom-open-set}, together with the last statement of Th
 \uses{lem:fmr-hereditary-generated}
 Let $J$ be a closed ideal of a separable C*-algebra $A$. There is a positive element $j\in J$ that is \emph{strictly positive} in $J$, that is, the hereditary C*-subalgebra generated by $j$ is $J$; if $J=0$, then $j=0$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SectionEstimate.lean#L369-L384}{\texttt{Papers.PedersenFellMooreRanks.strictlyPositiveInIdeal\_exists}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SectionEstimate.lean#L369-L384}{\texttt{Papers.PedersenFellMooreRanks.strictlyPositiveInIdeal\_exists}}.
 \end{lemma}
 
 \begin{proof}
@@ -487,14 +487,14 @@ This is Theorem~\ref{thm:her-strictly-positive}(b).
 \uses{}
 Let $J$ be a closed ideal of a C*-algebra $B$. Every positive element of $B/J$ is the image of a positive element of $B$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/PositiveLifts.lean#L38-L46}{\texttt{Papers.PedersenFellMooreRanks.blackadarQuotientPositiveLift}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/PositiveLifts.lean#L38-L46}{\texttt{Papers.PedersenFellMooreRanks.blackadarQuotientPositiveLift}}.
 \end{lemma}
 
 \begin{lemma}[{\cite[Lemma~3.20]{CodenottiLupiniMilizia2026}}]\label{lem:fmr-rank-one-reduction}
 \uses{def:fmr-fell-rank}
 Let $A$ be a separable Type I C*-algebra, $t\in\widehat A$ and $(U,a)$ a positive local section around $t$. Then $\operatorname{rk}_F(t,A)\leq\omega\,o_{(U,a)}(t)+1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SectionEstimate.lean#L1375-L1617}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_le\_omega\_sectionOrder\_add\_one}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SectionEstimate.lean#L1375-L1617}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_le\_omega\_sectionOrder\_add\_one}}.
 \end{lemma}
 
 The lemma is \cite[Lemma~4.7]{LupiniPreliminary2026}; as for Lemma~\ref{lem:fmr-hereditary-section}, the argument below is the one written out in the source of the preprint.
@@ -512,7 +512,7 @@ Let $U_b=U\setminus\{w_b=0\}$, an open neighbourhood of $t$ on which $w_b$ is a 
 \uses{def:fmr-fell-rank}
 Let $A$ be a separable Type I C*-algebra and $t\in\widehat A$ a point that admits positive local sections. Then $\operatorname{rk}_F(t,A)=\omega\alpha+1$ for some ordinal $\alpha$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T2.lean#L23-L76}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_eq\_omega\_mul\_add\_one}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T2.lean#L23-L76}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_eq\_omega\_mul\_add\_one}}.
 \end{corollary}
 
 The corollary is \cite[Corollary~4.8]{LupiniPreliminary2026}.
@@ -530,7 +530,7 @@ The Pedersen rank of a second countable Moore group is less than $\omega^2$. Rob
 \uses{def:fmr-type-i-preliminary}
 A locally compact group $G$ is a Moore group if and only if it has a characteristic subgroup $H$ of finite index that admits a continuous injective homomorphism into a compact group and whose commutator subgroup $[H,H]$ has compact closure in $H$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T4.lean#L26-L36}{\texttt{Papers.PedersenFellMooreRanks.robertsonStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L467-L480}{\texttt{Toolkit.Tricks.Topology.isMoore\_iff\_exists\_characteristic\_finiteIndex}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T4.lean#L26-L36}{\texttt{Papers.PedersenFellMooreRanks.robertsonStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L467-L480}{\texttt{Toolkit.Tricks.Topology.isMoore\_iff\_exists\_characteristic\_finiteIndex}}.
 \end{theorem}
 
 This is \cite[Theorem~4.2]{CodenottiLupiniMilizia2026}.
@@ -544,7 +544,7 @@ This is Theorem~\ref{thm:rob-robertson}.
 \uses{def:fmr-type-i-preliminary}
 Let $H$ be an open subgroup of finite index of a locally compact group $G$. Then $G$ is a Moore group if and only if $H$ is a Moore group.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L41-L46}{\texttt{Papers.PedersenFellMooreRanks.moore\_openFiniteIndex\_iff\_source}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L41-L46}{\texttt{Papers.PedersenFellMooreRanks.moore\_openFiniteIndex\_iff\_source}}.
 \end{lemma}
 
 \begin{proof}
@@ -556,7 +556,7 @@ This is Theorem~\ref{thm:mfi-moore}.
 \uses{def:fmr-weak-containment, def:fmr-type-i-preliminary}
 Let $H$ be a second countable locally compact Type I group with a compact normal subgroup $K$ such that $H/K$ is Abelian. Then $\widehat H$ is the disjoint union of open subsets on each of which the dimension of representations is constant; equivalently, $C^*(H)$ is a $c_0$-direct sum of homogeneous C*-algebras.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L61-L61}{\texttt{Papers.PedersenFellMooreRanks.pahorFullC0Statement\_holds}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L81-L85}{\texttt{Papers.PedersenFellMooreRanks.pahor\_c0\_iff\_open\_partition}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T5.lean#L25-L32}{\texttt{Papers.PedersenFellMooreRanks.pahorStatement}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L61-L61}{\texttt{Papers.PedersenFellMooreRanks.pahorFullC0Statement\_holds}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/PahorTheorem.lean#L81-L85}{\texttt{Papers.PedersenFellMooreRanks.pahor\_c0\_iff\_open\_partition}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T5.lean#L25-L32}{\texttt{Papers.PedersenFellMooreRanks.pahorStatement}}.
 \end{theorem}
 
 \begin{proof}
@@ -570,7 +570,7 @@ This is \cite[Theorem~4.3]{CodenottiLupiniMilizia2026}. The proof of the bound a
 \uses{def:fmr-weak-containment}
 Let $H$ be a closed subgroup of a locally compact group $G$. If a unitary representation $\pi$ of $G$ is weakly contained in a set $\mathcal{S}$ of unitary representations of $G$, then $\pi|_H$ is weakly contained in $\{\sigma|_H:\sigma\in\mathcal{S}\}$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L162-L189}{\texttt{Papers.PedersenFellMooreRanks.restrictionWeakContainment\_preserved\_by\_family}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L162-L189}{\texttt{Papers.PedersenFellMooreRanks.restrictionWeakContainment\_preserved\_by\_family}}.
 \end{lemma}
 
 \begin{proof}
@@ -586,7 +586,7 @@ Y=\{[\pi]\in\widehat G:\pi|_H\text{ is weakly contained in }X\}
 \]
 is a closed subset of $\widehat G$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L196-L226}{\texttt{Papers.PedersenFellMooreRanks.restrictionWeakContainment\_isClosed}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L196-L226}{\texttt{Papers.PedersenFellMooreRanks.restrictionWeakContainment\_isClosed}}.
 \end{lemma}
 
 \begin{proof}
@@ -598,7 +598,7 @@ Let $[\pi]$ be in the closure of $Y$, so that $\pi$ is weakly contained in a set
 \uses{def:fmr-group-ranks}
 Let $G$ be a second countable Moore group. Then $\ell_P(G)<\omega$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T6.lean#L1539-L1816}{\texttt{Papers.PedersenFellMooreRanks.pedersenLength\_lt\_omega}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T6.lean#L1539-L1816}{\texttt{Papers.PedersenFellMooreRanks.pedersenLength\_lt\_omega}}.
 \end{theorem}
 
 \begin{proof}
@@ -614,7 +614,7 @@ If $[\pi]\in Y_i$ and $\rho$ is an irreducible subrepresentation of $\pi|_H$, th
 \uses{def:fmr-group-ranks}
 Let $G$ be a second countable Moore group. Then $\operatorname{rk}_P(G)<\omega^2$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T3.lean#L25-L38}{\texttt{Papers.PedersenFellMooreRanks.pedersenRank\_lt\_omega\_sq}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T3.lean#L25-L38}{\texttt{Papers.PedersenFellMooreRanks.pedersenRank\_lt\_omega\_sq}}.
 \end{theorem}
 
 \begin{proof}
@@ -630,7 +630,7 @@ The Fell rank of a separable preliminary C*-algebra is at most its Pedersen rank
 \uses{def:fmr-pedersen-rank, def:fmr-fell-rank, lem:fmr-preliminary-liminal}
 Let $A$ be a separable preliminary C*-algebra. Then $\operatorname{rk}_F(t,A)\leq\operatorname{rk}_P(t,A)$ for every $t\in\widehat A$, and $\operatorname{rk}_F(A)\leq\operatorname{rk}_P(A)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T7.lean#L42-L186}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_le\_pedersenRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T7.lean#L42-L186}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_le\_pedersenRank}}.
 \end{proposition}
 
 This is \cite[Proposition~4.6]{LupiniPreliminary2026}.
@@ -646,7 +646,7 @@ Upper multiplicity was introduced by Archbold, through pure states.
 \uses{def:fmr-unitary-dual}
 The upper multiplicity $M_U(\pi)\in\{1,2,\dots,\infty\}$ of an irreducible representation $\pi$ of a C*-algebra, defined by Archbold from a pure state associated with $\pi$, does not depend on the choice of that pure state.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/UpperMultiplicity.lean#L370-L376}{\texttt{Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState\_eq\_of\_unitary}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/UpperMultiplicity.lean#L370-L376}{\texttt{Papers.PedersenFellMooreRanks.upperMultiplicityOfPureState\_eq\_of\_unitary}}.
 \end{lemma}
 
 \begin{proof}
@@ -662,7 +662,7 @@ Let $A$ be a C*-algebra, $k$ a positive integer and $[\pi]\in\widehat A$. The fo
 \item there are $a\in A_+$ and an open neighbourhood $U$ of $[\pi]$ in $\widehat A$ such that $1\leq\operatorname{rank}(\sigma(a))\leq k$ for every $[\sigma]\in U$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T8.lean#L102-L126}{\texttt{Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization\_proved}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T8.lean#L41-L56}{\texttt{Papers.PedersenFellMooreRanks.archboldSomersetSpielberg\_theorem\_2\_5\_upperMultiplicity\_rank\_characterization}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T8.lean#L102-L126}{\texttt{Papers.PedersenFellMooreRanks.upperMultiplicityCharacterization\_proved}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T8.lean#L41-L56}{\texttt{Papers.PedersenFellMooreRanks.archboldSomersetSpielberg\_theorem\_2\_5\_upperMultiplicity\_rank\_characterization}}.
 \end{theorem}
 
 This is \cite[Theorem~5.2]{CodenottiLupiniMilizia2026}.
@@ -676,7 +676,7 @@ This is the equivalence of the conditions (i) and (iii) of Theorem~\ref{thm:upm-
 \uses{def:fmr-fell-rank, lem:fmr-upper-multiplicity-states}
 Let $A$ be a separable Type I C*-algebra and $t=[\pi]\in\widehat A$. If the upper multiplicity of $\pi$ is a natural number $M$, then $\operatorname{rk}_F(t,A)\leq\omega(M-1)+1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T9.lean#L107-L121}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_bound\_of\_upperMultiplicity}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T9.lean#L107-L121}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_bound\_of\_upperMultiplicity}}.
 \end{proposition}
 
 \begin{proof}
@@ -688,7 +688,7 @@ Take $a$ and $U$ as in Theorem~\ref{thm:fmr-upper-multiplicity} with $k=M$. Then
 \uses{def:fmr-group-ranks}
 Let $G$ be a second countable Moore group. Then $\operatorname{rk}_F(G)=\omega M+1$ for some $M\in\mathbb{N}$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ClassificationNecessary.lean#L73-L111}{\texttt{Papers.PedersenFellMooreRanks.groupFellRank\_finite\_form}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ClassificationNecessary.lean#L73-L111}{\texttt{Papers.PedersenFellMooreRanks.groupFellRank\_finite\_form}}.
 \end{corollary}
 
 \begin{proof}
@@ -702,14 +702,14 @@ The second constraint uses the subgroup of elements with relatively compact conj
 \uses{}
 For a locally compact group $G$, the subgroup $G_{\mathrm{FC}}$ consists of the elements $g\in G$ whose conjugacy class $\{hgh^{-1}:h\in G\}$ has compact closure.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FCSubgroup.lean#L24-L26}{\texttt{Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FCSubgroup.lean#L24-L26}{\texttt{Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup}}.
 \end{definition}
 
 \begin{lemma}[{\cite[proof of Proposition~5.4]{CodenottiLupiniMilizia2026}}]\label{lem:fmr-fc-subgroup-open}
 \uses{def:fmr-fc-subgroup, def:fmr-type-i-preliminary}
 If $G$ is a Moore group, then $G_{\mathrm{FC}}$ is an open subgroup of finite index of $G$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicity.lean#L46-L139}{\texttt{Papers.PedersenFellMooreRanks.fcSubgroup\_open\_finiteIndex\_of\_isMoore}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicity.lean#L46-L139}{\texttt{Papers.PedersenFellMooreRanks.fcSubgroup\_open\_finiteIndex\_of\_isMoore}}.
 \end{lemma}
 
 The preprint states this following \cite{ArchboldKaniuth1999}.
@@ -723,7 +723,7 @@ This is Corollary~\ref{cor:rob-fc}.
 \uses{lem:fmr-fc-subgroup-open, lem:fmr-upper-multiplicity-states}
 Let $G$ be a second countable Moore group, $\pi$ an irreducible unitary representation of $G$ and $\sigma$ an irreducible subrepresentation of $\pi|_{G_{\mathrm{FC}}}$. Then the upper multiplicity of $\pi$ equals the multiplicity of $\pi$ in the induced representation $\mathrm{Ind}_{G_{\mathrm{FC}}}^G\sigma$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L376-L414}{\texttt{Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicityHilbert.lean#L64-L68}{\texttt{Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement\_hilbert}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L376-L414}{\texttt{Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicityHilbert.lean#L64-L68}{\texttt{Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement\_hilbert}}.
 \end{lemma}
 
 \begin{proof}
@@ -735,14 +735,14 @@ This is Theorem~\ref{thm:akm-formula}, in which $G$ need not be second countable
 \uses{def:fmr-fc-subgroup}
 Let $G$ be a locally compact group such that $G_{\mathrm{FC}}$ is open and of finite index, $\pi$ a finite-dimensional unitary representation of $G$ and $\sigma$ an irreducible subrepresentation of $\pi|_{G_{\mathrm{FC}}}$. Then the multiplicity of $\pi$ in $\mathrm{Ind}_{G_{\mathrm{FC}}}^G\sigma$, which by Frobenius reciprocity is the multiplicity of $\sigma$ in $\pi|_{G_{\mathrm{FC}}}$, is at most $\dim(\pi)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicity.lean#L281-L310}{\texttt{Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicity.lean#L281-L310}{\texttt{Papers.PedersenFellMooreRanks.mooreFrobeniusMultiplicityBound}}.
 \end{lemma}
 
 \begin{proposition}[{\cite[Proposition~5.4]{CodenottiLupiniMilizia2026}}]\label{prop:fmr-fell-constraint}
 \uses{def:fmr-group-ranks}
 Let $G$ be a second countable Moore group with $\operatorname{rk}_F(G)=\omega M+1$. Then $\operatorname{rk}_P(G)\geq\omega M+(M+1)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T10.lean#L141-L293}{\texttt{Papers.PedersenFellMooreRanks.pedersenRank\_lower\_bound\_of\_fellRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T10.lean#L141-L293}{\texttt{Papers.PedersenFellMooreRanks.pedersenRank\_lower\_bound\_of\_fellRank}}.
 \end{proposition}
 
 \begin{proof}
@@ -762,7 +762,7 @@ A factor of Fell rank one does not change the Fell rank of a direct product, whi
 \uses{lem:fmr-group-cstar-representations, def:fmr-type-i-preliminary}
 Let $G$ and $L$ be locally compact groups. Then $C^*(G\times L)$ is canonically isomorphic to $C^*(G)\otimes_{\max}C^*(L)$. If $G$ or $L$ is a Moore group, or is second countable and Type I, then $[\pi\otimes\rho]\mapsto([\pi],[\rho])$ is a homeomorphism $\widehat{G\times L}\cong\widehat G\times\widehat L$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ProductsData.lean#L61-L63}{\texttt{Papers.PedersenFellMooreRanks.productDualIdentification}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L122-L145}{\texttt{Papers.PedersenFellMooreRanks.choi\_productGroupAlgebra\_exists}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L487-L498}{\texttt{Papers.PedersenFellMooreRanks.choi\_productDual\_exists}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ProductsData.lean#L61-L63}{\texttt{Papers.PedersenFellMooreRanks.productDualIdentification}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L122-L145}{\texttt{Papers.PedersenFellMooreRanks.choi\_productGroupAlgebra\_exists}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L487-L498}{\texttt{Papers.PedersenFellMooreRanks.choi\_productDual\_exists}}.
 \end{lemma}
 
 \begin{proof}
@@ -774,7 +774,7 @@ These are Theorem~\ref{thm:pdp-group-algebra} and Theorem~\ref{thm:pdp-dual}. Ch
 \uses{def:fmr-group-ranks}
 Let $G$ and $L$ be second countable Moore groups. Then $\operatorname{rk}_F(G\times L)\geq\operatorname{rk}_F(G)$, and if $\operatorname{rk}_F(L)=1$, then $\operatorname{rk}_F(G\times L)=\operatorname{rk}_F(G)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ProductFellRank.lean#L96-L142}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_product}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ProductFellRank.lean#L96-L142}{\texttt{Papers.PedersenFellMooreRanks.fellRank\_product}}.
 \end{lemma}
 
 \begin{proof}
@@ -791,7 +791,7 @@ Let $G$ and $L$ be second countable Moore groups. Then, for every $(x,y)\in\wide
 \ell_P((x,y),G\times L)=\ell_P(x,G)+\ell_P(y,L).
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ProductPedersenLength.lean#L28-L61}{\texttt{Papers.PedersenFellMooreRanks.pedersenPointOrder\_product}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ProductPedersenLength.lean#L28-L61}{\texttt{Papers.PedersenFellMooreRanks.pedersenPointOrder\_product}}.
 \end{lemma}
 
 \begin{proof}
@@ -807,7 +807,7 @@ by induction on $k$, the case $k=0$ being trivial. Assuming it for $k$, we must 
 \uses{def:fmr-weak-containment, def:fmr-type-i-preliminary}
 Every irreducible unitary representation of a compact group is finite dimensional, and the unitary dual of a compact group is discrete.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54}{\texttt{Papers.PedersenFellMooreRanks.compactIrreducible\_finiteDimensional}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107}{\texttt{Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54}{\texttt{Papers.PedersenFellMooreRanks.compactIrreducible\_finiteDimensional}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107}{\texttt{Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement\_holds}}.
 \end{lemma}
 
 \begin{proof}
@@ -819,7 +819,7 @@ These are Theorem~\ref{thm:cpd-finite-dimensional} and Theorem~\ref{thm:cpd-disc
 \uses{def:fmr-group-ranks, lem:fmr-compact-groups}
 Let $G$ be a second countable compact group. Then $\operatorname{rk}_P(G)\leq\omega$ is the supremum of the dimensions of the irreducible unitary representations of $G$, and $\operatorname{rk}_F(G)=1$.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L361-L363}{\texttt{Papers.PedersenFellMooreRanks.compactGroup\_pedersenRank\_le\_omega}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L373-L376}{\texttt{Papers.PedersenFellMooreRanks.compactGroup\_fellRank}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L361-L363}{\texttt{Papers.PedersenFellMooreRanks.compactGroup\_pedersenRank\_le\_omega}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L373-L376}{\texttt{Papers.PedersenFellMooreRanks.compactGroup\_fellRank}}.
 \end{proposition}
 
 \begin{proof}
@@ -831,14 +831,14 @@ By Lemma~\ref{lem:fmr-compact-groups}, $G$ is a Moore group and $\widehat G$ is 
 \uses{}
 For $k\geq1$, let $\Gamma_k=(C_2)^k\rtimes C_k$, where $C_i$ denotes a cyclic group of order $i$ and $C_k$ acts on $(C_2)^k$ by cyclically permuting the coordinates.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryFiniteGroups.lean#L58-L60}{\texttt{Papers.PedersenFellMooreRanks.gammaGroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryFiniteGroups.lean#L58-L60}{\texttt{Papers.PedersenFellMooreRanks.gammaGroup}}.
 \end{definition}
 
 \begin{proposition}[{\cite[Section~6.2]{CodenottiLupiniMilizia2026}}]\label{prop:fmr-gamma-ranks}
 \uses{def:fmr-gamma, prop:fmr-compact-ranks}
 For every $k\geq1$, $\operatorname{rk}_P(\Gamma_k)=k$ and $\operatorname{rk}_F(\Gamma_k)=1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryGammaRanks.lean#L283-L286}{\texttt{Papers.PedersenFellMooreRanks.gamma\_rankPair}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryGammaRanks.lean#L283-L286}{\texttt{Papers.PedersenFellMooreRanks.gamma\_rankPair}}.
 \end{proposition}
 
 \begin{proof}
@@ -850,7 +850,7 @@ The irreducible representations of $\Gamma_k$ have dimensions equal to the divis
 \uses{prop:fmr-compact-ranks}
 The group $SU(2)$ has $\operatorname{rk}_P(SU(2))=\omega$ and $\operatorname{rk}_F(SU(2))=1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L399-L402}{\texttt{Papers.PedersenFellMooreRanks.su2\_rankPair}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryCompactRanks.lean#L399-L402}{\texttt{Papers.PedersenFellMooreRanks.su2\_rankPair}}.
 \end{proposition}
 
 \begin{proof}
@@ -862,14 +862,14 @@ The compact group $SU(2)$ has irreducible unitary representations of every finit
 \uses{}
 The \emph{infinite dihedral group} is the discrete group $D_\infty=\langle t,r\mid r^2,\ rtrt\rangle$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedral.lean#L19-L19}{\texttt{Papers.PedersenFellMooreRanks.infiniteDihedralGroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedral.lean#L19-L19}{\texttt{Papers.PedersenFellMooreRanks.infiniteDihedralGroup}}.
 \end{definition}
 
 \begin{proposition}[{\cite[Section~6.2]{CodenottiLupiniMilizia2026}}]\label{prop:fmr-dihedral-ranks}
 \uses{def:fmr-dihedral, def:fmr-group-ranks}
 The infinite dihedral group has $\ell_P(D_\infty)=2$, $\operatorname{rk}_P(D_\infty)=\omega+1$ and $\operatorname{rk}_F(D_\infty)=1$.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedralRanks.lean#L221-L230}{\texttt{Papers.PedersenFellMooreRanks.dihedral\_pedersen\_length\_rank}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedralRanks.lean#L256-L259}{\texttt{Papers.PedersenFellMooreRanks.dihedral\_rankPair}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedralRanks.lean#L221-L230}{\texttt{Papers.PedersenFellMooreRanks.dihedral\_pedersen\_length\_rank}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ElementaryDihedralRanks.lean#L256-L259}{\texttt{Papers.PedersenFellMooreRanks.dihedral\_rankPair}}.
 \end{proposition}
 
 \begin{proof}
@@ -889,7 +889,7 @@ All the groups below have Fell rank $1$, and
 \item $\operatorname{rk}_P(D_\infty^m\times\Gamma_k)=\omega m+k$ for every $m\geq0$ and $k\geq1$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WithDihedralFactors.lean#L142-L161}{\texttt{Papers.PedersenFellMooreRanks.withDihedralFactors\_pedersenRank}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/WithDihedralFactors.lean#L126-L137}{\texttt{Papers.PedersenFellMooreRanks.withDihedralFactors\_fellRank}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/ClassificationProducts.lean#L75-L98}{\texttt{Papers.PedersenFellMooreRanks.rankPairRealizableByProducts\_su2}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WithDihedralFactors.lean#L142-L161}{\texttt{Papers.PedersenFellMooreRanks.withDihedralFactors\_pedersenRank}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/WithDihedralFactors.lean#L126-L137}{\texttt{Papers.PedersenFellMooreRanks.withDihedralFactors\_fellRank}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/ClassificationProducts.lean#L75-L98}{\texttt{Papers.PedersenFellMooreRanks.rankPairRealizableByProducts\_su2}}.
 \end{proposition}
 
 \begin{proof}
@@ -905,14 +905,14 @@ The groups of higher Fell rank are semidirect products $\mathbb{C}^k\rtimes F$ w
 \uses{def:fmr-unitary-dual}
 Let $B$ be a second countable locally compact Abelian group, $F$ a finite group acting on $B$ by continuous automorphisms, and $G=B\rtimes F$. Let $X=\widehat B$, each $x\in X$ being represented by a character $\chi_x\colon B\to U(1)$, and let $F$ act on $X$ by $\chi_{f\cdot x}(t)=\chi_x(f^{-1}tf)$; the stabiliser of $x$ in $F$ is $H_x$. An irreducible representation $\pi$ of $G$, or its class in $\widehat G$, \emph{lies over} $x\in X$ if $\pi|_B$ contains $\chi_x$ as an irreducible summand.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L235-L238}{\texttt{Papers.PedersenFellMooreRanks.liesOver}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L220-L220}{\texttt{Papers.PedersenFellMooreRanks.semidirectDualData}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L226-L227}{\texttt{Papers.PedersenFellMooreRanks.semidirectStabilizer}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L235-L238}{\texttt{Papers.PedersenFellMooreRanks.liesOver}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L220-L220}{\texttt{Papers.PedersenFellMooreRanks.semidirectDualData}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L226-L227}{\texttt{Papers.PedersenFellMooreRanks.semidirectStabilizer}}.
 \end{definition}
 
 \begin{lemma}[{\cite[Section~6.3]{CodenottiLupiniMilizia2026}}]\label{lem:fmr-semidirect-moore}
 \uses{def:fmr-lies-over, def:fmr-type-i-preliminary}
 In the setting of Definition~\ref{def:fmr-lies-over}, the group $G=B\rtimes F$ is a Moore group.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L313-L318}{\texttt{Papers.PedersenFellMooreRanks.semidirectGroup\_moore}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L313-L318}{\texttt{Papers.PedersenFellMooreRanks.semidirectGroup\_moore}}.
 \end{lemma}
 
 \begin{proof}
@@ -929,7 +929,7 @@ A finite-dimensional representation $\pi$ of $G$ decomposes as $H_\pi=\bigoplus_
 \uses{def:fmr-lies-over}
 For $x\in X$, a subgroup $H\leq H_x$ and a unitary representation $\sigma$ of $H$, the representation $\chi_x\otimes\sigma$ of $B\rtimes H$ induces the representation $\pi_{x,\sigma}=\mathrm{Ind}_{B\rtimes H}^G(\chi_x\otimes\sigma)$ of $G$, of dimension $[F:H]\dim(\sigma)$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/InducedCore.lean#L329-L337}{\texttt{Papers.PedersenFellMooreRanks.littleGroupInduction}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/InducedCore.lean#L329-L337}{\texttt{Papers.PedersenFellMooreRanks.littleGroupInduction}}.
 \end{definition}
 
 \begin{remark}[{\cite[Section~6.3]{CodenottiLupiniMilizia2026}}]\label{rem:fmr-little-group}
@@ -941,7 +941,7 @@ If $\sigma$ is irreducible, so is $\chi_x\otimes\sigma$, and if moreover $H=H_x$
 \uses{def:fmr-little-group}
 Let $x\in X$, $H\leq H_x$ and $\sigma$ an irreducible representation of $H$. For every irreducible representation $\rho$ of $H_x$, the multiplicity of $\pi_{x,\rho}$ in $\pi_{x,\sigma}$ equals the multiplicity of $\sigma$ in $\rho|_H$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Induced.lean#L29-L39}{\texttt{Papers.PedersenFellMooreRanks.littleGroup\_multiplicity}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Induced.lean#L29-L39}{\texttt{Papers.PedersenFellMooreRanks.littleGroup\_multiplicity}}.
 \end{lemma}
 
 \begin{proof}
@@ -956,7 +956,7 @@ By Frobenius reciprocity, $\mathrm{Hom}(\pi_{x,\rho},\pi_{x,\sigma})\cong\mathrm
 \uses{def:fmr-group-cstar-algebra}
 If $H$ is an open subgroup of a locally compact group $G$, the inclusion $L^1(H)\subseteq L^1(G)$ extends to an injective $*$-homomorphism $C^*(H)\to C^*(G)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/CitedOpenSubgroup.lean#L31-L47}{\texttt{Papers.PedersenFellMooreRanks.lee\_openSubgroupCStarEmbedding\_exists}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/CitedOpenSubgroup.lean#L31-L47}{\texttt{Papers.PedersenFellMooreRanks.lee\_openSubgroupCStarEmbedding\_exists}}.
 \end{lemma}
 
 \begin{proof}
@@ -968,7 +968,7 @@ This is Theorem~\ref{thm:osi-lee}.
 \uses{def:fmr-lies-over, def:fmr-weak-containment}
 Let $[\pi_i]\to[\pi]$ be a convergent sequence in $\widehat G$, with $[\pi_i]$ lying over $x_i\in X$. Then $(x_i)$ has accumulation points in $X$, and $\pi$ lies over each of them.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SemidirectConvergence.lean#L72-L84}{\texttt{Papers.PedersenFellMooreRanks.liesOver\_clusterPoints}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SemidirectConvergence.lean#L72-L84}{\texttt{Papers.PedersenFellMooreRanks.liesOver\_clusterPoints}}.
 \end{lemma}
 
 \begin{proof}
@@ -980,7 +980,7 @@ It suffices to show that, if $\pi$ lies over $x$, then the distance from $x_i$ t
 \uses{def:fmr-lies-over, def:fmr-weak-containment}
 If $[\pi]\in\widehat G$ lies over $x$ and $(x_i)$ is a sequence in $X$ converging to $x$, then there is a sequence $([\pi_i])$ in $\widehat G$ converging to $[\pi]$ with each $\pi_i$ lying over $x_i$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SemidirectConvergence.lean#L92-L99}{\texttt{Papers.PedersenFellMooreRanks.exists\_convergent\_liesOver\_lifts}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SemidirectConvergence.lean#L92-L99}{\texttt{Papers.PedersenFellMooreRanks.exists\_convergent\_liesOver\_lifts}}.
 \end{lemma}
 
 \begin{proof}
@@ -992,7 +992,7 @@ Eventually $H_{x_i}\leq H_x$, and since there are finitely many possible subgrou
 \uses{def:fmr-lies-over}
 Let $\mathbb{K}$ be $\mathbb{C}$ or $\mathbb{F}_p$ for a prime $p$, $B=\mathbb{K}^k$, and let $F$ act on $B$ by $\mathbb{K}$-linear maps, $ftf^{-1}=M_ft$. The dual $X$ is identified with $\mathbb{K}^k$, with characters $\chi_x(t)=e^{i\operatorname{Re}\langle x,t\rangle}$ for the canonical Hermitian product when $\mathbb{K}=\mathbb{C}$, and $\chi_x(t)=e^{2\pi i\langle x,t\rangle/p}$ with $\langle x,t\rangle=\sum_jx_jt_j\in\mathbb{F}_p$ when $\mathbb{K}=\mathbb{F}_p$. The action on $X$ is $f\cdot x=(M_f^{-1})^*x$, where ${}^*$ is the conjugate transpose, or the transpose when $\mathbb{K}=\mathbb{F}_p$. Every linear action of $F$ on $X$ arises in this way, so the groups below are specified by a linear action of $F$ on $X=\mathbb{C}^k$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/LinearDualAction.lean#L557-L568}{\texttt{Papers.PedersenFellMooreRanks.linearDualAction}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/LinearDualAction.lean#L557-L568}{\texttt{Papers.PedersenFellMooreRanks.linearDualAction}}.
 \end{definition}
 
 \subsection{Two families of groups with higher Fell rank}\label{sec:fmr-families}
@@ -1011,7 +1011,7 @@ n\cdot(x_0,\dots,x_{k-1})=\bigl(e^{2\pi i\lambda_0(n)/p}x_0,\dots,e^{2\pi i\lamb
 \]
 for $n\in N$; the identity $\lambda_j(bnb^{-1})=\lambda_{j+1}(n)$ makes this an action. The group $A_{m,k}$ is $\mathbb{C}^k\rtimes F$, with the action on $\mathbb{C}^k$ determined by this action on $X$ as in Definition~\ref{def:fmr-linear-dual-action}.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyParameters.lean#L510-L517}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyParameters}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyAction.lean#L509-L510}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyAction}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyAction.lean#L539-L542}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyGroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyParameters.lean#L510-L517}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyParameters}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyAction.lean#L509-L510}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyAction}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/FirstFamilyAction.lean#L539-L542}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyGroup}}.
 \end{definition}
 
 \begin{remark}[{\cite[Remark~6.8]{CodenottiLupiniMilizia2026}}]\label{rem:fmr-span}
@@ -1023,7 +1023,7 @@ The functionals $\lambda_j$ span the dual of $N$. Indeed, if $n\in N$ is such th
 \uses{def:fmr-first-family}
 For every nonzero $x\in X$, the stabiliser $H_x$ of $x$ in $F$ is contained in $N$; in particular it is Abelian.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L100-L349}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_stabilizer\_le\_vectorGroup}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L100-L349}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_stabilizer\_le\_vectorGroup}}.
 \end{lemma}
 
 \begin{proof}
@@ -1047,7 +1047,7 @@ H_x=\bigcap_{x_i\neq0}\ker\lambda_i\leq N,
 \]
 and $r(x)\in\{1,\dots,m\}$ denotes the codimension of $H_x$ in $N$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L359-L362}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyStabilizerKernel}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L371-L375}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyCodimension}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L359-L362}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyStabilizerKernel}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/Stabilizers.lean#L371-L375}{\texttt{Papers.PedersenFellMooreRanks.firstFamilyCodimension}}.
 \end{definition}
 
 \begin{remark}[{\cite[Section~6.3]{CodenottiLupiniMilizia2026}}]\label{rem:fmr-first-family-dimensions}
@@ -1063,14 +1063,14 @@ The representation $\tau$ of $F$, and of $A_{m,k}$ through the quotient map onto
 \]
 It is irreducible of dimension $k$: it is the representation lying over the point $(1,\dots,1)\in\mathbb{F}_p^m\cong\widehat N$, whose stabiliser in $\langle b\rangle$ is $\langle b^k\rangle$, with the trivial representation of the stabiliser.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/RealizationRepresentations.lean#L52-L60}{\texttt{Papers.PedersenFellMooreRanks.distinguishedRepresentation}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/RealizationRepresentations.lean#L52-L60}{\texttt{Papers.PedersenFellMooreRanks.distinguishedRepresentation}}.
 \end{definition}
 
 \begin{proposition}[{\cite[Proposition~6.10]{CodenottiLupiniMilizia2026}}]\label{prop:fmr-first-family-pedersen}
 \uses{def:fmr-first-family, def:fmr-group-ranks, lem:fmr-semidirect-moore}
 For all positive integers $m<k$, $\operatorname{rk}_P(A_{m,k})=\omega m+k$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T11.lean#L34-L45}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_pedersenRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T11.lean#L34-L45}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_pedersenRank}}.
 \end{proposition}
 
 \begin{proof}
@@ -1082,7 +1082,7 @@ By the formula for $H_x$ and Remark~\ref{rem:fmr-span}, every nonzero $x$ with $
 \uses{def:fmr-first-family, def:fmr-group-ranks, lem:fmr-semidirect-moore}
 For all positive integers $m<k$, $\operatorname{rk}_F(A_{m,k})=\omega m+1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T12.lean#L34-L48}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_fellRank}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T12.lean#L34-L48}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_fellRank}}.
 \end{proposition}
 
 \begin{proof}
@@ -1106,7 +1106,7 @@ Finally, there are nonzero points $x$ with $r(x)=1$ converging to $0$, and by Le
 \uses{def:fmr-first-family}
 Let $m$ be a positive integer and $k>m$ a prime, and let $F$ and its action on $X\cong\mathbb{C}^k$ be as in Definition~\ref{def:fmr-first-family}. Extend the action to $X\oplus\mathbb{C}$ by letting $N$ act trivially on the new summand and $b$ act on it by multiplication by $e^{2\pi i/k}$. The group $B_m$ is $\mathbb{C}^{k+1}\rtimes F$ with the corresponding action.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/SecondFamily.lean#L320-L324}{\texttt{Papers.PedersenFellMooreRanks.secondFamilyGroup}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/SecondFamily.lean#L320-L324}{\texttt{Papers.PedersenFellMooreRanks.secondFamilyGroup}}.
 \end{definition}
 
 \begin{remark}[{\cite[Section~6.3]{CodenottiLupiniMilizia2026}}]\label{rem:fmr-second-family-dimensions}
@@ -1118,7 +1118,7 @@ An irreducible representation of $B_m$ lying over $(x,w)$ with $x\neq0$ has dime
 \uses{def:fmr-second-family, def:fmr-group-ranks, lem:fmr-semidirect-moore}
 For every positive integer $m$, $\operatorname{rk}_P(B_m)=\omega(m+1)+1$ and $\operatorname{rk}_F(B_m)=\omega m+1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T13.lean#L33-L78}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_ranks}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T13.lean#L33-L78}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_ranks}}.
 \end{proposition}
 
 \begin{proof}
@@ -1141,7 +1141,7 @@ Let $m\geq1$. All the groups below have Fell rank $\omega m+1$, and
 \item $\operatorname{rk}_P(B_m\times D_\infty^n\times\Gamma_k)=\omega(m+n+1)+k$ for every $n\geq0$ and $k\geq1$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L22-L43}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_times\_su2\_ranks}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L59-L83}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_dihedral\_times\_su2\_ranks}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L90-L113}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_dihedral\_times\_gamma\_ranks}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L22-L43}{\texttt{Papers.PedersenFellMooreRanks.firstFamily\_times\_su2\_ranks}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L59-L83}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_dihedral\_times\_su2\_ranks}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/Helpers/RealizationRankTable.lean#L90-L113}{\texttt{Papers.PedersenFellMooreRanks.secondFamily\_dihedral\_times\_gamma\_ranks}}.
 \end{proposition}
 
 \begin{proof}
@@ -1157,7 +1157,7 @@ Let $\alpha$ and $\beta$ be ordinals. There is a second countable Moore group $G
 \]
 Every such pair is realised by a finite direct product of finite groups, $SU(2)$, infinite dihedral groups and semidirect products $\mathbb{C}^d\rtimes F$ with $F$ finite.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks/T1.lean#L45-L62}{\texttt{Papers.PedersenFellMooreRanks.classification}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks/T1.lean#L45-L62}{\texttt{Papers.PedersenFellMooreRanks.classification}}.
 \end{theorem}
 
 \begin{proof}
@@ -1169,7 +1169,7 @@ Conversely, let $\alpha=\omega m+1$ and write $\beta=\omega a+b$ with integers $
 
 % formalisation-note
 
-The formalisation is in the directory \texttt{Papers/PedersenFellMooreRanks/} of the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/5063f74a683add89518ee867b6aeb6c8f6b67237/Papers/PedersenFellMooreRanks}{PaperFormalizer toolkit} (commit \texttt{5063f74}, Lean 4.33.0 with Mathlib), together with vendored code from Tau Ceti for the irreducible representations of $SU(2)$ and further external files for Pontryagin duality and C*-tensor products. It was first written in November 2026, was extended in December 2026 with proofs of cited results, and follows a manuscript close to version~3 of the preprint, in which the lemma that preliminary spaces with locally constant weight are Polish was a numbered lemma, and the proofs of Lemma~\ref{lem:fmr-hereditary-section}, Lemma~\ref{lem:fmr-rank-one-reduction} and of the weight inequalities were written out; versions~1 and~2 on Zenodo are different papers. Every definition, lemma, proposition, theorem and corollary of the preprint is formalised, including the classification; the remarks have no separate Lean statement. Ranks are ordinals in a fixed universe, the Fell rank takes values in the ordinals with a top element added, and positive local sections are defined for separable Type I algebras only. Propositions~\ref{prop:fmr-first-family-pedersen}, \ref{prop:fmr-first-family-fell} and \ref{prop:fmr-second-family} carry as hypotheses the conventions of the construction (the phase $e^{2\pi ia/p}$ attached to a residue $a$, the product topology on semidirect products, stabilisers as the elements fixing a character, and accumulation points as limits of subsequences), all of which are proved and discharged in the proof of Theorem~\ref{thm:fmr-classification}.
+The formalisation is in the directory \texttt{Papers/PedersenFellMooreRanks/} of the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/846924398b2452b11d0236d641fa1370df594e3f/Papers/PedersenFellMooreRanks}{PaperFormalizer toolkit} (commit \texttt{8469243}, Lean 4.33.0 with Mathlib), together with vendored code from Tau Ceti for the irreducible representations of $SU(2)$ and further external files for Pontryagin duality and C*-tensor products. It was first written in November 2026, was extended in December 2026 with proofs of cited results, and follows a manuscript close to version~3 of the preprint, in which the lemma that preliminary spaces with locally constant weight are Polish was a numbered lemma, and the proofs of Lemma~\ref{lem:fmr-hereditary-section}, Lemma~\ref{lem:fmr-rank-one-reduction} and of the weight inequalities were written out; versions~1 and~2 on Zenodo are different papers. Every definition, lemma, proposition, theorem and corollary of the preprint is formalised, including the classification; the remarks have no separate Lean statement. Ranks are ordinals in a fixed universe, the Fell rank takes values in the ordinals with a top element added, and positive local sections are defined for separable Type I algebras only. Propositions~\ref{prop:fmr-first-family-pedersen}, \ref{prop:fmr-first-family-fell} and \ref{prop:fmr-second-family} carry as hypotheses the conventions of the construction (the phase $e^{2\pi ia/p}$ attached to a residue $a$, the product topology on semidirect products, stabilisers as the elements fixing a character, and accumulation points as limits of subsequences), all of which are proved and discharged in the proof of Theorem~\ref{thm:fmr-classification}.
 
 The code of the paper declares no axioms and contains no \texttt{sorry}, and none of its results takes a published theorem as a hypothesis. All of them, including Theorem~\ref{thm:fmr-classification}, depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, as reported by Lean's command \texttt{\#print axioms}.
 
