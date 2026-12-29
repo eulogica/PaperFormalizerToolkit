@@ -265,15 +265,82 @@ theorem exists_group_point_extension {r : ℝ≥0∞} (hH : InNormedClass r 0 H)
   · rw [← hj, map_sub, ha, hb]
     exact hdist x
 
+/-- [Possible positive distances](hyp:hf,hpos) of a new point to all elements of [a finite group of
+the class with exponent two](hyp:hH), [bounded by one if the diameter parameter is one](hyp:hf1),
+[are attained in a finite group of the class which contains the given one isometrically](goal). This
+is Theorem 2.17 of Niemiec's paper for exponent two. -/
+theorem exists_group_point_extension_two {r : ℝ≥0∞} (hH : InNormedClass r 2 H) {f : H → ℝ}
+    (hf : IsKatetov (fun x : H ↦ x) f) (hpos : ∀ x, 0 < f x) (hf1 : r = 1 → ∀ x, f x ≤ 1) :
+    ∃ (D : Type u) (_ : NormedAddCommGroup D) (_ : Finite D) (w : H →+ D) (b : D),
+      InNormedClass r 2 D ∧ (∀ x, ‖w x‖ = ‖x‖) ∧ ∀ x, ‖b - w x‖ = f x := by
+  have h2 (x : H) : x + x = 0 := by rw [← two_nsmul]; exact hH.exponent x
+  have hneg (x : H) : -x = x := neg_eq_of_add_eq_zero_left (h2 x)
+  have hk (x y : H) : f x ≤ f y + ‖x + y‖ ∧ ‖x + y‖ ≤ f x + f y := by
+    have h := hf x y
+    rwa [dist_eq_norm, sub_eq_add_neg, hneg] at h
+  have hu (t : ULift.{u} (ZMod 2)) : t = 0 ∨ t = 1 := by
+    obtain ⟨t⟩ := t
+    fin_cases t
+    · exact .inl rfl
+    · exact .inr rfl
+  have h11 : (1 : ULift.{u} (ZMod 2)) + 1 = 0 := rfl
+  have h10 : (1 : ULift.{u} (ZMod 2)) ≠ 0 := fun h ↦ absurd (congrArg ULift.down h) (by decide)
+  classical
+  let p : AddGroupNorm (H × ULift.{u} (ZMod 2)) :=
+    { toFun := fun z ↦ if z.2 = 0 then ‖z.1‖ else f z.1
+      map_zero' := by simp
+      add_le' := by
+        rintro ⟨x, s⟩ ⟨y, t⟩
+        have h3 := hk (x + y) y
+        have h4 := hk (x + y) x
+        have h5 := hk x y
+        have h6 : x + y + y = x := by rw [add_assoc, h2, add_zero]
+        have h7 : x + y + x = y := by rw [add_comm x y, add_assoc, h2, add_zero]
+        rw [h6] at h3
+        rw [h7] at h4
+        rcases hu s with rfl | rfl <;> rcases hu t with rfl | rfl <;>
+          simp only [Prod.mk_add_mk, add_zero, zero_add, h11, h10, if_true, if_false]
+        · exact norm_add_le _ _
+        · linarith [h3.1]
+        · linarith [h4.1]
+        · exact h5.2
+      neg' := by
+        rintro ⟨x, s⟩
+        rcases hu s with rfl | rfl <;> simp [hneg]
+      eq_zero_of_map_eq_zero' := by
+        rintro ⟨x, s⟩ h
+        rcases hu s with rfl | rfl
+        · simpa using h
+        · simp only [h10, if_false] at h
+          exact absurd h (hpos x).ne' }
+  let _ : NormedAddCommGroup (H × ULift.{u} (ZMod 2)) := p.toNormedAddCommGroup
+  have hp (z : H × ULift.{u} (ZMod 2)) : ‖z‖ = if z.2 = 0 then ‖z.1‖ else f z.1 := rfl
+  refine ⟨H × ULift.{u} (ZMod 2), inferInstance, inferInstance, AddMonoidHom.inl _ _, (0, 1),
+    .of_finite (fun hr z ↦ ?_) fun z ↦ ?_, fun x ↦ ?_, fun x ↦ ?_⟩
+  · rw [hp]
+    split_ifs
+    · exact hH.bounded hr _
+    · exact hf1 hr _
+  · obtain ⟨x, t⟩ := z
+    refine Prod.ext (hH.exponent x) ?_
+    rcases hu t with rfl | rfl
+    · exact smul_zero 2
+    · exact (two_nsmul _).trans h11
+  · rw [hp]
+    exact if_pos rfl
+  · rw [hp]
+    simp only [AddMonoidHom.inl_apply, Prod.mk_sub_mk, sub_zero, zero_sub, hneg]
+    exact if_neg h10
+
 end Words
 
-/-- [A complete group of the class with exponent zero](hyp:hX) with [dense elements of finite
-order](hyp:ht) and [the finite extension property](hyp:hE) [has the one-point extension property as
-a metric space](goal). -/
-theorem HasFiniteExtension.hasPointExtension {r : ℝ≥0∞} {X : Type u} [NormedAddCommGroup X]
-    [CompleteSpace X] (hX : InNormedClass r 0 X) (ht : Dense {x : X | IsOfFinAddOrder x})
-    (hE : HasFiniteExtension r 0 X) (hX1 : r = 1 → ∀ x y : X, dist x y ≤ 1) :
-    HasPointExtension r X := by
+/-- [A complete group of the class with exponent zero or two](hyp:hN,hX) with [dense elements of
+finite order](hyp:ht) and [the finite extension property](hyp:hE) [has the one-point extension
+property as a metric space](goal). -/
+theorem HasFiniteExtension.hasPointExtension {r : ℝ≥0∞} {N : ℕ} (hN : N = 0 ∨ N = 2)
+    {X : Type u} [NormedAddCommGroup X] [CompleteSpace X] (hX : InNormedClass r N X)
+    (ht : Dense {x : X | IsOfFinAddOrder x}) (hE : HasFiniteExtension r N X)
+    (hX1 : r = 1 → ∀ x y : X, dist x y ≤ 1) : HasPointExtension r X := by
   refine hasPointExtension_of_approximate fun ι _ _ a f hf hpos hf1 ε hε ↦ ?_
   obtain ⟨F, hF, hFa, hFpos, hF1⟩ := hf.exists_extension hX1 hpos hf1
   have hc (i : ι) : ∃ c : X, IsOfFinAddOrder c ∧ dist (a i) c < ε / 2 := by
@@ -285,9 +352,15 @@ theorem HasFiniteExtension.hasPointExtension {r : ℝ≥0∞} {X : Type u} [Norm
     rintro _ ⟨i, rfl⟩
     exact hct i)
   let _ : Fintype P := Fintype.ofFinite P
-  have hPcl : InNormedClass r 0 P := .of_finite (fun hr x ↦ hX.bounded hr x) fun x ↦ zero_nsmul x
-  obtain ⟨D, _, _, w, b, hD, hw, hb⟩ := exists_group_point_extension hPcl
-    (f := fun x : P ↦ F x) (fun x y ↦ hF x y) (fun x ↦ hFpos x) fun hr x ↦ hF1 hr x
+  have hPcl : InNormedClass r N P := .of_finite (fun hr x ↦ hX.bounded hr x) fun x ↦
+    Subtype.ext (hX.exponent x)
+  obtain ⟨D, _, _, w, b, hD, hw, hb⟩ : ∃ (D : Type u) (_ : NormedAddCommGroup D) (_ : Finite D)
+      (w : P →+ D) (b : D), InNormedClass r N D ∧ (∀ x, ‖w x‖ = ‖x‖) ∧ ∀ x, ‖b - w x‖ = F x := by
+    rcases hN with rfl | rfl
+    · exact exists_group_point_extension hPcl (f := fun x : P ↦ F x) (fun x y ↦ hF x y)
+        (fun x ↦ hFpos x) fun hr x ↦ hF1 hr x
+    · exact exists_group_point_extension_two hPcl (f := fun x : P ↦ F x) (fun x y ↦ hF x y)
+        (fun x ↦ hFpos x) fun hr x ↦ hF1 hr x
   obtain ⟨ψ, hψ, hψw⟩ := hE D hD P w P.subtype hw
   refine ⟨ψ b, fun i ↦ ?_⟩
   let y : P := ⟨c i, AddSubgroup.subset_closure ⟨i, rfl⟩⟩
@@ -325,7 +398,7 @@ theorem niemiecUrysohnIsometry_holds (hChar : niemiecCharacterization U v) :
   have hX1 (h : r = 1) (x y : WithValue (U r 0) (v r 0)) : dist x y ≤ 1 := by
     rw [dist_eq_norm]
     exact hX.bounded h _
-  have hP := (hU.hasFiniteExtension hN).hasPointExtension hX (hU.dense_torsion hN) hX1
+  have hP := (hU.hasFiniteExtension hN).hasPointExtension (.inl rfl) hX (hU.dense_torsion hN) hX1
   have := hX.separable
   have := hUr.2.1
   have := hUr.2.2.1

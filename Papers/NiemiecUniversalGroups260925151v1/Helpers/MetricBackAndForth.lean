@@ -174,17 +174,23 @@ lemma MetricGraph.exists_forth {r : ℝ≥0∞} (hX : r = 1 → ∀ x x' : X, di
     exact (hy ⟨z, hz⟩).symm
   · exact hS z hz w hw
 
-/-- [Two complete separable metric spaces with the one-point extension property](hyp:hX,hY), of
-[diameter at most one if the diameter parameter is one](hyp:hX1,hY1), [are isometric](goal). -/
-theorem exists_isometryEquiv {r : ℝ≥0∞} [CompleteSpace X] [CompleteSpace Y] [SeparableSpace X]
-    [SeparableSpace Y] (hX1 : r = 1 → ∀ x x' : X, dist x x' ≤ 1)
+/-- [A metric space with the one-point extension property](hyp:hZ) [is nonempty](goal). -/
+lemma HasPointExtension.nonempty {r : ℝ≥0∞} {Z : Type u} [MetricSpace Z]
+    (hZ : HasPointExtension r Z) : Nonempty Z := by
+  obtain ⟨z, -⟩ := hZ PEmpty PEmpty.elim PEmpty.elim (fun i ↦ i.elim) fun _ i ↦ i.elim
+  exact ⟨z⟩
+
+/-- Let two complete separable metric spaces [have the one-point extension property](hyp:hX,hY) and
+[diameter at most one if the diameter parameter is one](hyp:hX1,hY1). [A finite graph of an
+isometry](hyp:hS,hfin) [is contained in the graph of an isometry of the first space onto the
+second](goal). -/
+theorem exists_isometryEquiv_extending {r : ℝ≥0∞} [CompleteSpace X] [CompleteSpace Y]
+    [SeparableSpace X] [SeparableSpace Y] (hX1 : r = 1 → ∀ x x' : X, dist x x' ≤ 1)
     (hY1 : r = 1 → ∀ y y' : Y, dist y y' ≤ 1) (hX : HasPointExtension r X)
-    (hY : HasPointExtension r Y) : Nonempty (X ≃ᵢ Y) := by
-  have hempty {Z : Type u} [MetricSpace Z] (hZ : HasPointExtension r Z) : Nonempty Z := by
-    obtain ⟨z, -⟩ := hZ PEmpty PEmpty.elim PEmpty.elim (fun i ↦ i.elim) fun _ i ↦ i.elim
-    exact ⟨z⟩
-  have := hempty hX
-  have := hempty hY
+    (hY : HasPointExtension r Y) {S : Set (X × Y)} (hS : MetricGraph S) (hfin : S.Finite) :
+    ∃ E : X ≃ᵢ Y, ∀ z ∈ S, E z.1 = z.2 := by
+  have := hX.nonempty
+  have := hY.nonempty
   obtain ⟨a, ha⟩ := TopologicalSpace.exists_dense_seq X
   obtain ⟨b, hb⟩ := TopologicalSpace.exists_dense_seq Y
   let P := {S : Set (X × Y) // MetricGraph S ∧ S.Finite}
@@ -205,7 +211,7 @@ theorem exists_isometryEquiv {r : ℝ≥0∞} [CompleteSpace X] [CompleteSpace Y
     fun n ↦ ⟨{S | ∃ z ∈ S.val, z.2 = b n}, fun S ↦ by
       obtain ⟨S', h1, h2⟩ := hback S (b n)
       exact ⟨S', h2, h1⟩⟩
-  let S₀ : P := ⟨∅, fun z hz ↦ hz.elim, Set.finite_empty⟩
+  let S₀ : P := ⟨S, hS, hfin⟩
   let s := Order.sequenceOfCofinals S₀ 𝒟
   have hs : Monotone s := Order.sequenceOfCofinals.monotone _ 𝒟
   let T : Set (X × Y) := ⋃ n, (s n).val
@@ -231,7 +237,45 @@ theorem exists_isometryEquiv {r : ℝ≥0∞} [CompleteSpace X] [CompleteSpace Y
       obtain ⟨z, hz, h⟩ := hTb n
       exact ⟨z.1, (hΦT z hz).trans h⟩)
     exact Set.range_eq_univ.mp (hr.closure_eq ▸ hdr.closure_eq)
-  exact ⟨⟨Equiv.ofBijective Φ ⟨hΦ.injective, hsurj⟩, hΦ⟩⟩
+  refine ⟨⟨Equiv.ofBijective Φ ⟨hΦ.injective, hsurj⟩, hΦ⟩, fun z hz ↦ ?_⟩
+  exact hΦT z (Set.mem_iUnion.mpr ⟨0, hz⟩)
+
+/-- [Two complete separable metric spaces with the one-point extension property](hyp:hX,hY), of
+[diameter at most one if the diameter parameter is one](hyp:hX1,hY1), [are isometric](goal). -/
+theorem exists_isometryEquiv {r : ℝ≥0∞} [CompleteSpace X] [CompleteSpace Y] [SeparableSpace X]
+    [SeparableSpace Y] (hX1 : r = 1 → ∀ x x' : X, dist x x' ≤ 1)
+    (hY1 : r = 1 → ∀ y y' : Y, dist y y' ≤ 1) (hX : HasPointExtension r X)
+    (hY : HasPointExtension r Y) : Nonempty (X ≃ᵢ Y) :=
+  (exists_isometryEquiv_extending hX1 hY1 hX hY (S := ∅) (fun _ hz ↦ hz.elim)
+    Set.finite_empty).nonempty
+
+/-- [A separable metric space of diameter at most one if the diameter parameter is one](hyp:hX1)
+[embeds isometrically into every complete metric space with the one-point extension
+property](goal). -/
+theorem exists_isometry_of_hasPointExtension {r : ℝ≥0∞} [CompleteSpace Y] [SeparableSpace X]
+    (hX1 : r = 1 → ∀ x x' : X, dist x x' ≤ 1) (hY : HasPointExtension r Y) :
+    ∃ f : X → Y, Isometry f := by
+  rcases isEmpty_or_nonempty X with hX | hX
+  · exact ⟨fun x ↦ isEmptyElim x, fun x ↦ isEmptyElim x⟩
+  obtain ⟨a, ha⟩ := TopologicalSpace.exists_dense_seq X
+  let P := {S : Set (X × Y) // MetricGraph S ∧ S.Finite}
+  let 𝒟 : ℕ → Order.Cofinal P := fun n ↦ ⟨{S | ∃ z ∈ S.val, z.1 = a n}, fun S ↦ by
+    obtain ⟨S', h1, h2, h3⟩ := S.property.1.exists_forth hX1 hY S.property.2 (a n)
+    exact ⟨⟨S', h1⟩, h3, h2⟩⟩
+  let S₀ : P := ⟨∅, fun z hz ↦ hz.elim, Set.finite_empty⟩
+  let s := Order.sequenceOfCofinals S₀ 𝒟
+  have hs : Monotone s := Order.sequenceOfCofinals.monotone _ 𝒟
+  let T : Set (X × Y) := ⋃ n, (s n).val
+  have hT : MetricGraph T := by
+    intro z hz w hw
+    obtain ⟨m, hm⟩ := Set.mem_iUnion.mp hz
+    obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hw
+    exact (s (max m n)).property.1 z (hs (le_max_left m n) hm) w (hs (le_max_right m n) hn)
+  obtain ⟨Φ, hΦ, -⟩ := hT.exists_isometry (ha.mono (by
+    rintro _ ⟨n, rfl⟩
+    obtain ⟨z, hz, h⟩ := Order.sequenceOfCofinals.encode_mem S₀ 𝒟 n
+    exact ⟨z, Set.mem_iUnion.mpr ⟨_, hz⟩, h⟩))
+  exact ⟨Φ, hΦ⟩
 
 end BackAndForth
 

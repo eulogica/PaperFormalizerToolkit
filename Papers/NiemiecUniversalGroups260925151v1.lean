@@ -48,6 +48,7 @@ public import Papers.NiemiecUniversalGroups260925151v1.Helpers.TorsionEnlargemen
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Unitarization
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.UniverseTransport
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Urysohn
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.UrysohnGroups
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.UrysohnIsometry
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueDynamics
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueSpaces
