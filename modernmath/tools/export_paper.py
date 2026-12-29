@@ -40,7 +40,7 @@ def git(*args):
 def plain(tex, names):
     """A statement's title as plain text, with its citations written out."""
     tex = CITE.sub(lambda m: '%s, %s' % (names[m.group(2)], m.group(1)) if m.group(1) else names[m.group(2)], tex)
-    for a, b in [(r"\'e", 'é'), (r'\"u', 'ü'), (r'\"o', 'ö'), (r'\varphi', 'φ'), (r'\Gamma', 'Γ'),
+    for a, b in [(r"\'e", 'é'), (r'\`e', 'è'), (r"\'n", 'ń'), (r'\"u', 'ü'), (r'\"o', 'ö'), (r'\varphi', 'φ'), (r'\Gamma', 'Γ'),
                  (r'\mathfrak', ''), (r'\mathcal', ''), (r'\mathrm', ''), (r'\mathbb', ''), (r'\pi', 'π'),
                  (r'\sigma', 'σ'), (r'\tau', 'τ'), (r'\,', ' '), ('--', '–'), ('~', ' '), ('``', '"'), ("''", '"')]:
         tex = tex.replace(a, b)
@@ -88,8 +88,12 @@ def rows(paper):
             further.append((title, kind, found))
         if not title and (not cites and label not in numbers or own and not re.match(r'(%s|Fact)\b' % KINDS, own[0], re.I)):
             print(f'{label}: no title in formal/papers.yaml', file=sys.stderr)
-    # in the order of the paper's numbers; what is only placed in a section comes first in it
-    numbered.sort(key=lambda row: [int(n) for n in re.search(r'[\d.]+', row[0]).group(0).strip('.').split('.')])
+    # in the order of the paper's numbers, the appendices last; what is only placed in a section
+    # comes first in it
+    def place(row):
+        part, numbers = re.search(r'(?:\b([A-Z])\.)?(\d+(?:\.\d+)*)', row[0]).groups()
+        return [part or ''] + [int(n) for n in numbers.split('.')]
+    numbered.sort(key=place)
     return numbered, cited, further
 
 
@@ -185,7 +189,7 @@ def main():
     write('Check.lean', '\n'.join(check))
 
     prefix = paper['root'] + '.'
-    vendored = sorted({p.rsplit('/', 1)[0] for p in files if p.rsplit('/', 1)[1] == 'LICENSE'}
+    vendored = sorted({p.rsplit('/', 1)[0] for p in files if '/' in p and p.rsplit('/', 1)[1] in ('LICENSE', 'LICENSE.txt')}
                       | {p for p in files if p.endswith('-LICENSE.txt')})
     modules = sum(p.endswith('.lean') for p in files)
     text = [f'# Lean formalisation of "{paper["title"]}"', '',

@@ -83,3 +83,71 @@ PedersenFellMooreRanks:
     - Positive local sections are defined for separable algebras of type I only.
     - Propositions 6.10, 6.11 and 6.12 take the conventions of the construction as hypotheses, such as the phase exp(2πia/p) of a residue a and the product topology on semidirect products. They are all proved and discharged in the proof of Theorem 1.1.
     - The remarks of the paper are not formalised.
+
+ComplexityPolishSubgroups20261115:
+  folder: polish-subgroups-lean
+  title: Complexity classes of Polish subgroups
+  authors: Martino Lupini
+  record: arXiv:2202.01965
+  follows: the manuscript of 15 November 2026; the list below uses the numbers of the arXiv version 2, of 25 November 2026
+  root: Papers.ComplexityPolishSubgroups20261115
+  page: 03-mathematical-logic/01-complexity-classes-polish-subgroups
+  cite: LupiniPolishSubgroupsArXiv2026
+  numbers:
+    prop:cps-farah-solecki-collapse: Proposition 3.5
+  titles:
+    lem:cps-borel-continuous-comeagre: A Borel map is continuous on a comeagre set
+    lem:cps-borel-continuous-comeagre-open: The same for a Borel map on an open set
+    lem:cps-vaught-operations: Vaught transforms and set operations
+    thm:cps-vaught-class-bound: Complexity of Vaught transforms
+    lem:cps-full-vaught-bound: Complexity of the full Vaught transform for a Polish subgroup
+    lem:cps-comeagre-restriction: Potential complexity on a comeagre set
+    lem:cps-potentially-open-countable: Potentially open coset relations
+    lem:cps-potentially-closed-smooth: Potentially closed coset relations are smooth
+    prop:cps-orbit-classes-comeagre: Potential complexity and the classes of the orbits
+    def:cps-local-coset-relation: Local coset relations
+    cor:cps-local-coset-complexity: Potential complexity of local coset relations
+    prop:cps-farah-solecki-collapse: Farah–Solecki; additive classes at limit stages
+    lem:cps-solecki-first-stage: The first Solecki subgroup
+    lem:cps-stage-open-sets: Open sets of the Solecki subgroups
+    lem:cps-stage-vaught-base: Vaught transforms and the bases of the Solecki subgroups
+    lem:cps-stage-upper-bound: The complexity of the Solecki subgroups
+    thm:cps-wadge-completeness: Wadge's completeness theorem
+    def:cps-local-translates: Unions of translates of closures of neighbourhoods
+    lem:cps-pi4-neighbourhoods: Neighbourhood bases of subgroups in the fourth multiplicative class
+    lem:cps-nonarchimedean-potential-collapse: The additive collapse for potential classes, non-Archimedean case
+    def:cps-last-two-stages: The last two stages
+    thm:cps-hjorth-unbounded: Polish subgroups of unbounded Borel rank
+    def:cps-sequence-groups: The groups of sequences indexed by a tree
+    def:cps-nonarchimedean-sequence-groups: The non-Archimedean groups of sequences
+    def:cps-classifiable-countable-structures: Classifiability by countable structures and Friedman's relations
+    lem:cps-analytic-baire: Analytic sets have the Baire property
+    thm:cps-classifiable-additive-collapse: The additive collapse for coset relations that are classifiable by countable structures
+    prop:cps-nonarchimedean-actions-classifiable: Actions of non-Archimedean groups are classifiable by countable structures
+    thm:cps-friedman-boundedness: Friedman's boundedness theorem
+    thm:cps-hkl-collapse: The collapse of potential classes
+    lem:cps-classwise-borel-embedding: Borel embeddings of classwise countable reductions
+    lem:cps-frechet-convex-basis: Fréchet subspaces and convex neighbourhoods
+    thm:cps-saint-raymond-least-frechet: The least Fréchet subspaces of a given class
+    thm:cps-saint-raymond-canonical-models: Canonical models of an operator
+    thm:cps-saint-raymond-scalar: The scalar criterion
+    lem:cps-adjoint-derived-criterion: The class of the inverse and derived sets
+    thm:cps-range-inverse-adjoint-criterion: Ranges, inverses and adjoints
+    lem:cps-closed-sum: The sum with the kernel of the second adjoint
+    def:cps-james-direct-sum: James's space and its sums
+    thm:cps-james-space: James's space
+    thm:cps-ostrovskii-2023: Weak-star derived sets of long order
+    thm:cps-ostrovskii-derived-order: The order of a total subspace
+    cor:cps-additive-dense-range: Dense ranges in every additive class
+    def:cps-linear-first-stage: The linear first stage
+    def:cps-cofinal-assembly: The cofinal assembly
+    def:cps-assembly-hyperplane: The hyperplane
+    lem:cps-saint-raymond-realisations: Compact operators in the multiplicative classes
+    lem:cps-dense-compact-injection: Compact injections with dense range
+    def:cps-banach-tree-spaces: The tree spaces
+  notes:
+    - The comments in the Lean files use the numbers of the manuscript of 15 November 2026, some of which differ from those of the arXiv version. The statements that are more general in the arXiv version, such as Proposition 3.1, Lemma 6.5 and Proposition 9.6, are proved in that form.
+    - Theorem 7.7 has a direct proof here. It does not use the theorems of Friedman, of Becker and Kechris and of Hjorth, Kechris and Louveau, from which the paper derives it. The first and the third of these are proved too. The theorem of Becker and Kechris is only stated, as `Literature.Gao446Statement`, and nothing in the list below depends on it.
+    - The multiplicative classes in the Banach list are realised by weighted sums of operators from Section 12, instead of the operators of Saint Raymond. The latter are constructed and proved to be compact (Lemma 13.8), but that their ranges have the stated classes is not proved.
+    - The folder `Toolkit/Foundations/BorelDeterminacy` proves Borel determinacy, which Wadge's theorem needs. It is adapted from Sven Manthe's formalisation (arXiv:2502.03432).
+    - Remarks 6.8, 9.10, 12.2 and 13.6, which compare results and methods, are not listed.
