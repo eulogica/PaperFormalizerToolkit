@@ -340,6 +340,15 @@
 'Toolkit.Foundations.Topology.exists_open_eventually_eq_of_countable_smallTranslations' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.exists_cyclic_commutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.norm_commutantMul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.re_inner_commutantMul_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.IsCStarSeminorm.sum_tmul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_comm' depends on axioms: [propext,
  Classical.choice,
@@ -373,6 +382,13 @@
 'Toolkit.Foundations.Operator.Nuclearity.exists_norm_excision' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.functionalTensor_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.mem_span_quasiStateSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.norm_le_of_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm_tensorQuotient' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -419,6 +435,15 @@
 'Toolkit.Staging.GlimmTower.IsStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.IsTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.exists_isTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.exists_positive_functional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.hasUniqueCStarTensorNorm_of_completelyPositiveApproximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.le_of_completelyPositiveApproximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Staging.NuclearCompressions.map_star_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.NuclearCompressions.norm_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.NuclearCompressions.norm_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -482,6 +507,26 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Staging.NuclearCompressions.exists_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices.add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices.smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.completelyPositiveApproximation_of_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.factorsThroughMatrices_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.norm_cp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.lift_universe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.hasUniqueCStarTensorNorm_iff_completelyPositiveApproximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Staging.NuclearCompressions.UnitalApproximationProperty' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

@@ -36,7 +36,7 @@ For $A\subseteq X\times Y$ and $x\in X$ we write $A_x=\{y:(x,y)\in A\}$. For wor
 
 Let $X$ and $Y$ be topological spaces, $Y$ second countable, and let $A\subseteq X\times Y$ have the Baire property. Then $A$ is meagre if and only if $A_x$ is meagre for all $x$ in a comeagre subset of $X$, and $A$ is comeagre if and only if $A_x$ is comeagre for all $x$ in a comeagre subset of $X$.
 
-Formalised in the PaperFormalizer toolkit as [`BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/External/TauCeti/Topology/Baire/KuratowskiUlam.lean#L209-L211); Formalised in the PaperFormalizer toolkit as [`BaireMeasurableSet.eventually_eventually_left_iff_mem_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/External/TauCeti/Topology/Baire/KuratowskiUlam.lean#L198-L204).
+Formalised in the PaperFormalizer toolkit as [`BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/External/TauCeti/Topology/Baire/KuratowskiUlam.lean#L209-L211); Formalised in the PaperFormalizer toolkit as [`BaireMeasurableSet.eventually_eventually_left_iff_mem_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/External/TauCeti/Topology/Baire/KuratowskiUlam.lean#L198-L204).
 :::
 
 :::{prf:proof}
@@ -51,7 +51,7 @@ Conversely, suppose that $A$ is not meagre. Let $O$ be open with $A\mathbin{\tri
 
 Let $P$ be a measurable space, $H$ a second countable Baire space, and $A\subseteq P\times H$ measurable for the product of the $\sigma$-algebra of $P$ and the Borel $\sigma$-algebra of $H$. For every open $U\subseteq H$ the set of all $p\in P$ for which $A_p\cap U$ is not meagre is measurable. In particular, the sets of all $p$ with $A_p$ meagre and with $A_p$ comeagre are measurable.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_nonmeagreOn`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L85-L137); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_isMeagre_section`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L141-L147); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_section_mem_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L151-L158).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_nonmeagreOn`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L85-L137); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_isMeagre_section`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L141-L147); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.measurableSet_section_mem_residual`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L151-L158).
 :::
 
 :::{prf:proof}
@@ -64,7 +64,7 @@ Let $A^U$ be the set in question. The assertion is clear for $A=S\times V$ with 
 
 Let a group $G$ act by homeomorphisms on a Baire space $X$ such that for all nonempty open $U,V\subseteq X$ there is $g\in G$ with $gU\cap V\neq\emptyset$. Every $G$-invariant subset of $X$ with the Baire property is meagre or comeagre.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L165-L194).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/CategoryQuantifier.lean#L165-L194).
 :::
 
 :::{prf:proof}
@@ -82,7 +82,7 @@ For example, the group of all finite changes of coordinates acts on $2^{\mathbb{
 
 Let $f\colon X\to Y$ be a continuous open map from a Polish space onto a second countable metrisable space. Then $Y$ is Polish.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.polishSpace_of_continuous_open_surjection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/PolishOpenImage.lean#L159-L171).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.polishSpace_of_continuous_open_surjection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/PolishOpenImage.lean#L159-L171).
 :::
 
 :::{prf:proof}
@@ -95,7 +95,7 @@ Fix a complete metric on $X$, a metric on $Y$ and the completion $Z$ of $Y$. For
 
 Let $E$ be a separable Banach space. The surjective linear isometries of $E$ form a Polish space for the topology of pointwise convergence. In particular, the unitary group of a separable Hilbert space is Polish in the strong operator topology.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.polishSpace_linearIsometryEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Operator/IsometryGroupPolish.lean#L60-L125).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.polishSpace_linearIsometryEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/IsometryGroupPolish.lean#L60-L125).
 :::
 
 :::{prf:proof}
@@ -111,7 +111,7 @@ Let $(x_n)$ be a dense sequence in $E$. The map $e(U)=(Ux_n,U^{-1}x_n)_n$ into $
 
 Let $G$ be a binary relation on a standard Borel space $X$. A set $B\subseteq X$ is *$G$-independent* if there are no $x,y\in B$ with $(x,y)\in G$. A *countable Borel colouring* of $G$ is a Borel map $c\colon X\to\mathbb{N}$ with $c(x)\neq c(y)$ for $(x,y)\in G$. Fix words $s_n\in\{0,1\}^n$ for $n\in\mathbb{N}$ such that every word is an initial segment of some $s_n$. The relation $G_0$ on $2^{\mathbb{N}}$ consists of all pairs $(s_n0c,s_n1c)$ with $n\in\mathbb{N}$ and $c\in2^{\mathbb{N}}$.
 
-Defined in the PaperFormalizer toolkit as [`SetRel.HasCountableBorelColoring`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/BorelColoring.lean#L138-L139); Defined in the PaperFormalizer toolkit as [`TauCeti.orientedGS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/GSGraph.lean#L80-L82).
+Defined in the PaperFormalizer toolkit as [`SetRel.HasCountableBorelColoring`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/BorelColoring.lean#L138-L139); Defined in the PaperFormalizer toolkit as [`TauCeti.orientedGS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/GSGraph.lean#L80-L82).
 :::
 
 :::{prf:theorem} Kechris–Solecki–Todorcevic, {cite}`KechrisSoleckiTodorcevic1999`
@@ -123,7 +123,7 @@ Let $G$ be an analytic relation on a Polish space $X$. Exactly one of the follow
 
 - (b) There is a continuous map $\varphi\colon2^{\mathbb{N}}\to X$ with $(\varphi(a),\varphi(b))\in G$ for all $(a,b)\in G_0$.
 
-Formalised in the PaperFormalizer toolkit as [`TauCeti.g0_dichotomy_oriented`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/GZeroDichotomy.lean#L419-L426).
+Formalised in the PaperFormalizer toolkit as [`TauCeti.g0_dichotomy_oriented`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/External/TauCeti/SetTheory/Descriptive/GZeroDichotomy.lean#L419-L426).
 :::
 
 :::{prf:proof}
@@ -152,7 +152,7 @@ Given $\Phi_n$, the set $\Phi_n'$ is not small. Its members satisfy (ii) for the
 
 Let $D\subseteq2^{\mathbb{N}}$ have the Baire property, and suppose that $a\in D$ if and only if $b\in D$ for all $(a,b)\in G_0$. Then $D$ is meagre or comeagre.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_forall_orientedGS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/LusinNovikov.lean#L70-L116).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_forall_orientedGS`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/LusinNovikov.lean#L70-L116).
 :::
 
 :::{prf:proof}
@@ -168,7 +168,7 @@ We show by induction on $n$ that $sc\in D$ if and only if $tc\in D$ for all $s,t
 
 Let $X$ and $Y$ be standard Borel spaces and $A\subseteq X\times Y$ a Borel set such that $A_x$ is countable for every $x\in X$. Then $A$ is the union of countably many Borel sets $R_n$ such that $(R_n)_x$ has at most one element for all $n$ and $x$. The projection of $A$ to $X$ is Borel, and there is a Borel function $f$ on the projection with $(x,f(x))\in A$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.lusin_novikov`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/LusinNovikov.lean#L191-L258).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.lusin_novikov`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/LusinNovikov.lean#L191-L258).
 :::
 
 :::{prf:proof}
@@ -193,7 +193,7 @@ Let $X$ and $Y$ be standard Borel spaces, $P\subseteq Y\times X$ a Borel set, an
 
 Then the projection of $P$ to $Y$ is Borel, and there is a Borel function $f$ on the projection with $(y,f(y))\in P$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_uniformization_of_ideals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/IdealUniformization.lean#L231-L261).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_uniformization_of_ideals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/IdealUniformization.lean#L231-L261).
 :::
 
 :::{prf:proof}
@@ -215,7 +215,7 @@ For instance, let $X$ be a Polish space and suppose that all nonempty sections $
 
 Let $E$ be a countable Borel equivalence relation on a standard Borel space $X$. There are Borel maps $g_n\colon X\to X$ with $g_n\circ g_n=\mathrm{id}$ for $n\in\mathbb{N}$, such that $x\mathrel{E}y$ if and only if $g_n(x)=y$ for some $n$. In particular, $E$ is the orbit relation of an action of a countable group by Borel automorphisms.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.feldman_moore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/FeldmanMoore.lean#L126-L200); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_freeGroup_action_of_countable_classes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/FeldmanMoore.lean#L205-L237).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.feldman_moore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/FeldmanMoore.lean#L126-L200); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_freeGroup_action_of_countable_classes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/FeldmanMoore.lean#L205-L237).
 :::
 
 :::{prf:proof}
@@ -234,7 +234,7 @@ is the graph of a bijection between two disjoint subsets of $X$, which are Borel
 
 For every countable Borel equivalence relation $E$ on a standard Borel space there is an injective Borel reduction of $E$ to $E_\infty$, the orbit relation of the shift of the free group $F_2$ on $2^{F_2}$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_injective_reduction_freeGroup_shift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/FreeGroupShift.lean#L110-L219).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_injective_reduction_freeGroup_shift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/FreeGroupShift.lean#L110-L219).
 :::
 
 :::{prf:proof}
@@ -251,7 +251,7 @@ If $y=\delta x$ with $\delta\in\Gamma$, then $c_x(\delta^{-1}\gamma,m)=c_y(\gamm
 
 Eventual equality is strictly below the shift of $F_2$: there is an injective Borel reduction of $E_0$ to $E_\infty$, and $E_\infty$ is not Borel reducible to $E_0$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_reduction_eventuallyEq_freeGroup_shift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/FreeGroupShiftComplexity.lean#L375-L407); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.not_exists_reduction_freeGroup_shift_eventuallyEq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/FreeGroupShiftComplexity.lean#L356-L371).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_reduction_eventuallyEq_freeGroup_shift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/FreeGroupShiftComplexity.lean#L375-L407); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.not_exists_reduction_freeGroup_shift_eventuallyEq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/FreeGroupShiftComplexity.lean#L356-L371).
 :::
 
 :::{prf:proof}
@@ -277,7 +277,7 @@ Let $W_a$ be the set of all elements of $F_2$ whose reduced word does not end wi
 
 Let a group $G$ act by homeomorphisms on a Polish space $X$. Suppose that there is a dense orbit and that the orbit relation $E$ is a meagre subset of $X\times X$. Then there is a continuous injective map $f\colon2^{\mathbb{N}}\to X$ such that $x\mathrel{E_0}y$ if and only if $f(x)\mathrel{E}f(y)$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_continuous_embedding_eventuallyEq_orbit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/EventualEqualityEmbedding.lean#L149-L296).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_continuous_embedding_eventuallyEq_orbit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/EventualEqualityEmbedding.lean#L149-L296).
 :::
 
 :::{prf:proof}
@@ -302,7 +302,7 @@ If $x(n)\neq y(n)$, then $(f(x),f(y))\notin F_n$ by (iii). In particular $f$ is 
 
 Let a Polish group $G$ act on a standard Borel space $X$ such that the map $G\times X\to X$ is Borel, and let $\mathcal{C}$ be a countable family of Borel subsets of $X$. There is a Polish topology on $X$ with the same Borel sets for which the action is continuous and the sets $A^{\Delta U}$ and $(X\setminus A)^{\Delta U}$ are open for all $A\in\mathcal{C}$ and all open $U\subseteq G$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/BeckerKechris.lean#L485-L535).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/BeckerKechris.lean#L485-L535).
 :::
 
 :::{prf:proof}
@@ -329,7 +329,7 @@ Let $x$ and $y$ be points that belong to the same $\tau$-open sets. For $B\in\ma
 
 Let $X$ be a Polish $G$-space for a Polish group $G$ and $\mathcal{J}$ a countable family of invariant Borel subsets of $X$. There is a finer Polish topology on $X$ for which the action is continuous and the members of $\mathcal{J}$ are open and closed.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/BeckerKechris.lean#L540-L586).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/BeckerKechris.lean#L540-L586).
 :::
 
 :::{prf:proof}
@@ -338,4 +338,4 @@ Apply {prf:ref}`thm-cuc-realisation` to the union of $\mathcal{J}$ and a countab
 :::
 
 % formalisation-note
-Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `d278e8f`](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology), Lean 4.33.0 with Mathlib), in the files `CategoryQuantifier`, `PolishOpenImage`, `LusinNovikov`, `IdealUniformization`, `FeldmanMoore`, `FreeGroupShift`, `FreeGroupShiftComplexity`, `EventualEqualityEmbedding` and `BeckerKechris` of `Toolkit/Foundations/Topology` and `IsometryGroupPolish` of `Toolkit/Foundations/Operator`. {prf:ref}`thm-cuc-kuratowski-ulam` and {prf:ref}`thm-cuc-g0` are taken from the library Tau Ceti, whose files are copied to `Toolkit/Foundations/External/TauCeti` with their licence. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs replace axioms of earlier versions of the formalisations of {cite}`LupiniDixmierSpectra2026` and {cite}`LupiniPolishSubgroupsArXiv2026`.
+Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `7d13ce2`](https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology), Lean 4.33.0 with Mathlib), in the files `CategoryQuantifier`, `PolishOpenImage`, `LusinNovikov`, `IdealUniformization`, `FeldmanMoore`, `FreeGroupShift`, `FreeGroupShiftComplexity`, `EventualEqualityEmbedding` and `BeckerKechris` of `Toolkit/Foundations/Topology` and `IsometryGroupPolish` of `Toolkit/Foundations/Operator`. {prf:ref}`thm-cuc-kuratowski-ulam` and {prf:ref}`thm-cuc-g0` are taken from the library Tau Ceti, whose files are copied to `Toolkit/Foundations/External/TauCeti` with their licence. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs replace axioms of earlier versions of the formalisations of {cite}`LupiniDixmierSpectra2026` and {cite}`LupiniPolishSubgroupsArXiv2026`.

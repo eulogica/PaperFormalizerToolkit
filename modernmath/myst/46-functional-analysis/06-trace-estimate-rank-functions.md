@@ -32,7 +32,7 @@ This entry contains:
 
 Let $Q$ be a compact convex subset of a Hausdorff locally convex space, $K\subseteq Q$ a closed subset, and $\varphi$ an extreme point of $Q$ that belongs to the closed convex hull of $K$. Then $\varphi\in K$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.mem_of_mem_extremePoints_of_mem_closure_convexHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L93-L126).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.mem_of_mem_extremePoints_of_mem_closure_convexHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L93-L126).
 :::
 
 :::{prf:proof}
@@ -49,7 +49,7 @@ Let $A$ be a C*-algebra.
 
 - (b) Let $(t_i)$ be a net in $\widehat A$ that converges to $t$, let $\xi\in H_t$ be a unit vector and $W$ a weak* neighbourhood of $\omega_{\pi_t,\xi}$. For all sufficiently large $i$ there is a unit vector $\eta\in H_{t_i}$ with $\omega_{\pi_{t_i},\eta}\in W$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_closure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L197-L263); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.eventually_exists_vectorFunctional_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L283-L308).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.vectorFunctional_mem_closure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L197-L263); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.eventually_exists_vectorFunctional_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/VectorStateApproximation.lean#L283-L308).
 :::
 
 :::{prf:proof}
@@ -73,7 +73,7 @@ $$
 \langle\rho_\lambda(x)v_\lambda,\rho_\lambda(y)v'_\lambda\rangle\longrightarrow0 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.exists_operator_of_bounded_form`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L34-L76); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.tendsto_inner_orbits_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L91-L179).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.exists_operator_of_bounded_form`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L34-L76); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.HilbertRepresentation.tendsto_inner_orbits_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L91-L179).
 :::
 
 :::{prf:proof}
@@ -99,7 +99,7 @@ $$
 
 for every positive operator $T$ on $H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_norm_inner_sq_le_of_gram`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/OperatorTrace.lean#L28-L89); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_trace_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/OperatorTrace.lean#L94-L155).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_norm_inner_sq_le_of_gram`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/OperatorTrace.lean#L28-L89); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_trace_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/OperatorTrace.lean#L94-L155).
 :::
 
 :::{prf:proof}
@@ -126,7 +126,7 @@ $$
 \sum_{t\in F}\operatorname{Tr}\pi_t(b)\leq\liminf_i\operatorname{Tr}\pi_{t_i}(b).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_tendsto`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L187-L337); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L381-L435).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.Helpers.sum_inner_le_of_tendsto`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L187-L337); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.archboldSomersetTraceEstimate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/TraceEstimate.lean#L381-L435).
 :::
 
 :::{prf:proof}
@@ -174,7 +174,7 @@ $$
 \sup_m\operatorname{Tr}\pi(a_m)=\operatorname{rank}\pi(a).
 $$
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.rankCutoffElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/RankCutoffs.lean#L73-L77); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_monotone`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/RankCutoffs.lean#L182-L186); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_le_elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L172-L191); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.iSup_representationTrace_rankCutoffElement_eq_elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L197-L202).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.rankCutoffElement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/RankCutoffs.lean#L73-L77); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_monotone`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/RankCutoffs.lean#L182-L186); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.representationTrace_rankCutoffElement_le_elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L172-L191); Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.iSup_representationTrace_rankCutoffElement_eq_elementWeight`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L197-L202).
 :::
 
 :::{prf:proof}
@@ -191,7 +191,7 @@ $$
 \sum_{t\in F}\operatorname{rank}\pi_t(a)\leq\liminf_i\operatorname{rank}\pi_{t_i}(a).
 $$
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L208-L213); Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L398-L407).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_weightInequality_of_positive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/SupportTraceUpper.lean#L208-L213); Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.positiveElementWeight_weight_inequality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L398-L407).
 :::
 
 :::{prf:proof}
@@ -210,7 +210,7 @@ As $m\to\infty$ the left-hand side increases to $\sum_{t\in F}\operatorname{rank
 
 Let $F\subseteq\widehat A$ be finite and let $k_t\leq\dim\pi_t$ be a natural number for each $t\in F$. There is a positive $a\in A$ with $\operatorname{rank}\pi_t(a)\geq k_t$ for every $t\in F$.
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_full_rank_element`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L290-L344).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_full_rank_element`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L290-L344).
 :::
 
 :::{prf:proof}
@@ -227,7 +227,7 @@ $$
 \sum_{t\in F}\dim\pi_t\leq\liminf_i\dim\pi_{t_i}.
 $$
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L68-L72); Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L361-L388).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L68-L72); Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.naturalAlgebraDimension_weight_inequality`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/PedersenFellMooreRanks/Helpers/AlgebraWeights.lean#L361-L388).
 :::
 
 :::{prf:proof}
@@ -241,7 +241,7 @@ $\sum_{t\in F}k_t\leq\liminf_i\operatorname{rank}\pi_{t_i}(a)\leq\liminf_i\dim\p
 
 Let $A$ be a separable C*-algebra. The dimension function $w_A$ and the element weights $w_a$, $a\in A_+$, are weights on $\widehat A$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L41-L44); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L68-L72).
+Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.elementWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L41-L44); Formalised in the PaperFormalizer toolkit as [`Papers.LiminaryCharacterization20261113.dimensionWeight_isWeight_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/LiminaryCharacterization20261113/Helpers/Sections.lean#L68-L72).
 :::
 
 :::{prf:proof}
@@ -256,4 +256,4 @@ The inequality may be strict. For the algebra of convergent sequences of $2\time
 :::
 
 % formalisation-note
-The results are formalised in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329) (commit `d278e8f`, Lean 4.33.0 with Mathlib), in the files `VectorStateApproximation`, `TraceEstimate`, `SupportTraceUpper`, `TraceWeights` and `Sections` of `Papers/LiminaryCharacterization20261113/Helpers` and in the file `Helpers/AlgebraWeights` of `Papers/PedersenFellMooreRanks`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. {prf:ref}`thm-tre-trace-estimate` is proved in Lean for nets indexed by any nonempty directed set. {prf:ref}`thm-tre-ranks` and {prf:ref}`thm-tre-dimensions` are proved there for sequences, which is what the definition of a weight requires, and {prf:ref}`thm-tre-dimensions` for separable algebras and for algebras whose irreducible representations are all finite dimensional. In the first case the element of large rank is a strictly positive element, and in the second it is a positive element whose images are invertible at the points of $F$. {prf:ref}`ex-tre-strict` is not formalised.
+The results are formalised in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58) (commit `7d13ce2`, Lean 4.33.0 with Mathlib), in the files `VectorStateApproximation`, `TraceEstimate`, `SupportTraceUpper`, `TraceWeights` and `Sections` of `Papers/LiminaryCharacterization20261113/Helpers` and in the file `Helpers/AlgebraWeights` of `Papers/PedersenFellMooreRanks`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. {prf:ref}`thm-tre-trace-estimate` is proved in Lean for nets indexed by any nonempty directed set. {prf:ref}`thm-tre-ranks` and {prf:ref}`thm-tre-dimensions` are proved there for sequences, which is what the definition of a weight requires, and {prf:ref}`thm-tre-dimensions` for separable algebras and for algebras whose irreducible representations are all finite dimensional. In the first case the element of large rank is a strictly positive element, and in the second it is a positive element whose images are invertible at the points of $F$. {prf:ref}`ex-tre-strict` is not formalised.

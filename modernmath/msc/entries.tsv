@@ -46,5 +46,6 @@ stem	primary	secondary	note
 46-functional-analysis/21-square-summable-product-states	46L05	03E15 46L30
 46-functional-analysis/22-nuclear-algebras-car-algebra	46L05	03E15 22D10 46L30
 46-functional-analysis/23-cuntz-algebras	46L05	46L06 03E15
+46-functional-analysis/24-completely-positive-approximation-nuclearity	46L06	46L05
 54-general-topology/01-polish-spaces-borel-sets	54H05	03E15 54E52 28A05 22A05 03E10	
 54-general-topology/02-category-uniformisation-countable-relations	03E15	54E52 54H05 22F10

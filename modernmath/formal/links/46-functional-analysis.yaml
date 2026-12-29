@@ -751,6 +751,13 @@ thm:dsp-exactness-inputs:
       `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-nonnuclearity-inputs:
+  - decl: Toolkit.Staging.NuclearCompressions.hasUniqueCStarTensorNorm_iff_completelyPositiveApproximation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Clause (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_amenable_of_reduced_nuclear
     source: paperformalizertoolkit
     match: partial
@@ -1156,15 +1163,14 @@ thm:dsp-measurable-dixmier:
     checked: 2026-12-29
 
 thm:dsp-nuclear-spectra:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEmbeds_car_of_nuclear
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEmbeds_car
     source: paperformalizertoolkit
     match: same
     note: >-
-      The injection into the spectrum of the CAR algebra, for the completely positive
-      approximation property. No `sorry` and no axioms other than `propext`, `Classical.choice`
-      and `Quot.sound`.
+      The injection into the spectrum of the CAR algebra. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.spectrumBorelEquiv_nuclear_car_cuntzTwo
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEquiv
     source: paperformalizertoolkit
     match: same
     note: >-
@@ -4903,4 +4909,193 @@ thm:cun-spectrum:
     note: >-
       The isomorphisms of the four spectra. No `sorry` and no axioms other than `propext`,
       `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 24-completely-positive-approximation-nuclearity
+
+lem:cpa-quasi-states:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.mem_span_quasiStateSpace
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cpa-positive:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.functionalTensor_mem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.Nuclearity.norm_le_of_positive
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearCompressions.exists_positive_functional
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cpa-unique:
+  - decl: Toolkit.Staging.NuclearCompressions.le_of_completelyPositiveApproximation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The comparison of the two seminorms. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearCompressions.hasUniqueCStarTensorNorm_of_completelyPositiveApproximation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Nuclearity. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+prop:cpa-commutant:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.exists_cyclic_commutant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cpa-transfer:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.norm_commutantMul_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first assertion. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.Nuclearity.re_inner_commutantMul_nonneg
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second assertion. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:cpa-factor:
+  - decl: Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:cpa-cone:
+  - decl: [Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices.add, Toolkit.Staging.NuclearCompressions.FactorsThroughMatrices.smul]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.NuclearCompressions.factorsThroughMatrices_coefficient
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cpa-norm:
+  - decl: Toolkit.Staging.NuclearCompressions.norm_cp_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cpa-normalisation:
+  - decl: Toolkit.Staging.NuclearCompressions.completelyPositiveApproximation_of_factorization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cpa-equivalence:
+  - decl: Toolkit.Staging.NuclearCompressions.hasUniqueCStarTensorNorm_iff_completelyPositiveApproximation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For tensor products with C*-algebras in the universe of the given one. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.lift_universe
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The passage to C*-algebras in every universe. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:cpa-examples:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.cuntzAlgebra_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.maximalGroupCStar_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCrossedProduct_not_completelyPositiveApproximation, Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cpa-spectra:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEmbeds_car, Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEmbeds]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEquiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nuclear_spectrumBorelEmbeds_or, Papers.DixmierSpectra260926319v2.Certificate.nuclear_simple_dichotomy]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c), with representations given by pure states. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nuclear_collapsingMeasure, Papers.DixmierSpectra260926319v2.Certificate.nuclear_not_borelReduces_orbit, Papers.DixmierSpectra260926319v2.Certificate.nuclear_not_borelReduces_paperEInfinity]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (d). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_crossedProduct, Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_freeGroup]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (e). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
     checked: 2026-12-29

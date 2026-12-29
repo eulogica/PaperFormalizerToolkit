@@ -27,7 +27,7 @@ so that $\langle\xi_n(x),\xi_n(y)\rangle=\prod_{k<n}\cos(x(k)-y(k))$. The CAR al
 \uses{}
 The equivalence relation $E_{\ell^2}$ on the compact space $[0,1]^{\mathbb{N}}$ is given by $x\mathrel{E_{\ell^2}}y$ if $\sum_k(x(k)-y(k))^2<\infty$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L585-L585}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.ellTwoRelation}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L585-L585}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.ellTwoRelation}}.
 \end{definition}
 
 \begin{theorem}[Product states]\label{thm:sqs-product-states}
@@ -38,7 +38,7 @@ For every $x\in\mathbb{R}^{\mathbb{N}}$ there is a pure state $\omega_x$ of $M_{
 \]
 The map $x\mapsto\omega_x$ is continuous.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L222-L222}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.productPureState}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L224-L226}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.productPureState\_apply}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L229-L244}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.continuous\_productPureState}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L222-L222}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.productPureState}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L224-L226}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.productPureState\_apply}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L229-L244}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.continuous\_productPureState}}.
 \end{theorem}
 
 \begin{proof}
@@ -60,7 +60,7 @@ Let $d\in\mathbb{R}^{\mathbb{N}}$ with $|d(k)|\leq1$ for all $k$.
 \item[(b)] If there is $c>0$ with $\prod_{k<n}\cos^2d(k)\geq c$ for all $n$, then $\sum_kd(k)^2<\infty$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L330-L360}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_le\_prod\_cos}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L546-L570}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.summable\_sq\_of\_le\_prod\_cos\_sq}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L330-L360}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_le\_prod\_cos}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L546-L570}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.summable\_sq\_of\_le\_prod\_cos\_sq}}.
 \end{lemma}
 
 \begin{proof}
@@ -76,7 +76,7 @@ So $c=\frac12\prod_{k<N}\cos d(k)$ has the required property. (b) From $\cos^2t=
 \uses{thm:sqs-product-states}
 Let $x,y\in\mathbb{R}^{\mathbb{N}}$ with $|x(k)-y(k)|\leq1$ for all $k$. The Gelfand--Naimark--Segal representations of $\omega_x$ and $\omega_y$ are unitarily equivalent if and only if $\sum_k(x(k)-y(k))^2<\infty$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L574-L581}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent\_productPureState\_iff}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L574-L581}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent\_productPureState\_iff}}.
 \end{theorem}
 
 \begin{proof}
@@ -104,7 +104,7 @@ The products are bounded away from $0$, and Lemma~\ref{lem:sqs-cosines}(b) for t
 \uses{def:sqs-relation, def:dsp-borel-reducibility, def:lim-classes}
 There is a continuous map $\Phi\colon[0,1]^{\mathbb{N}}\to P(M_{2^\infty})$ such that $x\mathrel{E_{\ell^2}}y$ if and only if $\Phi(x)$ and $\Phi(y)$ have unitarily equivalent representations. If $A$ is a separable C*-algebra that is not of type~I, then $E_{\ell^2}\leq_BF_A$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L589-L600}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_continuous\_reduction\_ellTwoRelation\_car}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L48-L53}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.borelReduces\_ellTwoRelation\_of\_not\_isTypeI}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CARProductStates.lean#L589-L600}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_continuous\_reduction\_ellTwoRelation\_car}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L48-L53}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.borelReduces\_ellTwoRelation\_of\_not\_isTypeI}}.
 \end{theorem}
 
 \begin{proof}
@@ -124,7 +124,7 @@ Let $\varepsilon(n)>0$ for $n\in\mathbb{N}$, let $Y$ be a countably separated me
 \]
 is countable. Then there are a nonempty open set $O\subseteq\mathbb{R}^{\mathbb{N}}$ and $y\in Y$ such that $f(z)=y$ for all $z$ in a comeagre subset of $O$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Topology/SmallTranslations.lean#L305-L388}{\texttt{Toolkit.Foundations.Topology.exists\_open\_eventually\_eq\_of\_countable\_smallTranslations}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Topology/SmallTranslations.lean#L305-L388}{\texttt{Toolkit.Foundations.Topology.exists\_open\_eventually\_eq\_of\_countable\_smallTranslations}}.
 \end{theorem}
 
 \begin{proof}
@@ -154,7 +154,7 @@ Let $F$ be an equivalence relation with countable classes on a countably separat
 \item[(b)] If $A$ is a separable C*-algebra that is not of type~I, then there is no Borel reduction of $F_A$ to $F$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L125-L144}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_ellTwoRelation\_of\_countable}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L149-L155}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_pureState\_of\_countable}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L125-L144}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_ellTwoRelation\_of\_countable}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L149-L155}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_pureState\_of\_countable}}.
 \end{theorem}
 
 \begin{proof}
@@ -172,7 +172,7 @@ Part~(b) strengthens Glimm's theorem that $F_A$ is not smooth. Kerr, Li and Pich
 \uses{def:sqs-relation, def:dsp-property-t, def:dsp-borel-reducibility}
 Let a countable group $\Lambda$ with property~(T) act by Borel automorphisms on a standard Borel probability space $(X,\mu)$ without atoms, preserving $\mu$ and acting ergodically. Let $S\subseteq X$ be a Borel set with $\mu(S)>0$, and let $f\colon S\to[0,1]^{\mathbb{N}}$ be a Borel map with $f(x)\mathrel{E_{\ell^2}}f(gx)$ whenever $g\in\Lambda$ and $x,gx\in S$. Then one class of $E_{\ell^2}$ contains $f(x)$ for almost every $x\in S$. In particular the orbit relation of $\Lambda$ on $X$ is not Borel reducible to $E_{\ell^2}$, and neither is $E_\infty$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L199-L206}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.collapsingMeasure\_ellTwoRelation}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapsingMeasure.lean#L70-L75}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not\_borelReduces}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L285-L290}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_paperEInfinity\_ellTwoRelation}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L199-L206}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.collapsingMeasure\_ellTwoRelation}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/CollapsingMeasure.lean#L70-L75}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not\_borelReduces}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L285-L290}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.not\_borelReduces\_paperEInfinity\_ellTwoRelation}}.
 \end{theorem}
 
 \begin{proof}
@@ -191,7 +191,7 @@ Let $D$ be a separable unital C*-algebra that has an averaging and is not of typ
 R\not\leq_BF_D,\qquad F_D\not\leq_BR,\qquad E_\infty\not\leq_BF_D,\qquad F_D\not\leq_BE_\infty.
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L213-L223}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_incomparable\_orbit}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L296-L306}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_incomparable\_paperEInfinity}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L160-L167}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging\_car}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L213-L223}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_incomparable\_orbit}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L296-L306}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_incomparable\_paperEInfinity}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/EllTwoRelation.lean#L160-L167}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging\_car}}.
 \end{corollary}
 
 \begin{proof}
@@ -205,4 +205,4 @@ By Theorem~\ref{thm:air-af} the corollary applies to every separable unital AF a
 \end{remark}
 
 % formalisation-note
-\noindent Every theorem of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate}{commit \texttt{d278e8f}}, Lean 4.33.0 with Mathlib), in \texttt{SmallTranslations} of \texttt{Toolkit/Foundations/Topology} and in \texttt{CARProductStates} and \texttt{EllTwoRelation} of \texttt{Papers/DixmierSpectra260926319v2/Certificate}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Theorem~\ref{thm:sqs-not-countable} the relation $F$ is only assumed to be reflexive, and it need not be symmetric or transitive. The spaces of pure states carry the Borel $\sigma$-algebra of the weak* topology.
+\noindent Every theorem of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate}{commit \texttt{7d13ce2}}, Lean 4.33.0 with Mathlib), in \texttt{SmallTranslations} of \texttt{Toolkit/Foundations/Topology} and in \texttt{CARProductStates} and \texttt{EllTwoRelation} of \texttt{Papers/DixmierSpectra260926319v2/Certificate}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Theorem~\ref{thm:sqs-not-countable} the relation $F$ is only assumed to be reflexive, and it need not be symmetric or transitive. The spaces of pure states carry the Borel $\sigma$-algebra of the weak* topology.
