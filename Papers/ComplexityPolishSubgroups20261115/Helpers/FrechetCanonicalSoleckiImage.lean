@@ -10,7 +10,7 @@ public import Papers.ComplexityPolishSubgroups20261115.Foundations.BorelRelative
 
 The source interface projects Theorem 31 to its coherent Fréchet tower and records
 Corollary 53 for that same family. The comparison is proved from this explicit
-published premise. No Banach structure on the operator domain is needed.
+premise. No Banach structure on the operator domain is needed.
 -/
 
 @[expose] public section
@@ -221,7 +221,7 @@ end FrechetCanonicalFamily
 
 /-- The exact structural projection of Theorem 31 together with Corollary 53,
 for the same chosen family and a general separable Fréchet model. This is a
-proposition for source registration, without a Lean axiom declaration. -/
+proposition; `SoleckiFrechetTower.lean` proves it. -/
 def saintRaymondFrechetLeastFamilyStatement : Prop :=
   ∀ (E V : Type u) [AddCommGroup E] [Module ℝ E] [UniformSpace E]
     [BanachTree.FrechetSpace E] [SeparableSpace E]

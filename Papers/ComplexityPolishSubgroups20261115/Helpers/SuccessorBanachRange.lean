@@ -1,6 +1,6 @@
 module
 
-public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModels
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModelFamily
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Homeomorph.Lemmas

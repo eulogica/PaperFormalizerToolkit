@@ -1,6 +1,6 @@
 module
 
-public import Papers.ComplexityPolishSubgroups20261115.Helpers.FrechetCanonicalSoleckiImage
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiFrechetTower
 
 @[expose] public section
 
@@ -12,8 +12,10 @@ universe u
 
 /-- Saint Raymond, *Annales de l'Institut Fourier* 26 (1976), Theorem 31 and
 Corollary 53. The least-image assertion concerns the same Fréchet family
-with its zero model canonically identified with the completion. -/
-axiom saintRaymondFrechetLeastFamily : saintRaymondFrechetLeastFamilyStatement.{u}
+with its zero model canonically identified with the completion. It is proved from the
+Solecki stages of the image in the completion. -/
+theorem saintRaymondFrechetLeastFamily : saintRaymondFrechetLeastFamilyStatement.{u} :=
+  saintRaymondFrechetLeastFamily_proof
 
 /-- The coherent family and its least images in the published completion. -/
 -- @node: thm:saint-raymond-frechet-least-canonical-family

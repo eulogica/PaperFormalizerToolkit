@@ -1,6 +1,6 @@
 module
 
-public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModels
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModelFamily
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.OperatorLemmas
 
 @[expose] public section

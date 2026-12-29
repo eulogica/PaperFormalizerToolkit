@@ -1,7 +1,7 @@
 module
 
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.FullAdjointRange
-public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModels
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModelFamily
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.CanonicalModelFamily
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.NormClosedFirstWeakStarDerivative
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.OperatorExtensionCanonicalInputs
 

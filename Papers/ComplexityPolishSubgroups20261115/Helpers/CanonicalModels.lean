@@ -1024,38 +1024,8 @@ def saintRaymondCanonicalFamilyStatement : Prop :=
       letI : BanachTree.FrechetSpace E := realBanachFrechet E
       Nonempty (SaintRaymondSourcePackage f hf)
 
-/-- The published joint existence input with the hypothesis and witness scope above. -/
-axiom saintRaymondCanonicalFamily : saintRaymondCanonicalFamilyStatement.{u}
-
 end Literature
 
-namespace CanonicalModels
-
-/-- Choose a single source family on the operator's actual range. The auxiliary Lean instances
-are derived from the stated Banach and Fréchet hypotheses. The local operator theorems give all
-the model outputs from this witness at every countable ordinal. -/
--- @node: def:canonical-models
-noncomputable def canonicalModel {E F : Type u}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    [TopologicalSpace.SeparableSpace E] [AddCommGroup F] [Module ℝ F] [UniformSpace F]
-    [BanachTree.FrechetSpace F] [TopologicalSpace.SeparableSpace F]
-    (A : E →L[ℝ] F) (hA : Function.Injective A) :
-    letI : BanachTree.FrechetSpace E := realBanachFrechet E
-    letI : PolynormableSpace ℝ F := LocallyConvexSpace.toPolynormableSpace
-    OperatorSaintRaymondPackage A hA := by
-  letI : BanachTree.FrechetSpace E := realBanachFrechet E
-  letI : PolynormableSpace ℝ F := LocallyConvexSpace.toPolynormableSpace
-  let V := LinearMap.range A.toLinearMap
-  letI : TopologicalSpace.MetrizableSpace V :=
-    TopologicalSpace.MetrizableSpace.subtype (V : Set F)
-  exact Classical.choice (Literature.saintRaymondCanonicalFamily E V A.rangeRestrict
-    (rangeRestrict_bijective_of_injective A hA))
-
-end CanonicalModels
 end Papers.ComplexityPolishSubgroups20261115
 
 #print Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamilyStatement
-#print axioms Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily
-#print axioms Papers.ComplexityPolishSubgroups20261115.CanonicalModels.canonicalModel
-
-end
