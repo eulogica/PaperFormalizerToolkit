@@ -33,6 +33,7 @@ PHRASE = {
     'partial': 'Formalised in part in {lib} as',
     'definition': 'Defined in {lib} as',
     'statement': 'Assumed, not proved, in {lib} as',
+    'stated': 'Stated, without a proof, in {lib} as',
     'related': 'Related declaration in {lib}:',
 }
 

@@ -1,7 +1,7 @@
+'MeasureTheory.AnalyticSet.baireMeasurableSet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.BorelHierarchy.IsDifferencePi' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -17,27 +17,23 @@
 'Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal.borelIndex' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialSigma_two_iff_isSigma_two' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.dualDifference_collapse' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.FractionalOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.Literature.Gao446Statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.PolishPointclass.Exact' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.PolishSubgroup.countable_intersection_polish' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.PolishSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.delta' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -63,37 +59,37 @@
 'Papers.ComplexityPolishSubgroups20261115.BanachTree.printed_truncation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.banachable_limit' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+'Papers.ComplexityPolishSubgroups20261115.banachable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.banachable_successors' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialDifferencePi_iff_isDifferencePi_of_borel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialSigma_iff_isSigma_of_borel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.prop_borel_multiplicative' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CanonicalModels.canonicalModel' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.farahSoleckiLimitReduction' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.ClassifiableCollapse.isSigma_two_range_of_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_coset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.classwiseBorelEmbedding_intrinsicCoset' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CountableStructures.CountableStructuresClassifiability' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -105,143 +101,106 @@
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.kechris_automatic_continuity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.potential_open_countably_many_classes' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.potential_pi2_smoothness' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.dense_compact_injection_of_infiniteDimensional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.limit_vaught_transform_bound' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.nonarch_limit_potential_collapse' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.solecki_open_set_bound' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.solecki_stage_upper_bound' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.solecki_vaught_base_bound' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.vaught_transform_properties' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.lemma_product' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness]
+'Papers.ComplexityPolishSubgroups20261115.lemma_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.ExactFractionalPointclass' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.frechetSubspace_iff_exists_polishSubgroup_absConvexBasis' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.FrechetSubspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.CountableStructures.friedmanBoundedness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.assemblyHyperplane' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.cofinalAssembly' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_towers' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_lem_small' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.linearFirstStage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.lim_lem_gauge' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.LimitDifference.CofinalAssembly.lim_prop_terminal' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.borel_continuousOn_residual_open' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.localCosetRel' depends on axioms: [propext]
+'Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.countableStructuresClassifiability_of_nonarchimedean_borel_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.CountableStructures.NonarchAction.potentialSigma_two_of_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.nonarchStage' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.add_lem_bounded_images' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.inverse_class_one_closed_sum' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.range_adjoint_derived_set_criterion' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.add_lem_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.add_lem_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.jamesDirectSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.Literature.hklCountableAdditiveCollapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.PotentialOrbitComplexity.proposition_hkl' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceD' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -251,28 +210,11 @@
 'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceS' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.relativize' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.unrelativize' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+'Papers.ComplexityPolishSubgroups20261115.relativize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.unrelativize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.sequenceLength' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -284,481 +226,207 @@
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.unrelativize_subgroup' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.non_archimedean_solecki' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.solecki_first_stage_source' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.characterize_solecki_product' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.lemma_product2' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.lemma_product2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.soleckiFirst' depends on axioms: [propext]
 'Papers.ComplexityPolishSubgroups20261115.soleckiFirstTopology' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.Literature.beckerKechrisTopology' depends on axioms: [propext,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.Literature.exists_borel_permutation_orbit_target' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedRankCoding' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness]
-'Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness' depends on axioms: [propext,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness_of_classifiability' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness]
-'Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse]
-'Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction]
-'Papers.ComplexityPolishSubgroups20261115.Literature.hklCountableAdditiveCollapse' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.hjorth_2006_unbounded_borel_ranks' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.kechris_wadge_completeness' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskii_published_restatement' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Literature.saint_raymond_frechet_least_canonical_family' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.Cor125SuccessorBidual.add_cor_successor_bidual' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.add_lem_gdelta' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.add_lem_seed' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.add_prop_extension' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+'Papers.ComplexityPolishSubgroups20261115.add_lem_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.add_prop_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_additive_counterexample' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_banach_fixed_target' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_banach_realizations' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_banachable_limit_collapse' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.classwise_inverse_lift' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_coset_bijection' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_local_coset_complexity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_printed_multiplicative' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_solecki_isomorphism' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_solecki_nonnormal' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.cor_solecki_rank_borel' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.basic_complexity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.basic_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.corollary_complexity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.corollary_complexity_banachable' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.corollary_complexity_frechetable' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.corollary_complexity_nonarchimedean' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.corollary_relativize' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.characterize_solecki' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.closure_neighborhood' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.complexity_sequences' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.construct_element' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.delta_complexity2' depends on axioms: [propext,
+'Papers.ComplexityPolishSubgroups20261115.delta_complexity2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.delta_complexity2_relative' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.frechetable_solecki' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.limit_complexity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
-'Papers.ComplexityPolishSubgroups20261115.lemma_pi4' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.limit_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.lemma_pi4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.lemma_sigma3' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+'Papers.ComplexityPolishSubgroups20261115.lemma_sigma3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.lim_lem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.OstrovskiiDerivedOrder' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.localTranslateUnion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.prop_local' depends on axioms: [propext,
+'Papers.ComplexityPolishSubgroups20261115.prop_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.prop_pi3_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.proposition_hkl2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_eq_before_of_sandwich_below' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
-'Papers.ComplexityPolishSubgroups20261115.prop_pi3_local' depends on axioms: [propext,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_exactBefore_limit' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.proposition_hkl2' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.CofinalSystem.soleckiStage_eq_before_of_summable_sandwich' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.solecki_subgroups_P0' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.range_inverse_adjoint_criterion' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki_frechet' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.complexityEarlierStage' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.complexityLastStage' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.theorem_complexity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.theorem_complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_complexity_banachable' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_complexity_frechetable' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_complexity_nAP' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_complexity_P' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
-'Papers.ComplexityPolishSubgroups20261115.theorem_main' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.theorem_main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.cosetBorelIndex' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.theorem_polishable_complexity' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_additive_ranges' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_countable_structures' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_limit_difference' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis,
- Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily,
- Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_nonarch_cli_realization' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction,
- Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_printed_solecki_stages' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.saintRaymondRank' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.ComplexityPolishSubgroups20261115.soleckiRank' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+'Papers.ComplexityPolishSubgroups20261115.soleckiRank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.thm_saint_raymond_rank' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity,
- Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage]
+ Quot.sound]

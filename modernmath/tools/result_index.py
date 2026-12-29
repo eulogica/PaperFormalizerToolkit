@@ -23,10 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MM = os.path.dirname(HERE)
 OWN = 'paperformalizertoolkit'
 PROVED, FROM, PART = 'proved', 'proved from assumed results', 'proved in part'
-COLUMNS = (PROVED, FROM, PART, 'defined', 'assumed', 'related code')
+COLUMNS = (PROVED, FROM, PART, 'defined', 'assumed', 'stated', 'related code')
 # How a statement is covered, from its best link: the first category that occurs.
 STATUS = [('same', PROVED), ('general', PROVED), ('definition', 'defined'), ('partial', PART),
-          ('statement', 'assumed'), ('related', 'related code')]
+          ('statement', 'assumed'), ('stated', 'stated'), ('related', 'related code')]
 HEAD = re.compile(r'^:::\{prf:(\w+)\}\s*(.*)$')
 LABEL = re.compile(r'^:label:\s*(\S+)\s*$')
 
@@ -108,12 +108,13 @@ Written by `modernmath/tools/result_index.py`. For every statement that links to
 * **proved in part**: Lean proves part of the result, or a special case;
 * **defined**: the statement is a definition, and Lean contains the same definition;
 * **assumed**: a published result that enters the formalisation as an axiom or as a hypothesis, without a proof;
+* **stated**: a published result that Lean only states, without a proof, and that no linked declaration depends on;
 * **related code**: Lean contains a related statement, which differs from the one on the page.
 
 The formalisation note at the end of each page and [`formal/axioms/REPORT.md`](formal/axioms/REPORT.md) say which assumed results a page uses.
 
-| page | proved | proved from assumed results | proved in part | defined | assumed | related code |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| page | proved | proved from assumed results | proved in part | defined | assumed | stated | related code |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 ''' + '\n'.join(table) + f'\n| **All pages** | {cells} |\n'
     with open(os.path.join(MM, 'INDEX.md'), 'w', encoding='utf-8', newline='\n') as fh:
         fh.write(head + '\n' + '\n'.join(sections))

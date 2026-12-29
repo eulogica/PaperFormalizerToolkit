@@ -3,46 +3,22 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 6f9bef5cf468745e4a2de31e6e73b8d4e6c6edf2
-lean: Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-27 19:02 UTC
-minutes: 19
+commit: 96140d9a32b898f5e01d5fa6dd5d6972c599f55c
+lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+date: 2026-12-29 05:30 UTC
 
-groups:
-  ComplexityPolishSubgroups20261115 : 158 of 158 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : run again later, see below
-  LiminaryCharacterization20261113 : run again later, see below
-  NiemiecUniversalGroups260925151v1 : run again later, see below
-  PedersenFellMooreRanks : run again later, see below
-  Toolkit : run again later, see below
-
-failures:
-  axiom_compare.py did not run to the end (exit code 1)
-
-run again, by hand:
+groups, run by hand:
+  ComplexityPolishSubgroups20261115 : 166 of 166 printed together (lean exit code 0)
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
-  commit: 4cbfaacc03059f44491469cf17c9873f4bbe3fee
-  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-28 21:51 UTC
-
-run again, by hand:
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
+  NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
   Toolkit : 79 of 79 printed together (lean exit code 0)
-  commit: 5063f74a683add89518ee867b6aeb6c8f6b67237
-  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-29 00:37 UTC
-
-run again, by hand:
-  NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
-  commit: 846924398b2452b11d0236d641fa1370df594e3f
-  lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-29 02:13 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 158 | 158 | 0 | 16 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 166 | 166 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -76,24 +52,6 @@ run again, by hand:
 
 No problems.
 
-Axioms beyond the standard ones, with the number of linked declarations that depend on each:
-
-* `Papers.ComplexityPolishSubgroups20261115.Literature.friedmanBoundedness`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.gaoPermOrbitSigmaCollapse`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.gaoPolishBorelAction`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.gaoVaughtTransformBound`: 34
-* `Papers.ComplexityPolishSubgroups20261115.Literature.hjorth2006CofinalNotPi`: 2
-* `Papers.ComplexityPolishSubgroups20261115.Literature.jamesAbstractBidualIsometry`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalBasis`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.jamesCanonicalImageMaximal`: 13
-* `Papers.ComplexityPolishSubgroups20261115.Literature.kechrisAutomaticContinuity`: 76
-* `Papers.ComplexityPolishSubgroups20261115.Literature.kechrisWadgeCompleteness`: 3
-* `Papers.ComplexityPolishSubgroups20261115.Literature.ostrovskiiPublishedAdjacentStages`: 15
-* `Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondCanonicalFamily`: 20
-* `Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondFrechetLeastFamily`: 2
-* `Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondPublishedMultiplicativeSystem`: 5
-* `Papers.ComplexityPolishSubgroups20261115.Literature.saintRaymondScalarClassification`: 18
-* `Papers.ComplexityPolishSubgroups20261115.Literature.soleckiFirstStage`: 65
 
 ## `22-topological-groups/01-universal-valued-abelian-groups`
 
