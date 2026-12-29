@@ -1,24 +1,24 @@
 module
 
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SequenceNonarchAmbientPointclasses
-public import Papers.ComplexityPolishSubgroups20261115.Literature.CountableStructurePublishedInputs
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchAdditiveCollapse
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.Pointclasses
 public import Papers.ComplexityPolishSubgroups20261115.Foundations.DifferenceLemma
 
 @[expose] public section
 
 namespace Papers.ComplexityPolishSubgroups20261115
 
-open Set Topology Order BorelHierarchy CountableStructures
+open Set Topology Order BorelHierarchy
 open scoped Ordinal
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [PolishSpace G]
 
 /-- A first-column type predecessor has exact ambient difference class at a
-successor stage, assuming classifiability of the actual ambient coset relation. -/
+successor stage, if the subgroup is non-Archimedean in its own topology. -/
 theorem exactDifference_ambient_of_relative_sigmaTwo_succ
     (N : PolishSubgroup G) (d : CountableOrdinal)
-    (hClass : @CountableStructuresClassifiability G (borel G)
-      (fun x y ↦ (x, y) ∈ CosetComplexity.relation N.subgroup))
+    (hNA : @NonarchimedeanGroup N.subgroup _ N.topology)
     (hSi : let S := soleckiStage N d.succ
       @IsSigma S.subgroup S.topology 2 (soleckiSourceSlice N d.succ : Set S.subgroup))
     (hNe : soleckiStage N d.succ ≠ N) :
@@ -45,7 +45,7 @@ theorem exactDifference_ambient_of_relative_sigmaTwo_succ
     have hThree' : @IsSigma K.subgroup K.topology 3 ((PolishSubgroup.inclusion hNK).range : Set K.subgroup) := by
       rw [hEq]
       simpa only [hTwo, show (1 : Ordinal.{0}) + 2 = 3 by norm_num] using hThree
-    have hTwo' := (CosetComplexity.relativeCountableStructureCollapse hNK hClass hThree').1
+    have hTwo' := relative_isSigma_two_of_nonarchimedean hNK hNA hThree'
     rw [hEq] at hTwo'
     apply hNe
     apply soleckiStage_succ_eq_of_relative_isPi_three N d

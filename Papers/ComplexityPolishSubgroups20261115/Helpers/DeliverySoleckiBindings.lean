@@ -69,7 +69,7 @@ lemma limit_vaught_transform_bound (H : PolishSubgroup G) (μ : CountableOrdinal
 
 /-- The positive-limit potential collapse for the left-coset relation of
 an intrinsically non-Archimedean Polish subgroup. This is the instance used
-in the manuscript. The proof uses the checked countable-structures route. -/
+in the manuscript. -/
 -- @node: lem:nonarch-limit-potential-collapse
 lemma nonarch_limit_potential_collapse (H : PolishSubgroup G)
     (hNA : @NonarchimedeanGroup H.subgroup _ H.topology) (a : CountableOrdinal)
@@ -86,7 +86,6 @@ lemma nonarch_limit_potential_collapse (H : PolishSubgroup G)
   have hAmbient := (CosetComplexity.potentialSigma_iff_isSigma H β hβpos).mp (hβ.symm ▸ hLarge)
   rw [hβ] at hAmbient
   exact CosetComplexity.potentialSigma_of_isSigma H.subgroup _
-    (isSigma_succ_of_classifiable_at_limit H a (Or.inr ha)
-      (CosetComplexity.countableStructuresClassifiability_of_nonarchimedean_subgroup H hNA) hAmbient)
+    (proposition_hkl2 H hNA a (Or.inr ha) hAmbient)
 
 end Papers.ComplexityPolishSubgroups20261115

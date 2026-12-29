@@ -41,8 +41,7 @@ theorem corollary_complexity_nonarchimedean
           @NonarchimedeanGroup N.subgroup _ N.topology ∧ cosetBorelIndex N = ξ) := by
   constructor
   · intro _ hNA
-    exact countableStructures_only_whole_and_half H
-      (countableStructuresClassifiability_of_nonarchimedean_subgroup H hNA)
+    exact only_whole_and_half_of_collapse H (stageAdditiveCollapse_of_nonarchimedean H hNA)
   · intro ξ hξ
     obtain ⟨N, hOpen, hNA, hIndex, _⟩ :=
       CountableStructures.Realization.exists_classified_intPower_at_halfScale ξ hξ

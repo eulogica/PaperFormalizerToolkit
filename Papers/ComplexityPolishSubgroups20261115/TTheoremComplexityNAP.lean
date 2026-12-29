@@ -88,9 +88,8 @@ theorem theorem_complexity_nAP
         change limitBase.val + ((k + 1 : ℕ) : Ordinal.{0}) = (limitBase.val + k) + 1
         simp only [Nat.cast_add, Nat.cast_one, add_assoc])
       have hIndexD : α.val = 1 + d.succ.val := by rwa [hd] at hρIndex
-      have hClass := CosetComplexity.countableStructuresClassifiability_of_nonarchimedean_subgroup Z
-        (s.nonarchStage_nonarchimedean_of_product hα eH he heInv)
-      have hD := exactDifference_ambient_of_relative_sigmaTwo_succ Z d hClass
+      have hNA := (s.nonarchStage_nonarchimedean_of_product hα eH he heInv)
+      have hD := exactDifference_ambient_of_relative_sigmaTwo_succ Z d hNA
         (s.isSigma_two_nonarchStage_in_soleckiStage hα d.succ hIndexD eH he heInv)
         (s.soleckiStage_ne_nonarchStage hα d.succ hIndexD eH he heInv)
       simpa only [← hd, show ρ.val = limitBase.val + (k.succ : ℕ) from rfl, add_assoc] using hD

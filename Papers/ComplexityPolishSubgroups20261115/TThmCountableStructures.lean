@@ -2,6 +2,7 @@ module
 
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.CountableStructureRealizationAll
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.ExactFractionalIndices
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchAdditiveCollapse
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiRelativeStabilization
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiExactAmbientPointclass
 public import Papers.ComplexityPolishSubgroups20261115.Literature.CountableStructurePublishedInputs
@@ -24,14 +25,31 @@ private theorem zero_or_isSuccLimit_of_not_successor (a : Ordinal.{0})
   | add_one b _ => exact fun hn ↦ (hn ⟨b, rfl⟩).elim
   | limit l hl _ => exact fun _ ↦ Or.inr hl
 
-private theorem stage_slice_sigma_two_of_sigma_three (N : PolishSubgroup G) (a : CountableOrdinal)
+/-- The local additive collapse of a Polish subgroup: in each of its Solecki stages, additive class
+three implies additive class two. -/
+def StageAdditiveCollapse (N : PolishSubgroup G) : Prop :=
+  ∀ a : CountableOrdinal, let K := soleckiStage N a
+    @IsSigma K.subgroup K.topology 3 (soleckiSourceSlice N a : Set K.subgroup) →
+      @IsSigma K.subgroup K.topology 2 (soleckiSourceSlice N a : Set K.subgroup)
+
+/-- A non-Archimedean Polish subgroup has the local additive collapse. -/
+theorem stageAdditiveCollapse_of_nonarchimedean (N : PolishSubgroup G)
+    (hNA : @NonarchimedeanGroup N.subgroup _ N.topology) : StageAdditiveCollapse N := by
+  intro a K hThree
+  have hNK : N.subgroup ≤ K.subgroup := soleckiStage_contains N a
+  have hEq : ((PolishSubgroup.inclusion hNK).range : Set K.subgroup) =
+      (soleckiSourceSlice N a : Set K.subgroup) :=
+    Set.ext (mem_inclusion_range_iff hNK)
+  have h := relative_isSigma_two_of_nonarchimedean hNK hNA (hEq ▸ hThree)
+  rwa [hEq] at h
+
+/-- A Polish subgroup with coset relation classifiable by countable structures has the local
+additive collapse. -/
+theorem stageAdditiveCollapse_of_classifiable (N : PolishSubgroup G)
     (hClass : @CountableStructuresClassifiability G (borel G)
-      (fun x y ↦ (x, y) ∈ relation N.subgroup))
-    (hThree : let K := soleckiStage N a
-      @IsSigma K.subgroup K.topology 3 (soleckiSourceSlice N a : Set K.subgroup)) :
-    let K := soleckiStage N a
-    @IsSigma K.subgroup K.topology 2 (soleckiSourceSlice N a : Set K.subgroup) := by
-  let K := soleckiStage N a
+      (fun x y ↦ (x, y) ∈ relation N.subgroup)) :
+    StageAdditiveCollapse N := by
+  intro a K hThree
   have hNK : N.subgroup ≤ K.subgroup := soleckiStage_contains N a
   have hEq : ((PolishSubgroup.inclusion hNK).range : Set K.subgroup) =
       (soleckiSourceSlice N a : Set K.subgroup) :=
@@ -39,9 +57,8 @@ private theorem stage_slice_sigma_two_of_sigma_three (N : PolishSubgroup G) (a :
   have h := (relativeCountableStructureCollapse hNK hClass (hEq ▸ hThree)).1
   rwa [hEq] at h
 
-private theorem not_least_lower_of_classifiable (N : PolishSubgroup G)
-    (hClass : @CountableStructuresClassifiability G (borel G)
-      (fun x y ↦ (x, y) ∈ relation N.subgroup))
+private theorem not_least_lower_of_collapse (N : PolishSubgroup G)
+    (hCollapse : StageAdditiveCollapse N)
     (σ : CountableOrdinal) (hσ : ∃ b : Ordinal.{0}, σ.val = b + 1) :
     cosetBorelIndex N ≠ lower σ hσ := by
   intro hIndex
@@ -61,7 +78,7 @@ private theorem not_least_lower_of_classifiable (N : PolishSubgroup G)
     simp only [add_assoc, one_add_one_eq_two]
   rw [hRank] at hSigma
   have hThree := (corollary_relativize N a two N.subgroup le_rfl N.borel_carrier).1 hSigma
-  have hSmall := stage_slice_sigma_two_of_sigma_three N a hClass
+  have hSmall := hCollapse a
     (by simpa only [hTwo, show (1 : Ordinal.{0}) + 2 = 3 by norm_num,
       soleckiSourceSlice, Subgroup.coe_comap] using hThree)
   let K := soleckiStage N a
@@ -76,9 +93,8 @@ private theorem not_least_lower_of_classifiable (N : PolishSubgroup G)
   rw [hStageEq] at hStagePi
   exact hNotPi (hSucc ▸ hStagePi)
 
-private theorem not_least_upper_of_classifiable (N : PolishSubgroup G)
-    (hClass : @CountableStructuresClassifiability G (borel G)
-      (fun x y ↦ (x, y) ∈ relation N.subgroup)) (a : CountableOrdinal) :
+private theorem not_least_upper_of_collapse (N : PolishSubgroup G)
+    (hCollapse : StageAdditiveCollapse N) (a : CountableOrdinal) :
     cosetBorelIndex N ≠ upper a := by
   intro hIndex
   let _ : MeasurableSpace G := borel G
@@ -103,7 +119,7 @@ private theorem not_least_upper_of_classifiable (N : PolishSubgroup G)
     simpa only [CountableOrdinal.one, one_add_one_eq_two, soleckiSourceSlice,
       Subgroup.coe_comap] using hRel
   have hThree := hTwo.to_sigma_succ (show (0 : Ordinal.{0}) < 2 by norm_num)
-  have hSmall := stage_slice_sigma_two_of_sigma_three N a hClass
+  have hSmall := hCollapse a
     (by simpa only [show (2 : Ordinal.{0}) + 1 = 3 by norm_num] using hThree)
   have hBound := (unrelativize_subgroup N a (soleckiSourceSlice N a)).2.2
     (zero_or_isSuccLimit_of_not_successor a.val hNoSucc) hSmall
@@ -111,20 +127,26 @@ private theorem not_least_upper_of_classifiable (N : PolishSubgroup G)
   exact (not_le_of_gt (half_lt_upper a))
     (hLeast.2 ((cumulative_half_of_not_successor G a hNoSucc _).mpr hBound))
 
-/-- For a coset relation classifiable by countable structures, the local
-relative collapse excludes both exceptional epsilon indices. -/
-theorem countableStructures_only_whole_and_half (N : PolishSubgroup G)
-    (hClass : @CountableStructuresClassifiability G (borel G)
-      (fun x y ↦ (x, y) ∈ relation N.subgroup)) :
+/-- The local additive collapse excludes both exceptional epsilon indices. -/
+theorem only_whole_and_half_of_collapse (N : PolishSubgroup G)
+    (hCollapse : StageAdditiveCollapse N) :
     ∃ a : CountableOrdinal, cosetBorelIndex N = whole a ∨ cosetBorelIndex N = half a := by
   let ξ := cosetBorelIndex N
   have hTag := fin4_eq_cases (tag ξ)
   rcases hTag with h0 | h1 | h2 | h3
   · exact ⟨base ξ, Or.inl (eq_whole_of_tag_zero h0)⟩
-  · exact (not_least_lower_of_classifiable N hClass (base ξ) (ξ.property h1)
+  · exact (not_least_lower_of_collapse N hCollapse (base ξ) (ξ.property h1)
       (eq_lower_of_tag_one h1)).elim
   · exact ⟨base ξ, Or.inr (eq_half_of_tag_two h2)⟩
-  · exact (not_least_upper_of_classifiable N hClass (base ξ) (eq_upper_of_tag_three h3)).elim
+  · exact (not_least_upper_of_collapse N hCollapse (base ξ) (eq_upper_of_tag_three h3)).elim
+
+/-- For a coset relation classifiable by countable structures, the local
+relative collapse excludes both exceptional epsilon indices. -/
+theorem countableStructures_only_whole_and_half (N : PolishSubgroup G)
+    (hClass : @CountableStructuresClassifiability G (borel G)
+      (fun x y ↦ (x, y) ∈ relation N.subgroup)) :
+    ∃ a : CountableOrdinal, cosetBorelIndex N = whole a ∨ cosetBorelIndex N = half a :=
+  only_whole_and_half_of_collapse N (stageAdditiveCollapse_of_classifiable N hClass)
 
 /-- The upper list, its integer-power realization, and the equivalent relative
 collapse conclusions of Theorem 7.7. The realization is independent of the

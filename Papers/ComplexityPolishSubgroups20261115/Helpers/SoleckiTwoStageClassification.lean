@@ -2,8 +2,8 @@ module
 
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiSuccessorExactClassification
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiLimitExactClassification
-public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchActionClassificationCosets
-public import Papers.ComplexityPolishSubgroups20261115.Literature.CountableStructurePublishedInputs
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.NonarchAdditiveCollapse
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.Pointclasses
 public import Papers.ComplexityPolishSubgroups20261115.TLemmaDeltaComplexity2
 
 @[expose] public section
@@ -137,8 +137,7 @@ theorem nonarchimedean_sourceInStageSigma_two_of_three (H : PolishSubgroup G)
   have hHS : H.subgroup ≤ S.subgroup := soleckiStage_contains H a
   have hRange : ((PolishSubgroup.inclusion hHS).range : Set S.subgroup) =
       (soleckiSourceSlice H a : Set S.subgroup) := Set.ext (mem_inclusion_range_iff hHS)
-  have hClass := countableStructuresClassifiability_of_nonarchimedean_subgroup H hNA
-  have hSmall := (relativeCountableStructureCollapse hHS hClass (hRange ▸ h)).1
+  have hSmall := relative_isSigma_two_of_nonarchimedean hHS hNA (hRange ▸ h)
   rwa [hRange] at hSmall
 
 theorem nonarchimedean_sourceInStage_difference_implies_sigma_two (H : PolishSubgroup G)
