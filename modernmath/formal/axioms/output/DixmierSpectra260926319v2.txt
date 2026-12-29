@@ -7,6 +7,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_borelReduces_of_amenable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.semidirectProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -120,6 +123,69 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.comap_cocycleCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.injective_cocycleCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurableSet_range_cocycleCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.standardBorelSpace_irreducibleCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_exists_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_free_borelReduces_unitaryCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_infinite_borelReduces_unitaryCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEInfinity_borelBireducible_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_directSumSymThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_nuclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_collapsingMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.cocycleRelation_strictBorelReduces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_cocycleRelationEZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nuclear_borelReduces_cocycleRelationEZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_cocycleRelationEInfinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureState_borelReduces_cocycleRelationEInfinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_amenable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_cocycleRelationEInfinity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_unitaryDual_free' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_finiteDimensional_approximation' depends on axioms: [propext,
@@ -391,6 +457,21 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.freeCStar_nonexact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_unitaryDual_freeGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureState_borelReduces_freeGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_exists_reduction_to_freeGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_infinite_strictBorelReduces_freeGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_strictBorelReduces_freeGroup' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.exists_invariant_mean' depends on axioms: [propext,

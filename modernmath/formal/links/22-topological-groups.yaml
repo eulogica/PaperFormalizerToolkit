@@ -4152,3 +4152,428 @@ cor:udf-sym:
     note: >-
       No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
+
+def:udf-induced:
+  - decl: [Toolkit.Foundations.Operator.FreeGroupInduction.shift, Toolkit.Foundations.Operator.FreeGroupInduction.diagonal, Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+prop:udf-induction:
+  - decl: [Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_intertwiner_apply, Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_zeroEntry_intertwines]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_equivalent_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_irreducible
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:udf-finite-rank:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_exists_reduction_to_freeGroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureState_borelReduces_freeGroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement on C*-algebras. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:udf-finite-rank:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_strictBorelReduces_freeGroup, Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_infinite_strictBorelReduces_freeGroup]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_unitaryDual_freeGroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+# 20-unitary-cocycles-equivalence-relations
+
+def:uce-field:
+  - decl: Toolkit.Foundations.Operator.MeasurableFields.IsBoundedField
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.MeasurableFields.fieldOperator
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The operator on square integrable functions.
+    checked: 2026-12-29
+
+thm:uce-decomposable:
+  - decl: Toolkit.Foundations.Operator.MeasurableFields.commute_restriction_of_generateFrom
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The passage from the generating family to all Borel sets. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.MeasurableFields.exists_field_of_commute_restriction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The field. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.MeasurableFields.ae_eq_of_fieldOperator_eq
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The uniqueness. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:uce-cocycle:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.AEEqual, Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.IsIrreducible, Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.Equivalent]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+def:uce-space:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For cocycles on an arbitrary Hilbert space.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle.coefficient, Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle.Equivalent]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+def:uce-sign:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.SignSystem
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A group with a homomorphism to the functions with values 1 and -1.
+    checked: 2026-12-29
+
+lem:uce-sign:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.exists_signSystem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The existence. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.SignSystem.exists_finite_subgroup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The finite subgroups. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+prop:uce-representation:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.cocycleRep
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The representation.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.exists_field_of_intertwines, Toolkit.Foundations.Operator.UnitaryCocycles.fieldOperator_intertwines]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.cocycleRep_irreducible, Toolkit.Foundations.Operator.UnitaryCocycles.isIrreducible_of_cocycleRep]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.equivalent_iff_cocycleRep
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-characterisation:
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.isCocycleRep_cocycleRep, Toolkit.Foundations.Operator.UnitaryCocycles.exists_cocycle_of_isCocycleRep]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-standard:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.standardBorelSpace_irreducibleCocycle
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The space is standard. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.injective_cocycleCode, Papers.DixmierSpectra260926319v2.Certificate.comap_cocycleCode, Papers.DixmierSpectra260926319v2.Certificate.measurableSet_range_cocycleCode]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The map to the representations. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:uce-amenable:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.semidirectProduct
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-upper:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_exists_reduction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The group K. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_unitaryDual_free
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_car
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:uce-free-cocycle:
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle, Toolkit.Foundations.Operator.UnitaryCocycles.IsRigidPair]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:uce-rigid:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle_isIrreducible
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle_equivalent_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-free:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_free_borelReduces_unitaryCocycle
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.isRigidPair_inducedRep
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The rigidity of the induced representations. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:uce-shift:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.smulInvariantMeasure_shift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The invariance of the measure. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.ae_shift_free_fairCoin
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The stabilisers. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.ergodic_shift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The ergodicity. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:uce-mixing:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.IsMixingSequence
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:uce-mixing:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.exists_mixing_sequence
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:uce-product:
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle, Toolkit.Foundations.Operator.UnitaryCocycles.repProductCocycle]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle_eq, Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle_mul]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two properties of the map c. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-product:
+  - decl: Toolkit.Foundations.Operator.UnitaryCocycles.exists_const_of_productCocycle
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-locally-finite:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_infinite_borelReduces_unitaryCocycle
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-infinity:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEInfinity_borelBireducible_free
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureState_borelReduces_cocycleRelationEInfinity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement on C*-algebras. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_borelReduces_cocycleRelationEInfinity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement on other actions. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-zero:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_car, Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_directSumSymThree]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nuclear_borelReduces_cocycleRelationEZero, Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_borelBireducible_nuclear]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_amenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-separation:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.cocycleRelation_strictBorelReduces
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.unitaryCocycle_amenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement on amenable groups. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nuclear_strictBorelReduces_cocycleRelationEInfinity
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The statement on nuclear algebras. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:uce-rigidity:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.cocycleRelationEZero_collapsingMeasure, Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_cocycleRelationEZero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

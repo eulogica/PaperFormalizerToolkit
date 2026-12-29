@@ -34,7 +34,7 @@ For $A\in\mathcal{B}$ let
 \uses{def:uvg-submeasure}
 The function $\varphi$ is a pathological submeasure on the countable Boolean algebra $\mathcal{B}$, and $\varphi(\Omega)=1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L187-L223}{\texttt{Papers.NiemiecUniversalGroups260925151v1.Pathological.nonzeroPathological\_submeasure}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L93-L121}{\texttt{Papers.NiemiecUniversalGroups260925151v1.Pathological.one\_le\_cost\_univ}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L187-L223}{\texttt{Papers.NiemiecUniversalGroups260925151v1.Pathological.nonzeroPathological\_submeasure}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L93-L121}{\texttt{Papers.NiemiecUniversalGroups260925151v1.Pathological.one\_le\_cost\_univ}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists\_holds}}.
 \end{theorem}
 
 \begin{proof}
@@ -59,7 +59,7 @@ A function $d\colon\mathcal{B}\to\mathbb{R}$ is called \emph{submodular} in this
 d(a\vee b)+d(a\wedge b)\leq d(a)+d(b)\qquad\text{for all }a,b\in\mathcal{B}.
 \]
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L24-L27}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L24-L27}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular}}.
 \end{definition}
 
 Submodular functions have values in $[0,\infty)$, and they are submeasures. Every measure is submodular.
@@ -68,7 +68,7 @@ Submodular functions have values in $[0,\infty)$, and they are submeasures. Ever
 \uses{def:pse-submodular}
 For every submodular function $d$ on $\mathcal{B}$ there is a measure $\nu\leq d$ with $\nu(1)=d(1)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L47-L112}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.exists\_additive\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L47-L112}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.exists\_additive\_le}}.
 \end{theorem}
 
 \begin{proof}
@@ -84,7 +84,7 @@ Then $\nu_a(0)=0$, $\nu_a(1)=\nu(1)$, and $\nu_a$ is monotone. The submodular in
 \uses{def:uvg-submeasure}
 Let $\varphi$ be a pathological submeasure on $\mathcal{B}$ and let $\delta>0$. Then there are $b_1,\ldots,b_k\in\mathcal{B}$ with $\varphi(b_i)<\delta$ and $b_1\vee\cdots\vee b_k=1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L123-L172}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathological\_exists\_cover}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L123-L172}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathological\_exists\_cover}}.
 \end{proposition}
 
 \begin{proof}
@@ -96,7 +96,7 @@ The elements below a finite join of elements $b$ with $\varphi(b)<\delta$ form a
 \uses{def:uvg-submeasure}
 Let $\varphi$ be a pathological submeasure on $\mathcal{B}$. Let $\nu$ be a measure on $\mathcal{B}$ such that for every $\varepsilon>0$ there is $\delta>0$ with $\nu(b)\leq\varepsilon$ for all $b\in\mathcal{B}$ with $\varphi(b)<\delta$. Then $\nu=0$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L177-L280}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathological\_additive\_eq\_zero}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L177-L280}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathological\_additive\_eq\_zero}}.
 \end{proposition}
 
 \begin{proof}
@@ -114,7 +114,7 @@ Let $\nu'(c)$ be the limit of the bounded sequence $\nu(c\setminus b_n)$ along a
 \uses{def:pse-submodular, def:uvg-submeasure}
 Let $\varphi$ be a pathological submeasure on $\mathcal{B}$. Let $d$ be a submodular function on $\mathcal{B}$ such that for every $\varepsilon>0$ there is $\delta>0$ with $d(b)\leq\varepsilon$ for all $b\in\mathcal{B}$ with $\varphi(b)<\delta$. Then $d=0$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L284-L291}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.top\_eq\_zero}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L284-L291}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.top\_eq\_zero}}.
 \end{corollary}
 
 \begin{proof}
@@ -130,7 +130,7 @@ All Hilbert spaces are complex. For a Hilbert space $H$ let $\mathrm{GL}(H)$ be 
 \uses{def:uvg-value}
 Let $G$ be an Abelian group with a value $\lambda$ whose topology is completely metrisable. Let $\rho\colon G\to\mathrm{GL}(H)$ be a homomorphism that is continuous for the weak operator topology. Then there are $\delta>0$ and $M\geq0$ with $\|\rho(g)\|\leq M$ for all $g\in G$ with $\lambda(g)<\delta$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L253-L292}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_locally\_bounded}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L253-L292}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_locally\_bounded}}.
 \end{lemma}
 
 \begin{proof}
@@ -142,7 +142,7 @@ For $n\in\mathbb{N}$ let $A_n$ be the set of all $g\in G$ with $\|\rho(g)\|\leq 
 \uses{}
 Let $S$ be an Abelian group in which every element has finite order, and let $\pi\colon S\to\mathrm{GL}(H)$ be a homomorphism with $\sup_{s\in S}\|\pi(s)\|<\infty$. Then there is an inner product on $H$ which defines an equivalent norm and for which all operators $\pi(s)$ are unitary.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L170-L242}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_unitarization}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L98-L148}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_invariantMean}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L170-L242}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_unitarization}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L98-L148}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_invariantMean}}.
 \end{lemma}
 
 \begin{proof}
@@ -169,7 +169,7 @@ and let $P_b$ be the orthogonal projection onto the closed subspace $H_b$.
 \item[(c)] Let $x\in H$, $b\in\mathcal{B}$ and $\varepsilon\geq0$. If $\|\pi(s)x-x\|\leq\varepsilon$ for all $s$ supported in $b$, then $\|x-P_bx\|\leq\varepsilon$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L133-L141}{\texttt{Papers.NiemiecUniversalGroups260925151v1.fixedSpace\_sup}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L170-L185}{\texttt{Papers.NiemiecUniversalGroups260925151v1.starProjection\_fixedSpace\_sup}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L198-L234}{\texttt{Papers.NiemiecUniversalGroups260925151v1.isSubmodular\_fixedSpace}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L238-L288}{\texttt{Papers.NiemiecUniversalGroups260925151v1.norm\_sub\_starProjection\_fixedSpace\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L133-L141}{\texttt{Papers.NiemiecUniversalGroups260925151v1.fixedSpace\_sup}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L170-L185}{\texttt{Papers.NiemiecUniversalGroups260925151v1.starProjection\_fixedSpace\_sup}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L198-L234}{\texttt{Papers.NiemiecUniversalGroups260925151v1.isSubmodular\_fixedSpace}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L238-L288}{\texttt{Papers.NiemiecUniversalGroups260925151v1.norm\_sub\_starProjection\_fixedSpace\_le}}.
 \end{proposition}
 
 \begin{proof}
@@ -189,7 +189,7 @@ This is the submodular inequality for $d$.
 \uses{def:uvg-l-zero, def:uvg-submeasure}
 Let $\varphi$ be a pathological submeasure on $\mathcal{B}$, and let $\pi$ be a homomorphism from $S$ to the unitary group of a Hilbert space $H$. Assume that for all $x\in H$ and $\varepsilon>0$ there is $\delta>0$ with $|\langle\pi(s)x-x,x\rangle|\leq\varepsilon$ for all $s\in S$ with $\varphi(\operatorname{supp}s)<\delta$. Then $\pi$ is trivial.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L293-L319}{\texttt{Papers.NiemiecUniversalGroups260925151v1.trivial\_of\_isometric}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L293-L319}{\texttt{Papers.NiemiecUniversalGroups260925151v1.trivial\_of\_isometric}}.
 \end{proposition}
 
 \begin{proof}
@@ -205,7 +205,7 @@ By Proposition~\ref{prop:pse-fixed-vectors}(c) we obtain $\|x-P_bx\|^2\leq2\vare
 \uses{def:uvg-l-zero, def:uvg-strongly-exotic, def:uvg-submeasure}
 Let $\varphi$ be a pathological submeasure on $\mathcal{B}$ and let $N\geq2$. Then the group $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$ is strongly exotic.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit, in a more general form, as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L457-L461}{\texttt{Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity\_holds}}.
+\par\noindent Formalised in the PaperFormalizer toolkit, in a more general form, as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L457-L461}{\texttt{Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity\_holds}}.
 \end{theorem}
 
 \begin{proof}
@@ -230,4 +230,4 @@ The cyclic group $\mathbb{Z}/N\mathbb{Z}$ embeds into $G$ as the group of consta
 \end{example}
 
 % formalisation-note
-\noindent Every theorem, proposition, lemma and corollary of this entry is formalised in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/NiemiecUniversalGroups260925151v1/Helpers}{PaperFormalizer toolkit} (commit \texttt{7d13ce2}, Lean 4.33.0 with Mathlib). The proofs are in the files \texttt{PathologicalSubmeasure}, \texttt{SubmodularMeasures}, \texttt{Unitarization} and \texttt{SubmeasureExoticity} of \texttt{Papers/NiemiecUniversalGroups260925151v1/Helpers}. The code contains no \texttt{sorry}, and the results depend on no axioms other than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For Theorem~\ref{thm:pse-herer-christensen} the formalisation proves $\varphi(\Omega)\geq1$. The formal proof of Proposition~\ref{prop:pse-small-covers} uses Theorem~\ref{thm:pse-additive} in place of a maximal ideal. The formal proof of Lemma~\ref{lem:pse-unitarisation} first constructs an invariant mean on the group. The remark and the example are not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed Theorems~\ref{thm:pse-herer-christensen} and~\ref{thm:pse-schneider-solecki}.
+\noindent Every theorem, proposition, lemma and corollary of this entry is formalised in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/NiemiecUniversalGroups260925151v1/Helpers}{PaperFormalizer toolkit} (commit \texttt{a8e1b4a}, Lean 4.33.0 with Mathlib). The proofs are in the files \texttt{PathologicalSubmeasure}, \texttt{SubmodularMeasures}, \texttt{Unitarization} and \texttt{SubmeasureExoticity} of \texttt{Papers/NiemiecUniversalGroups260925151v1/Helpers}. The code contains no \texttt{sorry}, and the results depend on no axioms other than \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For Theorem~\ref{thm:pse-herer-christensen} the formalisation proves $\varphi(\Omega)\geq1$. The formal proof of Proposition~\ref{prop:pse-small-covers} uses Theorem~\ref{thm:pse-additive} in place of a maximal ideal. The formal proof of Lemma~\ref{lem:pse-unitarisation} first constructs an invariant mean on the group. The remark and the example are not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed Theorems~\ref{thm:pse-herer-christensen} and~\ref{thm:pse-schneider-solecki}.

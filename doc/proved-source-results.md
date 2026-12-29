@@ -77,6 +77,10 @@ Operator algebras:
   the CAR algebra, so its pure states embed into those of the CAR algebra. These cited results are
   neither proved nor assumed.
 - Thomas (2015), Theorem 1.11 and Corollary 6.3 (the duals of amenable groups), by the same argument.
+- Thomas (2015), Theorem 1.10 (the free groups of rank at least two are representation universal), by a
+  short new proof, and Theorems 5.8 and 6.1 (the unitary cocycles of E∞ and of E₀) for the product
+  measures. The proof for E₀ does not use Dye's theorem
+  (`Toolkit.Staging.UnitaryCocycles`).
 
 Descriptive set theory:
 

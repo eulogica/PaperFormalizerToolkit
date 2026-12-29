@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 7d13ce2f25ae686d6bb63f4c465cd36243aa3b58
+commit: a8e1b4a647d7b981396ec54c23debe0dfb53285f
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 21:40 UTC
+date: 2026-12-29 22:46 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 295 of 295 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 322 of 322 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 320 of 320 printed together (lean exit code 0)
+  Toolkit : 365 of 365 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -38,7 +38,8 @@ groups, run by hand:
 | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/17-extremely-amenable-completions` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `22-topological-groups/19-unitary-duals-free-amenable-groups` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/19-unitary-duals-free-amenable-groups` | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/20-unitary-cocycles-equivalence-relations` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 111 | 111 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -166,6 +167,11 @@ No problems.
 
 
 ## `22-topological-groups/19-unitary-duals-free-amenable-groups`
+
+No problems.
+
+
+## `22-topological-groups/20-unitary-cocycles-equivalence-relations`
 
 No problems.
 

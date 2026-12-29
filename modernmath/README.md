@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds forty-seven encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-nine, arranged by topic, prove published results that these papers cite and that the repository formalises as well; seven of them, on averaging in irreducible representations, on unitary duals, on Fock induction, on square summable sequences, on nuclear C*-algebras, on Cuntz algebras and on the completely positive approximation property, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds forty-eight encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Forty, arranged by topic, prove published results that these papers cite and that the repository formalises as well; eight of them, on averaging in irreducible representations, on unitary duals, on unitary cocycles, on Fock induction, on square summable sequences, on nuclear C*-algebras, on Cuntz algebras and on the completely positive approximation property, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -48,7 +48,8 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Pathological submeasures and groups without representations | universal valued Abelian groups | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 13 | 10 | 11 |
 | Extremely amenable completions of countable Abelian groups | universal valued Abelian groups | `22-topological-groups/17-extremely-amenable-completions` | 11 | 8 | 9 |
 | Property (T) by sums of squares | Dixmier's problem | `22-topological-groups/18-property-t-sums-of-squares` | 7 | 6 | 7 |
-| Unitary duals of free groups and of amenable groups | Dixmier's problem | `22-topological-groups/19-unitary-duals-free-amenable-groups` | 11 | 8 | 10 |
+| Unitary duals of free groups and of amenable groups | Dixmier's problem | `22-topological-groups/19-unitary-duals-free-amenable-groups` | 14 | 11 | 14 |
+| Unitary cocycles of countable equivalence relations | Dixmier's problem | `22-topological-groups/20-unitary-cocycles-equivalence-relations` | 24 | 17 | 24 |
 | Pure states, ideals and the primitive ideal space | Moore groups; liminary C*-algebras | `46-functional-analysis/04-primitive-ideal-space` | 16 | 15 | 16 |
 | Hereditary subalgebras and their representations | Moore groups; liminary C*-algebras | `46-functional-analysis/05-hereditary-subalgebras` | 13 | 10 | 12 |
 | Traces and ranks along convergent representations | Moore groups; liminary C*-algebras | `46-functional-analysis/06-trace-estimate-rank-functions` | 11 | 10 | 10 |
@@ -90,7 +91,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `7d13ce2f25ae686d6bb63f4c465cd36243aa3b58` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `a8e1b4a647d7b981396ec54c23debe0dfb53285f` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -176,7 +177,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `7d13ce2`, the commit that the pages link to. Lean checked all 1551 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `a8e1b4a`, the commit that the pages link to. Lean checked all 1623 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

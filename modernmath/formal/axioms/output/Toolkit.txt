@@ -400,6 +400,21 @@
 'Toolkit.Foundations.Operator.Nuclearity.controlsTensorNorms_of_vacuum_of_gauge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_equivalent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_intertwiner_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.FreeGroupInduction.inducedRep_zeroEntry_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Staging.GlimmTower.Supports' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.Under' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -435,6 +450,19 @@
 'Toolkit.Staging.GlimmTower.IsStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.IsTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.exists_isTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.MeasurableFields.exists_field_of_commute_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.MeasurableFields.IsBoundedField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.MeasurableFields.ae_eq_of_fieldOperator_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.MeasurableFields.fieldOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.MeasurableFields.commute_restriction_of_generateFrom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Staging.NuclearCompressions.exists_positive_functional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -638,5 +666,90 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Tricks.Topology.isTopologicallyCharacteristic_relativelyCompactConjugacySubgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle.Equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.IrreducibleCocycle.coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.AEEqual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.Equivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.UnitaryCocycle.IsIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.exists_cocycle_of_isCocycleRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.isCocycleRep_cocycleRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.isIrreducible_of_cocycleRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.IsRigidPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.isRigidPair_inducedRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle_equivalent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.repCocycle_isIrreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.cocycleRep_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.equivalent_iff_cocycleRep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.exists_field_of_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.fieldOperator_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.IsMixingSequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.exists_mixing_sequence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.exists_const_of_productCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.productCocycle_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.repProductCocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.SignSystem' depends on axioms: [propext, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.cocycleRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.ae_shift_free_fairCoin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.ergodic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.smulInvariantMeasure_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.SignSystem.exists_finite_subgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.UnitaryCocycles.exists_signSystem' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

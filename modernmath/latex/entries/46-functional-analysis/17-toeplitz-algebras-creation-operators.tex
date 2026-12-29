@@ -26,7 +26,7 @@ Let $B$ be a unital C*-algebra. A \emph{creation system} $(M,S)$ in $B$ consists
 \end{enumerate}
 The \emph{core} is the union of the subspaces $N_0=M$ and $N_{n+1}=M+\operatorname{span}S(L)N_nS(L)^*$. The span of the products $S(u_1)\cdots S(u_n)m$ with $u_i\in L$ and $m\in M$ is denoted by $R_n$. A \emph{gauge action} is a family of $*$-homomorphisms $\gamma_z\colon B\to B$, for $z$ in the unit circle $\mathbb{T}$, with $\gamma_z(m)=m$ for $m\in M$ and $\gamma_z(S(u))=zS(u)$ for $u\in L$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L30-L35}{\texttt{Toolkit.Foundations.Operator.IsCreationSystem}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L66-L68}{\texttt{Toolkit.Foundations.Operator.CreationSystem.core}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L71-L73}{\texttt{Toolkit.Foundations.Operator.CreationSystem.col}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L30-L35}{\texttt{Toolkit.Foundations.Operator.IsCreationSystem}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L66-L68}{\texttt{Toolkit.Foundations.Operator.CreationSystem.core}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L71-L73}{\texttt{Toolkit.Foundations.Operator.CreationSystem.col}}.
 \end{definition}
 
 \begin{lemma}[Core and words]\label{lem:cre-core}
@@ -38,7 +38,7 @@ Let $(M,S)$ be a creation system in $B$.
 \item[(c)] An element $x$ of the closure of $\operatorname{span}S(L)BS(L)^*$ is $0$ if $S(u)^*xS(v)=0$ for all $u,v\in L$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L174-L183}{\texttt{Toolkit.Foundations.Operator.CreationSystem.coreAlgebra}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L246-L265}{\texttt{Toolkit.Foundations.Operator.CreationSystem.col\_mul\_star\_mem\_core}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CreationSystem.lean#L273-L318}{\texttt{Toolkit.Foundations.Operator.CreationSystem.adjoin\_le\_words}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L92-L124}{\texttt{Toolkit.Foundations.Operator.CreationSystem.eq\_zero\_of\_mem\_closure\_sandwich}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L174-L183}{\texttt{Toolkit.Foundations.Operator.CreationSystem.coreAlgebra}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L246-L265}{\texttt{Toolkit.Foundations.Operator.CreationSystem.col\_mul\_star\_mem\_core}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CreationSystem.lean#L273-L318}{\texttt{Toolkit.Foundations.Operator.CreationSystem.adjoin\_le\_words}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L92-L124}{\texttt{Toolkit.Foundations.Operator.CreationSystem.eq\_zero\_of\_mem\_closure\_sandwich}}.
 \end{lemma}
 
 \begin{proof}
@@ -56,7 +56,7 @@ Let $(M,S)$ be a creation system in $B$.
 \uses{def:cre-system}
 Let $(M,S)$ be a creation system in $B$ and $F$ a $*$-homomorphism from $B$ to a C*-algebra $Q$. A projection $P\in Q$ is a \emph{vacuum projection} for $F$ if $P$ commutes with $F(M)$, $F(S(u))^*P=0$ for $u\in L$, and $F(m)P=0$ only for $m=0$ in $M$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L41-L46}{\texttt{Toolkit.Foundations.Operator.IsVacuumProjection}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L41-L46}{\texttt{Toolkit.Foundations.Operator.IsVacuumProjection}}.
 \end{definition}
 
 \begin{theorem}[Gauge-invariant uniqueness, after Katsura {\cite[Theorem~6.2]{Katsura2004}}]\label{thm:cre-uniqueness}
@@ -67,7 +67,7 @@ Let $(M,S)$ be a creation system in $B$, let $M$ be closed, and let $F\colon B\t
 \item[(b)] If $B$ is generated by $M$ and $S(L)$ and has a gauge action that maps the kernel of $F$ into itself, then $F$ is injective.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L170-L184}{\texttt{Toolkit.Foundations.Operator.CreationSystem.norm\_map\_of\_mem\_closure\_iUnion\_core}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L266-L382}{\texttt{Toolkit.Foundations.Operator.CreationSystem.injective\_of\_gauge}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L170-L184}{\texttt{Toolkit.Foundations.Operator.CreationSystem.norm\_map\_of\_mem\_closure\_iUnion\_core}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/GaugeUniqueness.lean#L266-L382}{\texttt{Toolkit.Foundations.Operator.CreationSystem.injective\_of\_gauge}}.
 \end{theorem}
 
 \begin{proof}
@@ -87,7 +87,7 @@ We show by induction that $F$ is injective on $\overline{N_n}$. This is clear fo
 \uses{def:cre-vacuum, def:bgc-c-star-seminorm}
 Let $(M,S)$ be a creation system that generates $B$. Suppose that $M$ is closed, that there is a gauge action, and that some $*$-homomorphism $F$ on $B$ has a vacuum projection. Let $D$ be a C*-algebra and $q$ a C*-seminorm on $B\odot D$. If there is a constant $C$ with $q(z)\leq C\|z\|_{\min}$ for $z\in M\odot D$, then $q(z)\leq\|z\|_{\min}$ for all $z\in B\odot D$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Staging/CStarTensorNorms/CreationSystemNorm.lean#L586-L614}{\texttt{Toolkit.Foundations.Operator.Nuclearity.le\_leastTensorNorm\_of\_creationSystem}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Staging/CStarTensorNorms/CreationSystemNorm.lean#L586-L614}{\texttt{Toolkit.Foundations.Operator.Nuclearity.le\_leastTensorNorm\_of\_creationSystem}}.
 \end{theorem}
 
 \begin{proof}
@@ -113,7 +113,7 @@ The degrees of $(z^*z)^{2^j}$ are between $-2^{j+1}N$ and $2^{j+1}N$, so Lemma~\
 \uses{def:cre-vacuum, def:tnn-nuclear, def:rcp-exact}
 Let $(M,S)$ and $B$ be as in Theorem~\ref{thm:cre-norms}. If $M$ is nuclear, then $B$ is nuclear. If $M$ is exact, then $B$ is exact.
 % lean-link
-\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Staging/CStarTensorNorms/ToeplitzNorm.lean#L62-L98}{\texttt{Toolkit.Foundations.Operator.Nuclearity.controlsTensorNorms\_of\_vacuum\_of\_gauge}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Staging/CStarTensorNorms/ToeplitzNorm.lean#L38-L49}{\texttt{Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.of\_controls}}.
+\par\noindent Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Staging/CStarTensorNorms/ToeplitzNorm.lean#L62-L98}{\texttt{Toolkit.Foundations.Operator.Nuclearity.controlsTensorNorms\_of\_vacuum\_of\_gauge}}; Formalised in part in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Staging/CStarTensorNorms/ToeplitzNorm.lean#L38-L49}{\texttt{Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.of\_controls}}.
 \end{theorem}
 
 \begin{proof}
@@ -129,7 +129,7 @@ Let $M$ be exact and let $0\to I\to D\to Q\to0$ be an exact sequence of C*-algeb
 \uses{}
 Let $\rho$ be a faithful unital representation of a unital C*-algebra $A$ on a Hilbert space $L\neq0$. The right Hilbert $A$-module $X=L\otimes A$, the completion of the algebraic tensor product for $\langle u\otimes a,v\otimes b\rangle=\langle v,u\rangle a^*b$, is a C*-correspondence with the left action $a\cdot(u\otimes b)=\rho(a)u\otimes b$. The \emph{Toeplitz algebra} $\mathcal{T}(\rho)$ is the C*-algebra generated by a universal pair $(C,T)$ of a unital $*$-homomorphism $C$ on $A$ and a linear map $T$ on $X$ with $T(x)^*T(y)=C(\langle x,y\rangle)$, $T(x)C(a)=T(xa)$ and $C(a)T(x)=T(a\cdot x)$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/WordToeplitzInduction.lean#L35-L43}{\texttt{Toolkit.Foundations.Operator.wordToeplitzCorrespondence}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/ToeplitzRepresentation.lean#L37-L46}{\texttt{Toolkit.Foundations.Operator.ToeplitzRepresentation}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/UniversalToeplitzAlgebra.lean#L82-L87}{\texttt{Toolkit.Foundations.Operator.UniversalToeplitzAlgebra}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/WordToeplitzInduction.lean#L35-L43}{\texttt{Toolkit.Foundations.Operator.wordToeplitzCorrespondence}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/ToeplitzRepresentation.lean#L37-L46}{\texttt{Toolkit.Foundations.Operator.ToeplitzRepresentation}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/UniversalToeplitzAlgebra.lean#L82-L87}{\texttt{Toolkit.Foundations.Operator.UniversalToeplitzAlgebra}}.
 \end{definition}
 
 With $S(u)=T(u\otimes1)$ we have $T(u\otimes a)=S(u)C(a)$, and the relations become
@@ -142,7 +142,7 @@ So $(C(A),S)$ is a creation system that generates $\mathcal{T}(\rho)$. By univer
 \uses{def:cre-toeplitz}
 If $\pi$ is faithful, then the representation of $\mathcal{T}(\rho)$ on the Fock space $\bigoplus_{n\geq0}L^{\otimes n}\otimes H$ is faithful.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/WordToeplitzUniqueness.lean#L53-L66}{\texttt{Toolkit.Foundations.Operator.injective\_wordToeplitzInduced}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/WordToeplitzUniqueness.lean#L53-L66}{\texttt{Toolkit.Foundations.Operator.injective\_wordToeplitzInduced}}.
 \end{theorem}
 
 \begin{proof}
@@ -154,7 +154,7 @@ The projection onto $H$ commutes with $C(A)$, and it is annihilated by the opera
 \uses{def:cre-toeplitz, def:tnn-nuclear, def:rcp-exact}
 If $A$ is nuclear, then $\mathcal{T}(\rho)$ is nuclear. If $A$ is exact, then $\mathcal{T}(\rho)$ is exact.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/KatsuraWordToeplitzProperties.lean#L45-L49}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz\_nuclear}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/KatsuraWordToeplitzProperties.lean#L37-L43}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz\_exact}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/KatsuraWordToeplitzProperties.lean#L45-L49}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz\_nuclear}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/KatsuraWordToeplitzProperties.lean#L37-L43}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz\_exact}}.
 \end{theorem}
 
 \begin{proof}
@@ -170,7 +170,7 @@ By \cite[Theorems~7.1 and~7.2]{Katsura2004} the converse implications are true a
 \uses{def:cre-toeplitz}
 Suppose that $\rho(a)$ is a compact operator only for $a=0$. Then for every nonzero $y\in\mathcal{T}(\rho)$ there is $z\in\mathcal{T}(\rho)$ with $z^*y^*yz=1$. In particular, $\mathcal{T}(\rho)$ has no two-sided ideals except $0$ and itself.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/WordToeplitzCompression.lean#L49-L82}{\texttt{Toolkit.Foundations.Operator.exists\_star\_mul\_mul\_eq\_one\_word}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/WordToeplitzCompression.lean#L49-L82}{\texttt{Toolkit.Foundations.Operator.exists\_star\_mul\_mul\_eq\_one\_word}}.
 \end{theorem}
 
 \begin{proof}
@@ -192,7 +192,7 @@ A unital C*-algebra of dimension greater than one with the property in the theor
 \uses{def:cre-toeplitz}
 Let $a\in A$. If the left action of $a$ on the right Hilbert module $X=L\otimes A$ is a compact operator of $X$, then $\rho(a)$ is a compact operator on $L$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/WordColumnCompactPreimage.lean#L103-L166}{\texttt{Toolkit.Foundations.Operator.isCompactOperator\_of\_leftAction\_mem\_compactSpan}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/WordColumnCompactPreimage.lean#L103-L166}{\texttt{Toolkit.Foundations.Operator.isCompactOperator\_of\_leftAction\_mem\_compactSpan}}.
 \end{theorem}
 
 \begin{proof}
@@ -201,4 +201,4 @@ Consider the Fock space for $\pi=\rho$, let $\Omega\in H$ be a unit vector and $
 \end{proof}
 
 % formalisation-note
-\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator}{commit \texttt{7d13ce2}}, Lean 4.33.0 with Mathlib), in the files \texttt{CreationSystem}, \texttt{CreationSystemRepresentation}, \texttt{CreationSystemCompression}, \texttt{GaugeUniqueness}, \texttt{WordToeplitzUniqueness}, \texttt{WordToeplitzCompression} and \texttt{WordColumnCompactPreimage} of \texttt{Toolkit/Foundations/Operator}, in \texttt{CreationSystemNorm} and \texttt{ToeplitzNorm} of \texttt{Toolkit/Staging/CStarTensorNorms} and in \texttt{KatsuraWordToeplitzProperties} of \texttt{Papers/DixmierSpectra260926319v2/Certificate}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, the Hilbert space $L$ of Section~\ref{sec:cre-toeplitz} is $\ell^2(I)$ for an index set $I$, and $X$ is the module of columns over $I$ with entries in $A$. The implication for exact algebras in Theorem~\ref{thm:cre-nuclear-exact} is formalised for Toeplitz algebras only. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, which quoted the theorems of Katsura and Kumjian.
+\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator}{commit \texttt{a8e1b4a}}, Lean 4.33.0 with Mathlib), in the files \texttt{CreationSystem}, \texttt{CreationSystemRepresentation}, \texttt{CreationSystemCompression}, \texttt{GaugeUniqueness}, \texttt{WordToeplitzUniqueness}, \texttt{WordToeplitzCompression} and \texttt{WordColumnCompactPreimage} of \texttt{Toolkit/Foundations/Operator}, in \texttt{CreationSystemNorm} and \texttt{ToeplitzNorm} of \texttt{Toolkit/Staging/CStarTensorNorms} and in \texttt{KatsuraWordToeplitzProperties} of \texttt{Papers/DixmierSpectra260926319v2/Certificate}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, the Hilbert space $L$ of Section~\ref{sec:cre-toeplitz} is $\ell^2(I)$ for an index set $I$, and $X$ is the module of columns over $I$ with entries in $A$. The implication for exact algebras in Theorem~\ref{thm:cre-nuclear-exact} is formalised for Toeplitz algebras only. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, which quoted the theorems of Katsura and Kumjian.

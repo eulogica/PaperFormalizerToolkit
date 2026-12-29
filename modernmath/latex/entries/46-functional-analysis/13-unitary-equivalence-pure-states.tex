@@ -21,7 +21,7 @@ This entry contains:
 \uses{def:bgc-star-homomorphism}
 Let $\varphi\colon A\to B$ be a $*$-homomorphism between C*-algebras and $x\in A$. There is $y\in A$ with $\varphi(y)=\varphi(x)$ and $\|y\|=\|\varphi(x)\|$. The range of $\varphi$ is closed in $B$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/StarHomLift.lean#L48-L99}{\texttt{Toolkit.Foundations.Operator.exists\_apply\_eq\_norm\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/StarHomLift.lean#L102-L115}{\texttt{Toolkit.Foundations.Operator.isClosed\_range\_starHom}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/StarHomLift.lean#L48-L99}{\texttt{Toolkit.Foundations.Operator.exists\_apply\_eq\_norm\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/StarHomLift.lean#L102-L115}{\texttt{Toolkit.Foundations.Operator.isClosed\_range\_starHom}}.
 \end{theorem}
 
 \begin{proof}
@@ -41,7 +41,7 @@ Let $\mathcal{S}$ be a set of bounded operators on a Hilbert space $H$. A bounde
 \uses{def:bgc-star-homomorphism}
 Let $\rho$ be a representation of a C*-algebra $A$ on $H$ such that $\rho(A)\xi=0$ only for $\xi=0$. If a bounded operator $S$ commutes with every bounded operator that commutes with $\rho(A)$, then $S$ is a strong limit of $\rho(A)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/Bicommutant.lean#L34-L125}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_sub\_lt\_of\_bicommutant}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/Bicommutant.lean#L34-L125}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_sub\_lt\_of\_bicommutant}}.
 \end{theorem}
 
 \begin{proof}
@@ -55,7 +55,7 @@ For irreducible representations the commutant consists of scalars, and the theor
 \uses{def:bgc-star-subalgebra}
 Let $\mathcal{S}$ be a $*$-algebra of bounded operators on $H$, $B$ a strong limit of $\mathcal{S}$, $F\subseteq H$ finite and $\varepsilon>0$. There is $s\in\mathcal{S}$ with $\|s\xi-B\xi\|<\varepsilon$ and $\|s^*\xi-B^*\xi\|<\varepsilon$ for all $\xi\in F$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L46-L118}{\texttt{Toolkit.Foundations.Operator.IsStrongLimit.exists\_approx\_adjoint}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L121-L155}{\texttt{Toolkit.Foundations.Operator.strongClosure}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L46-L118}{\texttt{Toolkit.Foundations.Operator.IsStrongLimit.exists\_approx\_adjoint}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L121-L155}{\texttt{Toolkit.Foundations.Operator.strongClosure}}.
 \end{lemma}
 
 \begin{proof}
@@ -73,7 +73,7 @@ It follows that the strong limits of a $*$-algebra $\mathcal{S}$ of operators fo
 \uses{def:bgc-star-subalgebra}
 Let $\mathcal{S}$ be a norm-closed $*$-algebra of bounded operators on $H$ with $1\in\mathcal{S}$, and let $T$ be a strong limit of $\mathcal{S}$ with $\|T\|\leq1$. Then $T$ is a strong limit of the set of all $s\in\mathcal{S}$ with $\|s\|\leq1$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L210-L333}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_le\_one\_approx}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/KaplanskyDensity.lean#L210-L333}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_le\_one\_approx}}.
 \end{theorem}
 
 \begin{proof}
@@ -99,7 +99,7 @@ for $\xi\in H$. By Lemma~\ref{lem:ueq-adjoint} there is $A\in\mathcal{S}$ for wh
 \uses{def:bgc-star-homomorphism}
 Let $\pi$ and $\rho$ be representations of a C*-algebra $A$ on $H$ and $K$, and let $\xi\in H$ and $\eta\in K$ be vectors for which $\pi(A)\xi$ is dense in $H$ and $\rho(A)\eta$ is dense in $K$. If $\langle\pi(a)\xi,\xi\rangle=\langle\rho(a)\eta,\eta\rangle$ for all $a\in A$, then there is a unitary $U\colon H\to K$ with $U\xi=\eta$ and $U\pi(a)=\rho(a)U$ for all $a\in A$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/Intertwiners.lean#L34-L99}{\texttt{Toolkit.Foundations.Operator.exists\_unitary\_of\_cyclic}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/Intertwiners.lean#L34-L99}{\texttt{Toolkit.Foundations.Operator.exists\_unitary\_of\_cyclic}}.
 \end{theorem}
 
 \begin{proof}
@@ -111,7 +111,7 @@ Since $\|\pi(a)\xi\|^2=\langle\pi(a^*a)\xi,\xi\rangle=\|\rho(a)\eta\|^2$, the ma
 \uses{def:kte-irreducible}
 Let $\pi$ and $\rho$ be irreducible representations of a C*-algebra $A$ on $H$ and $K$. The space of bounded operators $T\colon H\to K$ with $T\pi(a)=\rho(a)T$ for all $a\in A$ is $0$, or it is $\mathbb{C}U$ for a unitary $U$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/Intertwiners.lean#L128-L196}{\texttt{Toolkit.Foundations.Operator.IsIrreducibleAction.exists\_unitary\_intertwiner}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/Intertwiners.lean#L128-L196}{\texttt{Toolkit.Foundations.Operator.IsIrreducibleAction.exists\_unitary\_intertwiner}}.
 \end{theorem}
 
 \begin{proof}
@@ -125,7 +125,7 @@ Suppose that $T\neq0$ belongs to the space. Its adjoint intertwines $\rho$ and $
 \uses{def:kte-irreducible, def:bgc-compact-operator}
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$. If $\rho(A)$ contains a nonzero compact operator, then it contains all compact operators on $H$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/CompactsInRange.lean#L168-L180}{\texttt{Toolkit.Foundations.Operator.IsIrreducibleAction.mem\_range\_of\_isCompactOperator}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/CompactsInRange.lean#L168-L180}{\texttt{Toolkit.Foundations.Operator.IsIrreducibleAction.mem\_range\_of\_isCompactOperator}}.
 \end{theorem}
 
 \begin{proof}
@@ -141,7 +141,7 @@ Choose $w\in H$ with $v=\rho(b)w\neq0$. Then $\theta_{v,v}=\rho(b)\theta_{w,w}\r
 \uses{def:kte-irreducible}
 Let $\pi$ and $\rho$ be irreducible representations of a unital C*-algebra $A$ on $H$ and $K$ that are not unitarily equivalent, $X\in B(H)$ and $Y\in B(K)$ with $\|X\|\leq1$ and $\|Y\|\leq1$, $\xi\in H$, $\eta\in K$ and $\varepsilon>0$. There is $a\in A$ with $\|a\|\leq1$, $\|\pi(a)\xi-X\xi\|<\varepsilon$ and $\|\rho(a)\eta-Y\eta\|<\varepsilon$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator/DisjointRepresentations.lean#L99-L197}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_le\_one\_of\_disjoint}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator/DisjointRepresentations.lean#L99-L197}{\texttt{Toolkit.Foundations.Operator.exists\_norm\_le\_one\_of\_disjoint}}.
 \end{lemma}
 
 \begin{proof}
@@ -157,7 +157,7 @@ Let $f$ and $g$ be pure states of a unital C*-algebra $A$.
 \item[(b)] If they are not unitarily equivalent, then $\|f-g\|=2$.
 \end{enumerate}
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L76-L113}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.glimmKadison\_corollary\_8\_pure\_state\_conjugacy}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L119-L145}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.glimmKadison\_corollary\_9\_pure\_state\_norm\_lt\_two}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L276-L287}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_norm\_sub\_eq\_two\_of\_not\_gns\_equivalent}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L76-L113}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.glimmKadison\_corollary\_8\_pure\_state\_conjugacy}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L119-L145}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.glimmKadison\_corollary\_9\_pure\_state\_norm\_lt\_two}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L276-L287}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.pureState\_norm\_sub\_eq\_two\_of\_not\_gns\_equivalent}}.
 \end{theorem}
 
 \begin{proof}
@@ -177,7 +177,7 @@ A C*-algebra $A$ without unit is treated through its unitisation. A pure state $
 \uses{def:prm-pure-state}
 Let $A$ be a separable C*-algebra, with unit or not, and $P(A)$ the space of its pure states with the weak* topology. The set of all $(f,g)\in P(A)\times P(A)$ with unitarily equivalent Gelfand--Naimark--Segal representations is a countable union of closed subsets of $P(A)\times P(A)$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L210-L234}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.farah\_proposition\_7\_pure\_state\_equivalence\_closed\_cover}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Papers/DixmierSpectra260926319v2/Certificate/PureStateOrbitPublishedResults.lean#L210-L234}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.farah\_proposition\_7\_pure\_state\_equivalence\_closed\_cover}}.
 \end{theorem}
 
 \begin{proof}
@@ -194,4 +194,4 @@ so $(f,g)\in C_n$.
 The unitary group of a separable unital C*-algebra is a Polish group for the norm, and it acts continuously on the Polish space of pure states. By Theorems~\ref{thm:ueq-glimm-kadison} and~\ref{thm:ueq-farah} equivalence of pure states is an $F_\sigma$ orbit relation of this action. In this form the relation enters the proof of Theorem~\ref{thm:dsp-ch-spectra}.
 
 % formalisation-note
-\noindent Every theorem and lemma of this entry is proved in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/7d13ce2f25ae686d6bb63f4c465cd36243aa3b58/Toolkit/Foundations/Operator}{PaperFormalizer toolkit} (commit \texttt{7d13ce2}, Lean 4.33.0 with Mathlib), in the files \texttt{StarHomLift}, \texttt{Bicommutant}, \texttt{KaplanskyDensity}, \texttt{Intertwiners}, \texttt{CompactsInRange} and \texttt{DisjointRepresentations} of \texttt{Toolkit/Foundations/Operator}, and the theorems of Glimm, Kadison and Farah in \texttt{PureStateOrbitPublishedResults}, in the folder of the paper on Dixmier's problem. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, and unitary equivalence of two irreducible representations enters Lemma~\ref{lem:ueq-disjoint-density} as the existence of a nonzero intertwining operator, which is the same by Theorem~\ref{thm:ueq-schur}. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, where the results are quoted as Theorems~\ref{thm:dsp-gns-uniqueness}, \ref{thm:dsp-schur-intertwiners}, \ref{thm:dsp-glimm-kadison-conjugacy} and~\ref{thm:dsp-farah-fsigma}.
+\noindent Every theorem and lemma of this entry is proved in Lean in the \href{https://github.com/eulogica/PaperFormalizerToolkit/tree/a8e1b4a647d7b981396ec54c23debe0dfb53285f/Toolkit/Foundations/Operator}{PaperFormalizer toolkit} (commit \texttt{a8e1b4a}, Lean 4.33.0 with Mathlib), in the files \texttt{StarHomLift}, \texttt{Bicommutant}, \texttt{KaplanskyDensity}, \texttt{Intertwiners}, \texttt{CompactsInRange} and \texttt{DisjointRepresentations} of \texttt{Toolkit/Foundations/Operator}, and the theorems of Glimm, Kadison and Farah in \texttt{PureStateOrbitPublishedResults}, in the folder of the paper on Dixmier's problem. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean inner products are linear in the second variable, and unitary equivalence of two irreducible representations enters Lemma~\ref{lem:ueq-disjoint-density} as the existence of a nonzero intertwining operator, which is the same by Theorem~\ref{thm:ueq-schur}. The proofs replace axioms of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, where the results are quoted as Theorems~\ref{thm:dsp-gns-uniqueness}, \ref{thm:dsp-schur-intertwiners}, \ref{thm:dsp-glimm-kadison-conjugacy} and~\ref{thm:dsp-farah-fsigma}.

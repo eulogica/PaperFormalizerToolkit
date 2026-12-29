@@ -23,6 +23,7 @@ stem	primary	secondary	note
 22-topological-groups/17-extremely-amenable-completions	22A05	20K45 43A07 54E52 54H11	
 22-topological-groups/18-property-t-sums-of-squares	22D55	22D10 20H05
 22-topological-groups/19-unitary-duals-free-amenable-groups	22D10	03E15 22D25 37A20
+22-topological-groups/20-unitary-cocycles-equivalence-relations	37A20	03E15 22D10 46L05
 46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
 46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
 46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	
