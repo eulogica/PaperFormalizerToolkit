@@ -41,7 +41,8 @@ theorem subset_transfinite (L : Set (WeakDual ℝ E)) (a : CountableOrdinal) :
     L ⊆ transfinite L a := by
   by_cases ha : a.val = 0
   · rw [transfinite_eq, if_pos ha]
-  · have h0 : transfinite L CountableOrdinal.zero = L := by
+  · have h0 : transfinite L
+        Papers.ComplexityPolishSubgroups20261115.CountableOrdinal.zero = L := by
       rw [transfinite_eq]
       exact if_pos rfl
     have hle : Papers.ComplexityPolishSubgroups20261115.CountableOrdinal.zero ≤ a := by
