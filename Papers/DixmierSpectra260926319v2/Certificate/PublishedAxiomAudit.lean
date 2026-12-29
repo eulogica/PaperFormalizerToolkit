@@ -2,6 +2,7 @@ module
 
 import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicPublishedExactness
 import Papers.DixmierSpectra260926319v2.Certificate.CARStructuralProperties
+import Papers.DixmierSpectra260926319v2.Certificate.FarahCARLowerBound
 import Papers.DixmierSpectra260926319v2.Certificate.FreeGroupCStarNonexactness
 import Papers.DixmierSpectra260926319v2.Certificate.Published
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedExactnessInputs
@@ -33,8 +34,9 @@ repository depend on the three axioms of Lean's logic only. -/
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_36_gns_uniqueness
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.doughertyJacksonKechris1994_proposition_1_8
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover
-#print axioms Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_1_a2_a5
-#print axioms Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a1_a3
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a3_a5
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.borelReduces_eq_iff_isTypeI
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_9_pure_state_norm_lt_two
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.godel1939_relativeConsistency_CH

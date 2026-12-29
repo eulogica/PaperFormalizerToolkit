@@ -18,7 +18,9 @@ contains an axiom.
 ## The paper on Dixmier's problem: proved
 
 The declarations are in `Papers/DixmierSpectra260926319v2`, unless a module of `Toolkit` is named.
-Sixty-six of the seventy results that were assumed at first are proved.
+Sixty-nine of the seventy results that were assumed at first are no longer assumed. They are proved, in
+the form in which the paper uses them, except for a few which the proofs no longer need (among them
+Theorem 1 of Glimm (1961) and Theorem 3.8.7 of Brown and Ozawa).
 
 Operator algebras:
 
@@ -44,7 +46,14 @@ Operator algebras:
 - Archbold and Spielberg (1994), the corollary to Theorem 1, for free minimal actions on compact spaces.
 - Brown and Ozawa, Exercise 4.1.4, for an invariant probability measure on a compact space.
 - Dereziński and Gérard, 6.29 (intertwining spaces) and 6.36 (uniqueness of the GNS representation).
-- Glimm and Kadison (1960), Corollaries 8 and 9; Farah (2011), Proposition 7.
+- Glimm and Kadison (1960), Corollaries 8 and 9; Farah (2011), Propositions 3 and 7.
+- Glimm (1961), Theorem 2, (a1) and (a3), with type I in the form that the paper uses: the image of each
+  irreducible representation contains the compact operators. A separable C\*-algebra is of type I if and
+  only if its Mackey quotient is countably separated, or the equivalence of its pure states is smooth.
+  Glimm's construction gives the CAR algebra as a quotient of a C\*-subalgebra
+  (`Toolkit.Staging.GlimmTower`), and the pure states of the CAR algebra embed continuously into those
+  of the given algebra. Theorem 1 (type I in terms of weak closures) was assumed at first, but the proofs
+  don't need it, and it is neither proved nor assumed now.
 - Bekka, de la Harpe and Valette (2008), Example 1.7.4(i), for the discrete group SL₃(ℤ): Kazhdan's
   property (T). The proof is a sum of squares in the group ring, found by semidefinite programming (the
   method of Ozawa and of Netzer and Thom) and checked by Lean in exact integer arithmetic
@@ -89,10 +98,7 @@ The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti proj
 
 | Result | Module in `Certificate` |
 |---|---|
-| Glimm (1961), Theorem 1 | `GlimmWeakClosure` |
-| Glimm (1961), Theorem 2 | `GlimmMackeySmoothness` |
-| Farah (2011), Proposition 3 | `FarahCARLowerBound` |
 | Gödel (1939), relative consistency of CH | `InternalCHConsistency` |
 
-These are 4 axioms. Some parts of the paper are not formalised yet, or are formalised with
+This is the only axiom. Some parts of the paper are not formalised yet, or are formalised with
 hypotheses; the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.

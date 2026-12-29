@@ -83,19 +83,7 @@ pure-state presentation. -/
 theorem pureState_nonsmooth_of_not_isTypeI (hA : ¬ IsTypeI A) :
     letI : PolishSpace Pure[A] := polishSpace_pureStateWeakStar A
     ¬ QuotientHasBorelClassifier (pureStateGNSBorelPresentation A) := by
-  letI : PolishSpace Pure[A] := polishSpace_pureStateWeakStar A
-  letI : PolishSpace U := polishSpace_complexUnitization
-  letI : MeasurableSpace (WeakDual ℂ U) := borel _
-  letI : BorelSpace (WeakDual ℂ U) := ⟨rfl⟩
-  obtain ⟨b, hb⟩ := exists_dense_seq U
-  let a : ℕ → U
-    | 0 => 1
-    | n + 1 => b n
-  have ha : DenseRange a := by
-    apply Dense.mono _ hb
-    rintro _ ⟨n, rfl⟩
-    exact ⟨n + 1, rfl⟩
-  exact fun h => hA ((pureState_hasBorelClassifier_iff_isTypeI a ha rfl).mp h)
+  exact fun h => hA (pureState_hasBorelClassifier_iff_isTypeI.mp h)
 
 end
 

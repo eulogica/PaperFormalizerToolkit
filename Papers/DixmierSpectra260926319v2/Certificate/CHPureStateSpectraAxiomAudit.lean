@@ -4,8 +4,8 @@ import Papers.DixmierSpectra260926319v2.Certificate.CHPureStateSpectra
 
 open Papers.DixmierSpectra260926319v2.Certificate
 
-#print axioms glimm1961_theorem_1_a2_a5
-#print axioms glimm1961_theorem_2_a1_a3
+#print axioms glimm1961_theorem_2_a3_a5
+#print axioms borelReduces_eq_iff_isTypeI
 #print axioms isIrreducibleRep_unitization_iff_on_ideal
 #print axioms glimmWeakCoefficientSpace_eq_borel
 #print axioms glimmMackeyCodeSpace_eq

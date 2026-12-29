@@ -12,13 +12,19 @@ condition is expressed inside the operator image closure, so the unit of
 a degenerate representation need not be the identity of the ambient space.
 Passing to the essential subspace preserves the represented weak closure
 and its corners. See Blackadar, Operator Algebras, III.1.4.4–III.1.4.7.
+
+Glimm (1961), Theorem 1(a2), (a5), printed p. 582, DOI 10.2307/1970319,
+states that a separable algebra satisfies this predicate if and only if each
+irreducible image contains all compact operators. The predicate is recorded
+here for comparison only: the certificate uses the second condition, which is
+`IsTypeI`, and Theorem 1 is neither proved nor assumed.
 -/
 
 @[expose] public section
 
 namespace Papers.DixmierSpectra260926319v2.Certificate
 
-open TopologicalSpace Toolkit.Tricks.Analysis.Normed
+open Toolkit.Tricks.Analysis.Normed
 
 universe u
 
@@ -37,11 +43,5 @@ def HasTypeIWeakClosures (A : Type u) [NonUnitalCStarAlgebra A] : Prop :=
     ∀ p ∈ W, p ≠ 0 → IsSelfAdjoint p → p * p = p →
       ∃ e ∈ W, e ≠ 0 ∧ IsSelfAdjoint e ∧ e * e = e ∧ p * e = e ∧
         ∀ x ∈ W, ∀ y ∈ W, Commute (e * x * e) (e * y * e)
-
-/-- Glimm (1961), Theorem 1(a2), (a5), printed p. 582,
-DOI 10.2307/1970319. The original type I definition is equivalent to
-containment of all compact operators in each irreducible image. -/
-axiom glimm1961_theorem_1_a2_a5 (A : Type u) [NonUnitalCStarAlgebra A]
-    [SeparableSpace A] : HasTypeIWeakClosures A ↔ IsTypeI A
 
 end Papers.DixmierSpectra260926319v2.Certificate

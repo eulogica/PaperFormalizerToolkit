@@ -2,7 +2,8 @@ module
 
 public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSNonunitalClasswise
 public import Papers.DixmierSpectra260926319v2.Certificate.BorelQuotientCountableSeparation
-public import Papers.DixmierSpectra260926319v2.Certificate.GlimmWeakClosure
+public import Papers.DixmierSpectra260926319v2.Certificate.CARPureStateNonsmooth
+public import Papers.DixmierSpectra260926319v2.Certificate.PureStateTypeISmooth
 
 /-!
 # Glimm's Mackey quotient and the pure-state classifier
@@ -10,7 +11,10 @@ public import Papers.DixmierSpectra260926319v2.Certificate.GlimmWeakClosure
 The measurable structure in Glimm's theorem is specified by scalar weak
 operator coefficients of the original algebra at each fixed Hilbert dimension.
 It agrees with the Borel structure of the existing representation codes.
-The classwise GNS map then transports countable separation to pure states.
+The equivalence of the pure states is smooth if and only if the algebra is of
+type I: one direction is the reduction of the pure states of the CAR algebra,
+which aren't smooth, by Glimm's construction. The classwise GNS map then
+transports smoothness to the countable separation of the Mackey quotient.
 -/
 
 @[expose] public section
@@ -136,7 +140,8 @@ noncomputable def glimmMackeyDualSpace (A : Type u) [NonUnitalCStarAlgebra A] :
 /-- Equality of the two representative sigma-algebras follows from the fixed
 model comparison and commutes with restriction to the nonzero codes. -/
 theorem glimmMackeyCodeSpace_eq (a : ℕ → U) (ha : DenseRange a) :
-    glimmMackeyCodeSpace A = (inferInstance : MeasurableSpace (unitizationNonzeroRestrictionCodes A)) := by
+    glimmMackeyCodeSpace A =
+      (inferInstance : MeasurableSpace (unitizationNonzeroRestrictionCodes A)) := by
   have hFibre (i : Option ℕ) :
       glimmWeakCoefficientSpace A (GNSPositiveDimensionIndex i) =
         @borel _ (pointwiseSOTTopology U (GNSModel (GNSPositiveDimensionIndex i))) := by
@@ -153,39 +158,59 @@ theorem glimmMackeyDualSpace_eq (a : ℕ → U) (ha : DenseRange a) :
       (inferInstance : MeasurableSpace (Quotient (nonunitalGNSCodeSetoid A))) := by
   rw [glimmMackeyDualSpace, glimmMackeyCodeSpace_eq a ha] <;> rfl
 
-/-- Glimm (1961), Theorem 2(a1), (a3), printed p. 592,
-DOI 10.2307/1970319. Type I in the original weak-closure sense is
-equivalent to countable separation of the Mackey quotient. -/
-axiom glimm1961_theorem_2_a1_a3 (A : Type u) [NonUnitalCStarAlgebra A]
-    [SeparableSpace A] :
-    HasTypeIWeakClosures A ↔
-      @MeasurableSpace.CountablySeparated _ (glimmMackeyDualSpace A)
-
 variable [SeparableSpace A]
 variable [MeasurableSpace (WeakDual ℂ A)] [BorelSpace (WeakDual ℂ A)]
-variable [MeasurableSpace (WeakDual ℂ (Unitization ℂ A))]
-  [BorelSpace (WeakDual ℂ (Unitization ℂ A))]
+
+/-- **Smooth dichotomy**: the equivalence of the pure states of a separable C*-algebra is Borel
+reducible to equality on the Cantor space if and only if the algebra is of type I. -/
+theorem borelReduces_eq_iff_isTypeI :
+    BorelReduces (pureStateGNSEquivalent (A := A)) (fun x y : ℕ → Bool => x = y) ↔ IsTypeI A := by
+  refine ⟨fun ⟨g, hg, h⟩ => ?_, borelReduces_eq_of_isTypeI⟩
+  by_contra hA
+  letI : MeasurableSpace (WeakDual ℂ CARAlgebra) := borel _
+  letI : BorelSpace (WeakDual ℂ CARAlgebra) := ⟨rfl⟩
+  obtain ⟨f, hf, h'⟩ := borelReduces_car_of_not_isTypeI hA
+  exact not_borelReduces_car_eq ⟨g ∘ f, hg.comp hf, fun x y => (h' x y).trans (h _ _)⟩
 
 /-- The smoothness criterion used by the CH consequence, on the actual
 pure-state GNS equivalence relation. -/
-theorem pureState_hasBorelClassifier_iff_isTypeI (a : ℕ → U) (ha : DenseRange a)
-    (hUnit : a 0 = 1) :
+theorem pureState_hasBorelClassifier_iff_isTypeI :
     letI : PolishSpace PureA := polishSpace_pureStateWeakStar A
-    QuotientHasBorelClassifier (pureStateGNSBorelPresentation A) ↔ IsTypeI A := by
+    QuotientHasBorelClassifier (pureStateGNSBorelPresentation A) ↔ IsTypeI A :=
+  borelReduces_eq_iff_isTypeI
+
+omit [MeasurableSpace (WeakDual ℂ A)] [BorelSpace (WeakDual ℂ A)] in
+/-- Glimm (1961), Theorem 2(a1), (a3), printed p. 592,
+DOI 10.2307/1970319, with type I in the form of Theorem 1(a5): each irreducible
+image contains all compact operators. A separable algebra is of type I if and only
+if its Mackey quotient is countably separated. -/
+theorem glimm1961_theorem_2_a3_a5 :
+    IsTypeI A ↔ @MeasurableSpace.CountablySeparated _ (glimmMackeyDualSpace A) := by
   letI : PolishSpace PureA := polishSpace_pureStateWeakStar A
+  letI : PolishSpace U := polishSpace_complexUnitization
+  letI : MeasurableSpace (WeakDual ℂ A) := borel _
+  letI : BorelSpace (WeakDual ℂ A) := ⟨rfl⟩
+  letI : MeasurableSpace (WeakDual ℂ U) := borel _
+  letI : BorelSpace (WeakDual ℂ U) := ⟨rfl⟩
   letI : StandardBorelSpace (unitizationNonzeroRestrictionCodes A) :=
     standardBorelSpace_nonunitalGNSCodes (A := A)
-  have hGlimm := glimm1961_theorem_2_a1_a3 A
-  rw [glimmMackeyDualSpace_eq a ha] at hGlimm
+  obtain ⟨b, hb⟩ := exists_dense_seq U
+  let a : ℕ → U
+    | 0 => 1
+    | n + 1 => b n
+  have ha : DenseRange a := by
+    apply Dense.mono _ hb
+    rintro _ ⟨n, rfl⟩
+    exact ⟨n + 1, rfl⟩
+  rw [glimmMackeyDualSpace_eq a ha]
   calc
-    QuotientHasBorelClassifier (pureStateGNSBorelPresentation A) ↔
-        QuotientHasBorelClassifier (nonunitalGNSCodeBorelPresentation a ha hUnit) :=
+    IsTypeI A ↔ QuotientHasBorelClassifier (pureStateGNSBorelPresentation A) :=
+      pureState_hasBorelClassifier_iff_isTypeI.symm
+    _ ↔ QuotientHasBorelClassifier (nonunitalGNSCodeBorelPresentation a ha rfl) :=
       quotientHasBorelClassifier_iff_of_quotientEquiv
-        (nonunitalGNSClasswiseBorelEquivalence a ha hUnit).quotientEquiv
+        (nonunitalGNSClasswiseBorelEquivalence a ha rfl).quotientEquiv
     _ ↔ MeasurableSpace.CountablySeparated (Quotient (nonunitalGNSCodeSetoid A)) :=
       quotientHasBorelClassifier_iff_countablySeparated
-        (nonunitalGNSCodeBorelPresentation a ha hUnit)
-    _ ↔ HasTypeIWeakClosures A := hGlimm.symm
-    _ ↔ IsTypeI A := glimm1961_theorem_1_a2_a5 A
+        (nonunitalGNSCodeBorelPresentation a ha rfl)
 
 end Papers.DixmierSpectra260926319v2.Certificate
