@@ -1,6 +1,8 @@
 module
 
 public import Papers.DixmierSpectra260926319v2.Certificate.FullGroupCStarFunctoriality
+public import Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness
+public import Toolkit.Foundations.Algebra.IntegerMatrixMean
 public import Papers.DixmierSpectra260926319v2.Certificate.SpatialTensorEquivalence
 
 /-!
@@ -8,15 +10,15 @@ public import Papers.DixmierSpectra260926319v2.Certificate.SpatialTensorEquivale
 
 Functoriality of the spatial tensor map makes a split retract of an
 exact C*-algebra exact. The rank-two free-group algebra is such a retract
-of the countable free-group algebra. Brown and Ozawa's cited nonexactness
-criterion is used in its explicit rank-two specialization.
+of the countable free-group algebra. The rank-two algebra is not exact by the
+argument in `FullGroupNonexactness`.
 -/
 
 @[expose] public section
 
 namespace Papers.DixmierSpectra260926319v2.Certificate
 
-open DiscreteFullGroupCStar
+open DiscreteFullGroupCStar Toolkit.Foundations.Algebra
 open scoped CStarAlgebra
 
 universe u v w
@@ -92,12 +94,26 @@ theorem CStarExact.of_starAlgRetract (hB : CStarExact.{w, v} B)
 
 end Retract
 
-/-- Brown and Ozawa, *C*-Algebras and Finite-Dimensional Approximations*,
-Corollary 3.7.12, p. 98, at the explicitly listed finite-rank free group
-of rank two. The test universe contains the full group algebra and the
-ideal and quotient in the corollary's witness sequence. -/
-axiom brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact :
-    ¬ CStarExact.{1, 1} FreeRankTwoCStar.{0}
+/-- Brown and Ozawa, *C*-Algebras and Finite-Dimensional Approximations*, Corollary 3.7.12, p. 98,
+at the explicitly listed finite-rank free group of rank two. The test universe contains the full
+group algebra and the ideal and quotient in the corollary's witness sequence. The proof uses the
+homomorphism of the free group to SL₂(ℤ) given by two unipotent matrices: exactness would give a
+finitely additive probability measure on SL₂(ℤ) invariant under these matrices. -/
+theorem brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact :
+    ¬ CStarExact.{1, 1} FreeRankTwoCStar.{0} := by
+  intro hA
+  let p : ULift.{0} (FreeGroup (Fin 2)) →* Matrix.SpecialLinearGroup (Fin 2) ℤ :=
+    (FreeGroup.lift ![upperThree, lowerThree]).comp MulEquiv.ulift.toMonoidHom
+  have hp (i : Fin 2) : p ⟨FreeGroup.of i⟩ = ![upperThree, lowerThree] i := FreeGroup.lift_apply_of
+  obtain ⟨μ, h1, hnn, hadd, hinv⟩ := FullGroupNonexactness.exists_invariant_mean hA p fun E ↦ by
+    obtain ⟨N, hN, hE⟩ := exists_injOn_reduction E
+    have : NeZero N := ⟨hN.ne'⟩
+    exact ⟨_, inferInstance, inferInstance, _, hE⟩
+  refine false_of_invariant_mean μ h1 hnn hadd (fun S ↦ ?_) fun S ↦ ?_
+  · have h2 := hinv ⟨FreeGroup.of 0⟩ S
+    rwa [hp] at h2
+  · have h2 := hinv ⟨FreeGroup.of 1⟩ S
+    rwa [hp] at h2
 
 /-- Nonexactness propagates from the rank-two group algebra using its
 explicit retraction from the countable free-group algebra. -/

@@ -2,6 +2,7 @@ module
 
 import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicPublishedExactness
 import Papers.DixmierSpectra260926319v2.Certificate.CARStructuralProperties
+import Papers.DixmierSpectra260926319v2.Certificate.FreeGroupCStarNonexactness
 import Papers.DixmierSpectra260926319v2.Certificate.Published
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedExactnessInputs
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedHaarRetraction
@@ -27,6 +28,7 @@ repository depend on the three axioms of Lean's logic only. -/
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_2_1
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.bhv2008_proposition_1_2_1_discrete
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.bhv2008_example_1_7_4_i_SL3Z
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_29_intertwiner_space
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_36_gns_uniqueness
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.doughertyJacksonKechris1994_proposition_1_8

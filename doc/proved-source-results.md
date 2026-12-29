@@ -18,7 +18,7 @@ contains an axiom.
 ## The paper on Dixmier's problem: proved
 
 The declarations are in `Papers/DixmierSpectra260926319v2`, unless a module of `Toolkit` is named.
-Sixty-two of the seventy results that were assumed at first are proved.
+Sixty-three of the seventy results that were assumed at first are proved.
 
 Operator algebras:
 
@@ -39,6 +39,8 @@ Operator algebras:
 - Guentner, Higson and Weinberger (2005), Theorem 6, for the groups SL(n, ℤ) (the paper needs n = 3): the
   reduced C\*-algebra is exact. The kernels of positive type are constructed in
   `Toolkit.Foundations.Operator.LinearGroupKernels`.
+- Brown and Ozawa, Corollary 3.7.12, for the free group on two generators: its full C\*-algebra is not
+  exact. The proof follows Wassermann (1976) with the finite quotients of SL(2, ℤ).
 - Archbold and Spielberg (1994), the corollary to Theorem 1, for free minimal actions on compact spaces.
 - Brown and Ozawa, Exercise 4.1.4, for an invariant probability measure on a compact space.
 - Dereziński and Gérard, 6.29 (intertwining spaces) and 6.36 (uniqueness of the GNS representation).
@@ -83,10 +85,9 @@ The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti proj
 | Glimm (1961), Theorem 1 | `GlimmWeakClosure` |
 | Glimm (1961), Theorem 2 | `GlimmMackeySmoothness` |
 | Farah (2011), Proposition 3 | `FarahCARLowerBound` |
-| Brown and Ozawa, Corollary 3.7.12 | `FreeGroupCStarNonexactness` |
 | Katsura (2004), Theorems 7.1 and 7.2 | `KatsuraWordToeplitzProperties` |
 | Bekka, de la Harpe and Valette, Example 1.7.4(i) | `PublishedSL3PropertyT` |
 | Gödel (1939), relative consistency of CH | `InternalCHConsistency` |
 
-These are 8 axioms. Some parts of the paper are not formalised yet, or are formalised with
+These are 7 axioms. Some parts of the paper are not formalised yet, or are formalised with
 hypotheses; the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.

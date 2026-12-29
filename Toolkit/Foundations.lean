@@ -1,4 +1,5 @@
 module
+public import Toolkit.Foundations.Algebra.IntegerMatrixMean
 public import Toolkit.Foundations.Algebra.SimpleRings
 public import Toolkit.Foundations.BorelDeterminacy.Proof.BorelDeterminacy
 public import Toolkit.Foundations.Operator.AmenablePropertyT
