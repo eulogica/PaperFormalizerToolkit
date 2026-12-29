@@ -28,16 +28,18 @@ theorem beforeSubgroup_add_one_eq_stageSubgroup (γ : Ordinal.{0}) :
 
 /-- The ordinal recurrence assembles the specified successor containment into
 the exact carrier identity. The first step is ambient density and the limit
-step works through the actual cofinal family used by the Solecki tower. -/
+step works through the actual cofinal family used by the Solecki tower. The identity holds up to
+any bound `δ` below which the successor step holds. -/
 theorem soleckiStage_subgroup_eq_before_of_successor_step
-    (N : PolishSubgroup (s.Ambient α G)) (hDense : Dense (N.subgroup : Set (s.Ambient α G)))
-    (hSucc : ∀ a : CountableOrdinal, 1 + a.val < α.val →
+    {δ : Ordinal.{0}} (N : PolishSubgroup (s.Ambient α G))
+    (hDense : Dense (N.subgroup : Set (s.Ambient α G)))
+    (hSucc : ∀ a : CountableOrdinal, 1 + a.val < δ →
       (soleckiStage N a).subgroup = s.beforeSubgroup (1 + a.val) →
       (soleckiStage N a.succ).subgroup = s.stageSubgroup (1 + a.val))
-    (a : CountableOrdinal) (ha : 1 + a.val ≤ α.val) :
+    (a : CountableOrdinal) (ha : 1 + a.val ≤ δ) :
     (soleckiStage N a).subgroup = s.beforeSubgroup (1 + a.val) := by
   refine (@Ordinal.limitRecOn
-    (fun ξ : Ordinal.{0} ↦ ∀ (hξ : ξ < ω₁), 1 + ξ ≤ α.val →
+    (fun ξ : Ordinal.{0} ↦ ∀ (hξ : ξ < ω₁), 1 + ξ ≤ δ →
       (soleckiStage N ⟨ξ, hξ⟩).subgroup = s.beforeSubgroup (1 + ξ))
     a.val ?_ ?_ ?_) a.property ha
   · intro h₀ _
@@ -51,7 +53,7 @@ theorem soleckiStage_subgroup_eq_before_of_successor_step
   · intro η ih hCount hLe
     have hEta : η < ω₁ := (lt_add_one η).trans hCount
     let prev : CountableOrdinal := ⟨η, hEta⟩
-    have hlt : (1 : Ordinal.{0}) + η < α.val := by
+    have hlt : (1 : Ordinal.{0}) + η < δ := by
       have hEq : (1 : Ordinal.{0}) + (η + 1) = (1 + η) + 1 := (add_assoc 1 η 1).symm
       rw [hEq] at hLe
       exact (lt_add_one _).trans_le hLe
@@ -63,7 +65,7 @@ theorem soleckiStage_subgroup_eq_before_of_successor_step
     let sys := chosenCofinalSystem
     have hOne : (1 : Ordinal.{0}) + l = l :=
       Ordinal.one_add_of_omega0_le (Ordinal.omega0_le_of_isSuccLimit hLim)
-    have hBound : l ≤ α.val := by simpa only [hOne] using hLe
+    have hBound : l ≤ δ := by simpa only [hOne] using hLe
     have hne : l ≠ 0 := fun h₀ ↦ Ordinal.not_isSuccLimit_zero (h₀ ▸ hLim)
     rw [soleckiStage_limit_stage N lim hLim, PolishSubgroup.intersection_subgroup, hOne]
     have hStage (n : ℕ) :

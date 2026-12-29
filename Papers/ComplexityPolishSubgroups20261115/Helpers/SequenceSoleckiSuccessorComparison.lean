@@ -33,13 +33,13 @@ theorem isPi_three_stage_in_exactBefore :
   rwa [heq] at h
 
 /-- Inside a positive interior level, the exact first stage is the inclusive
-level for any Polish source between the summable subgroup and the final
+level for any Polish source between the summable subgroup and a later
 strict-before subgroup. The smaller source supplies the density and closure. -/
 theorem firstInIntermediate_eq_inclusive_of_summable_sandwich
-    (hγ : 0 < γ.val) (hγα : γ.val < α.val) (hα : α.val ≠ 0)
+    {δ : Ordinal.{0}} (hγ : 0 < γ.val) (hγα : γ.val < α.val) (hγδ : γ.val < δ) (hα : α.val ≠ 0)
     (N : PolishSubgroup (s.Ambient α G))
     (hSN : (s.summableRootPolishSubgroup (G := G) hα).subgroup ≤ N.subgroup)
-    (hNb : N.subgroup ≤ s.beforeSubgroup α.val)
+    (hNb : N.subgroup ≤ s.beforeSubgroup δ)
     (hNB : N.subgroup ≤ (s.exactBeforePolishSubgroup (G := G) (α := α) (γ := γ)).subgroup) :
     firstInIntermediate N (s.exactBeforePolishSubgroup (G := G) (α := α) (γ := γ)) hNB =
       s.stageSubgroup γ.val := by
@@ -54,8 +54,7 @@ theorem firstInIntermediate_eq_inclusive_of_summable_sandwich
   have hNP : N.subgroup ≤ P.subgroup := by
     intro x hx
     apply (s.mem_stageSubgroup x γ.val).2
-    exact (s.mem_beforeCarrier_iff x α.val).1
-      ((s.mem_beforeSubgroup x α.val).1 (hNb hx)) γ.val hγα
+    exact (s.mem_beforeCarrier_iff x δ).1 ((s.mem_beforeSubgroup x δ).1 (hNb hx)) γ.val hγδ
   have hDense : Dense {x : P.subgroup | (x : s.Ambient α G) ∈ N.subgroup} := by
     exact ((construct_element (G := G) s hγα).2).mono fun _ hx ↦ hSN hx
   have hClosure (V : Set N.subgroup) (hV : IsOpen V) (hOne : 1 ∈ V) :

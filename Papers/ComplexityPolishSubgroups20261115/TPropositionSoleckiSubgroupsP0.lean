@@ -22,22 +22,22 @@ theorem summableRoot_subgroup_le_final_before (hα : α.val ≠ 0) :
   rw [s.summableRootPolishSubgroup_carrier] at hx'
   exact (s.mem_beforeSubgroup x α.val).2 (s.stageCarrier_subset_before α.val hx'.1)
 
-/-- For the displayed range of ranks, the same before stages arise for every
-Polish source containing the summable subgroup and contained in the final
-strict-before subgroup. Equality is of Polish subgroups, including topology. -/
-theorem soleckiStage_eq_before_of_summable_sandwich
+/-- Proposition 9.6 for a Polish subgroup that contains the summable subgroup and is contained in
+the strict-before subgroup of a level `δ`: its Solecki stages up to `δ` are the strict-before
+subgroups. Equality is of Polish subgroups, including topology. -/
+theorem soleckiStage_eq_before_of_sandwich_below {δ : Ordinal.{0}} (hδ : δ ≤ α.val)
     (hα : α.val ≠ 0) (N : PolishSubgroup (s.Ambient α G))
     (hSN : (s.summableRootPolishSubgroup (G := G) hα).subgroup ≤ N.subgroup)
-    (hNb : N.subgroup ≤ s.beforeSubgroup α.val)
-    (a : CountableOrdinal) (ha : 1 + a.val ≤ α.val) :
+    (hNb : N.subgroup ≤ s.beforeSubgroup δ)
+    (a : CountableOrdinal) (ha : 1 + a.val ≤ δ) :
     soleckiStage N a = s.exactBeforePolishSubgroup (G := G) (α := α)
-      (γ := ⟨1 + a.val, ha.trans_lt α.property⟩) := by
+      (γ := ⟨1 + a.val, (ha.trans hδ).trans_lt α.property⟩) := by
   apply PolishSubgroup.eq_of_subgroup_eq
   have hDense : Dense (N.subgroup : Set (s.Ambient α G)) :=
     (s.dense_summableRootPolishSubgroup_ambient hα).mono hSN
   apply s.soleckiStage_subgroup_eq_before_of_successor_step N hDense _ a ha
   intro b hb hPrev
-  let γ : CountableOrdinal := ⟨1 + b.val, hb.trans α.property⟩
+  let γ : CountableOrdinal := ⟨1 + b.val, (hb.trans_le hδ).trans α.property⟩
   let B := s.exactBeforePolishSubgroup (G := G) (α := α) (γ := γ)
   have hB : soleckiStage N b = B :=
     PolishSubgroup.eq_of_subgroup_eq _ _ hPrev
@@ -49,7 +49,35 @@ theorem soleckiStage_eq_before_of_summable_sandwich
       soleckiStage_succ_subgroup_eq_firstInIntermediate N b hN
     _ = firstInIntermediate N B hNB := firstInIntermediate_congr N _ _ hB hN hNB
     _ = s.stageSubgroup γ.val :=
-      s.firstInIntermediate_eq_inclusive_of_summable_sandwich hγ hb hα N hSN hNb hNB
+      s.firstInIntermediate_eq_inclusive_of_summable_sandwich hγ (hb.trans_le hδ) hb hα N hSN hNb
+        hNB
+
+/-- For the displayed range of ranks, the same before stages arise for every
+Polish source containing the summable subgroup and contained in the final
+strict-before subgroup. Equality is of Polish subgroups, including topology. -/
+theorem soleckiStage_eq_before_of_summable_sandwich
+    (hα : α.val ≠ 0) (N : PolishSubgroup (s.Ambient α G))
+    (hSN : (s.summableRootPolishSubgroup (G := G) hα).subgroup ≤ N.subgroup)
+    (hNb : N.subgroup ≤ s.beforeSubgroup α.val)
+    (a : CountableOrdinal) (ha : 1 + a.val ≤ α.val) :
+    soleckiStage N a = s.exactBeforePolishSubgroup (G := G) (α := α)
+      (γ := ⟨1 + a.val, ha.trans_lt α.property⟩) :=
+  s.soleckiStage_eq_before_of_sandwich_below le_rfl hα N hSN hNb a ha
+
+/-- Proposition 9.6 for the strict-before subgroup of a positive limit level `μ`: its Solecki stages
+of index at most `μ` are the strict-before subgroups. -/
+theorem soleckiStage_exactBefore_limit {μ : CountableOrdinal} (hμ : Order.IsSuccLimit μ.val)
+    (hμα : μ.val ≤ α.val) (a : CountableOrdinal) (ha : a.val ≤ μ.val) :
+    have ha' : 1 + a.val ≤ μ.val := (add_le_add_right ha 1).trans_eq
+      (Ordinal.one_add_of_omega0_le (Ordinal.omega0_le_of_isSuccLimit hμ))
+    soleckiStage (s.exactBeforePolishSubgroup (G := G) (α := α) (γ := μ)) a =
+      s.exactBeforePolishSubgroup (G := G) (α := α)
+        (γ := ⟨1 + a.val, (ha'.trans hμα).trans_lt α.property⟩) := by
+  intro ha'
+  have hα : α.val ≠ 0 := (hμ.pos.trans_le hμα).ne'
+  refine s.soleckiStage_eq_before_of_sandwich_below hμα hα _ (fun x hx ↦ ?_) le_rfl a ha'
+  have h1 := (s.mem_beforeSubgroup x α.val).1 (s.summableRoot_subgroup_le_final_before hα hx)
+  exact (s.mem_beforeSubgroup x μ.val).2 fun u hu hlt ↦ h1 u hu (hlt.trans_le hμα)
 
 end SequenceGroups.CofinalSystem
 
