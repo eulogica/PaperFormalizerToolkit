@@ -54,7 +54,7 @@ namespace Covering
 structure PTreesS where
   tree : PTrees.{u}
 /-- a map of strategies whose output on the first k levels only depends on
-  the input on the first k levels-/
+  the input on the first k levels -/
 @[ext] structure LvlStratHom (T U : PTreesS) where
   toFun : ∀ p k, ResStrategy T.tree.1 p k → ResStrategy U.tree.1 p k
   con : ∀ p {k m} (h : m ≤ k) S, (toFun p k S).res h = toFun p m (S.res h)

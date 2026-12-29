@@ -24,9 +24,9 @@ def WadgePiHard {X : Type} [TopologicalSpace X] (a : CountableOrdinal) (A : Set 
     ∀ B : Set Z, IsPi Z a.val B → ∃ f : Z → X, Continuous f ∧ f ⁻¹' A = B
 
 /-- The two Borel-set hardness equivalences of Kechris, *Classical Descriptive
-Set Theory*, Theorem 22.10, p. 169. This is a conditional source interface at
-universe zero. Both the source and target of reductions are zero-dimensional
-Polish spaces. No instance of this proposition is asserted here. -/
+Set Theory*, Theorem 22.10, p. 169, at universe zero. Both the source and target
+of reductions are zero-dimensional Polish spaces. The proposition is proved in
+`Helpers/KechrisWadgeCompletenessProof.lean`. -/
 def KechrisWadgeCompleteness : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [PolishSpace X], HasClopenBasis X →
     ∀ (a : CountableOrdinal), 1 ≤ a.val →
