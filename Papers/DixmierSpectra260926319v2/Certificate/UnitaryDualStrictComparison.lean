@@ -25,6 +25,8 @@ open Toolkit.Tricks.Analysis.Normed
 open DiscreteFullGroupCStar
 open Toolkit.Foundations.Operator.Schatten (BoundedOperator)
 
+universe u
+
 /-! ### Reductions to pure states -/
 
 private theorem exists_dense_seq_zero_eq {X : Type*} [TopologicalSpace X] [SeparableSpace X]
@@ -148,6 +150,34 @@ attribute [local instance] sl3DyadicCollapseAction sl3DyadicCollapseContinuousAc
 
 set_option maxHeartbeats 1800000 in
 -- unfolding the crossed product and its action needs more time
+/-- **The collapsing measure on the dual of the free group**: [there is one probability η on the
+irreducible unitary representations of the free group F on countably many generators, supported on
+the representations of infinite dimension, that collapses unitary equivalence to the equivalence of
+the pure states of every separable unital C*-algebra with an averaging](goal). -/
+theorem freeGroup_exists_collapsingMeasure_averaging :
+    ∃ η : Measure (UnitaryDualCode (FreeGroup ℕ)), IsProbabilityMeasure η ∧
+      η {ρ | ρ.1 = none} = 1 ∧
+      ∀ (D : Type u) [CStarAlgebra D] [SeparableSpace D] [MeasurableSpace (WeakDual ℂ D)]
+        [BorelSpace (WeakDual ℂ D)], HasTraceAveraging D →
+        CollapsingMeasure η (UnitaryDualEquivalent (G := FreeGroup ℕ))
+          (pureStateGNSEquivalent (A := D)) := by
+  obtain ⟨ν, hν, hcollapse⟩ := sl3Dyadic_exists_collapsingMeasure.{u}
+  let B := ReducedPointCrossedProduct SL3Integer SL3DyadicCompletion
+  have hSimple : IsTopologicallySimpleCStarAlgebra B := sl3Dyadic_crossedProduct_simple
+  have : Nontrivial B := hSimple.1
+  have : SeparableSpace B := sl3Dyadic_crossedProduct_separableSpace
+  obtain ⟨_, j, hj, hjQ, _, hdim⟩ := pureState_exists_embedding_free B
+  have hη : IsProbabilityMeasure (ν.map j) :=
+    Measure.isProbabilityMeasure_map hj.measurable.aemeasurable
+  refine ⟨ν.map j, hη, ?_, fun D _ _ _ _ hD ↦
+    (hcollapse D hD).map hj unitaryDualEquivalent_equivalence hjQ⟩
+  rw [hj.map_apply]
+  have h1 : j ⁻¹' {ρ | ρ.1 = none} = univ := eq_univ_of_forall fun p ↦ by
+    obtain ⟨π, hπ⟩ := hdim p
+    exact hπ.symm.trans (gnsIrreducibleCode_dimension_of_simple hSimple
+      sl3DyadicCrossedProduct_not_finiteDimensional π)
+  rw [h1, measure_univ]
+
 /-- **Theorem G, the measured form**: [there is one probability η on the irreducible unitary
 representations of the free group F on countably many generators, supported on the representations
 of infinite dimension, for which every equivalence class is null and every Borel map that respects
@@ -159,26 +189,12 @@ theorem freeGroup_exists_collapsingMeasure :
       ∀ (H : Type) [Group H] [Countable H], DiscreteGroupAmenable H →
         CollapsingMeasure η (UnitaryDualEquivalent (G := FreeGroup ℕ))
           (UnitaryDualEquivalent (G := H)) := by
-  obtain ⟨ν, hν, hcollapse⟩ := sl3Dyadic_exists_collapsingMeasure.{1}
-  let B := ReducedPointCrossedProduct SL3Integer SL3DyadicCompletion
-  have hSimple : IsTopologicallySimpleCStarAlgebra B := sl3Dyadic_crossedProduct_simple
-  have : Nontrivial B := hSimple.1
-  have : SeparableSpace B := sl3Dyadic_crossedProduct_separableSpace
-  obtain ⟨_, j, hj, hjQ, _, hdim⟩ := pureState_exists_embedding_free B
-  have hη : IsProbabilityMeasure (ν.map j) :=
-    Measure.isProbabilityMeasure_map hj.measurable.aemeasurable
-  refine ⟨ν.map j, hη, ?_, fun H _ _ hH ↦ ?_⟩
-  · rw [hj.map_apply]
-    have h1 : j ⁻¹' {ρ | ρ.1 = none} = univ := eq_univ_of_forall fun p ↦ by
-      obtain ⟨π, hπ⟩ := hdim p
-      exact hπ.symm.trans (gnsIrreducibleCode_dimension_of_simple hSimple
-        sl3DyadicCrossedProduct_not_finiteDimensional π)
-    rw [h1, measure_univ]
-  · let _ : MeasurableSpace (WeakDual ℂ (MaximalGroupCStar H)) := borel _
-    have : BorelSpace (WeakDual ℂ (MaximalGroupCStar H)) := ⟨rfl⟩
-    have h1 := hcollapse (MaximalGroupCStar H) hH.hasTraceAveraging_maximalGroupCStar
-    exact (h1.of_borelReduces (unitaryDualEquivalent_borelReduces_pureState H)
-      pureStateGNSEquivalent_equivalence).map hj unitaryDualEquivalent_equivalence hjQ
+  obtain ⟨η, hη, h1, h⟩ := freeGroup_exists_collapsingMeasure_averaging.{1}
+  refine ⟨η, hη, h1, fun H _ _ hH ↦ ?_⟩
+  let _ : MeasurableSpace (WeakDual ℂ (MaximalGroupCStar H)) := borel _
+  have : BorelSpace (WeakDual ℂ (MaximalGroupCStar H)) := ⟨rfl⟩
+  exact (h (MaximalGroupCStar H) hH.hasTraceAveraging_maximalGroupCStar).of_borelReduces
+    (unitaryDualEquivalent_borelReduces_pureState H) pureStateGNSEquivalent_equivalence
 
 /-- **Theorem G**: the unitary dual of [a countable amenable group H](hyp:hH) [is strictly below the
 unitary dual of the free group F on countably many generators](goal). -/

@@ -6,8 +6,8 @@ public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 # Completely positive approximation and retractions
 
 The matrix approximation property models the contractive completely positive
-form of nuclearity. A contractive completely positive section and retraction
-transport finite-set approximations through the same matrix algebra.
+form of nuclearity, for algebras with or without a unit. A contractive completely positive section
+and retraction transport finite-set approximations through the same matrix algebra.
 -/
 
 @[expose] public section
@@ -18,7 +18,7 @@ open scoped CStarAlgebra ComplexOrder
 
 /-- Finite-set point-norm approximation through finite complex matrix
 C*-algebras by contractive completely positive maps. -/
-def CompletelyPositiveApproximationProperty (A : Type*) [CStarAlgebra A]
+def CompletelyPositiveApproximationProperty (A : Type*) [NonUnitalCStarAlgebra A]
     [PartialOrder A] [StarOrderedRing A] : Prop :=
   ∀ (F : Finset A) (ε : ℝ), 0 < ε →
     ∃ (n : ℕ) (φ : A →CP CStarMatrix (Fin n) (Fin n) ℂ)
