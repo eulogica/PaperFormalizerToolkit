@@ -44,7 +44,7 @@ $$
 
 where $1/0=\infty$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.four_mul_lintegral_min_inv_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L33-L85).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.four_mul_lintegral_min_inv_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L33-L85).
 :::
 
 :::{prf:proof}
@@ -61,7 +61,7 @@ $$
 \mu^{\otimes n}(A)\int_{X^n}q^{h(x,A)}\,d\mu^{\otimes n}(x)\leq\Bigl(\frac{(1+q)^2}{4q}\Bigr)^n.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.lintegral_hammingExp_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L131-L223).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.lintegral_hammingExp_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L131-L223).
 :::
 
 :::{prf:proof}
@@ -98,7 +98,7 @@ $$
 
 So the concentration function of $(X^n,\delta_n,\mu^{\otimes n})$ is at most $2\exp(-\varepsilon^2n)$ at $\varepsilon>0$, and these spaces form a Lévy sequence.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pi_measureReal_far_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L228-L295).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pi_measureReal_far_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L228-L295).
 :::
 
 :::{prf:proof}
@@ -132,7 +132,7 @@ $$
 
 Let $\theta\colon K\to[-M,M]$ be a continuous function with $|\theta(k)-\theta(k')|\leq\delta$ whenever $d(k,k')<r$. Then there is a number $c$ with $\int_K|\theta-c|\,dm\leq\varepsilon$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_integral_abs_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L40-L120).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_integral_abs_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L40-L120).
 :::
 
 :::{prf:proof}
@@ -145,7 +145,7 @@ Let $\delta=\varepsilon/(1+4M)$, and let $c$ be a median of $\theta$, that is, a
 
 Let a topological group $G$ act continuously on a compact Hausdorff space $X$, and let $\nu$ be a regular Borel probability measure on $X$. If for every $g\in G$ and every continuous function $f\colon X\to\mathbb{R}$ the equation $f(gx)=f(x)$ holds for $\nu$-almost all $x$, then the set of fixed points of $G$ has measure $1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.measure_fixedPoints_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L37-L57).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.measure_fixedPoints_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L37-L57).
 :::
 
 :::{prf:proof}
@@ -158,7 +158,7 @@ The set of fixed points is closed. Let $U$ be its complement. As $\nu$ is regula
 
 Every Lévy group is whirly amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.levyWhirlyExtremeImplications_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L301-L302).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.levyWhirlyExtremeImplications_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L301-L302).
 :::
 
 :::{prf:proof}
@@ -203,7 +203,7 @@ Let $G$ and $K_n$ be the groups considered in the introduction. Assign to an ele
 
 Every strongly exotic topological group is exotic, and every amenable exotic topological group is whirly amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exoticWhirlyImplications_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L161-L162).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exoticWhirlyImplications_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L161-L162).
 :::
 
 :::{prf:proof}
@@ -222,4 +222,4 @@ form a unitary representation of $G$ on $L^2(X,\nu)$. It is strongly continuous:
 A non-trivial compact group is never exotic, since its regular representation is faithful. More generally no locally compact group except the trivial one is exotic. Examples of strongly exotic groups are constructed in [](#sec-pse-exotic) from submeasures that dominate no non-zero measure.
 
 % formalisation-note
-Every theorem and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `acd74a4`, Lean 4.33.0 with Mathlib). The proofs are in the files `ProductConcentration`, `LevyWhirly` and `WhirlyAmenability` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation groups are written additively, but they need not be commutative. The set $X$ of [](#sec-cwa-products) carries the $\sigma$-algebra of all subsets, and the distance to a set is described by the function $q^{h(x,A)}$, with values in $[0,\infty]$. The formal version of {prf:ref}`lem-cwa-mean` gives an explicit bound for the integral. The example is not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`thm-cwa-talagrand`, {prf:ref}`thm-cwa-levy` and {prf:ref}`thm-cwa-exotic`.
+Every theorem and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `4a4a2a5`, Lean 4.33.0 with Mathlib). The proofs are in the files `ProductConcentration`, `LevyWhirly` and `WhirlyAmenability` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation groups are written additively, but they need not be commutative. The set $X$ of [](#sec-cwa-products) carries the $\sigma$-algebra of all subsets, and the distance to a set is described by the function $q^{h(x,A)}$, with values in $[0,\infty]$. The formal version of {prf:ref}`lem-cwa-mean` gives an explicit bound for the integral. The example is not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`thm-cwa-talagrand`, {prf:ref}`thm-cwa-levy` and {prf:ref}`thm-cwa-exotic`.

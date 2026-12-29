@@ -30,7 +30,7 @@ The kernel of a representation can be detected on vector functionals by means of
 
 Let $a$ be a self-adjoint element of a C*-algebra $A$, let $s\geq0$, and let $(a-s)_+\in A$ be the element obtained from $a$ by the function $t\mapsto\max(t-s,0)$, which vanishes at $0$. For a representation $\rho$ of $A$, $\rho((a-s)_+)=0$ if and only if $\langle\rho(a)\eta,\eta\rangle\leq s$ for every $\eta\in H_\rho$ with $\|\eta\|\leq1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.map_cutoff_eq_zero_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L112-L118).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.map_cutoff_eq_zero_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L112-L118).
 :::
 
 :::{prf:proof}
@@ -47,7 +47,7 @@ $$
 \Bigl|\langle\tau(a)\xi,\xi\rangle-\sum_{j=1}^n\langle\rho_{i_j}(a)\eta_j,\eta_j\rangle\Bigr|<\varepsilon\qquad(a\in F).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_sum_vectorFunctionals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L168-L205); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_closure_convexHull_vectorFunctionals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L133-L161).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_sum_vectorFunctionals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L168-L205); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_closure_convexHull_vectorFunctionals`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/VectorFunctionalApproximation.lean#L133-L161).
 :::
 
 :::{prf:proof}
@@ -85,7 +85,7 @@ $$
 
 - (c) $\|\eta-\sigma(f)\eta\|^2=\|\eta\|^2-2\operatorname{Re}\langle\sigma(f)\eta,\eta\rangle+\langle\sigma(f^**f)\eta,\eta\rangle$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_coefficient_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L75-L80); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sum_coefficient_sub_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L116-L125); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sub_sq_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L84-L92).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_coefficient_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L75-L80); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sum_coefficient_sub_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L116-L125); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.norm_sub_sq_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L84-L92).
 :::
 
 :::{prf:proof}
@@ -102,7 +102,7 @@ $$
 \Bigl|\langle\pi(g)\xi,\xi\rangle-\sum_j\langle\sigma_{i_j}(g)\eta_j,\eta_j\rangle\Bigr|<\varepsilon\qquad(g\in Q).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation_of_norm_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L132-L218); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L223-L249).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation_of_norm_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L132-L218); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L223-L249).
 :::
 
 :::{prf:proof}
@@ -135,7 +135,7 @@ $$
 
 Let $\pi$ and $\sigma_i$, $i\in I$, be unitary representations of $G$. Suppose that every diagonal coefficient of $\pi$ is a limit, uniformly on compact sets, of finite sums of diagonal coefficients of the $\sigma_i$. Then $\ker(\pi)\supseteq\bigcap_i\ker(\sigma_i)$ in $C^*(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.integratedForm_eq_zero_of_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L320-L399).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.integratedForm_eq_zero_of_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L320-L399).
 :::
 
 :::{prf:proof}
@@ -160,7 +160,7 @@ As $\delta$ was arbitrary, $\pi(a)\xi=0$.
 
 Let $G$ be a locally compact group, $\pi$ a unitary representation of $G$ and $\mathcal{S}$ a set of unitary representations of $G$. Then $\pi$ is weakly contained in $\mathcal{S}$, as a representation of $C^*(G)$, if and only if every diagonal coefficient of $\pi$ is a limit, uniformly on compact subsets of $G$, of finite sums of diagonal coefficients of members of $\mathcal{S}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.kernel_le_iff_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L404-L411); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.dixmier_coefficient_kernel_weakContainment_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/CoefficientKernelWeakContainment.lean#L56-L75).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.kernel_le_iff_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/KernelCoefficientApproximation.lean#L404-L411); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.dixmier_coefficient_kernel_weakContainment_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/CoefficientKernelWeakContainment.lean#L56-L75).
 :::
 
 :::{prf:proof}
@@ -184,7 +184,7 @@ The analytic form of weak containment refers only to the group, not to its C*-al
 
 Let $H$ be a closed subgroup of a locally compact group $G$. If a unitary representation $\pi$ of $G$ is weakly contained in a set $\mathcal{S}$ of unitary representations of $G$, then $\pi|_H$ is weakly contained in $\{\sigma|_H:\sigma\in\mathcal{S}\}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L162-L189).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.restrictionWeakContainment_preserved_by_family`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L162-L189).
 :::
 
 :::{prf:proof}
@@ -197,7 +197,7 @@ A compact subset of $H$ is a compact subset of $G$, and the diagonal coefficient
 
 Let $H$ be a closed subgroup of a locally compact group $G$ and $\mathcal{X}\subseteq\widehat H$. The set of classes $[\pi]\in\widehat G$ such that $\pi|_H$ is weakly contained in $\mathcal{X}$ is closed in $\widehat G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.restrictionWeakContainment_isClosed`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L196-L226).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.restrictionWeakContainment_isClosed`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers/Restriction.lean#L196-L226).
 :::
 
 :::{prf:proof}
@@ -206,4 +206,4 @@ Let $Y$ be this set and $[\pi]$ a point of its closure. By the definition of the
 :::
 
 % formalisation-note
-Every theorem, proposition, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/PedersenFellMooreRanks/Helpers) (commit `acd74a4`, Lean 4.33.0 with Mathlib), in the files `VectorFunctionalApproximation`, `KernelCoefficientApproximation`, `CoefficientKernelWeakContainment` and `Restriction` of `Papers/PedersenFellMooreRanks/Helpers`; {prf:ref}`ex-wkc-trivial-representation` and the examples of the introduction are not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The group is an arbitrary locally compact Hausdorff group, without countability assumptions. Mathlib's inner products are linear in the second variable, so the coefficient written $\langle\pi(g)\xi,\xi\rangle$ here is $\langle\xi,\pi(g)\xi\rangle$ there. In {prf:ref}`thm-wkc-restriction` and {prf:ref}`cor-wkc-restriction-closed` the set $\mathcal{S}$ consists of classes in the dual, with chosen representatives. These results replaced two axioms of an earlier version of the formalisation of {cite}`CodenottiLupiniMilizia2026`, which uses them for {prf:ref}`lem-fmr-coefficient-kernel` and {prf:ref}`lem-fmr-restriction-weak-containment`.
+Every theorem, proposition, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/PedersenFellMooreRanks/Helpers) (commit `4a4a2a5`, Lean 4.33.0 with Mathlib), in the files `VectorFunctionalApproximation`, `KernelCoefficientApproximation`, `CoefficientKernelWeakContainment` and `Restriction` of `Papers/PedersenFellMooreRanks/Helpers`; {prf:ref}`ex-wkc-trivial-representation` and the examples of the introduction are not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The group is an arbitrary locally compact Hausdorff group, without countability assumptions. Mathlib's inner products are linear in the second variable, so the coefficient written $\langle\pi(g)\xi,\xi\rangle$ here is $\langle\xi,\pi(g)\xi\rangle$ there. In {prf:ref}`thm-wkc-restriction` and {prf:ref}`cor-wkc-restriction-closed` the set $\mathcal{S}$ consists of classes in the dual, with chosen representatives. These results replaced two axioms of an earlier version of the formalisation of {cite}`CodenottiLupiniMilizia2026`, which uses them for {prf:ref}`lem-fmr-coefficient-kernel` and {prf:ref}`lem-fmr-restriction-weak-containment`.

@@ -34,7 +34,7 @@ This entry contains:
 
 Let $T$ be a compact self-adjoint operator on a Hilbert space $K$, separable or not. Then $K$ has an orthonormal basis $(e_i)$ of eigenvectors of $T$, and the eigenvalues $\lambda_i$ with $Te_i=\lambda_ie_i$ are real.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_hilbertBasis_eigenvectors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/CompactEigenbasis.lean#L26-L75).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_hilbertBasis_eigenvectors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/CompactEigenbasis.lean#L26-L75).
 :::
 
 :::{prf:proof}
@@ -62,7 +62,7 @@ $$
 \sum_i\|Te_i\|^2=\sum_j\|T^*f_j\|^2=\sum_j\|Tf_j\|^2 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L49-L56); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum_congr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L59-L61).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L49-L56); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum_congr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L59-L61).
 :::
 
 :::{prf:proof}
@@ -75,7 +75,7 @@ By Parseval's identity $\sum_i\|Te_i\|^2=\sum_i\sum_j|\langle Te_i,f_j\rangle|^2
 
 An operator $T\in B(H)$ is a *Hilbert–Schmidt operator* if $\|T\|_2=\bigl(\sum_i\|Te_i\|^2\bigr)^{1/2}$ is finite for an orthonormal basis $(e_i)$ of $H$. The number does not depend on the basis, by {prf:ref}`lem-hst-square-sum`. We write $\mathcal{S}_2(H)$ for the set of Hilbert–Schmidt operators.
 
-Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/SchattenInterface.lean#L35-L37); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L31-L32).
+Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/SchattenInterface.lean#L35-L37); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.basisSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L31-L32).
 :::
 
 :::{prf:theorem} The Hilbert–Schmidt class, Theorem 9.1.32 of {cite}`Palmer2001`
@@ -87,7 +87,7 @@ Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatte
 
 - (c) The operators of finite rank are dense in $\mathcal{S}_2(H)$, and every Hilbert–Schmidt operator is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.hilbertSchmidtIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L270-L272); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_inner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L150-L153); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_adjoint_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L172-L189); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_leftMultiply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L192-L198); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PowersStormer.lean#L32-L43).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.hilbertSchmidtIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/HilbertSchmidt.lean#L270-L272); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_inner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L150-L153); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_adjoint_adjoint`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L172-L189); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_leftMultiply`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L192-L198); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PowersStormer.lean#L32-L43).
 :::
 
 :::{prf:proof}
@@ -113,7 +113,7 @@ The operator $\theta_{x,y}$ is a Hilbert–Schmidt operator with $\|\theta_{x,y}
 
 For $T\in B(H)$ let $|T|=(T^*T)^{1/2}$. There is $U\in B(H)$ with $\|U\|\leq1$, $U|T|=T$ and $U^*T=|T|$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_polar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L72-L104).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_polar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L72-L104).
 :::
 
 :::{prf:proof}
@@ -132,7 +132,7 @@ Hence $U^*Tx=U^*U|T|x=|T|x$.
 
 The *trace class* $\mathcal{S}_1(H)$ is the linear span of the products $ST$ with $S,T\in\mathcal{S}_2(H)$. The *trace* of $T\in\mathcal{S}_1(H)$ is $\operatorname{Tr}T=\sum_i\langle Te_i,e_i\rangle$, where $(e_i)$ is an orthonormal basis of $H$.
 
-Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceSubmodule`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L213-L215); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L306-L306).
+Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceSubmodule`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L213-L215); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L306-L306).
 :::
 
 By {prf:ref}`thm-hst-hilbert-schmidt`(b), $\mathcal{S}_1(H)$ is a two-sided ideal of $B(H)$ and contains the adjoints of its elements.
@@ -148,7 +148,7 @@ By {prf:ref}`thm-hst-hilbert-schmidt`(b), $\mathcal{S}_1(H)$ is a two-sided idea
 
 - (d) $\operatorname{Tr}(\theta_{u,v}T)=\langle Tu,v\rangle$ for $T\in\mathcal{S}_1(H)$ and $u,v\in H$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_diag`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L202-L206); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum_congr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L335-L340); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum_cyclic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L348-L368); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.norm_diagSum_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L371-L382); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceFunctional_rankOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L456-L466).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_diag`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L202-L206); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum_congr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L335-L340); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.diagSum_cyclic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L348-L368); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.norm_diagSum_mul_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L371-L382); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceFunctional_rankOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L456-L466).
 :::
 
 :::{prf:proof}
@@ -167,7 +167,7 @@ Part (c) follows from $\operatorname{Tr}(AST)=\langle T,(AS)^*\rangle_2$ and the
 
 For $T\in\mathcal{S}_1(H)$ let $\|T\|_1=\sup\{|\operatorname{Tr}(AT)|:A\in B(H),\ \|A\|\leq1\}$.
 
-Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L397-L400); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceFunctional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L426-L441).
+Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L397-L400); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceFunctional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L426-L441).
 :::
 
 This number is finite by {prf:ref}`lem-hst-trace`(c). It is a norm on $\mathcal{S}_1(H)$, since {prf:ref}`lem-hst-trace`(d), with $v=Tu$, gives $\|Tu\|^2\leq\|T\|_1\|\theta_{u,Tu}\|\leq\|T\|_1\|u\|\,\|Tu\|$, that is,
@@ -183,7 +183,7 @@ The next two lemmas compare the trace norm with finite sums of matrix coefficien
 
 Let $T\in\mathcal{S}_1(H)$, let $(e_i)$ be an orthonormal basis and $F$ a finite set of indices. Then $\bigl|\sum_{i\in F}\langle Te_i,Ve_i\rangle\bigr|\leq\|T\|_1$ for every $V\in B(H)$ with $\|V\|\leq1$, and $\sum_{i\in F}|\langle Te_i,e_i\rangle|\leq\|T\|_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_sum_inner_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L557-L582); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.sum_norm_diag_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L586-L616).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_sum_inner_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L557-L582); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.sum_norm_diag_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L586-L616).
 :::
 
 :::{prf:proof}
@@ -196,7 +196,7 @@ Let $P=\sum_{i\in F}\theta_{e_i,e_i}$, a projection, and $A=PV^*=\sum_{i\in F}\t
 
 Let $S\in B(H)$, let $(e_i)$ be an orthonormal basis and $C\geq0$. If $\bigl|\sum_{i\in F}\langle Se_i,Ve_i\rangle\bigr|\leq C$ for all $V\in B(H)$ with $\|V\|\leq1$ and all finite sets $F$ of indices, then $S\in\mathcal{S}_1(H)$ and $\|S\|_1\leq C$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_traceSpace_of_sum_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L531-L553).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_traceSpace_of_sum_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L531-L553).
 :::
 
 :::{prf:proof}
@@ -213,7 +213,7 @@ Let $U$ be as in {prf:ref}`lem-hst-polar` for $S$, and let $r=|S|^{1/2}$. Then $
 
 - (c) Every $T\in\mathcal{S}_1(H)$ is a product $T=xy$ of two Hilbert–Schmidt operators with $\|x\|_2\|y\|_2\leq\|T\|_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_sqrt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L626-L635); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.absOp_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L619-L622); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L639-L658); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.exists_factorisation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L708-L720).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_sqrt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L626-L635); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.absOp_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L619-L622); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L639-L658); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.exists_factorisation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L708-L720).
 :::
 
 :::{prf:proof}
@@ -230,7 +230,7 @@ Part (a) holds because $\langle Te_i,e_i\rangle=\|T^{1/2}e_i\|^2$ and the series
 
 - (c) The operators of finite rank are dense in $\mathcal{S}_1(H)$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceClassIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L815-L847); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_op_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L490-L497); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.finiteRank_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L751-L762); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceClassIdeal.equivTraceSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceClass.lean#L895-L902).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceClassIdeal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L815-L847); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_op_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L490-L497); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceSpace.finiteRank_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L751-L762); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.TraceClassIdeal.equivTraceSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceClass.lean#L895-L902).
 :::
 
 :::{prf:proof}
@@ -248,7 +248,7 @@ In (b), $|\operatorname{Tr}(BT^*)|=|\operatorname{Tr}(TB^*)|=|\operatorname{Tr}(
 
 For $A\in B(H)$ let $\varphi_A(T)=\operatorname{Tr}(TA)$ for $T\in\mathcal{S}_1(H)$. The map $A\mapsto\varphi_A$ is an isometric isomorphism of $B(H)$ onto the dual space of $\mathcal{S}_1(H)$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceDualIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceDuality.lean#L147-L155); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.norm_tracePairing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceDuality.lean#L131-L144); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_tracePairing_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/TraceDuality.lean#L159-L202).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.traceDualIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceDuality.lean#L147-L155); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.norm_tracePairing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceDuality.lean#L131-L144); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.exists_tracePairing_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/TraceDuality.lean#L159-L202).
 :::
 
 :::{prf:proof}
@@ -270,7 +270,7 @@ $$
 \|S^{1/2}-T^{1/2}\|_2^2\leq\|S-T\|_1 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.powersStormer`](https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PowersStormer.lean#L100-L108).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.Schatten.powersStormer`](https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PowersStormer.lean#L100-L108).
 :::
 
 :::{prf:proof}
@@ -287,4 +287,4 @@ Since $|\lambda_i|\leq p_i+q_i$, this yields $\|(a-b)e_i\|^2=\lambda_i^2\leq|\la
 The original statement of Powers and St{\o}rmer is more general: $S$ and $T$ need not be trace-class operators themselves if $S-T$ is. The special case implies the continuity of the square root from the positive cone of $\mathcal{S}_1(H)$ to $\mathcal{S}_2(H)$, stated as {prf:ref}`lem-dsp-square-root-continuity`.
 
 % formalisation-note
-Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator) (commit `acd74a4`, Lean 4.33.0 with Mathlib), in the files `CompactEigenbasis`, `HilbertSchmidt`, `TraceClass`, `TraceDuality` and `PowersStormer` of `Toolkit/Foundations/Operator`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable. The two classes are described there by structures that list their properties, `HilbertSchmidtIdeal` and `TraceClassIdeal`, and the theorems on them are constructions of such structures, for a separable Hilbert space; it is also proved that the trace class is determined by the listed properties. Mathlib proves that the eigenvectors of a compact self-adjoint operator span a dense subspace; the toolkit derives the orthonormal basis from it. The constructions replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where they are used in {prf:ref}`thm-dsp-schatten-ideals`, {prf:ref}`thm-dsp-powers-stormer` and {prf:ref}`lem-dsp-square-root-continuity`.
+Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator) (commit `4a4a2a5`, Lean 4.33.0 with Mathlib), in the files `CompactEigenbasis`, `HilbertSchmidt`, `TraceClass`, `TraceDuality` and `PowersStormer` of `Toolkit/Foundations/Operator`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable. The two classes are described there by structures that list their properties, `HilbertSchmidtIdeal` and `TraceClassIdeal`, and the theorems on them are constructions of such structures, for a separable Hilbert space; it is also proved that the trace class is determined by the listed properties. Mathlib proves that the eigenvectors of a compact self-adjoint operator span a dense subspace; the toolkit derives the orthonormal basis from it. The constructions replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, where they are used in {prf:ref}`thm-dsp-schatten-ideals`, {prf:ref}`thm-dsp-powers-stormer` and {prf:ref}`lem-dsp-square-root-continuity`.

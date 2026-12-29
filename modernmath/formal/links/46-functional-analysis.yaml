@@ -414,17 +414,23 @@ thm:dsp-collapse:
       on all of Irr_d, which is weaker than hypotheses (i)-(iii) on all of Irr_d. No `sorry` and no
       axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
-cor:dsp-positive-restrictions:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_pushforward_car_collapse_on_positive_restriction
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.ae_equivalent
     source: paperformalizertoolkit
-    match: partial
+    match: general
     note: >-
-      Only the essential-constancy clause, only for the CAR algebra and for the push-forward of Haar
-      measure under a measurable embedding of the dyadic completion into the pure states of B that
-      reduces the orbit relation to a given relation, with homomorphisms on a positive-measure Borel
-      set of pure states. The general corollary and its non-reduction clause are not stated
-      separately (the non-reduction is part of the separation theorem). No `sorry` and no axioms
-      other than `propext`, `Classical.choice` and `Quot.sound`.
+      For separable unital C*-algebras, with maps defined on all irreducible representations on
+      the fixed Hilbert spaces as in the theorem. The hypotheses are required only for projections
+      of rank one, and contractivity is not required. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+cor:dsp-positive-restrictions:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.ae_equivalent_restrict, Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.not_borelReduces_restrict]
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The two statements, for separable unital C*-algebras. The hypotheses on the averaging maps
+      are required only for projections of rank one. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-glimm-kadison-transitivity:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity
@@ -433,21 +439,17 @@ thm:dsp-glimm-kadison-transitivity:
     note: >-
       Derived from `Toolkit.Foundations.Operator.exists_unitary_apply_eq`. The formalisation
       uses it, in place of the paper's Kaplansky-density argument, for the density step in
-      the proof of Proposition 5.4. No `sorry` and no axioms other than `propext`,
+      a direct proof of Proposition 5.4 for the CAR algebra. No `sorry` and no axioms other than `propext`,
       `Classical.choice` and `Quot.sound`.
     checked: 2026-12-28
 prop:dsp-af-averaging:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.ae_pureStateGNSEquivalent_of_car_orbit_hom
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_iUnion_finiteDimensional, Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.exists_averages]
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Only the CAR algebra (the concrete matrix-limit completion), and only in combination with
-      Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting measurably,
-      preserving a probability ergodically, a Borel map into the pure states of CAR that is constant
-      up to GNS equivalence along orbits is constant up to equivalence almost everywhere. The matrix
-      averages and their coalescence (Collapse*Matrix* modules) are formalised for the CAR stages
-      only; the general AF statement is not. No `sorry` and no axioms other than `propext`,
-      `Classical.choice` and `Quot.sound`.
+      The averaging maps are finite sums over unitaries of the finite-dimensional subalgebras
+      instead of integrals. They tend to zero in trace norm on all trace-class operators of trace
+      zero. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 def:dsp-dyadic-crossed-product:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.SL3Integer
@@ -4108,4 +4110,95 @@ thm:gdi-dichotomy:
     note: >-
       The equivalence of (a) and (b), and that of (a) and (c). No `sorry` and no axioms other than
       `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 19-averaging-irreducible-representations
+
+def:air-averaging:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging, Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+prop:air-hypotheses:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_nonneg, Papers.DixmierSpectra260926319v2.Certificate.trace_traceFiniteMatrixAverage, Papers.DixmierSpectra260926319v2.Certificate.norm_traceFiniteMatrixAverage_le, Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_natural]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a): positivity, trace, trace norm, naturality. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.exists_averages
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b): all hypotheses of the collapse theorem, with joint Borel dependence on the
+      representation and the operator. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.nonempty_naturalTraceAveraging, Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.collapsingMeasure]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b): the conclusions of the collapse theorem and of its corollary. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:air-criterion:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_commutators, Papers.DixmierSpectra260926319v2.Certificate.tendsto_average_of_trace_eq_zero]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The criterion, and the statement on contractions of the trace class behind it. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:air-amenable:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging, Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging_maximalGroupCStar]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:air-unitary-average:
+  - decl: Toolkit.Foundations.Operator.exists_unitary_average
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:air-af:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_finiteDimensional_approximation, Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_iUnion_finiteDimensional]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:air-diagonal:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal, Papers.DixmierSpectra260926319v2.Certificate.ProjectiveNormLT]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:air-normalisation:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_normalising_factor
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:air-diagonal:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal.hasTraceAveraging
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29

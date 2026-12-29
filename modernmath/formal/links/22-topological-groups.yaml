@@ -4067,3 +4067,88 @@ thm:pts-sl3:
       Property (T). No `sorry` and no axioms other than `propext`, `Classical.choice` and
       `Quot.sound`.
     checked: 2026-12-29
+
+# 19-unitary-duals-free-amenable-groups
+
+def:udf-dual:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.UnitaryDualCode, Papers.DixmierSpectra260926319v2.Certificate.GroupIrreducibleCode, Papers.DixmierSpectra260926319v2.Certificate.UnitaryDualEquivalent, Papers.DixmierSpectra260926319v2.Certificate.UnitaryDualEquivalentInfinite]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+prop:udf-group-algebra:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.unitaryDualCodeEquiv, Papers.DixmierSpectra260926319v2.Certificate.unitaryDualCodeEquiv_equivalent_iff, Papers.DixmierSpectra260926319v2.Certificate.standardBorelSpace_unitaryDualCode]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The isomorphism is a sum over the dimensions, so it preserves the dimension. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+prop:udf-pullback:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.UnitaryDualCode.measurable_pullback, Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_exists_reduction_to_free]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:udf-free-quotient:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureState_exists_embedding_free
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:udf-collapsing:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+prop:udf-collapsing:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.not_borelReduces_restrict, Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.of_borelReduces, Papers.DixmierSpectra260926319v2.Certificate.CollapsingMeasure.map]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a), (b) and (c). No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:udf-crossed-product:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_exists_collapsingMeasure
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:udf-separation:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.freeGroup_exists_collapsingMeasure, Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_strictBorelReduces_free, Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_infinite_strictBorelReduces_free]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The measure, and the two strict comparisons. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:udf-locally-finite:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.discreteGroupAmenable_of_locallyFinite
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:udf-sym:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.directSumSymThree_strictBorelReduces_free, Papers.DixmierSpectra260926319v2.Certificate.directSumSymThree]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

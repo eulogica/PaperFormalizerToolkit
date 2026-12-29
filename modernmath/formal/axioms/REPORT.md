@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: acd74a46de479440dfc91f5da8ca53ea11dd6b41
+commit: 4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 17:23 UTC
+date: 2026-12-29 19:08 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 169 of 169 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 210 of 210 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 258 of 258 printed together (lean exit code 0)
+  Toolkit : 259 of 259 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -38,7 +38,8 @@ groups, run by hand:
 | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/17-extremely-amenable-completions` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/19-unitary-duals-free-amenable-groups` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 108 | 108 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -56,6 +57,7 @@ groups, run by hand:
 | `46-functional-analysis/16-full-c-star-algebras-free-groups` | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/17-toeplitz-algebras-creation-operators` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/18-glimm-dichotomy` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/19-averaging-irreducible-representations` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
@@ -158,6 +160,11 @@ No problems.
 No problems.
 
 
+## `22-topological-groups/19-unitary-duals-free-amenable-groups`
+
+No problems.
+
+
 ## `46-functional-analysis/01-dixmier-problem-spectra`
 
 No problems.
@@ -244,6 +251,11 @@ No problems.
 
 
 ## `46-functional-analysis/18-glimm-dichotomy`
+
+No problems.
+
+
+## `46-functional-analysis/19-averaging-irreducible-representations`
 
 No problems.
 

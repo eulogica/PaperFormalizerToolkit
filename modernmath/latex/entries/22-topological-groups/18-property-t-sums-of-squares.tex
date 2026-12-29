@@ -19,7 +19,7 @@ Unitary representations are written as actions $v\mapsto gv$.
 \uses{}
 Let $\Gamma$ be a group with a unitary representation on a Hilbert space $H$ and $S\subseteq\Gamma$ a finite nonempty set with $S=S^{-1}$. The \emph{Laplacian} is the operator $Dv=\sum_{s\in S}(v-sv)$ on $H$. The \emph{energy} of $v\in H$ is $\mathcal{E}(v)=\sum_{s\in S}\|sv-v\|^2$.
 % lean-link
-\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L30-L30}{\texttt{Toolkit.Foundations.Operator.PropertyT.laplacian}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L33-L33}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy}}.
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L30-L30}{\texttt{Toolkit.Foundations.Operator.PropertyT.laplacian}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L33-L33}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy}}.
 \end{definition}
 
 \begin{lemma}\label{lem:pts-averaging}
@@ -29,7 +29,7 @@ The operator $D$ is self-adjoint, $\mathcal{E}(v)=2\langle Dv,v\rangle$, $\|Dv\|
 \mathcal{E}(Tv)\leq\Bigl(1-\frac{\varepsilon}{|S|}\Bigr)\mathcal{E}(v),\qquad\|Tv-v\|^2\leq\frac{\mathcal{E}(v)}{4|S|}\qquad(v\in H).
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L63-L76}{\texttt{Toolkit.Foundations.Operator.PropertyT.inner\_laplacian}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L51-L60}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L101-L139}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy\_averagingStep\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L141-L152}{\texttt{Toolkit.Foundations.Operator.PropertyT.norm\_averagingStep\_sub\_sq\_le}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L63-L76}{\texttt{Toolkit.Foundations.Operator.PropertyT.inner\_laplacian}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L51-L60}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy\_eq}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L101-L139}{\texttt{Toolkit.Foundations.Operator.PropertyT.energy\_averagingStep\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L141-L152}{\texttt{Toolkit.Foundations.Operator.PropertyT.norm\_averagingStep\_sub\_sq\_le}}.
 \end{lemma}
 
 \begin{proof}
@@ -45,7 +45,7 @@ because $t^2\mathcal{E}(Dv)\leq4|S|t^2\|Dv\|^2=2t\|Dv\|^2$. Finally, $\|Tv-v\|^2
 \uses{def:pts-laplacian}
 Let $S$ be a finite nonempty set of generators of $\Gamma$ with $S=S^{-1}$ and $0<\varepsilon\leq|S|$. Let $\Gamma$ act by unitaries on a Hilbert space $H$ such that $\varepsilon\,\mathcal{E}(v)\leq\|Dv\|^2$ for all $v\in H$. If there is a unit vector $\xi\in H$ with $\|s\xi-\xi\|\leq\frac{\varepsilon}{2|S|}$ for all $s\in S$, then there is a nonzero invariant vector in $H$. If the inequality holds in all unitary representations of $\Gamma$ with the same $\varepsilon$, then $\Gamma$ has property~(T).
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L179-L235}{\texttt{Toolkit.Foundations.Operator.PropertyT.exists\_invariant\_of\_spectralGap}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SpectralGap.lean#L179-L235}{\texttt{Toolkit.Foundations.Operator.PropertyT.exists\_invariant\_of\_spectralGap}}.
 \end{theorem}
 
 \begin{proof}
@@ -72,7 +72,7 @@ If $c(g)\geq0$ for all $g\neq1$, then for every unitary representation of $\Gamm
 e\sum_{x\in E}d_x\|xv-v\|^2\leq N\,\Bigl\|\sum_{x\in E}d_x(xv-v)\Bigr\|^2 .
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/Certificate.lean#L312-L384}{\texttt{Toolkit.Foundations.Operator.PropertyT.le\_of\_certificate}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/Certificate.lean#L312-L384}{\texttt{Toolkit.Foundations.Operator.PropertyT.le\_of\_certificate}}.
 \end{theorem}
 
 \begin{proof}
@@ -96,7 +96,7 @@ For $i\neq j$ let $E_{ij}\in\mathrm{SL}_3(\mathbb{Z})$ be the elementary matrix 
 \uses{}
 The set $S$ generates $\mathrm{SL}_3(\mathbb{Z})$.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L129-L139}{\texttt{Toolkit.Foundations.Operator.PropertyT.closure\_sl3Generators}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L129-L139}{\texttt{Toolkit.Foundations.Operator.PropertyT.closure\_sl3Generators}}.
 \end{lemma}
 
 \begin{proof}
@@ -111,7 +111,7 @@ For every unitary representation of $\mathrm{SL}_3(\mathbb{Z})$ on a Hilbert spa
 \frac{23826827}{2500000000}\sum_{s\in S}\|sv-v\|^2\leq\Bigl\|\sum_{s\in S}(v-sv)\Bigr\|^2 .
 \]
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L179-L216}{\texttt{Toolkit.Foundations.Operator.PropertyT.sl3\_spectralGap}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SL3Certificate.lean#L497-L499}{\texttt{Toolkit.Foundations.Operator.PropertyT.check\_sl3Certificate}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L179-L216}{\texttt{Toolkit.Foundations.Operator.PropertyT.sl3\_spectralGap}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SL3Certificate.lean#L497-L499}{\texttt{Toolkit.Foundations.Operator.PropertyT.check\_sl3Certificate}}.
 \end{theorem}
 
 \begin{proof}
@@ -123,7 +123,7 @@ We apply Theorem~\ref{thm:pts-certificate} with $N=2500000000$, $e=23826827$ and
 \uses{def:dsp-property-t}
 The group $\mathrm{SL}_3(\mathbb{Z})$ has property~(T). More precisely, if a unitary representation of $\mathrm{SL}_3(\mathbb{Z})$ has a unit vector $\xi$ with $\|s\xi-\xi\|\leq\frac1{3000}$ for the twelve matrices $s=E_{ij}^{\pm1}$, then it has a nonzero invariant vector.
 % lean-link
-\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L221-L230}{\texttt{Toolkit.Foundations.Operator.PropertyT.sl3\_exists\_invariant}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Papers/DixmierSpectra260926319v2/Certificate/PublishedSL3PropertyT.lean#L21-L25}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.bhv2008\_example\_1\_7\_4\_i\_SL3Z}}.
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT/SL3.lean#L221-L230}{\texttt{Toolkit.Foundations.Operator.PropertyT.sl3\_exists\_invariant}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Papers/DixmierSpectra260926319v2/Certificate/PublishedSL3PropertyT.lean#L21-L25}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.bhv2008\_example\_1\_7\_4\_i\_SL3Z}}.
 \end{theorem}
 
 \begin{proof}
@@ -134,4 +134,4 @@ Let $\varepsilon=\frac{23826827}{2500000000}$. By Lemma~\ref{lem:pts-generation}
 Property~(T) of $\mathrm{SL}_3(\mathbb{Z})$ is used in Section~\ref{sec:dsp-crossed-product} for the ergodic action of this group on its dyadic completion.
 
 % formalisation-note
-\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/acd74a46de479440dfc91f5da8ca53ea11dd6b41/Toolkit/Foundations/Operator/PropertyT}{commit \texttt{acd74a4}}, Lean 4.33.0 with Mathlib), in the files of \texttt{Toolkit/Foundations/Operator/PropertyT}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; in particular the certificate is checked by the kernel of Lean and not by compiled code. In Lean the coefficients $c(g)$ are computed by sorting and merging lists, and the theorem on certificates is stated for this computation. The proofs replace an axiom of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, which quoted property~(T) of $\mathrm{SL}_3(\mathbb{Z})$ from \cite{BekkaHarpeValette2008}. Ozawa's converse, that property~(T) implies the existence of a certificate, is not formalised.
+\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/4a4a2a5b2acaa535ee9a344829d4d9de0f4c9806/Toolkit/Foundations/Operator/PropertyT}{commit \texttt{4a4a2a5}}, Lean 4.33.0 with Mathlib), in the files of \texttt{Toolkit/Foundations/Operator/PropertyT}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; in particular the certificate is checked by the kernel of Lean and not by compiled code. In Lean the coefficients $c(g)$ are computed by sorting and merging lists, and the theorem on certificates is stated for this computation. The proofs replace an axiom of an earlier version of the formalisation of \cite{LupiniDixmierSpectra2026}, which quoted property~(T) of $\mathrm{SL}_3(\mathbb{Z})$ from \cite{BekkaHarpeValette2008}. Ozawa's converse, that property~(T) implies the existence of a certificate, is not formalised.

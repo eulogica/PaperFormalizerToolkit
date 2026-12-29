@@ -52,6 +52,7 @@
 'Toolkit.Foundations.Operator.CreationSystem.coreAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.IsCreationSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.exists_norm_le_one_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_unitary_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.CreationSystem.eq_zero_of_mem_closure_sandwich' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
