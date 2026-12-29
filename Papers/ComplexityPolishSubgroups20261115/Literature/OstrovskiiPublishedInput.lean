@@ -1,6 +1,19 @@
 module
 
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.DavisJohnsonRowSystem
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.OstrovskiiDerivedOrderSource
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.OstrovskiiRowSystemOrder
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.WeakStarDerivativeRestriction
+
+/-!
+# Ostrovskii's theorem on the orders of weak-star derived sets
+
+Every separable real Banach space whose canonical image has infinite codimension in the bidual has,
+for every countable ordinal `a`, a subspace of the dual whose derived set of order `a` is proper and
+whose derived set of order `a + 1` is the whole dual. The proof uses the row system that the
+Davis–Johnson construction gives in a closed subspace, a tree of finite sequences with an ordinal
+rank, and the behaviour of derived sets under restriction to a closed subspace.
+-/
 
 @[expose] public section
 
@@ -77,15 +90,36 @@ namespace Literature
 /-- Ostrovskii, *Studia Mathematica* 268 (2023), the restatement of [29] on
 printed p. 293 with the derived sets of p. 291. This is the real specialization
 on a separable Banach space whose canonical bidual image has infinite codimension. -/
-axiom ostrovskiiPublishedAdjacentStages {E : Type u}
+theorem ostrovskiiPublishedAdjacentStages {E : Type u}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [SeparableSpace E]
     (h : ¬ FiniteDimensional ℝ (StrongBidual E ⧸
       (NormedSpace.inclusionInDoubleDual ℝ E).range)) (a : CountableOrdinal) :
     ∃ Γ : Submodule ℝ (StrongDual ℝ E),
       Ostrovskii2023.derivedStage (pMWeakSubspace Γ) a ≠ univ ∧
-      Ostrovskii2023.derivedStage (pMWeakSubspace Γ) a.succ = univ
+      Ostrovskii2023.derivedStage (pMWeakSubspace Γ) a.succ = univ := by
+  obtain ⟨Z, hZ, ⟨R⟩⟩ := DavisJohnson.exists_rowSystem h
+  have : CompleteSpace Z := hZ.completeSpace_coe
+  obtain ⟨L, hproper, hfull⟩ := OstrovskiiTree.exists_submodule_adjacent_stages R a
+  let ρ : StrongDual ℝ E →ₗ[ℝ] WeakDual ℝ Z :=
+    { toFun := fun f ↦ WeakStarDerivative.restrictWeak Z (StrongDual.toWeakDual f)
+      map_add' := fun _ _ ↦ rfl
+      map_smul' := fun _ _ ↦ rfl }
+  refine ⟨L.comap ρ, ?_⟩
+  have hset : pMWeakSubspace (L.comap ρ) =
+      WeakStarDerivative.restrictWeak Z ⁻¹' (L : Set (WeakDual ℝ Z)) := rfl
+  rw [hset, Ostrovskii2023.derivedStage_eq_transfinite, Ostrovskii2023.derivedStage_eq_transfinite,
+    WeakStarDerivative.transfinite_preimage_restrictWeak,
+    WeakStarDerivative.transfinite_preimage_restrictWeak]
+  constructor
+  · intro huniv
+    apply hproper
+    rw [eq_univ_iff_forall] at huniv ⊢
+    intro g
+    obtain ⟨f, rfl⟩ := WeakStarDerivative.restrictWeak_surjective Z g
+    exact huniv f
+  · rw [hfull, preimage_univ]
 
-/-- The accepted published statement, with its own successor/limit recursion. -/
+/-- The published statement, with its own successor/limit recursion. -/
 -- @node: thm:ostrovskii-2023-published-restatement
 theorem ostrovskii_published_restatement {E : Type u}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [SeparableSpace E]
