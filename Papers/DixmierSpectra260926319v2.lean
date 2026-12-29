@@ -221,6 +221,9 @@ public import Papers.DixmierSpectra260926319v2.Certificate.CompactSL3DenseTransl
 public import Papers.DixmierSpectra260926319v2.Certificate.CompactTensorRegularClosure
 public import Papers.DixmierSpectra260926319v2.Certificate.CompactTensorRegularComparison
 public import Papers.DixmierSpectra260926319v2.Certificate.CompactTranslationPointNormContinuity
+public import Papers.DixmierSpectra260926319v2.Certificate.ConstructibleCH
+public import Papers.DixmierSpectra260926319v2.Certificate.ConstructibleCondensation
+public import Papers.DixmierSpectra260926319v2.Certificate.ConstructibleRealEnumeration
 public import Papers.DixmierSpectra260926319v2.Certificate.ControlledExactness
 public import Papers.DixmierSpectra260926319v2.Certificate.CountableBorelRealization
 public import Papers.DixmierSpectra260926319v2.Certificate.CountableClasswiseCoreUnion
@@ -268,6 +271,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness
 public import Papers.DixmierSpectra260926319v2.Certificate.GNSQuotientPullback
 public import Papers.DixmierSpectra260926319v2.Certificate.GlimmMackeySmoothness
 public import Papers.DixmierSpectra260926319v2.Certificate.GlimmWeakClosure
+public import Papers.DixmierSpectra260926319v2.Certificate.GodelConsistencyCH
 public import Papers.DixmierSpectra260926319v2.Certificate.GoodClosureAmbientInclusion
 public import Papers.DixmierSpectra260926319v2.Certificate.GoodOrbitClosureCategory
 public import Papers.DixmierSpectra260926319v2.Certificate.GoodOrbitClosureRecognition
@@ -557,6 +561,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.WellFoundedHistoryRec
 public import Papers.DixmierSpectra260926319v2.Certificate.WordToeplitzInductionSOT
 public import Papers.DixmierSpectra260926319v2.Certificate.WordToeplitzIrreducibility
 public import Papers.DixmierSpectra260926319v2.Certificate.ZFBorelCountableRangePartition
+public import Papers.DixmierSpectra260926319v2.Certificate.ZFCElementarySubmodel
 public import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableCoverPackedEndpoint
 public import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableCoverQuotientObstruction
 public import Papers.DixmierSpectra260926319v2.Certificate.ZFCountableRangePartition
@@ -621,6 +626,5 @@ public import Papers.DixmierSpectra260926319v2.PaperSqrt
 This module imports all modules of the formalisation of the paper by M. Lupini, except for the files
 that only print axioms. So a build of `Papers` checks them all.
 
-Some published results that the paper cites are still assumed; `doc/proved-source-results.md` lists
-them.
+No published result is assumed; `doc/proved-source-results.md` lists those that are proved here.
 -/

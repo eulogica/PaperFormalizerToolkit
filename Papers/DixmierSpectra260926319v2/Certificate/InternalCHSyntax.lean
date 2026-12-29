@@ -22,11 +22,13 @@ universe u
 private abbrev F (α : Type*) := MembershipLanguage.Formula α
 
 noncomputable def allOne {α : Type*}
-    (body : (α → α ⊕ Unit) → (α ⊕ Unit) → MembershipLanguage.Formula (α ⊕ Unit)) : MembershipLanguage.Formula α :=
+    (body : (α → α ⊕ Unit) → (α ⊕ Unit) → MembershipLanguage.Formula (α ⊕ Unit)) :
+    MembershipLanguage.Formula α :=
   Formula.iAlls Unit (body Sum.inl (Sum.inr ()))
 
 noncomputable def exOne {α : Type*}
-    (body : (α → α ⊕ Unit) → (α ⊕ Unit) → MembershipLanguage.Formula (α ⊕ Unit)) : MembershipLanguage.Formula α :=
+    (body : (α → α ⊕ Unit) → (α ⊕ Unit) → MembershipLanguage.Formula (α ⊕ Unit)) :
+    MembershipLanguage.Formula α :=
   Formula.iExs Unit (body Sum.inl (Sum.inr ()))
 
 theorem realize_allOne {α : Type*} (M : MembershipModel) (v : α → M.Carrier)
@@ -225,8 +227,8 @@ private theorem realize_omegaOneAt {α : Type*} (M : MembershipModel) (v : α �
       (omegaOneAt (k (j (i w))) (k (j a)) ⊓
         (internalPowerSetFormula (k (j (i w))) (k p) ⊓ bijectionAt (k p) (k (j a)) f))
 
-/-- The closed sentence realizes the internal continuum hypothesis used by
-the semantic consistency result. -/
+/-- The closed sentence is true in a model of ZFC if and only if the model satisfies the internal
+continuum hypothesis. -/
 theorem internalCHSentence_realizes (M : ZFCModel) :
     zfcModelRealizes M internalCHSentence ↔ SatisfiesInternalCH M := by
   unfold zfcModelRealizes Sentence.Realize
@@ -235,12 +237,4 @@ theorem internalCHSentence_realizes (M : ZFCModel) :
     internalPowerSetFormula_realizes M.1, realize_bijectionAt M.1,
     Sum.elim_inl, Sum.elim_inr, SatisfiesInternalCH]
 
-/-- Gödel's published implication for models of ZFC, with CH given by the
-exact closed membership sentence. -/
-theorem satisfiability_internalCHSentence :
-    Nonempty (ZFCModel.{u}) →
-      Nonempty {M : ZFCModel.{u} // zfcModelRealizes M internalCHSentence} := by
-  intro h
-  obtain ⟨⟨M, hCH⟩⟩ := godel1939_relativeConsistency_CH h
-  exact ⟨⟨M, (internalCHSentence_realizes M).mpr hCH⟩⟩
 end Papers.DixmierSpectra260926319v2.Certificate

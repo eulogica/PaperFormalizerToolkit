@@ -1,26 +1,25 @@
-# Published results: proved and assumed
+# Published results proved here
 
 Updated in December 2026. The papers in this repository cite published results that Mathlib does not
-contain. At first many of these results entered the Lean code as axioms. This note lists the ones that
-are now proved here, and the ones that are still assumed. Older notes in `doc/sources/` and
-`doc/proposals/` call the assumed results "source gates"; where they differ from this note, this note
-is right.
+contain. At first many of these results entered the Lean code as axioms. None of them does now: no Lean
+file of this repository declares an axiom. This note lists the results that are proved here. Older notes
+in `doc/sources/` and `doc/proposals/` call the assumed results "source gates"; where they differ from
+this note, this note is right.
 
 `Papers/DixmierSpectra260926319v2/Certificate/PublishedAxiomAudit.lean` prints the axioms behind each
 declaration. A proved result depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
-## Papers without assumed results
+## Complete papers
 
 The formalisations of the papers on liminary C\*-algebras, on Moore groups, on universal valued Abelian
-groups and on complexity classes of Polish subgroups use no assumed result. No module of `Toolkit`
-contains an axiom.
+groups and on complexity classes of Polish subgroups are complete and use no assumed result.
 
-## The paper on Dixmier's problem: proved
+## The paper on Dixmier's problem
 
 The declarations are in `Papers/DixmierSpectra260926319v2`, unless a module of `Toolkit` is named.
-Sixty-nine of the seventy results that were assumed at first are no longer assumed. They are proved, in
-the form in which the paper uses them, except for a few which the proofs no longer need (among them
-Theorem 1 of Glimm (1961) and Theorem 3.8.7 of Brown and Ozawa).
+None of the seventy results that were assumed at first is assumed any more. They are proved, in the form
+in which the paper uses them, except for a few which the proofs no longer need (among them Theorem 1 of
+Glimm (1961) and Theorem 3.8.7 of Brown and Ozawa).
 
 Operator algebras:
 
@@ -90,15 +89,16 @@ Set theory:
   transitive class model of ZF is true).
 - Halbeisen, *Combinatorial Set Theory*: Theorem 4.11 and Proposition 4.12 (Specker).
 - Corazza, Chapter 3, Proposition 11.
+- Gödel (1939), relative consistency of the continuum hypothesis, for models: `GodelConsistencyCH` proves
+  that ZFC has a countable model in which the continuum hypothesis holds. The model is an elementary
+  submodel of a class L[a], where the predicate a lists its own reals in a sequence of length ω₁. Lean's
+  type theory already proves that ZFC has a model, so this is stronger than the implication for models.
+  Gödel's arithmetical statement about formal proofs is not formalised.
 
 The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti project; see
 `Toolkit/Foundations/External/TauCeti/PORTING.md`.
 
-## The paper on Dixmier's problem: still assumed
+## What is not formalised
 
-| Result | Module in `Certificate` |
-|---|---|
-| Gödel (1939), relative consistency of CH | `InternalCHConsistency` |
-
-This is the only axiom. Some parts of the paper are not formalised yet, or are formalised with
-hypotheses; the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.
+Some parts of the paper on Dixmier's problem are not formalised yet, or are formalised with hypotheses;
+the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.

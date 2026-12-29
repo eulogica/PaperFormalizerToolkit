@@ -8,8 +8,8 @@ public import Papers.DixmierSpectra260926319v2.Certificate.CountableBorelRealiza
 public import Papers.DixmierSpectra260926319v2.Certificate.FixedCarrierCompactAvoidance
 public import Papers.DixmierSpectra260926319v2.Certificate.GlimmMackeySmoothness
 public import Papers.DixmierSpectra260926319v2.Certificate.GlimmWeakClosure
+public import Papers.DixmierSpectra260926319v2.Certificate.GodelConsistencyCH
 public import Papers.DixmierSpectra260926319v2.Certificate.IdealisticQuotient
-public import Papers.DixmierSpectra260926319v2.Certificate.InternalCHConsistency
 public import Papers.DixmierSpectra260926319v2.Certificate.InternalSpeckerCountableCover
 public import Papers.DixmierSpectra260926319v2.Certificate.JechOrdinalSequenceRecursion
 public import Papers.DixmierSpectra260926319v2.Certificate.OrbitIdealisticWitness
@@ -29,10 +29,9 @@ public import Papers.DixmierSpectra260926319v2.Helpers.JechModelRelativeRecursio
 public import Toolkit.Foundations.Operator.Schatten
 
 /-!
-# Existing named literature assumptions for the Dixmier certificate
+# The published results that the paper uses
 
-This module gathers the current paper-local declarations and the published
-Schatten inputs at their original names. The final paper audit records which
-of these assumptions occur in proved theorem dependencies and gives the exact
-published source for each.
+This module gathers the modules which prove the published results that the paper cites. No result is
+assumed: `PublishedAxiomAudit` prints the axioms behind each of them, and these are the three axioms
+of Lean's logic.
 -/

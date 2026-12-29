@@ -7,4 +7,3 @@ open Papers.DixmierSpectra260926319v2.Certificate
 #print axioms internalOmegaFormula_realizes
 #print axioms internalPowerSetFormula_realizes
 #print axioms internalCHSentence_realizes
-#print axioms satisfiability_internalCHSentence

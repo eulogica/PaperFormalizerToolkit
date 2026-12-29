@@ -6,9 +6,8 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PublishedSetTheoryRes
 /-!
 # Downward absoluteness for an existential real with an arithmetic matrix
 
-The negation is a universally quantified arithmetic matrix. The proof applies
-the existing named Kanamori axiom to that negation.
--/
+The negation is a universally quantified arithmetic matrix. The proof applies the upward
+absoluteness of Π¹₁ statements to that negation. -/
 
 @[expose] public section
 

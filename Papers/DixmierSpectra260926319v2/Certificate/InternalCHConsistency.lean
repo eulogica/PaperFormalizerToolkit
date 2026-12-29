@@ -3,14 +3,11 @@ module
 public import Papers.DixmierSpectra260926319v2.Helpers.JechModelRelativeRecursion
 
 /-!
-# The relative consistency consequence of internal CH
+# The continuum hypothesis inside a model of ZFC
 
-All cardinal comparisons are represented by sets in the supplied membership
-model. Its power set of omega and its least uncountable ordinal determine
-the continuum hypothesis. Gödel's relative consistency theorem supplies
-the cited existence implication for models. To apply the final transport
-to the Dixmier assertion, supply the exact membership sentence and the
-proof of its truth in every semantic ZFC model satisfying internal CH.
+All cardinal comparisons are represented by sets in the supplied membership model. Its power set of
+omega and its least uncountable ordinal determine the continuum hypothesis. `GodelConsistencyCH`
+proves that ZFC has a model with this property.
 -/
 
 @[expose] public section
@@ -59,25 +56,5 @@ def SatisfiesInternalCH (M : ZFCModel.{u}) : Prop :=
 /-- Truth of a closed membership sentence in the supplied model. -/
 def zfcModelRealizes (M : ZFCModel.{u}) (φ : MembershipLanguage.Sentence) : Prop :=
   φ.Realize (M := M.1.Carrier)
-
-/-- Gödel (1939), Theorems 7–10 and final argument, printed pp. 223–224,
-DOI 10.1073/pnas.25.4.220. This is its relative-consistency consequence
-in terms of satisfiability of ZFC and ZFC with the internal continuum
-hypothesis. The target model may differ from the given model. -/
-axiom godel1939_relativeConsistency_CH :
-    Nonempty (ZFCModel.{u}) → Nonempty { M : ZFCModel.{u} // SatisfiesInternalCH M }
-
-/-- Transport relative consistency from CH to a fixed membership sentence
-that holds in each ZFC model of CH. -/
-theorem zfcModel_satisfiability_iff_of_internalCH
-    (φ : MembershipLanguage.Sentence)
-    (hφ : ∀ M : ZFCModel.{u}, SatisfiesInternalCH M → zfcModelRealizes M φ) :
-    Nonempty (ZFCModel.{u}) ↔ Nonempty { M : ZFCModel.{u} // zfcModelRealizes M φ } := by
-  constructor
-  · intro h
-    obtain ⟨⟨M, hCH⟩⟩ := godel1939_relativeConsistency_CH h
-    exact ⟨⟨M, hφ M hCH⟩⟩
-  · rintro ⟨⟨M, _⟩⟩
-    exact ⟨M⟩
 
 end Papers.DixmierSpectra260926319v2.Certificate

@@ -1,9 +1,11 @@
 module
 
-import Papers.DixmierSpectra260926319v2.Certificate.InternalCHConsistency
+import Papers.DixmierSpectra260926319v2.Certificate.GodelConsistencyCH
 
 open Papers.DixmierSpectra260926319v2.Certificate
 
 #print axioms SatisfiesInternalCH
 #print axioms godel1939_relativeConsistency_CH
 #print axioms zfcModel_satisfiability_iff_of_internalCH
+#print axioms exists_countable_zfcModel_internalCH
+#print axioms satisfiability_internalCHSentence

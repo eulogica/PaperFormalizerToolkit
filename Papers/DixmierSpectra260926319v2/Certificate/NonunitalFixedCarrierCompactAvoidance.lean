@@ -22,8 +22,8 @@ open scoped CStarAlgebra
 open CollapseS2FixedDimensionRepresentationSpace
 open CollapseS2IrredCountableDensityBridge
 
-/-- Closedness for a nonunital homomorphism follows from the existing Murphy
-3.1.6 assumption applied to the functorial unitization. -/
+/-- Closedness for a nonunital homomorphism follows from Murphy, Theorem 3.1.6, applied to the
+functorial unitization. -/
 theorem isClosed_range_nonunitalStarAlgHom
     {A B : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
     (φ : A →⋆ₙₐ[ℂ] B) :

@@ -194,8 +194,8 @@ private theorem PureStateGNSData.unitize_rep {f : Pure[A]} (d : PureStateGNSData
     d.unitize.rep = unitizedIrreducibleRepresentation d.rep :=
   rfl
 
-/-- Cyclic realizations of the same state present the same equivalence class,
-using the already named published uniqueness result. -/
+/-- Cyclic realizations of the same state present the same equivalence class, by the uniqueness of
+the GNS representation. -/
 theorem PureStateGNSData.unitaryEquivalent {f : Pure[A]} (d e : PureStateGNSData f) :
     UnitaryEquivalent d.rep e.rep := by
   obtain ⟨W, _, hW⟩ := derezinskiGerard_theorem_6_36_gns_uniqueness
