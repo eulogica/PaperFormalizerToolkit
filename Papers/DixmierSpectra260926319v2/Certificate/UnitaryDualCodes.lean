@@ -1,5 +1,6 @@
 module
 
+public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSCodeStandardBorel
 public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSCodeEquivalence
 public import Papers.DixmierSpectra260926319v2.Certificate.CollapseAmenableGroupAveraging
 public import Papers.DixmierSpectra260926319v2.Certificate.StrictBorelComparison
@@ -317,5 +318,19 @@ theorem unitaryDualCodeEquiv_equivalent_iff [Countable G] (ρ σ : UnitaryDualCo
     exact sub_eq_zero.mp h2
   · rintro ⟨U, hU⟩
     exact ⟨U, fun g x ↦ hU (maximalGroupCStarUnitaryHom G g : MaximalGroupCStar G) x⟩
+
+/-- The irreducible unitary representations of [a countable group](hyp:G) on the fixed Hilbert
+spaces form [a standard Borel space](goal). -/
+theorem standardBorelSpace_unitaryDualCode (G : Type) [Group G] [Countable G] :
+    StandardBorelSpace (UnitaryDualCode G) := by
+  have := maximalGroupCStar_separableSpace (G := G)
+  let e := unitaryDualCodeEquiv G
+  let _ := upgradeStandardBorel (GNSIrreducibleCodeSum (MaximalGroupCStar G))
+  let τ : TopologicalSpace (UnitaryDualCode G) := TopologicalSpace.induced e inferInstance
+  let h : UnitaryDualCode G ≃ₜ GNSIrreducibleCodeSum (MaximalGroupCStar G) :=
+    e.toEquiv.toHomeomorphOfIsInducing ⟨rfl⟩
+  have h1 : BorelSpace (UnitaryDualCode G) :=
+    e.measurableEmbedding.borelSpace h.isInducing
+  exact ⟨τ, h1, h.isClosedEmbedding.polishSpace⟩
 
 end Papers.DixmierSpectra260926319v2.Certificate

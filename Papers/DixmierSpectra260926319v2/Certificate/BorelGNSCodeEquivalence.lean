@@ -46,7 +46,9 @@ theorem gnsCodeUnitaryEquivalent_equivalence : Equivalence (GNSCodeUnitaryEquiva
 def gnsCodeUnitarySetoid (A : Type u) [CStarAlgebra A] : Setoid (GNSIrreducibleCodeSum A) :=
   ⟨GNSCodeUnitaryEquivalent, gnsCodeUnitaryEquivalent_equivalence⟩
 
-private theorem gnsCodeMap_coordinateIntertwiner (a : ℕ → A) (ha : DenseRange a)
+/-- The code of [a pure state](hyp:f) is [unitarily equivalent to its GNS
+representation](goal). -/
+theorem gnsCodeMap_coordinateIntertwiner (a : ℕ → A) (ha : DenseRange a)
     (f : Pure) :
     let π := pureStateGNSCodeMap a ha f
     ∃ F : (pureStateGNS f).rep.val.H ≃ₗᵢ[ℂ] GNSModel (GNSPositiveDimensionIndex π.1),

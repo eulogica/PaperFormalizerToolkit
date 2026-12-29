@@ -23,6 +23,7 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 open MeasureTheory TopologicalSpace Set
 open Toolkit.Tricks.Analysis.Normed
 open DiscreteFullGroupCStar
+open Toolkit.Foundations.Operator.Schatten (BoundedOperator)
 
 /-! ### Reductions to pure states -/
 
@@ -60,15 +61,21 @@ theorem unitaryDual_exists_reduction_to_free (G : Type) [Group G] [Countable G] 
   exact ⟨UnitaryDualCode.pullback _ hp, (UnitaryDualCode.measurable_pullback _ hp).1,
     fun _ ↦ rfl, (UnitaryDualCode.measurable_pullback _ hp).2⟩
 
-/-- **Pullback from the free group.** For [a separable unital C*-algebra D](hyp:D), [there is a
-Borel embedding of the pure states of D into the irreducible representations of F that reduces the
-equivalence of GNS representations to unitary equivalence, and each value comes from an irreducible
-representation of D on the same Hilbert space](goal). -/
+/-- **Pullback from the free group.** For [a separable unital C*-algebra D](hyp:D), [there are a
+homomorphism q of F to the unitary group of D and a Borel embedding j of the pure states of D into
+the irreducible representations of F such that j reduces the equivalence of GNS representations to
+unitary equivalence, and j(p) is unitarily equivalent to the composition of the GNS representation
+of p with q](goal). The last clause records that the Hilbert space of j(p) carries an irreducible
+representation of D. -/
 theorem pureState_exists_embedding_free (D : Type) [CStarAlgebra D] [Nontrivial D]
     [SeparableSpace D] [MeasurableSpace (WeakDual ℂ D)] [BorelSpace (WeakDual ℂ D)] :
-    ∃ j : {p : WeakDual ℂ D // IsPureState p} → UnitaryDualCode (FreeGroup ℕ),
+    ∃ (q : FreeGroup ℕ →* unitary D)
+      (j : {p : WeakDual ℂ D // IsPureState p} → UnitaryDualCode (FreeGroup ℕ)),
       MeasurableEmbedding j ∧
       (∀ p q, pureStateGNSEquivalent p q ↔ UnitaryDualEquivalent (j p) (j q)) ∧
+      (∀ p, ∃ U : (pureStateGNS p).rep.val.H ≃ₗᵢ[ℂ] FixedHilbert (j p).1, ∀ g x,
+        U ((pureStateGNS p).rep.val.hom (q g : D) x) =
+          ((j p).2.val g : BoundedOperator (FixedHilbert (j p).1)) (U x)) ∧
       ∀ p, ∃ π : GNSIrreducibleCodeSum D, π.1 = (j p).1 := by
   let _ : PolishSpace {p : WeakDual ℂ D // IsPureState p} := polishSpace_pureStateWeakStar D
   obtain ⟨d, hd, h1⟩ := exists_dense_seq_zero_eq (1 : D)
@@ -81,9 +88,18 @@ theorem pureState_exists_embedding_free (D : Type) [CStarAlgebra D] [Nontrivial 
   have hmeas : Measurable (gnsCodePullback q hq ∘ pureStateGNSCodeMap d hd) :=
     (gnsCodePullback_measurable q hq).comp (measurable_pureStateGNSCodeMap d hd)
   let e := unitaryDualCodeEquiv (FreeGroup ℕ)
-  refine ⟨e.symm ∘ gnsCodePullback q hq ∘ pureStateGNSCodeMap d hd,
-    e.symm.measurableEmbedding.comp (hmeas.measurableEmbedding hinj), fun p r ↦ ?_,
+  let q₀ : FreeGroup ℕ →* unitary D :=
+    { toFun := fun g ↦ ⟨q (maximalGroupCStarUnitaryHom (FreeGroup ℕ) g : MaximalGroupCStar _),
+        Unitary.map_mem q (maximalGroupCStarUnitaryHom (FreeGroup ℕ) g).property⟩
+      map_one' := Subtype.ext (by simp)
+      map_mul' := fun g h ↦ Subtype.ext (by simp) }
+  refine ⟨q₀,
+    e.symm ∘ gnsCodePullback q hq ∘ pureStateGNSCodeMap d hd,
+    e.symm.measurableEmbedding.comp (hmeas.measurableEmbedding hinj), fun p r ↦ ?_, fun p ↦ ?_,
     fun p ↦ ⟨pureStateGNSCodeMap d hd p, rfl⟩⟩
+  swap
+  · obtain ⟨U, hU⟩ := gnsCodeMap_coordinateIntertwiner d hd p
+    exact ⟨U, fun g x ↦ hU _ x⟩
   rw [unitaryDualCodeEquiv_equivalent_iff, pureStateGNSEquivalent_iff_codeUnitaryEquivalent d hd,
     ← gnsCodeUnitaryEquivalent_pullback_iff q hq]
   change _ ↔ GNSCodeUnitaryEquivalent (e (e.symm _)) (e (e.symm _))
@@ -132,7 +148,7 @@ attribute [local instance] sl3DyadicCollapseAction sl3DyadicCollapseContinuousAc
 
 set_option maxHeartbeats 1800000 in
 -- unfolding the crossed product and its action needs more time
-/-- **Theorem B, the measured form**: [there is one probability η on the irreducible unitary
+/-- **Theorem G, the measured form**: [there is one probability η on the irreducible unitary
 representations of the free group F on countably many generators, supported on the representations
 of infinite dimension, for which every equivalence class is null and every Borel map that respects
 unitary equivalence into the irreducible unitary representations of a countable amenable group is
@@ -148,7 +164,7 @@ theorem freeGroup_exists_collapsingMeasure :
   have hSimple : IsTopologicallySimpleCStarAlgebra B := sl3Dyadic_crossedProduct_simple
   have : Nontrivial B := hSimple.1
   have : SeparableSpace B := sl3Dyadic_crossedProduct_separableSpace
-  obtain ⟨j, hj, hjQ, hdim⟩ := pureState_exists_embedding_free B
+  obtain ⟨_, j, hj, hjQ, _, hdim⟩ := pureState_exists_embedding_free B
   have hη : IsProbabilityMeasure (ν.map j) :=
     Measure.isProbabilityMeasure_map hj.measurable.aemeasurable
   refine ⟨ν.map j, hη, ?_, fun H _ _ hH ↦ ?_⟩
@@ -164,7 +180,7 @@ theorem freeGroup_exists_collapsingMeasure :
     exact (h1.of_borelReduces (unitaryDualEquivalent_borelReduces_pureState H)
       pureStateGNSEquivalent_equivalence).map hj unitaryDualEquivalent_equivalence hjQ
 
-/-- **Theorem B**: the unitary dual of [a countable amenable group H](hyp:hH) [is strictly below the
+/-- **Theorem G**: the unitary dual of [a countable amenable group H](hyp:hH) [is strictly below the
 unitary dual of the free group F on countably many generators](goal). -/
 theorem unitaryDual_strictBorelReduces_free {H : Type} [Group H] [Countable H]
     (hH : DiscreteGroupAmenable H) :
@@ -179,7 +195,7 @@ def UnitaryDualEquivalentInfinite (G : Type) [Group G]
     (ρ σ : {ρ : UnitaryDualCode G // ρ.1 = none}) : Prop :=
   UnitaryDualEquivalent ρ.val σ.val
 
-/-- **Theorem B for infinite dimension**: [the same strict comparison holds for the irreducible
+/-- **Theorem G for infinite dimension**: [the same strict comparison holds for the irreducible
 representations of infinite dimension](goal) of [a countable amenable group H](hyp:hH) and of F. -/
 theorem unitaryDual_infinite_strictBorelReduces_free {H : Type} [Group H] [Countable H]
     (hH : DiscreteGroupAmenable H) :
