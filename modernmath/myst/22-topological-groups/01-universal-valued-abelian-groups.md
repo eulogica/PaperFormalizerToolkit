@@ -84,7 +84,12 @@ This entry contains:
   metric ({prf:ref}`cor-uvg-urysohn`).
 
 The results of this entry are formalised in Lean in the PaperFormalizer toolkit, and
-each statement links to its declaration.
+each statement links to its declaration. The published results on which it rests are
+proved in four other sections: Niemiec's theorems in [](#sec-nug-construction),
+the theorems on concentration of measure and whirly amenability in
+[](#sec-cwa-concentration), the theorems on submeasures and exotic groups in
+[](#sec-pse-exotic), and the theorem of Melleray and Tsankov in
+[](#sec-eac-completions).
 
 (sec-uvg-valued-groups)=
 ## Valued Abelian groups
@@ -224,6 +229,11 @@ properties.
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Basic.lean#L109-L119); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L35-L43).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-nug-characterisation`. There the group is described by an extension property. By {prf:ref}`prop-nug-descriptions` this description is equivalent to the properties (1)–(4).
+:::
+
 :::{prf:remark} Niemiec's formulation
 :label: rem-uvg-niemiec-formulation
 
@@ -274,6 +284,11 @@ embedding.
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T2.lean#L33-L39).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-nug-extension`.
+:::
+
 :::{prf:proposition} Niemiec's criterion, Proposition 3.10(C) of {cite}`NiemiecValuedGroups2013`
 :label: prop-uvg-approximate-criterion
 
@@ -296,6 +311,11 @@ Then $\widehat{(G,p)}$ is isometrically group-isomorphic to $\mathbb{G}_r(N)$.
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T3.lean#L33-L39).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-nug-criterion`.
+:::
+
 :::{prf:lemma} Amalgamation, Lemma 2.19 of {cite}`NiemiecValuedGroups2013`
 :label: lem-uvg-amalgamation
 
@@ -310,6 +330,11 @@ and $Q$-valued. In particular, taking $Q=[0,\infty)$, if $G_1$ and $G_2$ are fin
 then $G$ can be taken finite.
 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Amalgamation.lean#L29-L53).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`lem-nug-amalgamation`.
 :::
 
 (sec-uvg-dynamics)=
@@ -480,6 +505,11 @@ the completion $\widehat{(G,\lambda)}$ is extremely amenable is a dense $G_\delt
 subset of $\mathfrak{M}_\infty(G)$.
 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T4.lean#L31-L35).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`thm-eac-melleray-tsankov`.
 :::
 
 :::{prf:remark} Completions
@@ -852,12 +882,22 @@ Lévy sequence (see (Example 3.3 of {cite}`PestovSchneider2017`)).
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L211-L225).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-cwa-talagrand`.
+:::
+
 :::{prf:theorem} Remark 1.4 of {cite}`GlasnerTsirelsonWeiss2005`
 :label: thm-uvg-levy-whirly
 
 Every Lévy group is whirly amenable.
 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`thm-cwa-levy`.
 :::
 
 :::{prf:theorem} Theorem 4.2 of {cite}`CodenottiLupiniNiemiec2026`
@@ -974,6 +1014,11 @@ topological group is whirly amenable.
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L77-L88); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L135-L158).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-cwa-exotic`.
+:::
+
 :::{prf:definition} Submeasures
 :label: def-uvg-submeasure
 
@@ -1012,6 +1057,11 @@ There is a non-zero pathological submeasure on a countable Boolean algebra (see 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L30-L32).
 :::
 
+:::{prf:proof}
+
+This is {prf:ref}`thm-pse-herer-christensen`.
+:::
+
 :::{prf:theorem} Schneider–Solecki, Theorem 5.5 of {cite}`SchneiderSolecki2025`
 :label: thm-uvg-schneider-solecki
 
@@ -1019,6 +1069,11 @@ If $\varphi$ is a pathological submeasure and $N\geq 2$, then the group
 $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$ is strongly exotic.
 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L43-L46).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`thm-pse-schneider-solecki`.
 :::
 
 :::{prf:proposition} Fact 4.4 of {cite}`CodenottiLupiniNiemiec2026`
@@ -1271,6 +1326,11 @@ $\mathbb{G}_r(N)$ is a Urysohn space of diameter $r$. In particular $\mathbb{G}_
 with the metric $d_p$, is isometric to $\mathbb{U}_r$.
 
 Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnIsometry.lean#L36-L38).
+:::
+
+:::{prf:proof}
+
+This is {prf:ref}`thm-nug-urysohn`.
 :::
 
 :::{prf:corollary} Corollary 5.4 of {cite}`CodenottiLupiniNiemiec2026`

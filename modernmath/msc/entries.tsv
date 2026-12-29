@@ -16,6 +16,10 @@ stem	primary	secondary	note
 22-topological-groups/11-compact-by-abelian-groups	22D10	22D25 46L05	
 22-topological-groups/12-structure-moore-groups	22D10	22D05 22D25 20F24	
 22-topological-groups/13-moore-groups-projective-limits	22D10	22D05 22C05	
+22-topological-groups/14-construction-universal-valued-groups	22A05	54E50 54H11 20K45 03E15	
+22-topological-groups/15-concentration-whirly-amenability	22F05	28C10 43A07 54H11 60E15	
+22-topological-groups/16-pathological-submeasures-exotic-groups	22A25	28A12 43A65 06E15	
+22-topological-groups/17-extremely-amenable-completions	22A05	20K45 43A07 54E52 54H11	
 46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
 46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
 46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	

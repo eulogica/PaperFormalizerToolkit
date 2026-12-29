@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds twenty-six encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Eighteen, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds thirty encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Twenty-two, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -22,7 +22,7 @@ Results of the papers:
 | page | source | LaTeX / MyST stem | statements | proofs | linked |
 | --- | --- | --- | ---: | ---: | ---: |
 | Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 128 | 88 | 128 |
-| Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 18 | 55 |
+| Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 29 | 55 |
 | Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 60 | 88 |
 | Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 18 | 46 |
 | A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 45 | 69 |
@@ -41,6 +41,10 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Compact normal subgroups with Abelian quotient | Moore groups | `22-topological-groups/11-compact-by-abelian-groups` | 11 | 9 | 10 |
 | The structure of Moore groups | Moore groups | `22-topological-groups/12-structure-moore-groups` | 32 | 28 | 31 |
 | Moore groups as projective limits | Moore groups | `22-topological-groups/13-moore-groups-projective-limits` | 9 | 7 | 7 |
+| The construction of the universal valued Abelian groups | universal valued Abelian groups | `22-topological-groups/14-construction-universal-valued-groups` | 23 | 20 | 22 |
+| Concentration of measure and whirly amenability | universal valued Abelian groups | `22-topological-groups/15-concentration-whirly-amenability` | 8 | 7 | 7 |
+| Pathological submeasures and groups without representations | universal valued Abelian groups | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 13 | 10 | 11 |
+| Extremely amenable completions of countable Abelian groups | universal valued Abelian groups | `22-topological-groups/17-extremely-amenable-completions` | 11 | 8 | 9 |
 | Pure states, ideals and the primitive ideal space | Moore groups; liminary C*-algebras | `46-functional-analysis/04-primitive-ideal-space` | 16 | 15 | 16 |
 | Hereditary subalgebras and their representations | Moore groups; liminary C*-algebras | `46-functional-analysis/05-hereditary-subalgebras` | 13 | 10 | 12 |
 | Traces and ranks along convergent representations | Moore groups; liminary C*-algebras | `46-functional-analysis/06-trace-estimate-rank-functions` | 11 | 10 | 10 |
@@ -153,7 +157,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` for the paper on complexity classes of Polish subgroups comes from a run of 27 December 2026 on toolkit commit `6f9bef5`, the output for the paper on Dixmier's problem from a run of 28 December 2026 on commit `4cbfaac`, and the output for the papers on Moore groups and on liminary and preliminary C*-algebras and for `Toolkit/` from a run of 29 December 2026 on commit `5063f74`. The Lean sources concerned are the same in the commit `8469243` that the pages link to. The output for the paper on universal valued Abelian groups comes from a run of 29 December 2026 on that commit. Lean checked all 1017 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` for the paper on complexity classes of Polish subgroups comes from a run of 27 December 2026 on toolkit commit `6f9bef5`, the output for the paper on Dixmier's problem from a run of 28 December 2026 on commit `4cbfaac`, and the output for the papers on Moore groups and on liminary and preliminary C*-algebras and for `Toolkit/` from a run of 29 December 2026 on commit `5063f74`. The Lean sources concerned are the same in the commit `8469243` that the pages link to. The output for the paper on universal valued Abelian groups comes from a run of 29 December 2026 on that commit. Lean checked all 1089 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

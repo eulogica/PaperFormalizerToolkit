@@ -3454,3 +3454,546 @@ thm:mpl-moore:
       the isomorphism with the projective limit. No `sorry` and no axioms other than
       `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
+
+# 14-construction-universal-valued-groups
+lem:nug-glue:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.glueSeminorm, Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_le_add, Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_diag_le, Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inl, Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inr]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The glued semivalue on the product of two groups with semivalues; the two inequalities
+      of (a); part (b); part (c). No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:nug-amalgam:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_class_extension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first part, for normed groups in the class `InNormedClass r N`. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_class_amalgam
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The second part. The two groups may belong to classes with other bounds on the values,
+      and the value of the extension is given explicitly as the glued semivalue, truncated
+      at 1 if r = 1. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:nug-amalgamation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      In the clause on finite Q-valued groups the set Q is in addition dense in [0, ∞),
+      which the proof does not use. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:nug-multiples:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_mod_bound
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two bounds are combined into one, with a semivalue on ℤ that is 0 on the multiples
+      of m and M elsewhere. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-torsion-enlargement:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_torsion_enlargement
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For normed groups in the class with N = 0 and any r. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+def:nug-extension-properties:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.HasFiniteExtension, Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The two properties. A homomorphism on a subgroup K of H is given by a pair of
+      homomorphisms with equal values from a third group into H and X. No axioms.
+    checked: 2026-12-29
+
+lem:nug-rounding:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_round_norm
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The bound by 1 is required if r = 1. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:nug-dense:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.hasApproximateExtension_of_dense
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Stated for every isometric embedding of G onto a dense subgroup of a group X of the
+      class. That the completion belongs to the class is `InNormedClass.of_denseRange`. No
+      axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.InNormedClass.of_denseRange
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The assertion that the completion belongs to the class: a normed group with a dense
+      isometric image of a group of the class belongs to the class. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:nug-improve:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_better_extension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A homomorphism on a subgroup K of H is given by a pair of homomorphisms with equal
+      values from a third group into H and X. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-exact:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension.hasFiniteExtension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-homogeneity:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_equiv_of_finite
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The isometric isomorphism between finite subgroups is given by its graph, a finite
+      subgroup of X × Y on which the two coordinates have the same norm. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+
+prop:nug-descriptions:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.universalGroupSpecification_of_extension, Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.hasFiniteExtension]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications. Condition (ii) is `UniversalGroupSpecification`, which contains
+      the completeness and the membership in the class and requires dense elements of finite
+      order for N = 0 only; for N ≥ 2 this is automatic
+      (`UniversalGroupSpecification.dense_torsion`). No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-characterisation:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.exists_universalGroup, Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Existence and uniqueness. The proof of the existence in Lean is different from the one
+      on this page: the group is the completion of the countable group Γ_N with a generic
+      value. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Existence and uniqueness for all r and N at once, in the form in which the other
+      theorems on these groups use them. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-criterion:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The approximate extensions are required to be injective, which follows from the lower
+      bound of the values. The group is the member at (r, N) of a family of valued groups
+      with `niemiecCharacterization`; such a family exists by `exists_niemiecFamily`, and no
+      other hypothesis is made. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:nug-compact-step:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_compact_extension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The conclusion is the equation for ψ at the beginning of the proof. A homomorphism on
+      a subgroup K of H is given by a pair of homomorphisms with equal values from a third
+      group into H and X. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.exists_approximate_compact_extension, Papers.NiemiecUniversalGroups260925151v1.exists_better_compact_extension]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The two steps of the proof. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:nug-isometric-extension:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_extension_of_seminorm
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For a semivalue on a group whose quotient belongs to the class; if the semivalue is
+      the value itself, this is the statement of the page. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_isometric_extension
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The case of a group in which the elements of finite order are dense. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+
+lem:nug-semivalue:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_seminorm_extension
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-extension:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The group is the member at (r, N) of a family of valued groups with
+      `niemiecCharacterization`; such a family exists by `exists_niemiecFamily`, and no
+      other hypothesis is made. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_continuous_extension
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The same theorem for every complete group of the class with dense elements of finite
+      order and the finite extension property. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+def:nug-one-point:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.IsKatetov, Papers.NiemiecUniversalGroups260925151v1.HasPointExtension]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Finite subsets are given as finite families of points. The bound on the diameter of
+      the space is not part of the second definition; it is a separate hypothesis in the
+      theorems. No axioms.
+    checked: 2026-12-29
+
+thm:nug-metric-homogeneity:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.HasPointExtension.urysohnSpecification, Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification.hasPointExtension]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications of the first assertion. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_isometryEquiv_extending
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second assertion, for a finite set of pairs of points which is the graph of an
+      isometry. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:nug-one-point-group:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension, Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension_two]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The cases N = 0 and N = 2. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:nug-urysohn:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification, Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration treats N = 0 and N = 2, the second one is the existence of
+      Urysohn spaces for all r. The group is the member at (r, N) of a family of valued
+      groups with `niemiecCharacterization`; such a family exists by `exists_niemiecFamily`,
+      and no other hypothesis is made. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The isometry between the group with N = 0 and any given Urysohn space of diameter r.
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+# 15-concentration-whirly-amenability
+lem:cwa-elementary:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.four_mul_lintegral_min_inv_mul_le
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For all q in [0, ∞); the page states the case q ≥ 1. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:cwa-exponential:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.lintegral_hammingExp_mul_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The integrand is `hammingExp q A`. For the empty set the bound is trivial. No axioms
+      beyond Lean's.
+    checked: 2026-12-29
+
+thm:cwa-talagrand:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The bound for the concentration function and the assertion on Lévy sequences. The
+      product measure is described by its values on rectangles. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pi_measureReal_far_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inequality for the set of points far from A. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:cwa-mean:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_integral_abs_sub_le
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      With separate bounds δ for the oscillation and η for the measure, the integral is at
+      most 2δ + 2η(2M + δ). No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:cwa-fixed-points:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.measure_fixedPoints_eq_one
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:cwa-levy:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.levyWhirlyExtremeImplications_holds
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Contains in addition that whirly amenable groups are extremely amenable. No axioms
+      beyond Lean's.
+    checked: 2026-12-29
+
+thm:cwa-exotic:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exoticWhirlyImplications_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+# 16-pathological-submeasures-exotic-groups
+thm:pse-herer-christensen:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.Pathological.nonzeroPathological_submeasure, Papers.NiemiecUniversalGroups260925151v1.Pathological.one_le_cost_univ]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The submeasure is `Pathological.submeasure` on the Boolean algebra
+      `Pathological.algebra`. The value at the top element is shown to be at least 1. No
+      axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The existence of a non-zero pathological submeasure on a countable Boolean algebra. No
+      axioms beyond Lean's.
+    checked: 2026-12-29
+
+def:pse-submodular:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsSubmodular
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      No axioms.
+    checked: 2026-12-29
+
+thm:pse-additive:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.exists_additive_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:pse-small-covers:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pathological_exists_cover
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The proof in Lean uses the theorem on additive functions below a submodular function.
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:pse-absolutely-continuous:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.pathological_additive_eq_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The conclusion is that the value at the top element is zero. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+cor:pse-submodular:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.top_eq_zero
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The conclusion is that the value at the top element is zero. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:pse-locally-bounded:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_locally_bounded
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:pse-unitarisation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_unitarization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Hilbert space with the new inner product is given together with a bounded
+      invertible operator onto it. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_invariantMean
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      Used in the proof in Lean: an Abelian group in which every element has finite order
+      has an invariant mean. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:pse-fixed-vectors:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.fixedSpace_sup, Papers.NiemiecUniversalGroups260925151v1.starProjection_fixedSpace_sup, Papers.NiemiecUniversalGroups260925151v1.isSubmodular_fixedSpace, Papers.NiemiecUniversalGroups260925151v1.norm_sub_starProjection_fixedSpace_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two assertions of (a), then (b) and (c). No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:pse-unitary-trivial:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.trivial_of_isometric
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:pse-schneider-solecki:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For every N ≥ 1 and every Boolean algebra, countable or not. No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity_holds
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The case of a non-zero submeasure on a countable Boolean algebra. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+
+# 17-extremely-amenable-completions
+def:eac-oscillation:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.OscGood, Papers.NiemiecUniversalGroups260925151v1.HasOscillation]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      With ε = 1/(n + 1), and for arbitrary real functions on the group. No axioms.
+    checked: 2026-12-29
+
+thm:eac-oscillation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_valuedCompletion_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.hasOscillation_of_extremelyAmenable, Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_of_hasOscillation]
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The two implications for a homomorphism with dense image into a normed group, which
+      need not be complete; the second one does not need a countable group. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+
+prop:eac-g-delta:
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.isOpen_oscGood, Papers.NiemiecUniversalGroups260925151v1.isGδ_hasOscillation]
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The two assertions, for the space of all real functions on the group. No axioms beyond
+      Lean's.
+    checked: 2026-12-29
+
+lem:eac-characters:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_independent_characters
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: [Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_unbounded, Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_bounded]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The two cases. In the first one the points x_q are arbitrary; in the second one the
+      approximations are exact. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:eac-torus:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_torus_seminorm
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+
+lem:eac-variance:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_sum_sq_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The proof in Lean is by induction on m. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+cor:eac-point:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_concentrated_point
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The finite group need not be Abelian. No axioms beyond Lean's.
+    checked: 2026-12-29
+
+prop:eac-approximation:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.exists_value_near
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      With η = 1/(n + 1). No axioms beyond Lean's.
+    checked: 2026-12-29
+
+thm:eac-melleray-tsankov:
+  - decl: Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No axioms beyond Lean's.
+    checked: 2026-12-29
+  - decl: Papers.NiemiecUniversalGroups260925151v1.dense_isGδ_hasOscillation
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The same set described by the oscillation condition. No axioms beyond Lean's.
+    checked: 2026-12-29

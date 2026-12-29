@@ -34,10 +34,10 @@ run again, by hand:
   date: 2026-12-29 00:37 UTC
 
 run again, by hand:
-  NiemiecUniversalGroups260925151v1 : 90 of 90 printed together (lean exit code 0)
+  NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   commit: 846924398b2452b11d0236d641fa1370df594e3f
   lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-  date: 2026-12-29 01:54 UTC
+  date: 2026-12-29 02:13 UTC
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -56,6 +56,10 @@ run again, by hand:
 | `22-topological-groups/11-compact-by-abelian-groups` | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/12-structure-moore-groups` | 55 | 55 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/13-moore-groups-projective-limits` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/14-construction-universal-valued-groups` | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/15-concentration-whirly-amenability` | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/16-pathological-submeasures-exotic-groups` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/17-extremely-amenable-completions` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 45 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -152,6 +156,26 @@ No problems.
 
 
 ## `22-topological-groups/13-moore-groups-projective-limits`
+
+No problems.
+
+
+## `22-topological-groups/14-construction-universal-valued-groups`
+
+No problems.
+
+
+## `22-topological-groups/15-concentration-whirly-amenability`
+
+No problems.
+
+
+## `22-topological-groups/16-pathological-submeasures-exotic-groups`
+
+No problems.
+
+
+## `22-topological-groups/17-extremely-amenable-completions`
 
 No problems.
 

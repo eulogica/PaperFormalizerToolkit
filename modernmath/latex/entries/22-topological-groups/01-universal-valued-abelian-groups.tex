@@ -69,7 +69,12 @@ This entry contains:
   metric (Corollary~\ref{cor:uvg-urysohn}).
 \end{itemize}
 The results of this entry are formalised in Lean in the PaperFormalizer toolkit, and
-each statement links to its declaration.
+each statement links to its declaration. The published results on which it rests are
+proved in four other sections: Niemiec's theorems in Section~\ref{sec:nug-construction},
+the theorems on concentration of measure and whirly amenability in
+Section~\ref{sec:cwa-concentration}, the theorems on submeasures and exotic groups in
+Section~\ref{sec:pse-exotic}, and the theorem of Melleray and Tsankov in
+Section~\ref{sec:eac-completions}.
 
 \subsection{Valued Abelian groups}\label{sec:uvg-valued-groups}
 
@@ -192,6 +197,11 @@ properties.
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299}{\texttt{Papers.NiemiecUniversalGroups260925151v1.exists\_niemiecFamily}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207}{\texttt{Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Basic.lean#L109-L119}{\texttt{Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L35-L43}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization}}.
 \end{theorem}
 
+\begin{proof}
+\uses{thm:nug-characterisation, prop:nug-descriptions}
+This is Theorem~\ref{thm:nug-characterisation}. There the group is described by an extension property. By Proposition~\ref{prop:nug-descriptions} this description is equivalent to the properties (1)--(4).
+\end{proof}
+
 \begin{remark}[Niemiec's formulation]\label{rem:uvg-niemiec-formulation}
 \uses{thm:uvg-niemiec-characterisation}
 This is the form of Niemiec's theorem used in
@@ -238,6 +248,11 @@ embedding.
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T2.lean#L33-L39}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty}}.
 \end{theorem}
 
+\begin{proof}
+\uses{thm:nug-extension}
+This is Theorem~\ref{thm:nug-extension}.
+\end{proof}
+
 \begin{proposition}[Niemiec's criterion {\cite[Proposition~3.10(C)]{NiemiecValuedGroups2013}}]\label{prop:uvg-approximate-criterion}
 \uses{def:uvg-niemiec-group, def:uvg-classes, def:uvg-admissible, def:uvg-almost-isometry, def:uvg-completion}
 Let $Q$ be an admissible set and let $(G,p)$ be a countable $Q$-valued Abelian group in
@@ -257,6 +272,11 @@ Then $\widehat{(G,p)}$ is isometrically group-isomorphic to $\mathbb{G}_r(N)$.
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T3.lean#L33-L39}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization}}.
 \end{proposition}
 
+\begin{proof}
+\uses{thm:nug-criterion}
+This is Theorem~\ref{thm:nug-criterion}.
+\end{proof}
+
 \begin{lemma}[Amalgamation {\cite[Lemma~2.19]{NiemiecValuedGroups2013}}]\label{lem:uvg-amalgamation}
 \uses{def:uvg-classes}
 Let $(G_i,p_i)\in\mathfrak{G}_r(N)$ for $i\in\{0,1,2\}$ and let
@@ -271,6 +291,11 @@ then $G$ can be taken finite.
 % lean-link
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165}{\texttt{Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Amalgamation.lean#L29-L53}{\texttt{Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation}}.
 \end{lemma}
+
+\begin{proof}
+\uses{lem:nug-amalgamation}
+This is Lemma~\ref{lem:nug-amalgamation}.
+\end{proof}
 
 \subsection{Amenability and extreme amenability}\label{sec:uvg-dynamics}
 
@@ -424,6 +449,11 @@ subset of $\mathfrak{M}_\infty(G)$.
 % lean-link
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498}{\texttt{Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T4.lean#L31-L35}{\texttt{Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion}}.
 \end{theorem}
+
+\begin{proof}
+\uses{thm:eac-melleray-tsankov}
+This is Theorem~\ref{thm:eac-melleray-tsankov}.
+\end{proof}
 
 \begin{remark}[Completions]\label{rem:uvg-completion-formulation}
 \uses{thm:uvg-melleray-tsankov}
@@ -761,12 +791,22 @@ L\'evy sequence (see \cite[Example~3.3]{PestovSchneider2017}).
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371}{\texttt{Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L211-L225}{\texttt{Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration}}.
 \end{theorem}
 
+\begin{proof}
+\uses{thm:cwa-talagrand}
+This is Theorem~\ref{thm:cwa-talagrand}.
+\end{proof}
+
 \begin{theorem}[{\cite[Remark~1.4]{GlasnerTsirelsonWeiss2005}}]\label{thm:uvg-levy-whirly}
 \uses{def:uvg-levy-group, def:uvg-whirly-amenable}
 Every L\'evy group is whirly amenable.
 % lean-link
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297}{\texttt{Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable}}.
 \end{theorem}
+
+\begin{proof}
+\uses{thm:cwa-levy}
+This is Theorem~\ref{thm:cwa-levy}.
+\end{proof}
 
 \begin{theorem}[{\cite[Theorem~4.2]{CodenottiLupiniNiemiec2026}}]\label{thm:uvg-levy}
 \uses{def:uvg-niemiec-group, def:uvg-levy-group}
@@ -870,6 +910,11 @@ topological group is whirly amenable.
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L77-L88}{\texttt{Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L135-L158}{\texttt{Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable\_of\_amenable\_of\_exotic}}.
 \end{theorem}
 
+\begin{proof}
+\uses{thm:cwa-exotic}
+This is Theorem~\ref{thm:cwa-exotic}.
+\end{proof}
+
 \begin{definition}[Submeasures]\label{def:uvg-submeasure}
 \uses{}
 A \emph{submeasure} on a Boolean algebra $\mathcal{B}$ is a function
@@ -905,6 +950,11 @@ There is a non-zero pathological submeasure on a countable Boolean algebra (see 
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L30-L32}{\texttt{Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists}}.
 \end{theorem}
 
+\begin{proof}
+\uses{thm:pse-herer-christensen}
+This is Theorem~\ref{thm:pse-herer-christensen}.
+\end{proof}
+
 \begin{theorem}[Schneider--Solecki {\cite[Theorem~5.5]{SchneiderSolecki2025}}]\label{thm:uvg-schneider-solecki}
 \uses{def:uvg-l-zero, def:uvg-strongly-exotic}
 If $\varphi$ is a pathological submeasure and $N\geq 2$, then the group
@@ -912,6 +962,11 @@ $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$ is strongly exotic.
 % lean-link
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453}{\texttt{Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L43-L46}{\texttt{Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity}}.
 \end{theorem}
+
+\begin{proof}
+\uses{thm:pse-schneider-solecki}
+This is Theorem~\ref{thm:pse-schneider-solecki}.
+\end{proof}
 
 \begin{proposition}[{\cite[Fact~4.4]{CodenottiLupiniNiemiec2026}}]\label{prop:uvg-l-zero-properties}
 \uses{def:uvg-l-zero, def:uvg-submeasure, def:uvg-strongly-exotic, def:uvg-class-o-zero}
@@ -1145,6 +1200,11 @@ with the metric $d_p$, is isometric to $\mathbb{U}_r$.
 % lean-link
 \par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecGroup\_urysohnSpecification}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry\_holds}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnIsometry.lean#L36-L38}{\texttt{Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry}}.
 \end{theorem}
+
+\begin{proof}
+\uses{thm:nug-urysohn}
+This is Theorem~\ref{thm:nug-urysohn}.
+\end{proof}
 
 \begin{corollary}[{\cite[Corollary~5.4]{CodenottiLupiniNiemiec2026}}]\label{cor:uvg-urysohn}
 \uses{def:uvg-urysohn, def:uvg-monothetic, def:uvg-levy-group, def:uvg-strongly-exotic}

@@ -23,6 +23,18 @@
 'Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_equiv_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_independent_characters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_unbounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.gamma_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.torsion_classOZero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.codedEmbeddingConditions' depends on axioms: [propext,
@@ -33,6 +45,18 @@
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.formalExpressions' depends on axioms: [propext, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_isometric_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_approximate_compact_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_better_compact_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_compact_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -41,18 +65,75 @@
 'Papers.NiemiecUniversalGroups260925151v1.concentrationFunction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_concentrated_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Amenable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.ExtremelyAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Monothetic' depends on axioms: [propext]
 'Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators' depends on axioms: [propext]
+'Papers.NiemiecUniversalGroups260925151v1.exists_continuous_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_extension_of_seminorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_seminorm_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension.hasFiniteExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasFiniteExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_better_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.hasApproximateExtension_of_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.dense_isGδ_hasOscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_torus_seminorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_value_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_valuedCompletion_iff' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_class_amalgam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_class_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.glueSeminorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_diag_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_le_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.finiteValue_inClassZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension_two' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds' depends on axioms: [propext,
@@ -61,13 +142,57 @@
 'Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_integral_abs_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.levyWhirlyExtremeImplications_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasPointExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsKatetov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification.hasPointExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_isometryEquiv_extending' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.InNormedClass.of_denseRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.hasFiniteExtension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_universalGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.universalGroupSpecification_of_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasOscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.OscGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_of_hasOscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.hasOscillation_of_extremelyAmenable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.isGδ_hasOscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.isOpen_oscGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.Pathological.nonzeroPathological_submeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.Pathological.one_le_cost_univ' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds' depends on axioms: [propext,
@@ -76,8 +201,18 @@
 'Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.four_mul_lintegral_min_inv_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.lintegral_hammingExp_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.pi_measureReal_far_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.Exotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.StronglyExotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_round_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.BooleanSubmeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.NonzeroPathologicalSubmeasure' depends on axioms: [propext,
  Classical.choice,
@@ -86,19 +221,64 @@
 'Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.fixedSpace_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.isSubmodular_fixedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.norm_sub_starProjection_fixedSpace_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.starProjection_fixedSpace_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.trivial_of_isometric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsSubmodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.exists_additive_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.top_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.pathological_additive_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.pathological_exists_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.amenable_of_denseFiniteOrder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_mod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_torsion_enlargement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_invariantMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_locally_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exists_unitarization' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.HasPointExtension.urysohnSpecification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -136,6 +316,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable.extremelyAmenable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.exoticWhirlyImplications_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.NiemiecUniversalGroups260925151v1.measure_fixedPoints_eq_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic' depends on axioms: [propext,

@@ -4910,17 +4910,95 @@
    "end": 107,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L105-L107"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean",
+   "line": 29,
+   "end": 33,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L29-L33"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension.hasFiniteExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean",
+   "line": 321,
+   "end": 358,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L321-L358"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.HasFiniteExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean",
+   "line": 21,
+   "end": 24,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L21-L24"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.HasOscillation": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 84,
+   "end": 85,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L84-L85"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.HasPointExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean",
+   "line": 26,
+   "end": 28,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L26-L28"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.HasPointExtension.urysohnSpecification": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean",
+   "line": 19,
+   "end": 35,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L19-L35"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.InNormedClass.of_denseRange": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
+   "line": 26,
+   "end": 54,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L26-L54"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.InValuedClass": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean",
    "line": 49,
    "end": 51,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L49-L51"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.IsKatetov": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean",
+   "line": 20,
+   "end": 21,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L20-L21"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
    "line": 395,
    "end": 453,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.IsSubmodular": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean",
+   "line": 24,
+   "end": 27,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L24-L27"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.exists_additive_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean",
+   "line": 47,
+   "end": 112,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L47-L112"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.IsSubmodular.top_eq_zero": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean",
+   "line": 284,
+   "end": 291,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L284-L291"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_equiv_of_finite": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/BackAndForth.lean",
+   "line": 167,
+   "end": 197,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/BackAndForth.lean#L167-L197"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_isometric_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean",
+   "line": 188,
+   "end": 226,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L188-L226"
   },
   "Papers.NiemiecUniversalGroups260925151v1.LevyGroup": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean",
@@ -4951,6 +5029,24 @@
    "line": 44,
    "end": 50,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L44-L50"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.OscGood": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 31,
+   "end": 34,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L31-L34"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.Pathological.nonzeroPathological_submeasure": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean",
+   "line": 187,
+   "end": 223,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L187-L223"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.Pathological.one_le_cost_univ": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean",
+   "line": 93,
+   "end": 121,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L93-L121"
   },
   "Papers.NiemiecUniversalGroups260925151v1.QValued": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean",
@@ -4988,6 +5084,12 @@
    "end": 119,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Basic.lean#L109-L119"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.hasFiniteExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
+   "line": 188,
+   "end": 194,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L188-L194"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
    "line": 198,
@@ -4999,6 +5101,12 @@
    "line": 34,
    "end": 44,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Urysohn.lean#L34-L44"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification.hasPointExtension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean",
+   "line": 71,
+   "end": 118,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L71-L118"
   },
   "Papers.NiemiecUniversalGroups260925151v1.Value": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean",
@@ -5048,6 +5156,12 @@
    "end": 51,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L45-L51"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.dense_isG\u03b4_hasOscillation": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean",
+   "line": 465,
+   "end": 488,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L465-L488"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean",
    "line": 348,
@@ -5078,11 +5192,167 @@
    "end": 45,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/PaperResultAnchors.lean#L36-L45"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_approximate_compact_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean",
+   "line": 67,
+   "end": 102,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L67-L102"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_better_compact_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean",
+   "line": 107,
+   "end": 145,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L107-L145"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_better_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean",
+   "line": 250,
+   "end": 317,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L250-L317"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_class_amalgam": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 255,
+   "end": 305,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L255-L305"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_class_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 311,
+   "end": 329,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L311-L329"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_compact_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean",
+   "line": 149,
+   "end": 183,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L149-L183"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_concentrated_point": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean",
+   "line": 92,
+   "end": 132,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L92-L132"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_continuous_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean",
+   "line": 255,
+   "end": 344,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L255-L344"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_extension_of_seminorm": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean",
+   "line": 26,
+   "end": 52,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L26-L52"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean",
+   "line": 136,
+   "end": 266,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L136-L266"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension_two": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean",
+   "line": 272,
+   "end": 333,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L272-L333"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_independent_characters": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean",
+   "line": 674,
+   "end": 695,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L674-L695"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_bounded": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean",
+   "line": 628,
+   "end": 661,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L628-L661"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_unbounded": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean",
+   "line": 360,
+   "end": 411,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L360-L411"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_integral_abs_sub_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean",
+   "line": 40,
+   "end": 120,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L40-L120"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_invariantMean": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean",
+   "line": 98,
+   "end": 148,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L98-L148"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_isometryEquiv_extending": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean",
+   "line": 187,
+   "end": 241,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L187-L241"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_locally_bounded": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean",
+   "line": 253,
+   "end": 292,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L253-L292"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_mod_bound": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean",
+   "line": 68,
+   "end": 103,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L68-L103"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
    "line": 284,
    "end": 299,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_round_norm": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/RoundValues.lean",
+   "line": 143,
+   "end": 190,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/RoundValues.lean#L143-L190"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_seminorm_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean",
+   "line": 143,
+   "end": 241,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L143-L241"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_sum_sq_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean",
+   "line": 20,
+   "end": 85,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L20-L85"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_torsion_enlargement": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean",
+   "line": 123,
+   "end": 196,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L123-L196"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_torus_seminorm": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean",
+   "line": 75,
+   "end": 208,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L75-L208"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_unitarization": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean",
+   "line": 170,
+   "end": 242,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Unitarization.lean#L170-L242"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_universalGroup": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
+   "line": 246,
+   "end": 270,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L246-L270"
   },
   "Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean",
@@ -5090,11 +5360,35 @@
    "end": 62,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L58-L62"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.exists_value_near": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean",
+   "line": 220,
+   "end": 410,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L220-L410"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.exoticWhirlyImplications_holds": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean",
+   "line": 161,
+   "end": 162,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L161-L162"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.exponentCondition": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean",
    "line": 95,
    "end": 98,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L95-L98"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_of_hasOscillation": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 294,
+   "end": 421,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L294-L421"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_valuedCompletion_iff": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean",
+   "line": 435,
+   "end": 438,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L435-L438"
   },
   "Papers.NiemiecUniversalGroups260925151v1.finiteExponent_classOZero": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/T10.lean",
@@ -5108,11 +5402,23 @@
    "end": 291,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/HalfExtension.lean#L286-L291"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.fixedSpace_sup": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 133,
+   "end": 141,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L133-L141"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.formalExpressions": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean",
    "line": 29,
    "end": 29,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L29-L29"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.four_mul_lintegral_min_inv_mul_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean",
+   "line": 33,
+   "end": 85,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L33-L85"
   },
   "Papers.NiemiecUniversalGroups260925151v1.gammaDirectSum": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean",
@@ -5186,6 +5492,48 @@
    "end": 498,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.glueSeminorm": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 39,
+   "end": 66,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L39-L66"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_diag_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 85,
+   "end": 86,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L85-L86"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inl": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 91,
+   "end": 98,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L91-L98"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inr": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 103,
+   "end": 110,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L103-L110"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_le_add": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean",
+   "line": 80,
+   "end": 81,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L80-L81"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.hasApproximateExtension_of_dense": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean",
+   "line": 147,
+   "end": 239,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L147-L239"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.hasOscillation_of_extremelyAmenable": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 106,
+   "end": 290,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L106-L290"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.invariantValueTopology": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean",
    "line": 41,
@@ -5209,6 +5557,42 @@
    "line": 52,
    "end": 124,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L52-L124"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.isG\u03b4_hasOscillation": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 89,
+   "end": 96,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L89-L96"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.isOpen_oscGood": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean",
+   "line": 38,
+   "end": 80,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L38-L80"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.isSubmodular_fixedSpace": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 198,
+   "end": 234,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L198-L234"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.levyWhirlyExtremeImplications_holds": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean",
+   "line": 301,
+   "end": 302,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L301-L302"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.lintegral_hammingExp_mul_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean",
+   "line": 131,
+   "end": 223,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L131-L223"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.measure_fixedPoints_eq_one": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean",
+   "line": 37,
+   "end": 57,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L37-L57"
   },
   "Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/T3.lean",
@@ -5294,6 +5678,12 @@
    "end": 40,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T9.lean#L32-L40"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.norm_sub_starProjection_fixedSpace_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 238,
+   "end": 288,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L238-L288"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean",
    "line": 30,
@@ -5305,6 +5695,24 @@
    "line": 229,
    "end": 231,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.pathological_additive_eq_zero": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean",
+   "line": 177,
+   "end": 280,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L177-L280"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.pathological_exists_cover": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean",
+   "line": 123,
+   "end": 172,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmodularMeasures.lean#L123-L172"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.pi_measureReal_far_le": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean",
+   "line": 228,
+   "end": 295,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L228-L295"
   },
   "Papers.NiemiecUniversalGroups260925151v1.propertiesOfSubmeasureGroup": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/T10.lean",
@@ -5324,6 +5732,12 @@
    "end": 52,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L51-L52"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.starProjection_fixedSpace_sup": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 170,
+   "end": 185,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L170-L185"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.submeasureGroup": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean",
    "line": 299,
@@ -5336,6 +5750,12 @@
    "end": 46,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L43-L46"
   },
+  "Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity_holds": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 457,
+   "end": 461,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L457-L461"
+  },
   "Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean",
    "line": 76,
@@ -5347,6 +5767,18 @@
    "line": 100,
    "end": 113,
    "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CodeExtension.lean#L100-L113"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.trivial_of_isometric": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean",
+   "line": 293,
+   "end": 319,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L293-L319"
+  },
+  "Papers.NiemiecUniversalGroups260925151v1.universalGroupSpecification_of_extension": {
+   "file": "Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean",
+   "line": 158,
+   "end": 170,
+   "url": "https://github.com/eulogica/PaperFormalizerToolkit/blob/846924398b2452b11d0236d641fa1370df594e3f/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L158-L170"
   },
   "Papers.NiemiecUniversalGroups260925151v1.urysohnMonotheticLevyStronglyExotic": {
    "file": "Papers/NiemiecUniversalGroups260925151v1/T15.lean",
