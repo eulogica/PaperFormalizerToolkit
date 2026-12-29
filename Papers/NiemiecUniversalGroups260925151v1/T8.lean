@@ -86,7 +86,7 @@ lemma hamming_uniform_productLaw (A : Type u) [Finite A] [Nonempty A]
   rw [hp, Measure.pi_pi]
 
 -- @node: finiteUniform_hamming_gaussian
-/-- Assume [the discrete product concentration bounds](hyp:hc), and take
+/-- Take
 [a nonempty finite alphabet](hyp:A), [a positive tuple length](hyp:m),
 [a nonnegative integer concentration parameter n](hyp:n), and
 [a bijection from these tuples to a nonempty finite metric space](hyp:e).
@@ -97,7 +97,7 @@ then at [a nonnegative radius epsilon](hyp:ε) that [is positive](hyp:hε),
 [the concentration function of the uniform Borel probability measure on the metric space
 is at most twice the exponential of minus epsilon squared times n](goal). -/
 lemma finiteUniform_hamming_gaussian
-    (hc : DiscreteProductConcentration.{u}) (A : Type u) [Finite A] [Nonempty A]
+    (A : Type u) [Finite A] [Nonempty A]
     {Y : Type u} [MetricSpace Y] [Finite Y] [Nonempty Y]
     (m : ℕ+) (n : ℕ) (e : (Fin (m : ℕ) → A) ≃ Y)
     (D : ℝ) (hD : 0 < D)
@@ -127,14 +127,13 @@ lemma finiteUniform_hamming_gaussian
   have hf : Measurable f := by fun_prop
   have hmap : Measure.map f (ν m) = uniformOn (Set.univ : Set Y) :=
     finiteUniform_map_equiv (show HammingPower A m ≃ Y from e) hf
-  exact hamming_pushforward_gaussian_bound hc A (uniformOn Set.univ) ν
+  exact hamming_pushforward_gaussian_bound A (uniformOn Set.univ) ν
     (hamming_uniform_productLaw A) (uniformOn Set.univ) m n f hf hmap D hD hdist hdim ε hε
 
 -- @node: thm:niemiec-groups-are-levy
 /-- For a family of abelian groups with group norms, assume
-[Niemiec's existence and uniqueness characterization](hyp:niemiecCharacterization_of_gate),
-[his extension property for homomorphisms](hyp:niemiecExtensionProperty_of_gate), and
-[the discrete product concentration bounds](hyp:hconcentration). For
+[Niemiec's existence and uniqueness characterization](hyp:niemiecCharacterization_of_gate) and
+[his extension property for homomorphisms](hyp:niemiecExtensionProperty_of_gate). For
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the corresponding normed group is a Polish topological group with an invariant metric
@@ -145,7 +144,6 @@ theorem niemiecLevy
     (niemiecCharacterization_of_gate : niemiecCharacterization U v)
     (niemiecExtensionProperty_of_gate :
       niemiecExtensionProperty U v niemiecCharacterization_of_gate)
-    (hconcentration : DiscreteProductConcentration.{u})
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     LevyGroup (WithValue (U r N) (v r N)) := by
   classical
@@ -199,7 +197,7 @@ theorem niemiecLevy
     obtain ⟨_, m, D, hD, hdim, e, _, hdist⟩ := hstep n
     let A := K n ⊔ AddSubgroup.zmultiples (a n)
     have : Finite A := finite_adjoin_finiteOrder (K n) (a n) (ha n)
-    exact finiteUniform_hamming_gaussian hconcentration A m n e.toEquiv D hD
+    exact finiteUniform_hamming_gaussian A m n e.toEquiv D hD
       hdist hdim ε hε
   have hseq := levySequence_of_gaussian_bound (fun n ↦ K (n + 1))
     (fun n ↦ μ (n + 1)) hgauss

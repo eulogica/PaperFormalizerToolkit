@@ -1,6 +1,6 @@
 module
 
-public import Papers.NiemiecUniversalGroups260925151v1.Helpers.SubmeasurePrimitives
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.SubmeasureExoticity
 public import Mathlib.Analysis.SpecificLimits.Basic
 
 /-! The four properties of the actual Boolean-partition submeasure completion. -/
@@ -17,27 +17,6 @@ namespace Papers.NiemiecUniversalGroups260925151v1
 universe u v
 open TopologicalSpace Filter
 open scoped NNReal ENNReal Topology
-
--- @node: booleanSteps_countable
-/-- [The group of Boolean step functions with values modulo a nonzero integer on a countable
-Boolean algebra is countable](goal). -/
-lemma booleanSteps_countable {B : Type u} [BooleanAlgebra B] [Countable B]
-    (N : ℕ) [NeZero N] : Countable (booleanSteps B N) := by
-  classical
-  have cells (s : booleanSteps B N) (c : ZMod N) :
-      ∃ b : B, ∀ χ, s.val χ = c ↔ χ b = true := by
-    obtain ⟨t, ht, hp⟩ := booleanSteps_finite_partition N s
-    exact hp (fun x ↦ x = c)
-  let code (s : booleanSteps B N) (c : ZMod N) : B := Classical.choose (cells s c)
-  apply Function.Injective.countable (f := code)
-  intro s t hst
-  apply Subtype.ext
-  funext χ
-  have hs := (Classical.choose_spec (cells s (s.val χ)) χ).mp rfl
-  have he : code s (s.val χ) = code t (s.val χ) := congrFun hst (s.val χ)
-  rw [show Classical.choose (cells s (s.val χ)) =
-    Classical.choose (cells t (s.val χ)) from he] at hs
-  exact ((Classical.choose_spec (cells t (s.val χ)) χ).mpr hs).symm
 
 -- @node: constantStep_support
 /-- If [a constant residue is nonzero](hyp:hc), [the support of its constant Boolean step
@@ -106,26 +85,6 @@ lemma submeasureGroup_exponent {B : Type u} [BooleanAlgebra B]
     rw [hs]
     simp
 
--- @node: submeasureGroup_complete_separable
-/-- If [the submeasure is nonzero and pathological on a countable Boolean algebra](hyp:hφ) and
-[the exponent parameter is at least two](hyp:hN),
-[the submeasure group is completely metrizable and separable](goal). -/
-lemma submeasureGroup_complete_separable {B : Type u} [BooleanAlgebra B]
-    (φ : BooleanSubmeasure B) (hφ : NonzeroPathologicalSubmeasure φ)
-    (N : ℕ) (hN : SubmeasureExponentParameter N) :
-    IsCompletelyMetrizableSpace (submeasureGroup φ N) ∧
-      SeparableSpace (submeasureGroup φ N) := by
-  have : NeZero N := ⟨by unfold SubmeasureExponentParameter at hN; omega⟩
-  have : Countable B := hφ.1
-  have : Countable (SubmeasureSteps φ N) := booleanSteps_countable N
-  haveI : Countable (SeparationQuotient (SubmeasureSteps φ N)) := by
-    change Countable (Quotient _)
-    infer_instance
-  change IsCompletelyMetrizableSpace
-      (UniformSpace.Completion (SeparationQuotient (SubmeasureSteps φ N))) ∧
-    SeparableSpace (UniformSpace.Completion (SeparationQuotient (SubmeasureSteps φ N)))
-  exact ⟨inferInstance, inferInstance⟩
-
 -- @node: finiteExponent_classOZero
 /-- If [N is positive](hyp:hN) and [N times every element of an abelian group is zero](hyp:h),
 [every group value has sublinear growth along integer multiples](goal). -/
@@ -144,15 +103,11 @@ lemma finiteExponent_classOZero {A : Type*} [AddCommGroup A]
   · exact tendsto_natCast_atTop_atTop
 
 -- @node: prop:properties-of-g-n
-/-- Assume [a nonzero pathological submeasure exists](hyp:pathologicalSubmeasureExists_of_gate)
-and [the strong exoticness result for submeasure groups](hyp:submeasureGroupStrongExoticity_of_gate).
-For [a nonzero pathological submeasure on a countable Boolean algebra](hyp:hφ) and
+/-- For [a nonzero pathological submeasure on a countable Boolean algebra](hyp:hφ) and
 [an exponent N at least two](hyp:hN), [the resulting group is completely metrizable,
 separable, and strongly exotic, its constant-function map is a closed embedding, N kills
 every element, and its norm grows sublinearly along integer multiples](goal). -/
 theorem propertiesOfSubmeasureGroup
-    (pathologicalSubmeasureExists_of_gate : pathologicalSubmeasureExists.{u})
-    (submeasureGroupStrongExoticity_of_gate : submeasureGroupStrongExoticity.{u, v})
     {B : Type u} [BooleanAlgebra B] (φ : BooleanSubmeasure B)
     (hφ : NonzeroPathologicalSubmeasure φ) (N : ℕ) (hN : SubmeasureExponentParameter N) :
     (IsCompletelyMetrizableSpace (submeasureGroup φ N) ∧
@@ -163,7 +118,7 @@ theorem propertiesOfSubmeasureGroup
       ClassOZero (submeasureGroup φ N) (normAddGroupNorm (submeasureGroup φ N))) := by
   refine ⟨submeasureGroup_complete_separable φ hφ N hN,
     submeasureConstantMap_closedEmbedding φ hφ N hN,
-    submeasureGroupStrongExoticity_of_gate B φ N hφ hN,
+    submeasureGroupStrongExoticity_holds B φ N hφ hN,
     submeasureGroup_exponent φ N, ?_⟩
   exact finiteExponent_classOZero _ N
     (by unfold SubmeasureExponentParameter at hN; omega) (submeasureGroup_exponent φ N)

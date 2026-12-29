@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ProductConcentration
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.LevyPowers
 public import Mathlib.Analysis.SpecialFunctions.Exp
 
@@ -94,10 +95,7 @@ lemma exists_levy_power_dimension (D : ℝ) (hD : 0 < D) (n : ℕ) :
   apply (le_div_iff₀ (sq_pos_of_pos hD)).mpr
   exact hk.le.trans (by exact_mod_cast Nat.le_succ k)
 
-/-- Assume [every family of Hamming product laws on a countable discrete probability space has
-concentration at positive radius r in dimension k is at most twice the exponential of
-minus r squared times k, and fixed-positive-radius neighborhoods of measurable sets of
-probability at least one half have probabilities tending to one](hyp:hc), and let
+/-- Let
 [ν be probability measures on all positive finite Hamming powers](hyp:ν) that
 [are product laws of the base probability measure](hyp:hlaw).
 If a map from the m-coordinate power to a metric probability space
@@ -109,7 +107,6 @@ If a map from the m-coordinate power to a metric probability space
 times n](goal). -/
 -- @node: hamming_pushforward_gaussian_bound
 lemma hamming_pushforward_gaussian_bound
-    (hc : DiscreteProductConcentration.{u})
     (X : Type u) [Countable X] [MeasurableSpace X] [DiscreteMeasurableSpace X]
     (μ : Measure X) [IsProbabilityMeasure μ]
     (ν : ∀ m : ℕ+, @Measure (HammingPower X m) (borel (HammingPower X m)))
@@ -128,7 +125,7 @@ lemma hamming_pushforward_gaussian_bound
   let : BorelSpace (HammingPower X m) := ⟨rfl⟩
   let δ : ℝ≥0 := ⟨(ε : ℝ) / D, div_nonneg ε.coe_nonneg hD.le⟩
   have hδ : 0 < δ := div_pos (show (0 : ℝ) < ε from hε) hD
-  have hprod := (hc X μ ν hlaw).1 m δ hδ
+  have hprod := (discreteProductConcentration_holds X μ ν hlaw).1 m δ hδ
   have hcompare := concentrationFunction_le_of_pushforward_dist_le
     (ν m) η f hf hmap D hD hdist ε hε
   calc
@@ -145,10 +142,7 @@ lemma hamming_pushforward_gaussian_bound
       rw [heq]
       linarith
 
-/-- Assume [every family of Hamming product laws on a countable discrete probability space has
-concentration at positive radius r in dimension k is at most twice the exponential of
-minus r squared times k, and fixed-positive-radius neighborhoods of measurable sets of
-probability at least one half have probabilities tending to one](hyp:hc), with
+/-- Take
 [base probability measures indexed by n](hyp:μ) and
 [probability measures on their finite Hamming powers](hyp:ν) that
 [are the corresponding product laws](hyp:hlaw). For
@@ -161,7 +155,6 @@ where [these factors are positive](hyp:hD) and
 Then [the target spaces and measures form a Lévy sequence](goal). -/
 -- @node: levySequence_of_hamming_realizations
 lemma levySequence_of_hamming_realizations
-    (hc : DiscreteProductConcentration.{u})
     (X : ℕ → Type u) [∀ n, Countable (X n)] [∀ n, MeasurableSpace (X n)]
     [∀ n, DiscreteMeasurableSpace (X n)]
     (μ : ∀ n, Measure (X n)) [∀ n, IsProbabilityMeasure (μ n)]
@@ -182,7 +175,7 @@ lemma levySequence_of_hamming_realizations
     (hdim : ∀ n : ℕ, (n : ℝ) ≤ (m n : ℕ) / D n ^ 2) : LevySequence Y η := by
   apply levySequence_of_gaussian_bound Y η
   intro ε hε n
-  exact hamming_pushforward_gaussian_bound hc (X n) (μ n) (ν n) (hlaw n)
+  exact hamming_pushforward_gaussian_bound (X n) (μ n) (ν n) (hlaw n)
     (η n) (m n) n (f n) (hf n) (hmap n) (D n) (hD n) (hdist n) (hdim n) ε hε
 
 end Papers.NiemiecUniversalGroups260925151v1

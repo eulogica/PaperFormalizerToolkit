@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AmalgamationProof
 public import Papers.NiemiecUniversalGroups260925151v1.T3
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Amalgamation
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeValues
@@ -28,10 +29,9 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
 
 -- @node: thm:generic-metric-completion-is-isomorphic-to-niemiecs-universal-group
 /-- For a family of abelian groups with group norms, assume
-[Niemiec's characterization of the family](hyp:niemiecCharacterization_of_gate),
+[Niemiec's characterization of the family](hyp:niemiecCharacterization_of_gate) and
 [Niemiec's characterization by approximate
-extension](hyp:niemiecApproximateCharacterization_of_gate)
-and [amalgamation of valued groups](hyp:valuedAmalgamation_of_gate). For
+extension](hyp:niemiecApproximateCharacterization_of_gate). For
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the invariant values on the designated countable group whose completions are isometrically
@@ -41,12 +41,11 @@ theorem genericCompletionIsNiemiec
     (niemiecCharacterization_of_gate : niemiecCharacterization U v)
     (niemiecApproximateCharacterization_of_gate :
       niemiecApproximateCharacterization U v niemiecCharacterization_of_gate)
-    (valuedAmalgamation_of_gate : valuedAmalgamation.{u})
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     Dense (NiemiecCompletionValues U v r N) ∧
       NiemiecCompletionValues U v r N ∈ residual (invariantValues (gammaFraisse N) r) :=
   by
-    have ha := valuedAmalgamation_universe_down valuedAmalgamation_of_gate
+    have ha := valuedAmalgamation_holds.{0}
     obtain ⟨hd, hres⟩ := dense_residual_satisfiesCodedExtensionTests ha r hr N hN
     have hsub : {lam : invariantValues (gammaFraisse N) r |
         SatisfiesCodedExtensionTests r N lam} ⊆ NiemiecCompletionValues U v r N := by

@@ -54,18 +54,21 @@ lemma finiteSubgroup_invariantProbability
     change f ((g : G) +ᵥ ((k : G) +ᵥ x₀)) = f (((g + k : K) : G) +ᵥ x₀)
     rw [AddSubgroup.coe_add, add_vadd])
 
--- @node: amenable_of_denseFiniteOrder
-/-- For [a commutative topological additive group with a countable neighborhood basis at
-each point](hyp:G), if [the elements of finite additive order are dense](hyp:hd), then
-[every continuous action on a nonempty compact Hausdorff space admits an invariant
-regular Borel probability measure, so the group is amenable](goal). -/
-lemma amenable_of_denseFiniteOrder
-    (G : Type u) [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
-    [FirstCountableTopology G]
-    (hd : Dense {g : G | IsOfFinAddOrder g}) : Amenable.{u, v} G := by
+-- @node: amenable_of_denseFiniteApproximation
+/-- For [a topological additive group with a countable neighborhood basis at each
+point](hyp:G) and [a dense subset](hyp:hd), if [for every continuous action on a nonempty compact
+Hausdorff space and every finite subset of the dense set there is a probability measure for which
+the integrals of continuous functions are unchanged by the elements of the finite set](hyp:h),
+then [the group is amenable](goal). -/
+lemma amenable_of_denseFiniteApproximation
+    (G : Type u) [AddGroup G] [TopologicalSpace G] [FirstCountableTopology G]
+    {T : Set G} (hd : Dense T)
+    (h : ∀ (X : Type v) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Nonempty X]
+      [MeasurableSpace X] [BorelSpace X] [AddAction G X] [ContinuousVAdd G X] (s : Finset G),
+      (s : Set G) ⊆ T → ∃ μ : ProbabilityMeasure X, ∀ g ∈ s, ∀ f : C(X, ℝ),
+        ∫ x : X, f (g +ᵥ x) ∂μ = ∫ x, f x ∂μ) : Amenable.{u, v} G := by
   classical
   intro X _ _ _ _ _ _ _ _
-  let T := AddCommGroup.torsion G
   let S (i : T × C(X, ℝ)) : Set (ProbabilityMeasure X) :=
     {μ | ∫ x, i.2 ((i.1 : G) +ᵥ x) ∂μ = ∫ x, i.2 x ∂μ}
   have hclosed (i : T × C(X, ℝ)) : IsClosed (S i) := by
@@ -73,22 +76,12 @@ lemma amenable_of_denseFiniteOrder
     exact isClosed_eq (ProbabilityMeasure.continuous_integral_continuousMap f)
       (ProbabilityMeasure.continuous_integral_continuousMap i.2)
   have hfinite (s : Finset (T × C(X, ℝ))) : (⋂ i ∈ s, S i).Nonempty := by
-    let K : AddSubgroup T := AddSubgroup.closure (s.image Prod.fst : Set T)
-    have : Finite K := by
-      apply AddCommGroup.finite_of_fg_isAddTorsion
-      intro k
-      apply K.subtype_injective.isOfFinAddOrder_iff.mp
-      exact T.subtype_injective.isOfFinAddOrder_iff.mp k.val.property
-    let L := K.map T.subtype
-    have : Finite L := Finite.of_surjective
-      (fun k : K ↦ (⟨(k : T), AddSubgroup.mem_map.mpr ⟨k, k.property, rfl⟩⟩ : L)) (by
-        rintro ⟨g, hg⟩
-        obtain ⟨k, hk, rfl⟩ := AddSubgroup.mem_map.mp hg
-        exact ⟨⟨k, hk⟩, rfl⟩)
-    obtain ⟨μ, hμ⟩ := finiteSubgroup_invariantProbability (X := X) L
-    refine ⟨μ, Set.mem_iInter₂.mpr fun i hi ↦ ?_⟩
-    have hk : i.1 ∈ K := AddSubgroup.subset_closure (Finset.mem_image.mpr ⟨i, hi, rfl⟩)
-    exact hμ ⟨i.1, AddSubgroup.mem_map.mpr ⟨i.1, hk, rfl⟩⟩ i.2
+    obtain ⟨μ, hμ⟩ := h X (s.image fun i ↦ (i.1 : G)) (by
+      intro g hg
+      obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hg)
+      exact i.1.property)
+    exact ⟨μ, Set.mem_iInter₂.mpr fun i hi ↦
+      hμ i.1 (Finset.mem_image.mpr ⟨i, hi, rfl⟩) i.2⟩
   obtain ⟨μ, hμ⟩ := CompactSpace.iInter_nonempty hclosed hfinite
   have hinv (g : G) (f : C(X, ℝ)) :
       ∫ x, f (g +ᵥ x) ∂μ = ∫ x, f x ∂μ := by
@@ -127,5 +120,37 @@ lemma amenable_of_denseFiniteOrder
   let f₀ : X →ᵇ ℝ := f.toBoundedContinuousFunction
   let fg : X →ᵇ ℝ := f₀.compContinuous ⟨fun x ↦ g +ᵥ x, by fun_prop⟩
   exact (heq fg).symm.trans ((hinv g ⟨f, f.continuous⟩).trans (heq f₀))
+
+-- @node: amenable_of_denseFiniteOrder
+/-- For [a commutative topological additive group with a countable neighborhood basis at
+each point](hyp:G), if [the elements of finite additive order are dense](hyp:hd), then
+[every continuous action on a nonempty compact Hausdorff space admits an invariant
+regular Borel probability measure, so the group is amenable](goal). -/
+lemma amenable_of_denseFiniteOrder
+    (G : Type u) [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
+    [FirstCountableTopology G]
+    (hd : Dense {g : G | IsOfFinAddOrder g}) : Amenable.{u, v} G := by
+  classical
+  let T := AddCommGroup.torsion G
+  refine amenable_of_denseFiniteApproximation G hd fun X _ _ _ _ _ _ _ _ s hs ↦ ?_
+  let K : AddSubgroup T := AddSubgroup.closure {t : T | (t : G) ∈ s}
+  have : Finite K := by
+    have : AddGroup.FG K := (AddGroup.fg_iff_addSubgroup_fg K).mpr
+      ((AddSubgroup.fg_iff K).mpr
+        ⟨_, rfl, s.finite_toSet.preimage Subtype.val_injective.injOn⟩)
+    apply AddCommGroup.finite_of_fg_isAddTorsion
+    intro k
+    apply K.subtype_injective.isOfFinAddOrder_iff.mp
+    exact T.subtype_injective.isOfFinAddOrder_iff.mp k.val.property
+  let L := K.map T.subtype
+  have : Finite L := Finite.of_surjective
+    (fun k : K ↦ (⟨(k : T), AddSubgroup.mem_map.mpr ⟨k, k.property, rfl⟩⟩ : L)) (by
+      rintro ⟨g, hg⟩
+      obtain ⟨k, hk, rfl⟩ := AddSubgroup.mem_map.mp hg
+      exact ⟨⟨k, hk⟩, rfl⟩)
+  obtain ⟨μ, hμ⟩ := finiteSubgroup_invariantProbability (X := X) L
+  refine ⟨μ, fun g hg f ↦ ?_⟩
+  have hk : (⟨g, hs hg⟩ : T) ∈ K := AddSubgroup.subset_closure hg
+  exact hμ ⟨g, AddSubgroup.mem_map.mpr ⟨⟨g, hs hg⟩, hk, rfl⟩⟩ f
 
 end Papers.NiemiecUniversalGroups260925151v1

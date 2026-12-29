@@ -26,12 +26,9 @@ variable (Ur : ℝ≥0∞ → Type u) [∀ r, MetricSpace (Ur r)]
 
 -- @node: thm:group-structure-on-urysohn-sphere
 /-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate),
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate),
+[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate), and
 [the isometry result identifying the exponent-zero family with the specified Urysohn
-spaces](hyp:niemiecUrysohnIsometry_of_gate),
-[existence of a nonzero pathological submeasure](hyp:pathologicalSubmeasureExists_of_gate),
-[strong exoticness of submeasure groups](hyp:submeasureGroupStrongExoticity_of_gate), and
-[concentration for finite discrete products](hyp:hconcentration).
+spaces](hyp:niemiecUrysohnIsometry_of_gate).
 For [a diameter parameter](hyp:r), if [it equals one or infinity](hyp:hr) and
 [the designated metric space satisfies the corresponding Urysohn specification](hyp:hUr),
 [that space admits an abelian topological group structure preserving its original metric under
@@ -42,9 +39,6 @@ theorem urysohnMonotheticLevyStronglyExotic
       niemiecExtensionProperty U v niemiecCharacterization_of_gate)
     (niemiecUrysohnIsometry_of_gate :
       niemiecUrysohnIsometry U v Ur niemiecCharacterization_of_gate)
-    (pathologicalSubmeasureExists_of_gate : pathologicalSubmeasureExists.{u})
-    (submeasureGroupStrongExoticity_of_gate : submeasureGroupStrongExoticity.{u, v})
-    (hconcentration : DiscreteProductConcentration.{u})
     (r : ℝ≥0∞) (hr : ExactHalvesDiameterParameter r)
     (hUr : UrysohnSpecification Ur r) :
     ∃ grp : AddCommGroup (Ur r),
@@ -73,7 +67,7 @@ theorem urysohnMonotheticLevyStronglyExotic
       exact hc.congr (fun x ↦ by simp)
   have : IsTopologicalAddGroup (Ur r) := htop
   have hlevy := niemiecLevy U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate hconcentration r hr 0 (Or.inl rfl)
+    niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl)
   have hinv : ∀ a x y : Ur r, dist (a + x) (a + y) = dist x y := by
     intro a x y
     rw [← hfi.dist_eq, map_add, map_add]
@@ -92,8 +86,7 @@ theorem urysohnMonotheticLevyStronglyExotic
     rw [map_zsmul]
     exact AddSubgroup.zsmul_mem _ (AddSubgroup.mem_zmultiples (f x)) m
   have hex := niemiecStronglyExotic U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate pathologicalSubmeasureExists_of_gate
-    submeasureGroupStrongExoticity_of_gate r hr 0 (Or.inl rfl)
+    niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl)
   have hex' : StronglyExotic.{u, v} (Ur r) := by
     constructor
     intro H _ _ _ ρ hρ g
@@ -162,7 +155,7 @@ theorem urysohnMonotheticLevyStronglyExotic
       have : Finite (K n) := hKfin n
       have : Finite A := finite_adjoin_finiteOrder (K n) (a n) (ha n)
       let z' := z.trans (j (n + 1))
-      apply finiteUniform_hamming_gaussian hconcentration A m n z'.toEquiv D hD
+      apply finiteUniform_hamming_gaussian A m n z'.toEquiv D hD
         (fun x y ↦ ?_) hdim ε hε
       exact ((hj (n + 1)).dist_eq (z x) (z y)).le.trans (hdist x y)
     have hseq := levySequence_of_gaussian_bound (fun n ↦ L (n + 1))

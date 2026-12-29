@@ -3,6 +3,7 @@ module
 public import Papers.NiemiecUniversalGroups260925151v1.T1
 public import Papers.NiemiecUniversalGroups260925151v1.T2
 public import Papers.NiemiecUniversalGroups260925151v1.T10
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.PathologicalSubmeasure
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ValueTruncation
 
 /-! Strong exoticness, with the pathological witness chosen locally in the proof. -/
@@ -99,10 +100,8 @@ lemma universalFamily_annihilates
     _ = 0 := e.map_zero
 
 -- @node: thm:g-r-n-is-strongly-exotic
-/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate),
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate),
-[existence of a nonzero pathological submeasure](hyp:pathologicalSubmeasureExists_of_gate), and
-[strong exoticness of the associated submeasure groups](hyp:submeasureGroupStrongExoticity_of_gate).
+/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate) and
+[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate).
 For [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent equal to zero or at least two](hyp:hN), [the corresponding valued family member is
 strongly exotic: every weakly continuous representation by invertible continuous complex linear
@@ -111,12 +110,10 @@ theorem niemiecStronglyExotic
     (niemiecCharacterization_of_gate : niemiecCharacterization U v)
     (niemiecExtensionProperty_of_gate :
       niemiecExtensionProperty U v niemiecCharacterization_of_gate)
-    (pathologicalSubmeasureExists_of_gate : pathologicalSubmeasureExists.{u})
-    (submeasureGroupStrongExoticity_of_gate : submeasureGroupStrongExoticity.{u, v})
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     StronglyExotic.{u, v} (WithValue (U r N) (v r N)) := by
   classical
-  obtain ⟨B, _, φ, hφ⟩ := id pathologicalSubmeasureExists_of_gate
+  obtain ⟨B, _, φ, hφ⟩ := pathologicalSubmeasureExists_holds.{u}
   refine ⟨?_⟩
   intro H _ _ _ ρ hρ
   have ht : ∀ x : WithValue (U r N) (v r N), IsOfFinAddOrder x →
@@ -133,8 +130,8 @@ theorem niemiecStronglyExotic
       omega
     have : NeZero n := ⟨by omega⟩
     let A := submeasureGroup φ n
-    obtain ⟨hpol, hi₀, hex, hann, hsub⟩ := propertiesOfSubmeasureGroup
-      pathologicalSubmeasureExists_of_gate submeasureGroupStrongExoticity_of_gate φ hφ n hn
+    obtain ⟨hpol, hi₀, hex, hann, hsub⟩ := propertiesOfSubmeasureGroup.{u, v}
+      φ hφ n hn
     have : SeparableSpace A := hpol.2
     let q := truncateValue (normAddGroupNorm A)
     obtain ⟨e, he⟩ := boundedNormValue_homeomorph A

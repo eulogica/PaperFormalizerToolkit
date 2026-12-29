@@ -27,9 +27,8 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
 /-- For a family of abelian groups with group norms, assume
 [Niemiec's characterization of the family](hyp:niemiecCharacterization_of_gate),
 [Niemiec's characterization by approximate
-extension](hyp:niemiecApproximateCharacterization_of_gate),
-[the generic extreme-amenability criterion](hyp:genericExtremeAmenabilityCriterion_of_gate),
-and [amalgamation of valued groups](hyp:valuedAmalgamation_of_gate). For
+extension](hyp:niemiecApproximateCharacterization_of_gate), and
+[the generic extreme-amenability criterion](hyp:genericExtremeAmenabilityCriterion_of_gate). For
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the corresponding normed group is extremely amenable: every continuous action on a
@@ -39,7 +38,6 @@ theorem niemiecExtremelyAmenable
     (niemiecApproximateCharacterization_of_gate :
       niemiecApproximateCharacterization U v niemiecCharacterization_of_gate)
     (genericExtremeAmenabilityCriterion_of_gate : genericExtremeAmenabilityCriterion.{u, v})
-    (valuedAmalgamation_of_gate : valuedAmalgamation.{u})
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     ExtremelyAmenable.{u, v} (WithValue (U r N) (v r N)) := by
   classical
@@ -101,7 +99,7 @@ theorem niemiecExtremelyAmenable
   have : Nonempty (invariantValues (gammaFraisse N) r) := invariantValues_nonempty _ _
   obtain ⟨_, hniemiec⟩ := genericCompletionIsNiemiec U v
     niemiecCharacterization_of_gate niemiecApproximateCharacterization_of_gate
-    valuedAmalgamation_of_gate r hr N hN
+    r hr N hN
   obtain ⟨lam, hlam, hlamS⟩ := (dense_of_mem_residual (Filter.inter_mem hniemiec hres)).nonempty
   obtain ⟨j, hj⟩ := hlam
   have hEA := extremelyAmenableCompletion_pullInvariantValue e (h.symm lam) hlamS
