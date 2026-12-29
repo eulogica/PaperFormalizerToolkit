@@ -1,0 +1,85 @@
+# The papers whose formalisation is complete, for tools/export_paper.py, which writes each of them
+# as a Lean project of its own, to be added to the paper's record on arXiv or Zenodo.
+#   root    the module that imports the whole formalisation
+#   page    the page that states the results of the paper
+#   cite    the paper's key in references/references.bib; it marks the statements that come from it
+#   numbers numbers in the paper of statements that the page cites from their original source
+#   titles  short descriptions of statements that have no title on the page
+#   notes   what a reader has to know to compare the Lean statements with the paper
+
+LiminaryCharacterization20261113:
+  folder: liminary-lean
+  title: A new characterization of (pre)liminary C*-algebras
+  authors: Martino Lupini
+  record: arXiv:2509.20980
+  follows: version 6, of 13 November 2026
+  root: Papers.LiminaryCharacterization20261113
+  page: 46-functional-analysis/02-liminary-c-star-algebras
+  cite: LupiniPreliminary2026
+  titles:
+    lem:lim-rank-one-compact: Operators of rank one are compact
+    lem:lim-compacts-from-rank-one: A closed ideal with the operators of rank one contains the compact operators
+    lem:lim-compact-fixed-range: A closed range on which a compact operator acts as the identity has finite dimension
+    lem:lim-range-square: A self-adjoint operator and its square have the same closed range
+    lem:lim-orthogonal-norm: The norm of a sum of orthogonal elements
+    lem:lim-matrix-simple: The operators on a space of finite dimension form a simple ring
+    lem:lim-one-point-second-countable: Second countability of the one-point compactification
+    rem:lim-weight-basics: Elementary properties of weights and Fell spaces
+    rem:lim-length-bounds: Bounds for length and rank
+    lem:lim-spectrum-fell-space: The spectrum is a Fell space; ideals and open sets
+  notes:
+    - The type I property is the GCR condition that the image of every irreducible representation contains the compact operators. Preliminary algebras are required to be of type I, which is automatic and is proved.
+    - AF algebras are defined by local approximation with finite-dimensional subalgebras.
+    - Theorem 2.2 of Hida and Koszmider, Corollary 4.8, Propositions 5.4 and 5.5 and the results of Section 7 are stated for algebras in the lowest universe, which contains a copy of every separable algebra.
+
+NiemiecUniversalGroups260925151v1:
+  folder: valued-groups-lean
+  title: The universal valued Abelian groups of Niemiec are Lévy, strongly exotic, extremely amenable, and G_r(0) is generically monothetic
+  authors: Alessandro Codenotti and Martino Lupini
+  record: arXiv:2609.25151
+  follows: version 1, of 21 September 2026
+  root: Papers.NiemiecUniversalGroups260925151v1
+  page: 22-topological-groups/01-universal-valued-abelian-groups
+  cite: CodenottiLupiniNiemiec2026
+  numbers:
+    thm:uvg-niemiec-characterisation: Theorem 2.1
+    thm:uvg-extension-property: Theorem 2.3
+    prop:uvg-approximate-criterion: Proposition 2.4
+    thm:uvg-melleray-tsankov: Theorem 2.5
+    lem:uvg-amalgamation: Lemma 2.6
+  titles:
+    lem:uvg-whirly-extremely-amenable: Whirly amenable groups are extremely amenable
+    lem:uvg-space-of-values-polish: The spaces of values are Polish and not empty
+    lem:uvg-gamma-properties: Properties of the groups Γ_N
+  notes:
+    - The theorems on Niemiec's groups are stated for an arbitrary family of valued groups, indexed by r and N, with the properties of Theorem 2.1. That such a family exists, and that its members are unique up to isometric isomorphism, is proved too.
+    - Corollary 5.4 is stated for every metric space with the defining properties of the Urysohn space or sphere. Such spaces are proved to exist.
+    - The group Γ_N is defined as the direct sum. Its extension property is proved directly, without Fraïssé theory.
+    - Unitary representations and representations by bounded operators are on complex Hilbert spaces.
+    - The remarks of the paper are not formalised.
+
+PedersenFellMooreRanks:
+  folder: moore-groups-lean
+  title: Pedersen and Fell ranks of Moore groups
+  authors: Alessandro Codenotti, Martino Lupini and Francesco Milizia
+  record: Zenodo, doi:10.5281/zenodo.25120297
+  follows: version 3, of 12 December 2026
+  root: Papers.PedersenFellMooreRanks
+  page: 22-topological-groups/02-ranks-moore-groups
+  cite: CodenottiLupiniMilizia2026
+  titles:
+    lem:fmr-derivative-exhaustion: The derivatives exhaust the space, and the strata are Polish
+    cor:fmr-fell-rank-moore-form: The form of the Fell rank of a Moore group
+    lem:fmr-fc-subgroup-open: The subgroup G_FC is open and has finite index
+    prop:fmr-compact-ranks: Ranks of compact groups
+    prop:fmr-gamma-ranks: Ranks of the groups Γ_k
+    prop:fmr-su2-ranks: Ranks of SU(2)
+    prop:fmr-dihedral-ranks: Ranks of the infinite dihedral group
+    prop:fmr-fell-rank-one-products: Products with the infinite dihedral group
+    lem:fmr-semidirect-moore: The semidirect products are Moore groups
+    prop:fmr-remaining-pairs: The remaining pairs of ranks
+  notes:
+    - Ranks are ordinals in a fixed universe. The Fell rank takes values in the ordinals with a top element added.
+    - Positive local sections are defined for separable algebras of type I only.
+    - Propositions 6.10, 6.11 and 6.12 take the conventions of the construction as hypotheses, such as the phase exp(2πia/p) of a residue a and the product topology on semidirect products. They are all proved and discharged in the proof of Theorem 1.1.
+    - The remarks of the paper are not formalised.

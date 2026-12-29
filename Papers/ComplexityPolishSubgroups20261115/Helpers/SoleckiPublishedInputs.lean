@@ -1,16 +1,14 @@
 module
 
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiFirstStageProof
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.SoleckiSourceAPI
 
 /-!
-# The exact published first-stage Solecki input and its actual consumers
+# The first stage of Solecki's construction and its consumers
 
-The sole new mathematical input is Solecki1999, Lemma2.3 and its proof's Claim2,
-printed pp351–352. The run's exact publication/type/provenance validators govern
-adoption of this input. No source credit is claimed merely from this module text.
-Canonical topology uniqueness and the full neighborhood-basis API are proved in
-the imported local modules; minimum, nonarchimedean and transfinite conclusions
-are not source axioms here.
+Solecki 1999, Lemma 2.3 and Claim 2 of its proof, printed pp. 351–352, is proved in the module
+`SoleckiFirstStageProof`. The uniqueness of the canonical topology and the description of its
+neighborhood basis are proved in the other imported modules.
 -/
 
 @[expose] public section
@@ -25,12 +23,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 namespace Literature
 
-/-- Solecki, Polish group topologies, Sets and proofs, CUP1999, Lemma2.3 p351 and
-the chosen-basis convergence Claim2 p352. The imported proposition spells out
-the literal carrier, compatible Polish topology, Pi03 membership, inclusion/density,
-Pi03 absorption and the chosen input-H basis/sequence criterion on that same witness.
-It does not assert canonical-topology or neighborhood-basis conclusions. -/
-axiom soleckiFirstStage (H : PolishSubgroup G) : Solecki.Solecki1999FirstStageStatement H
+/-- Solecki, Polish group topologies, Sets and Proofs, CUP 1999, Lemma 2.3, p. 351, and
+the chosen-basis convergence of Claim 2, p. 352. For [a Polish subgroup](hyp:H) of a Polish group
+[the set of the first stage is a Polish subgroup of the third multiplicative class. It contains the
+given subgroup as a dense subgroup, and it is contained, up to a meagre set, in every set of the
+third multiplicative class that contains the given subgroup. Its convergent sequences are described
+by a basis at the identity of the given subgroup](goal). -/
+theorem soleckiFirstStage (H : PolishSubgroup G) : Solecki.Solecki1999FirstStageStatement H :=
+  Solecki.solecki1999FirstStage H
 
 end Literature
 

@@ -90,6 +90,7 @@ formal/links/<area>.yaml             statement label -> Lean declarations, with 
 formal/data/manual-locations.yaml    locations of declarations that have no name in the source
 formal/data/locations.json           the located declarations (generated)
 formal/axioms/                       Lean's axiom check of the linked declarations (below)
+formal/papers.yaml                   the papers whose formalisation is complete, for tools/export_paper.py
 references/references.bib            the works the pages cite
 msc/entries.tsv                      primary and secondary MSC2020 codes of each page
 tools/                               the scripts below
@@ -115,7 +116,7 @@ python3 modernmath/tools/check.py
 python3 modernmath/tools/result_index.py
 ```
 
-`lean_links.py` locates each declaration of `formal/links/` in its library and writes the link lines at the end of the statements. It exits with an error if a declaration cannot be found or a label does not exist. `tex2myst.py` writes the MyST twins. `result_index.py` writes `INDEX.md`. `check.py` checks a number of things:
+`lean_links.py` locates each declaration of `formal/links/` in its library and writes the link lines at the end of the statements. It exits with an error if a declaration cannot be found or a label does not exist. `tex2myst.py` writes the MyST twins. `result_index.py` writes `INDEX.md`. `export_paper.py` writes the formalisation of one complete paper as a Lean project of its own, to be added to the paper's record on arXiv or Zenodo. `check.py` checks a number of things:
 
 * the labels are unique;
 * every `\uses` and `\ref` target exists, and the dependencies have no cycles;

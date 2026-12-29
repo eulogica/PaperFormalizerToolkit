@@ -1,15 +1,13 @@
 module
 
+public import Papers.ComplexityPolishSubgroups20261115.Helpers.JamesSecondDual
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.JamesSourceAPI
 
 /-!
-# Exact published James inputs and their actual local consumers
+# The results on James's space that the paper uses
 
-These are paper-local source-axiom candidates from James, PNAS37(1951),174–177.
-They may enter the run only with exact source/type and both provenance validators passing.
-The space, its cyclic norm, completeness, coordinate evaluations and all conversion/dual
-transport lemmas are implemented and proved in the imported modules.
-No lp-sum, fourth-dual-of-lp, nuclear-seed or Borel-rank conclusion is a source axiom here.
+The basis, the isometry with the second dual and the codimension of the canonical image are proved
+in the module `JamesSecondDual`.
 -/
 
 @[expose] public section
@@ -25,25 +23,27 @@ namespace Literature
 
 open James
 
-/-- James1951, Example p176 (basis definition on p174): the actual coordinate unit vectors
-form a basis of the cyclic-norm null-sequence space. The positive indices are shifted by one.
-This is a disclosed published-source input, not a definition of the sequence space. -/
-axiom jamesCanonicalBasis :
+/-- James 1951, Example, p. 176 (basis as defined on p. 174): [the coordinate unit vectors form a
+basis of James's space](goal). The positive indices are shifted by one. -/
+theorem jamesCanonicalBasis :
   ∃ e : ℕ → JamesSpace,
     (∀ (n : ℕ) (k : ℕ+), sequence (e n) k = if (k : ℕ) = n + 1 then 1 else 0) ∧
     ∀ x : JamesSpace, Filter.Tendsto
       (fun N : ℕ ↦ ∑ n ∈ Finset.range N,
-        sequence x (⟨n + 1, Nat.succ_pos n⟩ : ℕ+) • e n) Filter.atTop (𝓝 x)
+        sequence x (⟨n + 1, Nat.succ_pos n⟩ : ℕ+) • e n) Filter.atTop (𝓝 x) :=
+  jamesCanonicalBasisStatement
 
-/-- James1951, Example pp175–177: an abstract linear isometry of the actual space with its
-actual second strong dual exists. This is not the canonical evaluation map. -/
-axiom jamesAbstractBidualIsometry :
-  Nonempty (JamesSpace ≃ₗᵢ[ℝ] StrongDual ℝ (StrongDual ℝ JamesSpace))
+/-- James 1951, Example, pp. 175–177: [there is a linear isometry of James's space onto its second
+dual](goal). It is not the canonical map. -/
+theorem jamesAbstractBidualIsometry :
+    Nonempty (JamesSpace ≃ₗᵢ[ℝ] StrongDual ℝ (StrongDual ℝ JamesSpace)) :=
+  jamesBidualIsometryStatement
 
-/-- James1951, Example p175: the actual canonical second-dual image is maximal proper.
-Its closedness is proved locally from the constructed Banach structure, not assumed here. -/
-axiom jamesCanonicalImageMaximal :
-  IsCoatom (LinearMap.range (NormedSpace.inclusionInDoubleDual ℝ JamesSpace).toLinearMap)
+/-- James 1951, Example, p. 175: [the canonical image of James's space in its second dual is a
+maximal proper subspace](goal). -/
+theorem jamesCanonicalImageMaximal :
+    IsCoatom (LinearMap.range (NormedSpace.inclusionInDoubleDual ℝ JamesSpace).toLinearMap) :=
+  jamesCanonicalMaximalStatement
 
 end Literature
 
