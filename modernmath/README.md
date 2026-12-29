@@ -22,7 +22,7 @@ Results of the papers:
 
 | page | source | LaTeX / MyST stem | statements | proofs | linked |
 | --- | --- | --- | ---: | ---: | ---: |
-| Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 131 | 105 | 131 |
+| Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 140 | 113 | 140 |
 | Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 29 | 55 |
 | Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 60 | 88 |
 | Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 18 | 46 |
@@ -73,7 +73,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `96140d9a32b898f5e01d5fa6dd5d6972c599f55c` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `bb588eeb0e0e33dbae9a941716b0f7b05ad21adf` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -159,7 +159,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `96140d9`, the commit that the pages link to. Lean checked all 1097 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `bb588ee`, the commit that the pages link to. Lean checked all 1112 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

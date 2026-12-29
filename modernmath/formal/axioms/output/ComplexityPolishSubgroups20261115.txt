@@ -40,6 +40,9 @@
 'Papers.ComplexityPolishSubgroups20261115.VaughtTransforms.star' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.remark_dense_additive_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.lem_c0_cube_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.BanachTree.beforeSpace' depends on axioms: [propext,
  Classical.choice,
@@ -61,6 +64,12 @@
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.banachable_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.banachable_successors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.BidualImages.unitBall_image_sdiff_of_full_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.BidualImages.exists_james_compact_strict_bidual_ball' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.CosetComplexity.potentialDifferencePi_iff_isDifferencePi_of_borel' depends on axioms: [propext,
@@ -201,6 +210,13 @@
 'Papers.ComplexityPolishSubgroups20261115.PotentialOrbitComplexity.proposition_hkl' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.rank_zero_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.RealBVExample.example_bv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.RealBVExample.mem_bv0Polish_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.SequenceGroups.recursiveSequenceD' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -212,6 +228,9 @@
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.relativize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.unrelativize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.S3VariationExample.nonabelian_variation_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -225,6 +244,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.unrelativize_subgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SoleckiCosetSwapExample.coset_swap_counterexample' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.non_archimedean_solecki' depends on axioms: [propext,
@@ -335,6 +357,9 @@
 'Papers.ComplexityPolishSubgroups20261115.corollary_relativize' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.example_banach_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.characterize_solecki' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -376,6 +401,24 @@
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.range_inverse_adjoint_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.firstStage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.lim_lem_SR_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.nextStage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.raymondStage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.soleckiStage_coset_swap_general' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.strictIntermediate_coset_swap' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.ComplexityPolishSubgroups20261115.theorem_characterize_solecki' depends on axioms: [propext,

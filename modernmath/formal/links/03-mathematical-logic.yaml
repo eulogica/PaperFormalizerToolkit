@@ -133,6 +133,16 @@ thm:cps-potential-coset-complexity:
     note: >-
       Marker: `-- @node: thm:theorem-polishable-complexity`. No axioms beyond Lean's.
     checked: 2026-12-29
+ex:cps-bounded-variation:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.RealBVExample.example_bv
+      - Papers.ComplexityPolishSubgroups20261115.RealBVExample.mem_bv0Polish_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second declaration identifies the subgroup with the null sequences of finite variation.
+      Example 3.6 of the manuscript of 15 November 2026. No axioms beyond Lean's.
+    checked: 2026-12-29
 lem:cps-potentially-open-countable:
   - decl: Papers.ComplexityPolishSubgroups20261115.potential_open_countably_many_classes
     source: paperformalizertoolkit
@@ -302,6 +312,13 @@ lem:cps-product-common-rank:
     note: >-
       Marker: `-- @node: lem:lemma-product2`. No axioms beyond Lean's.
     checked: 2026-12-29
+lem:cps-product-rank-zero:
+  - decl: Papers.ComplexityPolishSubgroups20261115.rank_zero_products
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Remark 5.8 in both versions of the paper. No axioms beyond Lean's.
+    checked: 2026-12-29
 def:cps-local-translates:
   - decl: Papers.ComplexityPolishSubgroups20261115.localTranslateUnion
     source: paperformalizertoolkit
@@ -409,6 +426,18 @@ cor:cps-coset-bijection:
     match: same
     note: >-
       Marker: `-- @node: thm:cor-coset-bijection`. No axioms beyond Lean's.
+    checked: 2026-12-29
+ex:cps-coset-swap:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.strictIntermediate_coset_swap
+      - Papers.ComplexityPolishSubgroups20261115.LeftCosetSwap.soleckiStage_coset_swap_general
+      - Papers.ComplexityPolishSubgroups20261115.SoleckiCosetSwapExample.coset_swap_counterexample
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The three declarations are the general statement, the case of the Solecki subgroups and the
+      example. They also describe the continuous action cocycle mentioned in the paper. No axioms
+      beyond Lean's.
     checked: 2026-12-29
 cor:cps-rank-under-coset-injections:
   - decl: Papers.ComplexityPolishSubgroups20261115.cor_solecki_rank_borel
@@ -523,6 +552,14 @@ thm:cps-realisation-in-powers:
     match: same
     note: >-
       Marker: `-- @node: thm:theorem-main`. No axioms beyond Lean's.
+    checked: 2026-12-29
+ex:cps-nonabelian-variation:
+  - decl: Papers.ComplexityPolishSubgroups20261115.S3VariationExample.nonabelian_variation_counterexample
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The indices start at 0 instead of 1. Example 9.10 of the manuscript of 15 November 2026. No
+      axioms beyond Lean's.
     checked: 2026-12-29
 thm:cps-hjorth-unbounded:
   - decl:
@@ -793,6 +830,17 @@ lem:cps-gdelta-bounded-images:
     note: >-
       Marker: `-- @node: lem:add-lem-gdelta`. No axioms beyond Lean's.
     checked: 2026-12-29
+ex:cps-bidual-ball:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.BidualImages.unitBall_image_sdiff_of_full_saturation
+      - Papers.ComplexityPolishSubgroups20261115.BidualImages.exists_james_compact_strict_bidual_ball
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first declaration gives the inclusion and the points at which it fails to be an
+      equality, the second one the example. Remark 12.7 of the manuscript of 15 November 2026. No
+      axioms beyond Lean's.
+    checked: 2026-12-29
 lem:cps-bounded-images:
   - decl: Papers.ComplexityPolishSubgroups20261115.add_lem_bounded_images
     source: paperformalizertoolkit
@@ -867,6 +915,14 @@ cor:cps-sigma3-banach-subspace:
     note: >-
       Marker: `-- @node: thm:cor-additive-counterexample`. No axioms beyond Lean's.
     checked: 2026-12-29
+cor:cps-additive-dense-range:
+  - decl: Papers.ComplexityPolishSubgroups20261115.remark_dense_additive_hilbert
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The declaration also gives the Borel index of the range. Remark 12.12 of the manuscript of
+      15 November 2026. No axioms beyond Lean's.
+    checked: 2026-12-29
 def:cps-linear-first-stage:
   - decl: Papers.ComplexityPolishSubgroups20261115.LimitDifference.linearFirstStage
     source: paperformalizertoolkit
@@ -929,6 +985,27 @@ thm:cps-limit-difference:
     match: same
     note: >-
       Marker: `-- @node: thm:thm-limit-difference`. No axioms beyond Lean's.
+    checked: 2026-12-29
+def:cps-saint-raymond-operators:
+  - decl:
+      - Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.raymondStage
+      - Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.firstStage
+      - Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.nextStage
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The recursion depends on a choice of cofinal sequences, `FundamentalSequences`, which exists
+      by `nonempty_fundamentalSequences`. The recursion equations are `raymondStage_zero`,
+      `raymondStage_succ` and `raymondStage_limit`; the formulas for the operators are
+      `firstStage_apply`, `nextStage_block`, `nextStage_scalar` and `nextStage_infinity`. The
+      positive integers are shifted to the natural numbers.
+    checked: 2026-12-29
+lem:cps-saint-raymond-compact:
+  - decl: Papers.ComplexityPolishSubgroups20261115.SaintRaymondRealizations.lim_lem_SR_compact
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Marker: `-- @node: lem:lim-lem-sr-compact`. No axioms beyond Lean's.
     checked: 2026-12-29
 lem:cps-saint-raymond-realisations:
   - decl: Papers.ComplexityPolishSubgroups20261115.saintRaymond_multiplicative_realizations
@@ -1021,6 +1098,13 @@ cor:cps-tree-multiplicative:
     match: same
     note: >-
       Marker: `-- @node: thm:cor-printed-multiplicative`. No axioms beyond Lean's.
+    checked: 2026-12-29
+ex:cps-tree-limit-stage:
+  - decl: Papers.ComplexityPolishSubgroups20261115.example_banach_limit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Example 11.11 of the manuscript of 15 November 2026. No axioms beyond Lean's.
     checked: 2026-12-29
 thm:cps-polish-subgroup-classification:
   - decl: Papers.ComplexityPolishSubgroups20261115.corollary_complexity

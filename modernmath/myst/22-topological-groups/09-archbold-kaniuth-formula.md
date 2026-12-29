@@ -44,7 +44,7 @@ An element $x$ of a locally compact abelian group on which all characters are eq
 
 Let $X$ be a locally compact Hausdorff space, $\Phi$ a nonzero bounded linear map from $C_0(X)$ to a normed space, and for every $x\in X$ let $U(x)$ be a neighbourhood of $x$. There are $x\in X$ and $f\in C_0(X)$ with $\Phi(f)\neq0$ such that $f$ vanishes outside $U(x)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_localized_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L34-L103).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_localized_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L34-L103).
 :::
 
 :::{prf:proof}
@@ -59,7 +59,7 @@ Let $\lambda$ be the left regular representation of a locally compact group $G$ 
 
 Let $G$ be a locally compact group and $\eta\in L^2(G)$ a nonzero function. The set of all $x\in G$ with $|\langle\lambda(x)\eta,\eta\rangle|=\|\eta\|^2$ has compact closure.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_regular_coefficient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L148-L206).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_regular_coefficient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L148-L206).
 :::
 
 :::{prf:proof}
@@ -84,7 +84,7 @@ $$
 
 extends to an isomorphism from $C^*(B)$ onto $C_0(\widehat B)$. For $x\in B$ and $(L_xf)(y)=f(x^{-1}y)$ one has $\widehat{L_xf}(\chi)=\overline{\chi(x)}\widehat f(\chi)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.abelianGroupFourierEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/AbelianGroupFourier.lean#L298-L303); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.abelianGroupFourier_integrated_eigen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/AbelianGroupFourier.lean#L310-L337).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.abelianGroupFourierEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/AbelianGroupFourier.lean#L298-L303); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.abelianGroupFourier_integrated_eigen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/AbelianGroupFourier.lean#L310-L337).
 :::
 
 :::{prf:proof}
@@ -97,7 +97,7 @@ By {prf:ref}`thm-igf-representations` and {prf:ref}`cor-cpd-abelian` the irreduc
 
 Let $N$ be a locally compact group for which $\overline{[N,N]}$ is compact, for example a locally compact abelian group. Let $W$ be a neighbourhood of the trivial character in $\widehat N$, and $D$ a subset of $N$ with $\chi(x)=1$ for all $\chi\in W$ and $x\in D$. Then $D$ has compact closure.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L211-L319); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one'`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L49-L66).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterAnnihilator.lean#L211-L319); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_of_characters_eq_one'`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L49-L66).
 :::
 
 :::{prf:proof}
@@ -123,7 +123,7 @@ In general let $K=\overline{[N,N]}$ and let $q\colon N\to N/K$ be the quotient m
 
 Let $\sigma$ be a unitary representation of a topological group $N$ and $\chi$ a character of $N$. The *twist* $\sigma\otimes\chi$ is the unitary representation $h\mapsto\chi(h)\sigma(h)$ on $H_\sigma$. It has the same closed invariant subspaces as $\sigma$, so it is irreducible if and only if $\sigma$ is.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.twistUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L43-L58); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.twistUnitary_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L65-L69).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.twistUnitary`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L43-L58); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.twistUnitary_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L65-L69).
 :::
 
 If $\tau$ is equivalent to a twist of $\sigma$, then $\sigma$ and $\tau$ are equivalent on the subgroup $\overline{[N,N]}$, on which all characters are equal to one. The next proposition is a converse.
@@ -133,7 +133,7 @@ If $\tau$ is equivalent to a twist of $\sigma$, then $\sigma$ and $\tau$ are equ
 
 Let $\sigma$ and $\tau$ be finite-dimensional unitary representations of a topological group $N$, and let $T\colon H_\sigma\to H_\tau$ be a nonzero linear map with $T\sigma(k)=\tau(k)T$ for all $k\in\overline{[N,N]}$. There are a character $\chi$ of $N$ and a nonzero $S\in\operatorname{Hom}_N(\sigma\otimes\chi,\tau)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_twist_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L76-L187).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_twist_intertwiner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L76-L187).
 :::
 
 :::{prf:proof}
@@ -146,7 +146,7 @@ Let $K=\overline{[N,N]}$, and let $E$ be the space of the linear maps $S\colon H
 
 Let $\sigma$ and $\tau$ be finite-dimensional unitary representations of a topological group $N$. There are only finitely many characters $\chi$ of $N$ with $\operatorname{Hom}_N(\sigma\otimes\chi,\tau)\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finite_twist_intertwiners`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L190-L226).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finite_twist_intertwiners`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CharacterTwist.lean#L190-L226).
 :::
 
 :::{prf:proof}
@@ -166,7 +166,7 @@ For $y\in G$ and a unitary representation $\sigma$ of $N$ let $\sigma^y$ be the 
 
 Suppose that $G$ satisfies the finiteness condition. If $y\in G$ and $\chi^y=\chi$ for all $\chi$ in a neighbourhood of the trivial character of $N$, then $y\in N$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_fcSubgroup_of_fixes_characters`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L75-L100).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_fcSubgroup_of_fixes_characters`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L75-L100).
 :::
 
 :::{prf:proof}
@@ -185,7 +185,7 @@ So the conjugacy class of $y$ is contained in the compact set $\bigcup_ir_iy\ove
 
 Suppose that $G$ satisfies the finiteness condition. Let $\sigma$ be a finite-dimensional unitary representation of $N$, let $y_1,\dots,y_m\in G\setminus N$, and let $W$ be a neighbourhood of the trivial character in $\widehat N$. There is $\chi\in W$ such that $\operatorname{Hom}_N(\sigma\otimes\chi,(\sigma\otimes\chi)^{y_i})=0$ for $i=1,\dots,m$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_generic_twist`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L107-L166).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_generic_twist`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/GenericTwist.lean#L107-L166).
 :::
 
 :::{prf:proof}
@@ -211,7 +211,7 @@ as in {prf:ref}`def-osi-induced`.
 
 Let $\sigma$ be a finite-dimensional irreducible unitary representation of $N$. If $\operatorname{Hom}_N(\sigma,\sigma^y)=0$ for the elements $y=s(x')^{-1}s(x)$ with $x\neq x'$ in $G/N$, then $\operatorname{Ind}\sigma$ is irreducible.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.openFiniteIndexHilbertInduction_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/InducedTwist.lean#L73-L189).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.openFiniteIndexHilbertInduction_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/InducedTwist.lean#L73-L189).
 :::
 
 :::{prf:proof}
@@ -236,7 +236,7 @@ $$
 \|(\operatorname{Ind}(\sigma\otimes\chi))(a)-(\operatorname{Ind}\sigma)(a)\|\to0\qquad\text{as }\chi\to1\text{ in }\widehat N .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.eventually_norm_inducedTwist_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/InducedTwist.lean#L304-L339).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.eventually_norm_inducedTwist_sub_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/InducedTwist.lean#L304-L339).
 :::
 
 :::{prf:proof}
@@ -255,7 +255,7 @@ so that $\|(\operatorname{Ind}(\sigma\otimes\chi))(g)-(\operatorname{Ind}\sigma)
 
 Let $\pi$ be a finite-dimensional unitary representation of $G$ and $\sigma$ a finite-dimensional unitary representation of $N$. Then $\dim\operatorname{Hom}_G(\pi,\operatorname{Ind}\sigma)\geq\dim\operatorname{Hom}_N(\pi|_N,\sigma)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.card_le_finrank_intertwinerSpace_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L109-L156).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.card_le_finrank_intertwinerSpace_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L109-L156).
 :::
 
 :::{prf:proof}
@@ -287,7 +287,7 @@ $$
 
 satisfy $|\langle\pi(g)\xi,\xi\rangle-\langle\tau(g)\eta,\eta\rangle|<\varepsilon$ for all $g\in Q$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_tests_of_coefficient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CoefficientTests.lean#L35-L112).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoefficientApproximation.exists_tests_of_coefficient`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CoefficientTests.lean#L35-L112).
 :::
 
 :::{prf:proof}
@@ -316,7 +316,7 @@ For compact groups, uniformly close coefficients force a common subrepresentatio
 
 Let $\sigma$ be a unitary representation of a compact group $K$ and $\zeta\in H_\sigma$ a nonzero vector. There is $\delta>0$ such that $\operatorname{Hom}_K(\sigma,\tau)\neq0$ for every unitary representation $\tau$ of $K$ for which there is $\eta\in H_\tau$ with $|\langle\sigma(k)\zeta,\zeta\rangle-\langle\tau(k)\eta,\eta\rangle|<\delta$ for all $k\in K$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_intertwiner_of_coefficient_close`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CompactOverlap.lean#L25-L63).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_intertwiner_of_coefficient_close`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CompactOverlap.lean#L25-L63).
 :::
 
 :::{prf:proof}
@@ -344,7 +344,7 @@ $$
 \sum_{x\in G/N}\langle P\tau(s(x)^{-1})v,P\tau(s(x)^{-1})w\rangle=c\,\langle v,w\rangle\qquad(v,w\in H_\tau).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_constituent_projection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/MultiplicityUpperBound.lean#L71-L190).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_constituent_projection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/MultiplicityUpperBound.lean#L71-L190).
 :::
 
 :::{prf:proof}
@@ -367,7 +367,7 @@ Let $N$ be a normal subgroup of finite index of a topological group $G$, let $\p
 
 Then $\dim\operatorname{Hom}_N(\pi|_N,\sigma)\geq n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.le_finrank_intertwiners_of_tendsto`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/MultiplicityUpperBound.lean#L226-L391).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.le_finrank_intertwiners_of_tendsto`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/MultiplicityUpperBound.lean#L226-L391).
 :::
 
 :::{prf:proof}
@@ -421,7 +421,7 @@ It remains to see that Moore groups satisfy the finiteness condition of [](#sec-
 
 If the centre of a group $\Gamma$ has finite index, then the commutator subgroup $[\Gamma,\Gamma]$ is finite.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.finite_commutator_of_center_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L22-L47).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.finite_commutator_of_center_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L22-L47).
 :::
 
 :::{prf:proof}
@@ -434,7 +434,7 @@ Let $Z$ be the centre and $n$ its index. The commutator of two elements depends 
 
 Let $\Gamma$ be a Hausdorff topological group in which every conjugacy class has compact closure, and let $L$ be a closed normal subgroup of finite index such that $\overline{[L,L]}$ is compact. Then $\overline{[\Gamma,\Gamma]}$ is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_abelian_finiteIndex_fc`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L86-L168); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_compactDerived_finiteIndex_fc`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L206-L251).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_abelian_finiteIndex_fc`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L86-L168); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.compact_derived_of_closed_normal_compactDerived_finiteIndex_fc`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/CompactDerivedFiniteExtension.lean#L206-L251).
 :::
 
 :::{prf:proof}
@@ -455,7 +455,7 @@ because $h'$ commutes with $L$. In $\Gamma/K$ the image of $L$ commutes with the
 
 If $G$ is a Moore group, then $\overline{[G_{\mathrm{FC}},G_{\mathrm{FC}}]}$ is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L321-L352).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L321-L352).
 :::
 
 :::{prf:proof}
@@ -471,7 +471,7 @@ By {prf:ref}`thm-rob-necessity` there is a closed normal subgroup $L$ of finite 
 
 Let $\pi$ and $\rho$ be finite-dimensional unitary representations of a topological group $G$, $\pi$ irreducible, $m=\dim\operatorname{Hom}_G(\pi,\rho)$ and $\xi\in H_\pi$ a unit vector. There are isometries $T_1,\dots,T_m\in\operatorname{Hom}_G(\pi,\rho)$ such that the vectors $T_1\xi,\dots,T_m\xi$ are orthonormal.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_orthonormal_intertwiners`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L55-L97).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_orthonormal_intertwiners`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L55-L97).
 :::
 
 :::{prf:proof}
@@ -484,7 +484,7 @@ The vectors $\pi(g)\xi$ span $H_\pi$, so the linear map $T\mapsto T\xi$ from $\o
 
 Suppose that $G$ satisfies the finiteness condition, and let $\pi$ and $\sigma$ be finite-dimensional irreducible unitary representations of $G$ and of $N$. Then $\dim\operatorname{Hom}_G(\pi,\operatorname{Ind}\sigma)\leq M_U(\pi)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.multiplicity_le_upperMultiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L180-L270).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.multiplicity_le_upperMultiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L180-L270).
 :::
 
 :::{prf:proof}
@@ -505,7 +505,7 @@ So $M_U(\pi)=M_U(\varphi)\geq m$.
 
 Let $G$ be a Moore group that satisfies the finiteness condition, $\pi$ an irreducible unitary representation of $G$ and $\sigma$ an irreducible subrepresentation of $\pi|_N$. Then $M_U(\pi)\leq\dim\operatorname{Hom}_G(\pi,\operatorname{Ind}\sigma)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.upperMultiplicity_le_multiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L279-L360).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.upperMultiplicity_le_multiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L279-L360).
 :::
 
 :::{prf:proof}
@@ -540,7 +540,7 @@ a contradiction.
 
 Let $G$ be a Moore group, $\pi$ an irreducible unitary representation of $G$ and $\sigma$ an irreducible subrepresentation of $\pi|_{G_{\mathrm{FC}}}$. Then the upper multiplicity $M_U(\pi)$ is the multiplicity of $\pi$ in the induced representation $\operatorname{Ind}_{G_{\mathrm{FC}}}^G\sigma$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L376-L414); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicityHilbert.lean#L64-L68).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/ArchboldKaniuth.lean#L376-L414); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.archboldKaniuthMultiplicityStatement_hilbert`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/CitedMultiplicityHilbert.lean#L64-L68).
 :::
 
 :::{prf:proof}
@@ -557,4 +557,4 @@ Let $F$ be a finite group that acts faithfully on $\mathbb{Z}^k$, and $G=\mathbb
 :::
 
 % formalisation-note
-Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers) (commit `96140d9`, Lean 4.33.0 with Mathlib), in the files `CharacterAnnihilator`, `CharacterTwist`, `GenericTwist`, `InducedTwist`, `CoefficientTests`, `CompactOverlap`, `MultiplicityUpperBound`, `ArchboldKaniuth` and `CitedMultiplicityHilbert` of `Papers/PedersenFellMooreRanks/Helpers`, and, for [](#sec-akm-commutators), in `CompactDerivedFiniteExtension`, `MooreFCWitness` and `MooreGroups` of `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson`; {prf:ref}`ex-akm-crystallographic` is not formalised. The results depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and induced representations are written with right cosets. In earlier versions of the formalisation of {cite}`CodenottiLupiniMilizia2026` the formula itself was an axiom ({prf:ref}`lem-fmr-archbold-kaniuth`).
+Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers) (commit `bb588ee`, Lean 4.33.0 with Mathlib), in the files `CharacterAnnihilator`, `CharacterTwist`, `GenericTwist`, `InducedTwist`, `CoefficientTests`, `CompactOverlap`, `MultiplicityUpperBound`, `ArchboldKaniuth` and `CitedMultiplicityHilbert` of `Papers/PedersenFellMooreRanks/Helpers`, and, for [](#sec-akm-commutators), in `CompactDerivedFiniteExtension`, `MooreFCWitness` and `MooreGroups` of `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson`; {prf:ref}`ex-akm-crystallographic` is not formalised. The results depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and induced representations are written with right cosets. In earlier versions of the formalisation of {cite}`CodenottiLupiniMilizia2026` the formula itself was an axiom ({prf:ref}`lem-fmr-archbold-kaniuth`).

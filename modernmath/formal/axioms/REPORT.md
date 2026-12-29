@@ -3,12 +3,12 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 96140d9a32b898f5e01d5fa6dd5d6972c599f55c
+commit: bb588eeb0e0e33dbae9a941716b0f7b05ad21adf
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 05:30 UTC
+date: 2026-12-29 05:42 UTC
 
 groups, run by hand:
-  ComplexityPolishSubgroups20261115 : 166 of 166 printed together (lean exit code 0)
+  ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
   DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
@@ -18,7 +18,7 @@ groups, run by hand:
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 166 | 166 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |

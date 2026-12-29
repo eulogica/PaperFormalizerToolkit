@@ -34,7 +34,7 @@ $$
 e_V(\xi)=\sum_{j=1}^n\|P_V\pi(g_j)^{-1}\xi\|^2 .
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L134-L135).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L134-L135).
 :::
 
 :::{prf:lemma} Energy is constant
@@ -42,7 +42,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.Finite
 
 If $V$ is invariant under $\pi(H)$, then $e_V$ is constant on the unit sphere of $H_\pi$. We write $e(V)$ for its value there.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L141-L170).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L141-L170).
 :::
 
 :::{prf:proof}
@@ -59,7 +59,7 @@ Let $V$ be a closed subspace of $H_\pi$ invariant under $\pi(H)$.
 
 - (b) If $W\subsetneq V$ is a closed subspace invariant under $\pi(H)$, then $e(W)+1\leq e(V)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.one_le_energy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L174-L195); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_add_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L225-L248).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.one_le_energy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L174-L195); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.energy_add_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L225-L248).
 :::
 
 :::{prf:proof}
@@ -74,7 +74,7 @@ Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.Fin
 
 Let $H$ be a subgroup of finite index in $G$ and $\pi$ an irreducible unitary representation of $G$. There is a nonzero closed subspace $V$ of $H_\pi$, invariant under $\pi(H)$, on which $H$ acts irreducibly.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.exists_minimal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L252-L276).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.FiniteIndexClifford.exists_minimal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L252-L276).
 :::
 
 :::{prf:proof}
@@ -90,7 +90,7 @@ Among the nonzero closed $\pi(H)$-invariant subspaces, of which $H_\pi$ is one, 
 
 Let $H$ be a subgroup of finite index of a topological group $G$, not necessarily open. If all irreducible unitary representations of $H$ are finite dimensional, then so are those of $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L318-L320).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L318-L320).
 :::
 
 :::{prf:proof}
@@ -103,7 +103,7 @@ Let $\pi$ be an irreducible unitary representation of $G$ and $V$ the subspace o
 
 Every open subgroup of a Moore group is a Moore group.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_isOpen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L26-L36).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_isOpen`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L26-L36).
 :::
 
 :::{prf:proof}
@@ -116,7 +116,7 @@ Let $H$ be an open subgroup of a Moore group $G$ and $\sigma$ an irreducible uni
 
 Let $H$ be an open subgroup of finite index of a locally compact group $G$. Then $G$ is a Moore group if and only if $H$ is a Moore group.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L41-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.moore_openFiniteIndex_iff_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/MooreFiniteIndexCharacterization.lean#L41-L46).
 :::
 
 :::{prf:proof}
@@ -131,7 +131,7 @@ Combine {prf:ref}`thm-mfi-finite-index` and {prf:ref}`thm-mfi-open-subgroup`.
 
 - (b) Let $B$ be an Abelian locally compact group and $F$ a finite group acting on $B$ by continuous automorphisms. Then $B\rtimes F$ is a Moore group.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L323-L326); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L293-L310).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_commute`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/FiniteIndexMoore.lean#L323-L326); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mooreFiniteAbelianSemidirectProduct_source`](https://github.com/eulogica/PaperFormalizerToolkit/blob/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers/Semidirect.lean#L293-L310).
 :::
 
 :::{prf:proof}
@@ -146,4 +146,4 @@ The infinite dihedral group and the groups $\mathbb{C}^k\rtimes F$ with $F$ fini
 :::
 
 % formalisation-note
-Every theorem, proposition, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/96140d9a32b898f5e01d5fa6dd5d6972c599f55c/Papers/PedersenFellMooreRanks/Helpers) (commit `96140d9`, Lean 4.33.0 with Mathlib), in the files `FiniteIndexMoore`, `MooreFiniteIndexCharacterization` and `Semidirect` of `Papers/PedersenFellMooreRanks/Helpers`; {prf:ref}`ex-mfi-heisenberg` is not formalised, apart from the statement that the two families of groups in its first sentence are Moore groups. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In the formalisation of {cite}`CodenottiLupiniMilizia2026` the results were two axioms in an earlier version, for {prf:ref}`lem-fmr-moore-finite-index` and {prf:ref}`lem-fmr-semidirect-moore`. Moore's structure theorem for Moore groups ({prf:ref}`lem-fmr-moore-structure`) is a different result; it is proved in [](#sec-mpl-projective-limits).
+Every theorem, proposition, lemma and corollary of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/bb588eeb0e0e33dbae9a941716b0f7b05ad21adf/Papers/PedersenFellMooreRanks/Helpers) (commit `bb588ee`, Lean 4.33.0 with Mathlib), in the files `FiniteIndexMoore`, `MooreFiniteIndexCharacterization` and `Semidirect` of `Papers/PedersenFellMooreRanks/Helpers`; {prf:ref}`ex-mfi-heisenberg` is not formalised, apart from the statement that the two families of groups in its first sentence are Moore groups. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In the formalisation of {cite}`CodenottiLupiniMilizia2026` the results were two axioms in an earlier version, for {prf:ref}`lem-fmr-moore-finite-index` and {prf:ref}`lem-fmr-semidirect-moore`. Moore's structure theorem for Moore groups ({prf:ref}`lem-fmr-moore-structure`) is a different result; it is proved in [](#sec-mpl-projective-limits).
