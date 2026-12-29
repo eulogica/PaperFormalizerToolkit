@@ -32,23 +32,32 @@ attribute [local instance] weakDualBorel borelSpace_weakDualBorel
 
 /-! ### The induced representation on the fixed Hilbert space -/
 
+/-- [The Hilbert sum of infinitely many copies of a nonzero Hilbert space has infinite
+dimension](goal). -/
+theorem not_finiteDimensional_hilbertSum (ι : Type*) [Infinite ι] (H : Type*)
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Nontrivial H] :
+    ¬ FiniteDimensional ℂ (lp (fun _ : ι ↦ H) 2) := by
+  classical
+  intro h2
+  obtain ⟨x, hx⟩ := exists_ne (0 : H)
+  have h3 : LinearIndependent ℂ fun n : ι ↦ (lp.single 2 n x : lp (fun _ : ι ↦ H) 2) :=
+    linearIndependent_of_ne_zero_of_inner_eq_zero
+      (fun n h ↦ hx (by
+        rw [← lp.single_apply_self (E := fun _ : ι ↦ H) 2 n x, h]
+        rfl))
+      fun m n hmn ↦ by
+        change inner ℂ (lp.single 2 m x : lp (fun _ : ι ↦ H) 2) (lp.single 2 n x) = 0
+        rw [lp.inner_single_left, lp.single_apply_ne _ _ _ hmn, inner_zero_right]
+  exact (Set.infinite_univ (α := ι)) (Set.finite_univ_iff.mpr h3.finite)
+
 /-- [An isometry of ℓ²(ℤ, H) onto ℓ²(ℕ), where H is the fixed Hilbert space](goal) of [a given
 dimension](hyp:d). -/
 noncomputable def inducedOutputEquiv (d : Option ℕ) :
     lp (fun _ : ℤ ↦ FixedHilbert d) 2 ≃ₗᵢ[ℂ] FixedHilbert none := by
   have := separableSpace_gnsModel (GNSPositiveDimensionIndex d)
   have h1 : SeparableSpace (lp (fun _ : ℤ ↦ FixedHilbert d) 2) := separableSpace_hilbertSum _
-  refine (nonempty_linearIsometryEquiv_l2 (lp (fun _ : ℤ ↦ FixedHilbert d) 2) fun h2 ↦ ?_).some
-  obtain ⟨x, hx⟩ := exists_ne (0 : FixedHilbert d)
-  have h3 : LinearIndependent ℂ fun n : ℤ ↦ (lp.single 2 n x : lp (fun _ : ℤ ↦ FixedHilbert d) 2) :=
-    linearIndependent_of_ne_zero_of_inner_eq_zero
-      (fun n h ↦ hx (by
-        rw [← lp.single_apply_self (E := fun _ : ℤ ↦ FixedHilbert d) 2 n x, h]
-        rfl))
-      fun m n hmn ↦ by
-        change inner ℂ (lp.single 2 m x : lp (fun _ : ℤ ↦ FixedHilbert d) 2) (lp.single 2 n x) = 0
-        rw [lp.inner_single_left, lp.single_apply_ne _ _ _ hmn, inner_zero_right]
-  exact (Set.infinite_univ (α := ℤ)) (Set.finite_univ_iff.mpr h3.finite)
+  exact (nonempty_linearIsometryEquiv_l2 (lp (fun _ : ℤ ↦ FixedHilbert d) 2)
+    (not_finiteDimensional_hilbertSum ℤ (FixedHilbert d))).some
 
 /-- [The action by unitary operators](goal) of [an irreducible representation on a fixed Hilbert
 space](hyp:ρ). -/
@@ -60,31 +69,30 @@ theorem GroupIrreducibleCode.action_apply {G : Type} [Group G] {d : Option ℕ}
     (ρ : GroupIrreducibleCode G d) (g : G) (x : FixedHilbert d) :
     ρ.action g x = (ρ.val g : BoundedOperator (FixedHilbert d)) x := rfl
 
-/-- [The induced representation of the free group on two generators, on ℓ²(ℕ)](goal), for [an
-irreducible representation of the free group of infinite rank](hyp:ρ). -/
-noncomputable def inducedCode {d : Option ℕ} (ρ : GroupIrreducibleCode (FreeGroup ℕ) d) :
-    GroupIrreducibleCode (FreeGroup Bool) none :=
-  ⟨{  toFun := fun g ↦ Unitary.linearIsometryEquiv.symm
-        (((inducedOutputEquiv d).symm.trans (inducedRep ρ.action g)).trans (inducedOutputEquiv d))
+/-- [The irreducible representation on the fixed Hilbert space](goal) that is unitarily equivalent
+to [an irreducible unitary representation on a Hilbert space K](hyp:π,h), along [an isometry of K
+onto the fixed space](hyp:W). -/
+noncomputable def codeOfRep {G : Type} [Group G] {K : Type*} [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] {d : Option ℕ} (W : K ≃ₗᵢ[ℂ] FixedHilbert d) (π : G →* (K ≃ₗᵢ[ℂ] K))
+    (h : ∀ V : Submodule ℂ K, IsClosed (V : Set K) → (∀ g, ∀ v ∈ V, π g v ∈ V) → V = ⊥ ∨ V = ⊤) :
+    GroupIrreducibleCode G d :=
+  ⟨{  toFun := fun g ↦ Unitary.linearIsometryEquiv.symm ((W.symm.trans (π g)).trans W)
       map_one' := by
-        rw [map_one, ← map_one (Unitary.linearIsometryEquiv (𝕜 := ℂ) (H := FixedHilbert none)).symm]
+        rw [map_one, ← map_one (Unitary.linearIsometryEquiv (𝕜 := ℂ) (H := FixedHilbert d)).symm]
         congr 1
         ext1 x
-        exact (inducedOutputEquiv d).apply_symm_apply x
+        exact W.apply_symm_apply x
       map_mul' := fun g h ↦ by
         rw [← map_mul]
         congr 1
         ext1 x
-        change inducedOutputEquiv d (inducedRep ρ.action (g * h) _) = inducedOutputEquiv d
-          (inducedRep ρ.action g ((inducedOutputEquiv d).symm (inducedOutputEquiv d _)))
+        change W (π (g * h) _) = W (π g (W.symm (W _)))
         rw [LinearIsometryEquiv.symm_apply_apply, rep_mul_apply]
         rfl },
-    fun V hV h ↦ by
-      let W := inducedOutputEquiv d
-      have h1 := inducedRep_irreducible (ρ := ρ.action) ρ.property
-        (V.comap W.toLinearEquiv.toLinearMap) (hV.preimage W.continuous) fun g f hf ↦ by
-          have h2 : W (inducedRep ρ.action g (W.symm (W f))) ∈ V := h g (W f) hf
-          rwa [W.symm_apply_apply] at h2
+    fun V hV hVπ ↦ by
+      have h1 := h (V.comap W.toLinearEquiv.toLinearMap) (hV.preimage W.continuous) fun g f hf ↦ by
+        have h2 : W (π g (W.symm (W f))) ∈ V := hVπ g (W f) hf
+        rwa [W.symm_apply_apply] at h2
       refine h1.imp (fun h2 ↦ ?_) fun h2 ↦ ?_
       · refine (Submodule.eq_bot_iff V).mpr fun x hx ↦ ?_
         have h3 : W.symm x ∈ V.comap W.toLinearEquiv.toLinearMap := by
@@ -96,6 +104,47 @@ noncomputable def inducedCode {d : Option ℕ} (ρ : GroupIrreducibleCode (FreeG
         have h3 : W.symm x ∈ V.comap W.toLinearEquiv.toLinearMap := h2 ▸ Submodule.mem_top
         change W (W.symm x) ∈ V at h3
         rwa [W.apply_symm_apply] at h3⟩
+
+section CodeOfRep
+
+variable {G : Type} [Group G] {K K' : Type*} [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  [NormedAddCommGroup K'] [InnerProductSpace ℂ K'] {d d' : Option ℕ}
+
+theorem codeOfRep_apply (W : K ≃ₗᵢ[ℂ] FixedHilbert d) (π : G →* (K ≃ₗᵢ[ℂ] K))
+    (h : ∀ V : Submodule ℂ K, IsClosed (V : Set K) → (∀ g, ∀ v ∈ V, π g v ∈ V) → V = ⊥ ∨ V = ⊤)
+    (g : G) (x : FixedHilbert d) :
+    ((codeOfRep W π h).val g : BoundedOperator (FixedHilbert d)) x = W (π g (W.symm x)) := rfl
+
+/-- [Unitary equivalence of the representations on the fixed spaces is unitary equivalence of the
+given representations](goal). -/
+theorem codeOfRep_equivalent_iff (W : K ≃ₗᵢ[ℂ] FixedHilbert d) (W' : K' ≃ₗᵢ[ℂ] FixedHilbert d')
+    {π : G →* (K ≃ₗᵢ[ℂ] K)} {π' : G →* (K' ≃ₗᵢ[ℂ] K')}
+    (h : ∀ V : Submodule ℂ K, IsClosed (V : Set K) → (∀ g, ∀ v ∈ V, π g v ∈ V) → V = ⊥ ∨ V = ⊤)
+    (h' : ∀ V : Submodule ℂ K', IsClosed (V : Set K') → (∀ g, ∀ v ∈ V, π' g v ∈ V) →
+      V = ⊥ ∨ V = ⊤) :
+    UnitaryDualEquivalent ⟨d, codeOfRep W π h⟩ ⟨d', codeOfRep W' π' h'⟩ ↔
+      ∃ U : K ≃ₗᵢ[ℂ] K', ∀ g v, U (π g v) = π' g (U v) := by
+  constructor
+  · rintro ⟨U, hU⟩
+    refine ⟨(W.trans U).trans W'.symm, fun g f ↦ ?_⟩
+    have h1 : U (W (π g (W.symm (W f)))) = W' (π' g (W'.symm (U (W f)))) := hU g (W f)
+    rw [W.symm_apply_apply] at h1
+    change W'.symm (U (W (π g f))) = _
+    rw [h1, W'.symm_apply_apply]
+    rfl
+  · rintro ⟨U, hU⟩
+    refine ⟨(W.symm.trans U).trans W', fun g x ↦ ?_⟩
+    change W' (U (W.symm (W (π g (W.symm x))))) = W' (π' g (W'.symm (W' (U (W.symm x)))))
+    rw [W.symm_apply_apply, W'.symm_apply_apply, hU]
+
+end CodeOfRep
+
+/-- [The induced representation of the free group on two generators, on ℓ²(ℕ)](goal), for [an
+irreducible representation of the free group of infinite rank](hyp:ρ). -/
+noncomputable def inducedCode {d : Option ℕ} (ρ : GroupIrreducibleCode (FreeGroup ℕ) d) :
+    GroupIrreducibleCode (FreeGroup Bool) none :=
+  codeOfRep (inducedOutputEquiv d) (inducedRep ρ.action)
+    (inducedRep_irreducible (ρ := ρ.action) ρ.property)
 
 theorem inducedCode_apply {d : Option ℕ} (ρ : GroupIrreducibleCode (FreeGroup ℕ) d)
     (g : FreeGroup Bool) (x : FixedHilbert none) :
@@ -114,31 +163,22 @@ theorem measurable_inducedCode (d : Option ℕ) :
     (measurable_inducedRep (r := fun ρ : GroupIrreducibleCode (FreeGroup ℕ) d ↦ ρ.action)
       (fun g v ↦ measurable_groupIrreducibleCode_eval d g v) g _)
 
+/-- [Induction preserves and reflects unitary equivalence](goal). -/
+theorem unitaryDualEquivalent_inducedCode_iff (ρ σ : UnitaryDualCode (FreeGroup ℕ)) :
+    UnitaryDualEquivalent ρ σ ↔
+      UnitaryDualEquivalent ⟨none, inducedCode ρ.2⟩ ⟨none, inducedCode σ.2⟩ :=
+  (inducedRep_equivalent_iff ρ.2.action σ.2.action).trans
+    (codeOfRep_equivalent_iff (inducedOutputEquiv ρ.1) (inducedOutputEquiv σ.1) _ _).symm
+
 /-- **Reduction to rank two**: [the unitary dual of the free group of infinite rank reduces to that
 of the free group on two generators, by a map whose values have infinite dimension](goal). -/
 theorem unitaryDual_exists_reduction_rankTwo :
     ∃ f : UnitaryDualCode (FreeGroup ℕ) → UnitaryDualCode (FreeGroup Bool), Measurable f ∧
       (∀ ρ, (f ρ).1 = none) ∧
-        ∀ ρ σ, UnitaryDualEquivalent ρ σ ↔ UnitaryDualEquivalent (f ρ) (f σ) := by
-  refine ⟨fun ρ ↦ ⟨none, inducedCode ρ.2⟩, measurable_unitaryDualCode_of_fibers fun d ↦
+        ∀ ρ σ, UnitaryDualEquivalent ρ σ ↔ UnitaryDualEquivalent (f ρ) (f σ) :=
+  ⟨fun ρ ↦ ⟨none, inducedCode ρ.2⟩, measurable_unitaryDualCode_of_fibers fun d ↦
     (measurable_unitaryDualCode_mk none).comp (measurable_inducedCode d), fun _ ↦ rfl,
-    fun ρ σ ↦ ?_⟩
-  let V := inducedOutputEquiv ρ.1
-  let W := inducedOutputEquiv σ.1
-  refine (inducedRep_equivalent_iff ρ.2.action σ.2.action).trans ⟨?_, ?_⟩
-  · rintro ⟨U, hU⟩
-    refine ⟨(V.symm.trans U).trans W, fun g x ↦ ?_⟩
-    change W (U (V.symm (V (inducedRep ρ.2.action g (V.symm x))))) =
-      W (inducedRep σ.2.action g (W.symm (W (U (V.symm x)))))
-    rw [V.symm_apply_apply, W.symm_apply_apply, hU]
-  · rintro ⟨U, hU⟩
-    refine ⟨(V.trans U).trans W.symm, fun g f ↦ ?_⟩
-    have h1 : U (V (inducedRep ρ.2.action g (V.symm (V f)))) =
-        W (inducedRep σ.2.action g (W.symm (U (V f)))) := hU g (V f)
-    rw [V.symm_apply_apply] at h1
-    change W.symm (U (V (inducedRep ρ.2.action g f))) = _
-    rw [h1, W.symm_apply_apply]
-    rfl
+    unitaryDualEquivalent_inducedCode_iff⟩
 
 /-! ### Free groups of rank at least two -/
 
@@ -163,8 +203,8 @@ theorem unitaryDual_exists_reduction_to_freeGroup (G : Type) [Group G] [Countabl
   exact ⟨UnitaryDualCode.pullback p hp ∘ g ∘ f, h1.comp (hg.comp hf), fun ρ ↦ hdim (f ρ),
     fun ρ σ ↦ (hfQ ρ σ).trans ((hgQ _ _).trans (h2 _ _))⟩
 
-/-- [The unitary dual of every countable group G reduces to that of each countable free group of rank
-at least two](goal). -/
+/-- [The unitary dual of every countable group G reduces to that of each countable free group of
+rank at least two](goal). -/
 theorem unitaryDual_borelReduces_freeGroup (G : Type) [Group G] [Countable G] (α : Type)
     [Nontrivial α] : BorelReduces (UnitaryDualEquivalent (G := G))
       (UnitaryDualEquivalent (G := FreeGroup α)) := by

@@ -449,6 +449,8 @@ public import Papers.DixmierSpectra260926319v2.Certificate.NuclearComparability
 public import Papers.DixmierSpectra260926319v2.Certificate.NuclearSpectra
 public import Papers.DixmierSpectra260926319v2.Certificate.NuclearTheorems
 public import Papers.DixmierSpectra260926319v2.Certificate.FreeGroupFiniteRank
+public import Papers.DixmierSpectra260926319v2.Certificate.CocycleReductions
+public import Papers.DixmierSpectra260926319v2.Certificate.CocycleSeparation
 public import Papers.DixmierSpectra260926319v2.Certificate.OmegaModelAbsoluteness
 public import Papers.DixmierSpectra260926319v2.Certificate.OmegaModelBranches
 public import Papers.DixmierSpectra260926319v2.Certificate.OmegaModelNumberPredicates

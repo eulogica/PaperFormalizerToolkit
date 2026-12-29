@@ -56,6 +56,19 @@ theorem intertwines_of_generators {α : Type w} {ρ : FreeGroup α →* (H ≃�
     exact h a
   exact h1 (Subgroup.mem_top g) x
 
+/-- [The orthogonal projection onto a closed invariant subspace](hyp:h) of a unitary representation
+[commutes with the representation](goal). -/
+theorem starProjection_rep_apply {G : Type w} [Group G] (ρ : G →* (H ≃ₗᵢ[ℂ] H)) (V : Submodule ℂ H)
+    [V.HasOrthogonalProjection] (h : ∀ g, ∀ x ∈ V, ρ g x ∈ V) (g : G) (x : H) :
+    V.starProjection (ρ g x) = ρ g (V.starProjection x) := by
+  have h1 : V.map (ρ g).toLinearEquiv.toLinearMap = V := by
+    refine le_antisymm (Submodule.map_le_iff_le_comap.mpr fun x hx ↦ h g x hx) fun x hx ↦ ?_
+    exact ⟨ρ g⁻¹ x, h g⁻¹ x hx, rep_apply_inv_apply _ g x⟩
+  have h2 := Submodule.starProjection_map_apply (ρ g) V (ρ g x)
+  rw [LinearIsometryEquiv.symm_apply_apply] at h2
+  rw [← h2]
+  simp only [h1]
+
 /-- [The induced representation](goal) on ℓ²(ℤ, H) of the free group on two generators, for [a
 representation of the free group on x₀, x₁, …](hyp:ρ): the generator `true` acts as the shift, and
 `false` as the diagonal operator with the entries 1, −1 and ρ(xₖ). -/
@@ -148,15 +161,8 @@ theorem inducedRep_irreducible [CompleteSpace H] {ρ : FreeGroup ℕ →* (H ≃
     (h : ∀ g, ∀ f ∈ V, inducedRep ρ g f ∈ V) : V = ⊥ ∨ V = ⊤ := by
   have : CompleteSpace V := hV.completeSpace_coe
   let P : lp (fun _ : ℤ ↦ H) 2 →L[ℂ] lp (fun _ : ℤ ↦ H) 2 := V.starProjection
-  have hP : ∀ g f, P (inducedRep ρ g f) = inducedRep ρ g (P f) := fun g f ↦ by
-    have h1 : V.map (inducedRep ρ g).toLinearEquiv.toLinearMap = V := by
-      refine le_antisymm (Submodule.map_le_iff_le_comap.mpr fun x hx ↦ h g x hx) fun x hx ↦ ?_
-      exact ⟨inducedRep ρ g⁻¹ x, h g⁻¹ x hx, rep_apply_inv_apply _ g x⟩
-    have h2 := Submodule.starProjection_map_apply (inducedRep ρ g) V (inducedRep ρ g f)
-    rw [LinearIsometryEquiv.symm_apply_apply] at h2
-    rw [← h2]
-    simp only [h1]
-    rfl
+  have hP : ∀ g f, P (inducedRep ρ g f) = inducedRep ρ g (P f) :=
+    starProjection_rep_apply (inducedRep ρ) V h
   have h1 := inducedRep_intertwiner_apply hP
   have h2 := inducedRep_zeroEntry_intertwines hP
   have h3 (x : H) : zeroEntry P (zeroEntry P x) = zeroEntry P x := by
