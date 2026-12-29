@@ -1,5 +1,7 @@
 # GNS and Schur sources for the Dixmier spectra certificate
 
+**Update, December 2026.** The two results of Dereziński and Gérard mentioned below are now theorems, not axioms. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 ## Dereziński–Gérard, Theorem 6.36
 
 **Source.** J. Dereziński and C. Gérard, *Mathematics of Quantization and Quantum Fields*,

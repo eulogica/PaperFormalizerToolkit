@@ -1,22 +1,20 @@
 module
 public import Mathlib.Algebra.Order.Archimedean.Basic
 public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrreducibleRepresentationGDelta
+public import Toolkit.Foundations.Operator.IrreducibleDensity
+public import Toolkit.Foundations.Operator.KaplanskyDensity
+public import Toolkit.Foundations.Operator.StarHomLift
 
 /-!
-PF-047 source-gate and local-density bridge candidate for arXiv:2609.26319v2, §2.2.
+PF-047: strong density and the countable finite-vector test, for arXiv:2609.26319v2, §2.2.
 
 The local theorem proves that the supplied countable finite-vector test is equivalent to strong
 density of the image of the source algebra's closed unit ball, on arbitrary finite vector sets.
-It uses only the explicit density fields in CountableIrredTestFamilies and contractivity. It does
-not axiomatize the paper-specific countable criterion or its Gδ packaging.
+It uses only the explicit density fields in CountableIrredTestFamilies and contractivity.
 
-Separate source gates are stated for Murphy §4.1, Theorem 4.1.12, and §4.3, Theorem 4.3.3(3).
-The closed-range gate from §3.1, Theorem 3.1.6 is also stated separately. These are source
-assumptions, not local proofs. The image-unit-ball-to-domain-unit-ball step still needs a
-near-minimal lift through the C*-quotient by the kernel. The pinned project does not yet expose a
-C*-quotient norm/isometric induced-map interface. Murphy §3.1, Theorems 3.1.4 and 3.1.5 are
-identified as distinct source gates if that quotient route is implemented. This module does not
-invent a lift axiom and does not claim the actual irreducibility criterion is proved.
+The published theorems that the criterion needs are proved in the toolkit and stated here in the
+form in which they are used: Murphy §4.1, Theorem 4.1.12 (irreducibility and strong density), §4.3,
+Theorem 4.3.3(3) (Kaplansky's density theorem) and §3.1, Theorem 3.1.6 (closed ranges).
 -/
 
 @[expose] public section
@@ -53,43 +51,68 @@ def StrongClosureTest (S : Set (H →L[ℂ] H)) (T : H →L[ℂ] H) : Prop :=
   ∀ F : Finset H, ∀ ε : ℝ, 0 < ε →
     ∃ S₀ : H →L[ℂ] H, S₀ ∈ S ∧ ∀ ξ ∈ F, dist (S₀ ξ) (T ξ) < ε
 
-/-! ### Published-source gates
+/-! ### Published results in the form used here -/
 
-The following are separately named assumptions. The first is the general
-irreducibility/strong-density theorem, not the paper's countable-test equivalence. The second is
-the general unit-ball density theorem. The third supplies only closedness of a C*-homomorphism's
-range; it does not assert a near-minimal norm lift.
--/
-
-/-- Source gate: G. J. Murphy, C*-Algebras and Operator Theory (1990), §4.1, Theorem 4.1.12,
-printed pp. 120-121. For a unital representation on a nonzero Hilbert space, irreducibility is
-equivalent to strong density of the image in all bounded operators. The finite-vector formulation
-is the neighborhood definition of strong-operator density. -/
-axiom murphy_4_1_12_irreducible_iff_strongOperatorDense
+/-- G. J. Murphy, *C\*-Algebras and Operator Theory* (1990), §4.1, Theorem 4.1.12, printed
+pp. 120-121. For a unital representation on a nonzero Hilbert space, irreducibility is equivalent to
+strong density of the image in all bounded operators. The finite-vector formulation is the
+neighborhood definition of strong-operator density. The proof uses the toolkit's density theorem;
+conversely, in a closed invariant subspace that contains a vector ξ ≠ 0 the images of ξ under the
+representation approximate every vector. -/
+theorem murphy_4_1_12_irreducible_iff_strongOperatorDense
     [Nontrivial H] (π : RepOn D H) :
-    IsIrreducibleRep π ↔ StrongOperatorDenseImage π
+    IsIrreducibleRep π ↔ StrongOperatorDenseImage π := by
+  constructor
+  · intro hπ T F ε hε
+    have h1 : Toolkit.Foundations.Operator.IsIrreducibleAction π.toNonUnitalStarAlgHom := by
+      refine ⟨⟨1, ?_⟩, fun K hK hinv ↦ hπ K hK fun a ξ hξ ↦ hinv a ξ hξ⟩
+      change π 1 ≠ 0
+      rw [map_one]
+      exact one_ne_zero
+    obtain ⟨a, ha⟩ := h1.exists_norm_sub_lt T (fun ξ : F ↦ (ξ : H)) hε
+    exact ⟨a, fun ξ hξ ↦ by rw [dist_eq_norm]; exact ha ⟨ξ, hξ⟩⟩
+  · intro hπ K hK hinv
+    refine or_iff_not_imp_left.mpr fun hne ↦ ?_
+    obtain ⟨ξ, hξK, hξ0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+    rw [eq_top_iff]
+    intro η _
+    refine hK.closure_subset (Metric.mem_closure_iff.mpr fun ε hε ↦ ?_)
+    obtain ⟨a, ha⟩ := hπ (InnerProductSpace.rankOne ℂ ((inner ℂ ξ ξ : ℂ)⁻¹ • η) ξ) {ξ} ε hε
+    refine ⟨π a ξ, hinv a ξ hξK, ?_⟩
+    have h1 := ha ξ (Finset.mem_singleton_self ξ)
+    rwa [InnerProductSpace.rankOne_apply, smul_smul,
+      mul_inv_cancel₀ (inner_self_ne_zero.mpr hξ0), one_smul, dist_comm] at h1
 
-/-- Source gate: G. J. Murphy, C*-Algebras and Operator Theory, Academic Press (1990), §4.3,
-Theorem 4.3.3(3), printed pp. 131-132. If S is a norm-closed C*-subalgebra of B(H), every
-contraction in its strong-operator closure is a
-strong-operator limit on finite vector sets of contractions from S. This is Kaplansky density,
-stated at the finite-vector neighborhood interface used here. -/
-axiom murphy_4_3_3_3_kaplansky_unitBall_strongDense
+omit [CompleteSpace H] in
+/-- The two formulations of strong approximation agree. -/
+theorem strongClosureTest_iff (S : Set (H →L[ℂ] H)) (T : H →L[ℂ] H) :
+    StrongClosureTest S T ↔ Toolkit.Foundations.Operator.IsStrongLimit S T := by
+  simp only [StrongClosureTest, Toolkit.Foundations.Operator.IsStrongLimit, dist_eq_norm]
+
+/-- G. J. Murphy, *C\*-Algebras and Operator Theory* (1990), §4.3, Theorem 4.3.3(3), printed
+pp. 131-132. If S is a norm-closed C*-subalgebra of B(H), every contraction in its strong-operator
+closure is a strong-operator limit on finite vector sets of contractions from S. This is
+Kaplansky's density theorem, proved in the toolkit. -/
+theorem murphy_4_3_3_3_kaplansky_unitBall_strongDense
     (S : StarSubalgebra ℂ (H →L[ℂ] H))
     (hSclosed : IsClosed (S : Set (H →L[ℂ] H)))
     (T : OperatorUnitBall H)
     (hT : StrongClosureTest (S : Set (H →L[ℂ] H)) T.1) :
     ∀ F : Finset H, ∀ ε : ℝ, 0 < ε →
       ∃ s : S, ‖(s : H →L[ℂ] H)‖ ≤ 1 ∧
-        ∀ ξ ∈ F, dist ((s : H →L[ℂ] H) ξ) (T.1 ξ) < ε
+        ∀ ξ ∈ F, dist ((s : H →L[ℂ] H) ξ) (T.1 ξ) < ε := by
+  intro F ε hε
+  obtain ⟨s, hs, hs1, hsF⟩ := Toolkit.Foundations.Operator.exists_norm_le_one_approx hSclosed T.2
+    ((strongClosureTest_iff _ _).mp hT) F hε
+  exact ⟨⟨s, hs⟩, hs1, fun ξ hξ ↦ by rw [dist_eq_norm]; exact hsF ξ hξ⟩
 
-/-- Source gate: G. J. Murphy, C*-Algebras and Operator Theory, Academic Press (1990), §3.1,
-Theorem 3.1.6, printed p. 81. The range of a
-*-homomorphism between C*-algebras is a closed C*-subalgebra. This gate asserts only range
-closedness; it does not include the quotient-norm or near-lifting consequences of the proof. -/
-axiom murphy_3_1_6_starHom_range_closed
+/-- G. J. Murphy, *C\*-Algebras and Operator Theory* (1990), §3.1, Theorem 3.1.6, printed p. 81.
+The range of a *-homomorphism between C*-algebras is closed. The toolkit proves this without
+quotient algebras. -/
+theorem murphy_3_1_6_starHom_range_closed
     {E : Type w} [CStarAlgebra E] (φ : D →⋆ₐ[ℂ] E) :
-    IsClosed (Set.range φ)
+    IsClosed (Set.range φ) :=
+  Toolkit.Foundations.Operator.isClosed_range_starHom φ.toNonUnitalStarAlgHom
 
 private theorem rep_apply_dist_le (π : RepOn D H) (a b : D) (ξ : H) :
     dist (π a ξ) (π b ξ) ≤ ‖a - b‖ * ‖ξ‖ := by

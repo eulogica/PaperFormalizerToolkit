@@ -8,8 +8,7 @@ PF-047 corollary for §2.2 of arXiv:2609.26319v2.
 This module identifies the fixed-carrier irreducible representation set with the countable
 finite-vector approximation set using the separately formalized criterion bridge, then transfers
 its Gδ property. The representation families and their countability are explicit hypotheses/data.
-No Murphy result is restated as a new axiom here; the criterion theorem retains its separately
-named source-gate dependencies.
+The theorems of Murphy's book that the criterion uses are proved in the toolkit.
 -/
 
 @[expose] public section

@@ -105,7 +105,7 @@ structure CountableGenericStage (P : InternalPoset M) where
     ∃ p, p ∈ generic ∧ M.mem p.val D
 
 /-- Build a generic stage from a dense-set enumeration by the cited countable generic-filter
-result. This invokes the named Jech source axiom, rather than reproducing its diagonal proof. -/
+result. It uses the Rasiowa–Sikorski lemma (Jech, Lemma 14.4), proved in the toolkit. -/
 noncomputable def ofDenseEnumeration (P : InternalPoset M) (D : DenseEnumeration P)
     (p₀ : P.Condition) : CountableGenericStage P := by
   classical
@@ -123,7 +123,7 @@ noncomputable def ofDenseEnumeration (P : InternalPoset M) (D : DenseEnumeration
   rw [hn] at hpD
   exact hpD
 
-/-- For a countable model carrier, the generic stage follows directly from the Jech source gate. -/
+/-- For a countable model carrier, the generic stage follows from the Rasiowa–Sikorski lemma. -/
 noncomputable def CountableGenericStage.ofCountableCarrier (P : InternalPoset M)
     [Nonempty M.Carrier] [Countable M.Carrier] (p₀ : P.Condition) : CountableGenericStage P :=
   ofDenseEnumeration P (DenseEnumeration.ofCountableCarrier P) p₀
@@ -173,7 +173,7 @@ noncomputable def CountableGenericStage.toContext (P : InternalPoset M)
 end InternalPoset
 
 /-- Directly construct a model-relative generic context over a countable semantic ZFC model. The
-underlying filter is obtained from the Jech 14.4 source gate through the countable-stage helper. -/
+underlying filter is obtained from the Rasiowa–Sikorski lemma through the countable-stage helper. -/
 noncomputable def GenericForcingContext.ofCountableZFCModel
     (M : ModelTheory.ZFCModel) [Countable M.1.Carrier]
     (P : InternalPoset M.1) (p₀ : P.Condition) : GenericForcingContext M.1 :=

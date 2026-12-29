@@ -321,9 +321,9 @@ theorem atomicBooleanStepOperationFormula_totalFunctional_for_A
       ((atomicBooleanStepOperationFormula_realizes_iff M A defaultOutputPair node previousValues
         output₂).mp h₂)
 
-/-- Set-stage recursion certificate for one pair of internal names. The unique graph belongs to
-the coded name-pair stage obtained from their common closure; this is a stage-local application of
-the model-relative Jech 6.11 gate, not a recursion on the proper class of all names. -/
+/-- Set-stage recursion certificate for one pair of internal names. The unique graph belongs to the
+coded name-pair stage obtained from their common closure; this is a stage-local application of the
+recursion theorem inside a model (Jech 6.11), not a recursion on the proper class of all names. -/
 theorem zfcModel_atomicBooleanStep_setStage_recursion_for_pair
     (M : ZFCModel) {B : Type v} [BooleanAlgebra B]
     (A : MCompleteBooleanAlgebra M B) (defaultOutputPair : M.1.Carrier)

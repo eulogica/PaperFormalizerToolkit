@@ -27,11 +27,13 @@ local notation "G" => ReducedRegularGroupAlgebra Γ
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 140000
 
-private def pointMonomials : Set A :=
+/-- The products of a coefficient and a group generator. -/
+def pointMonomials : Set A :=
   {b | ∃ (f : C(X, ℂ)) (g : Γ),
     reducedPointCrossedCoefficient Γ X f * reducedPointCrossedGenerator Γ X g = b}
 
-private theorem pointMonomialSpan_dense [ContinuousConstSMul Γ X] :
+/-- The span of the products of a coefficient and a group generator is dense. -/
+theorem pointMonomialSpan_dense [ContinuousConstSMul Γ X] :
     Dense (Submodule.span ℂ (pointMonomials Γ X) : Set A) := by
   let i : A →ₗ[ℂ] B := (reducedPointCrossedSubalgebra Γ X).subtype.toAlgHom.toLinearMap
   have hi : Topology.IsInducing (i : A → B) := Topology.IsInducing.subtypeVal

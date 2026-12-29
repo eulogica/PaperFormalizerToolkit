@@ -12,13 +12,11 @@ countable dense family of Hilbert-space vectors. This avoids inferring unit-ball
 dense subset of the whole algebra. The module proves that the set satisfying the paper's
 countable finite-vector approximation test is Gδ in the pointwise-SOT representation space.
 
-The equivalence of this test with irreducibility is not yet proved here. The wrapper theorem below
-states that remaining bridge as an explicit hypothesis, so it must not be read as a proof that
-irreducible representations are Gδ. The intended local bridge uses Murphy §4.1 Theorem 4.1.12
-(irreducibility iff strong density) and §4.3 Theorem 4.3.3(3) (Kaplansky unit-ball density),
-with §3.1 Theorem 3.1.6 only if the checked quotient/range lifting argument needs it. None of
-these source gates is declared or consumed in this candidate. No proof of a published theorem is
-reproduced here.
+The equivalence of this test with irreducibility is not proved in this module. The wrapper theorem
+below has it as an explicit hypothesis. The equivalence is proved in
+`CollapseS2IrredCriterionBridge`, from Theorems 4.1.12 (irreducibility and strong density), 4.3.3(3)
+(Kaplansky's density theorem) and 3.1.6 (closed ranges) of Murphy's book, which are proved in the
+toolkit. The Gδ property without this hypothesis is in `CollapseS2IrredRepresentationIsGdelta`.
 -/
 
 @[expose] public section
@@ -148,9 +146,8 @@ def IsIrreducibleRep [Nontrivial H] (π : RepOn D H) : Prop :=
   ∀ K : Submodule ℂ H, IsClosed (K : Set H) →
     (∀ (a : D) (ξ : H), ξ ∈ K → π a ξ ∈ K) → K = ⊥ ∨ K = ⊤
 
-/-- Explicitly conditional wrapper for the unfinished paper-specific bridge. The premise is the
-countable-test characterization to be proved locally from the general Murphy source gates; it is
-not a source axiom and this theorem does not discharge it. -/
+/-- The Gδ property under the hypothesis that the countable test characterizes irreducibility. This
+hypothesis is proved in `CollapseS2IrredCriterionBridge`. -/
 theorem irreducibleSet_isGδ_of_countableCriterion
     [Nontrivial H]
     (hCriterion : ∀ π : RepOn D H,

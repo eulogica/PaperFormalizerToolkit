@@ -39,23 +39,24 @@ theorem termValueFormula_realizes (hTrans : IsTransitiveCarrier carrier)
     (graphs : ContainsArithmeticGraphs carrier reals) (t : Term ρ n) :
     let M := setMembershipModel carrier
     let N := standardOmegaOfTransitive carrier hTrans hOmega
-    letI := M.instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier := M.instMembershipLanguageStructure
     ∀ {α : Type w} (v : α → carrier) (params : ArithmeticParameter ρ → α) (vars : Fin n → α)
       (out : α) (xs : Fin n → ℕ) (result : ℕ),
       (∀ p, v (params p) = setArithmeticParameters hTrans hOmega graphs p) →
       (∀ i, v (vars i) = N.numeral (xs i)) →
       v out = N.numeral result →
-      (termValueFormula t params vars out).Realize v ↔ eval reals t xs = result := by
+      ((termValueFormula t params vars out).Realize v ↔ eval reals t xs = result) := by
   dsimp only
   let M := setMembershipModel carrier
   let N := standardOmegaOfTransitive carrier hTrans hOmega
-  letI := M.instMembershipLanguageStructure
+  letI : MembershipLanguage.Structure carrier := M.instMembershipLanguageStructure
   induction t with
   | var x =>
       intro α v params vars out xs result hParams hVars hOut
       rcases x with impossible | i
       · exact impossible.elim
-      · rw [termValueFormula, equalAt_realizes M, hVars i, hOut]
+      · change v (vars i) = v out ↔ _
+        rw [hVars i, hOut]
         exact N.numeral_injective.eq_iff
   | @func arity f args ih =>
       intro α v params vars out xs result hParams hVars hOut
@@ -72,12 +73,18 @@ theorem termValueFormula_realizes (hTrans : IsTransitiveCarrier carrier)
         symbolValueFormula_realizes hTrans hOmega graphs f (assignment ys)
           (.inl (params (.symbol f))) Sum.inr (.inl out) ys result
           (hParams (.symbol f)) (fun _ => rfl) hOut
-      rw [termValueFormula, existsNumbers_realizes N v (hParams .omega)]
+      have hAll (ys : Fin arity → ℕ) :
+          (FirstOrder.Language.Formula.iInf (fun i =>
+            termValueFormula (args i) (Sum.inl ∘ params) (Sum.inl ∘ vars) (.inr i))).Realize
+              (assignment ys) ↔ ∀ i, eval reals (args i) xs = ys i :=
+        (finiteConjunction_realizes M _ _).trans (forall_congr' (hTerm ys))
+      rw [termValueFormula]
+      refine (existsNumbers_realizes N v (hParams .omega) _).trans ?_
       change (∃ ys : Fin arity → ℕ,
         (FirstOrder.Language.Formula.iInf (fun i =>
             termValueFormula (args i) (Sum.inl ∘ params) (Sum.inl ∘ vars) (.inr i)) ⊓
           symbolValueFormula f (.inl (params (.symbol f))) Sum.inr (.inl out)).Realize (assignment ys)) ↔ _
-      simp only [FirstOrder.Language.Formula.realize_inf, finiteConjunction_realizes M, hTerm, hSymbol]
+      simp only [FirstOrder.Language.Formula.realize_inf, hAll, hSymbol]
       constructor
       · rintro ⟨ys, hArgs, hGraph⟩
         change (natStructure reals).funMap f (fun i => eval reals (args i) xs) = result

@@ -66,16 +66,19 @@ private theorem bindQuotientCounterexample_parameters (hTrans : IsTransitiveCarr
 theorem internalQuotientAcceptanceFormula_realizes (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (codes : QuotientReal → ℕ → ℕ)
     (graphs : ContainsArithmeticGraphs carrier codes) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     internalQuotientAcceptanceFormula.Realize (setArithmeticParameters hTrans hOmega graphs) ↔
       ∀ b : ContainedBaire carrier,
         Holds (Sum.elim codes (fun _ : Unit => b.val)) packedQuotientWitnessFormula Fin.elim0 := by
-  letI := (setMembershipModel carrier).instMembershipLanguageStructure
-  rw [internalQuotientAcceptanceFormula,
-    forallBaireGraph_realizes hTrans hOmega (setArithmeticParameters hTrans hOmega graphs)
-      (omega := .omega) rfl]
+  let _ : MembershipLanguage.Structure carrier :=
+    (setMembershipModel carrier).instMembershipLanguageStructure
+  rw [internalQuotientAcceptanceFormula]
+  refine (forallBaireGraph_realizes hTrans hOmega (setArithmeticParameters hTrans hOmega graphs)
+    (omega := .omega) rfl _).trans ?_
   refine forall_congr' fun b => ?_
-  rw [Language.Formula.realize_relabel, bindQuotientCounterexample_parameters hTrans hOmega graphs b]
+  refine (Language.Formula.realize_relabel).trans ?_
+  rw [bindQuotientCounterexample_parameters hTrans hOmega graphs b]
   exact membershipQuotientWitnessFormula_realizes hTrans hOmega codes b.val
     (containsCounterexampleGraphs graphs b)
 
@@ -88,7 +91,8 @@ def quotientProposalCodes (p : QuotientProposal) : QuotientReal → ℕ → ℕ 
 theorem internalQuotientAcceptance_onProposal (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (p : QuotientProposal)
     (graphs : ContainsArithmeticGraphs carrier (quotientProposalCodes p)) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     internalQuotientAcceptanceFormula.Realize (setArithmeticParameters hTrans hOmega graphs) ↔
       ∀ b : ContainedBaire carrier, (p, b.val) ∈ quotientAcceptanceMatrix := by
   exact internalQuotientAcceptanceFormula_realizes hTrans hOmega (quotientProposalCodes p) graphs
@@ -97,7 +101,8 @@ theorem internalQuotientAcceptance_of_ambient (hTrans : IsTransitiveCarrier carr
     (hOmega : ZFSet.omega.{u} ∈ carrier) {p : QuotientProposal}
     (graphs : ContainsArithmeticGraphs carrier (quotientProposalCodes p))
     (hAccepted : p ∈ acceptedQuotientProposals) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     internalQuotientAcceptanceFormula.Realize (setArithmeticParameters hTrans hOmega graphs) := by
   exact (internalQuotientAcceptance_onProposal hTrans hOmega p graphs).mpr
     (fun b => hAccepted b.val)

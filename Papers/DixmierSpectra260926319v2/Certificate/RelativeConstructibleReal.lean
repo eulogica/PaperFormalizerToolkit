@@ -20,35 +20,6 @@ open Papers.DixmierSpectra260926319v2.ForcingSemantics
 
 universe u
 
-private theorem mem_setNumeral_cases (x : ZFSet.{u}) (n : ℕ) :
-    x ∈ setNumeral n → ∃ m < n, setNumeral m = x := by
-  induction n with
-  | zero =>
-      rw [setNumeral_zero]
-      exact fun h => (ZFSet.notMem_empty x h).elim
-  | succ n ih =>
-      rw [setNumeral_succ, ZFSet.mem_insert_iff]
-      rintro (hEq | hMem)
-      · exact ⟨n, Nat.lt_succ_self n, hEq.symm⟩
-      · obtain ⟨m, hm, hEq⟩ := ih hMem
-        exact ⟨m, hm.trans (Nat.lt_succ_self n), hEq⟩
-
-theorem isOrdinal_setOmega : ZFSet.IsOrdinal (ZFSet.omega.{u}) := by
-  constructor
-  · intro x hx y hy
-    obtain ⟨n, rfl⟩ := (mem_setOmega_iff x).mp hx
-    obtain ⟨m, _, rfl⟩ := mem_setNumeral_cases y n hy
-    exact (mem_setOmega_iff _).mpr ⟨m, rfl⟩
-  · intro x y z hxy hyz hz
-    obtain ⟨n, rfl⟩ := (mem_setOmega_iff z).mp hz
-    obtain ⟨m, hm, rfl⟩ := mem_setNumeral_cases y n hyz
-    obtain ⟨k, hk, rfl⟩ := mem_setNumeral_cases x m hxy
-    exact setNumeral_mem_of_lt (hk.trans hm)
-
-theorem omega_mem_relativeConstructibleClass (a : ZFSet.{u}) :
-    ZFSet.omega.{u} ∈ relativeConstructibleClass a :=
-  (jech_theorem_13_22_i_relative_inner_model a).2 _ isOrdinal_setOmega
-
 /-- The oracle coding the real wellordering can be any subset of an ordinal. -/
 theorem oracle_mem_relativeConstructibleClass_of_subset_ordinal {a o : ZFSet.{u}}
     (h : a ⊆ o) (ho : o.IsOrdinal) : a ∈ relativeConstructibleClass a := by

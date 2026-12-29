@@ -37,6 +37,7 @@ local notation "D" => WordToeplitzAlgebraAt (I := ℕ) (A := A) H X₀
 local notation:max "Vacuum[" s "]" =>
   (orthogonalIsometryVacuum (wordToeplitzRepresentationLetter ρ hρ s))
 
+omit [Nontrivial H] [Nontrivial K] in
 theorem fockSector_unitary_maps_vacuum
     (σ : RepOn D H) (τ : RepOn D K) (U : H ≃ₗᵢ[ℂ] K)
     (hU : ∀ a x, U (σ a x) = τ a (U x)) {x : H} (hx : x ∈ Vacuum[σ]) :
@@ -70,10 +71,37 @@ theorem fockSector_vacuum_ne_bot_iff_of_unitaryIntertwiner
     apply hτ
     apply le_antisymm _ bot_le
     intro y hy
-    have hx := fockSector_unitary_maps_vacuum ρ hρ τ σ U.symm hInv hy
+    have hx : U.symm y ∈ Vacuum[σ] := by
+      refine (mem_orthogonalIsometryVacuum _ _).2 fun i ↦ ?_
+      let g : D := toeplitzCreationGenerator X₀ (wordToeplitzColumn i 1)
+      have hi := hInv (star g) y
+      rw [map_star σ, map_star τ, ContinuousLinearMap.star_eq_adjoint,
+        ContinuousLinearMap.star_eq_adjoint] at hi
+      change U.symm ((wordToeplitzRepresentationLetter ρ hρ τ i).adjoint y) =
+        (wordToeplitzRepresentationLetter ρ hρ σ i).adjoint (U.symm y) at hi
+      rw [← hi, (mem_orthogonalIsometryVacuum _ _).1 hy i, map_zero]
     rw [hσ, Submodule.mem_bot] at hx
     exact (Submodule.mem_bot ℂ).2 (U.symm.injective (hx.trans (map_zero U.symm).symm))
 
+omit [CompleteSpace H] [Nontrivial H] in
+/-- Two unitaries which intertwine the same family of operators with two other families give a
+unitary between the latter. -/
+theorem exists_unitary_of_intertwiners {ι : Type*} {W W' : Type*}
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W] [NormedAddCommGroup W'] [InnerProductSpace ℂ W']
+    {f : ι → W →L[ℂ] W} {g : ι → W' →L[ℂ] W'} {s : ι → H →L[ℂ] H}
+    (hT : ∃ T : W ≃ₗᵢ[ℂ] W', ∀ a z, T (f a z) = g a (T z))
+    (hU : ∃ U : W ≃ₗᵢ[ℂ] H, ∀ a z, U (f a z) = s a (U z)) :
+    ∃ V : W' ≃ₗᵢ[ℂ] H, ∀ a z, V (g a z) = s a (V z) := by
+  obtain ⟨T, hT⟩ := hT
+  obtain ⟨U, hU⟩ := hU
+  refine ⟨T.symm.trans U, fun a z ↦ ?_⟩
+  have hInv : T.symm (g a z) = f a (T.symm z) := by
+    apply T.injective
+    rw [T.apply_symm_apply, hT, T.apply_symm_apply]
+  change U (T.symm (g a z)) = s a (U (T.symm z))
+  rw [hInv, hU]
+
+set_option maxHeartbeats 1600000 in
 omit [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] [Nontrivial K] in
 theorem fockSector_induced_fixedCompression_unitary {ι : Type w}
     (σ : RepOn D H) (hσ : IsIrreducibleRep σ) (hV : Vacuum[σ] ≠ ⊥)
@@ -87,16 +115,9 @@ theorem fockSector_induced_fixedCompression_unitary {ι : Type w}
   let e := LinearIsometryEquiv.refl ℂ (GNSModel ι)
   have hR (a : A) (x : Vacuum[σ]) : R (P a x) = Q a (R x) :=
     transportRepresentation_intertwines R P a x
-  obtain ⟨T, hT⟩ := (wordToeplitzInduced_unitaryEquiv_iff ρ hρ R e P Q).2 ⟨R, hR⟩
-  obtain ⟨U, hU⟩ := fockSector_exists_unitary_intertwining_induced ρ hρ σ R hσ hV
-  refine ⟨T.symm.trans U, ?_⟩
-  intro a z
-  have hInv : T.symm (wordToeplitzInduced ρ hρ e Q a z) =
-      wordToeplitzInduced ρ hρ R P a (T.symm z) := by
-    apply T.injective
-    rw [T.apply_symm_apply, hT, T.apply_symm_apply]
-  change U (T.symm (wordToeplitzInduced ρ hρ e Q a z)) = σ a (U (T.symm z))
-  rw [hInv, hU]
+  exact exists_unitary_of_intertwiners
+    ((wordToeplitzInduced_unitaryEquiv_iff ρ hρ R e P Q).2 ⟨R, hR⟩)
+    (fockSector_exists_unitary_intertwining_induced ρ hρ σ R hσ hV)
 
 #print axioms fockSector_vacuum_ne_bot_iff_of_unitaryIntertwiner
 #print axioms fockSector_induced_fixedCompression_unitary

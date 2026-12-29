@@ -8,16 +8,15 @@ public import Toolkit.Foundations.SetTheory.ModelInternalRecursion
 /-!
 # Model-coded Boolean-valued forcing over arbitrary ZFC models
 
-This module records a source boundary for Corazza's forcing theorem over arbitrary, possibly
-externally ill-founded, semantic ZFC models. Boolean-algebra operations and joins are represented
-by elements and graphs in the model; completeness and genericity range over model-coded subsets.
-The positive condition set is derived by Separation, while name coefficients range over all of
-`B`, including zero. The rank-and-function code below is a candidate representation of Corazza's
-internally constructed names; its equivalence to that hierarchy is not yet proved. This initial
-module imports the paper-specific semantic ZFC helper, so it is not yet an independent Toolkit
-foundation. The named Proposition 11 source gate is conditional and not instantiated by the
-current Sacks forcing helpers.
--/
+This module prepares Corazza's forcing theorem over arbitrary, possibly externally ill-founded,
+semantic ZFC models. Boolean-algebra operations and joins are represented by elements and graphs in
+the model; completeness and genericity range over model-coded subsets. The positive condition set is
+derived by Separation, while name coefficients range over all of `B`, including zero. The
+rank-and-function code below is a candidate representation of Corazza's internally constructed
+names; its equivalence to that hierarchy is not yet proved. This initial module imports the
+paper-specific semantic ZFC helper, so it is not yet an independent Toolkit foundation. Corazza's
+Proposition 11, which compares genericity by joins and by dense sets, is proved here; it is not
+instantiated by the current Sacks forcing helpers. -/
 
 @[expose] public section
 
@@ -1597,16 +1596,128 @@ def MeetsMInternalDense (M : ZFCModel) {B : Type v} [BooleanAlgebra B]
       A.forcingPreorder D →
       ∃ b : B, M.1.mem (A.encode b) D ∧ b ∈ U
 
-/-- Paul Corazza, “Forcing with Non-wellfounded Models,” *Australasian Journal of Logic* 5
-(2007), pp. 20–57, §3, Proposition 11, p. 34, DOI 10.26686/ajl.v5i0.1784: for an
-ultrafilter on `B^M`, the definition of `B`-genericity by coded subsets and their internal joins
-is equivalent to meeting every `M`-coded dense subset of `B⁺ = B \\ {0}`. The full externalized
-algebra is represented by `A.encode`; positive conditions are the Separation-derived
-`A.positiveCarrierCode`. -/
-axiom corazza_ch3_proposition11
+/-- The order of the Boolean algebra as a formula in chosen free variables. -/
+noncomputable def orderFormulaAt {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
+    (A : MCompleteBooleanAlgebra M B) {α : Type*} (i j : α) : BooleanNameFormula.Formula α :=
+  A.orderFormula.toFormula.relabel (Sum.elim (fun e : Empty ↦ nomatch e) ![i, j])
+
+theorem orderFormulaAt_realizes {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
+    (A : MCompleteBooleanAlgebra M B) {α : Type*} (i j : α) (v : α → M.1.Carrier) :
+    (orderFormulaAt A i j).Realize v ↔ ∃ b c, A.encode b = v i ∧ A.encode c = v j ∧ b ≤ c := by
+  rw [orderFormulaAt, Formula.realize_relabel, BoundedFormula.realize_toFormula,
+    ← A.orderFormula_correct]
+  have h1 : (v ∘ Sum.elim (fun e : Empty ↦ nomatch e) ![i, j]) ∘ Sum.inl =
+      fun e : Empty ↦ nomatch e := by
+    funext e
+    exact nomatch e
+  have h2 : (v ∘ Sum.elim (fun e : Empty ↦ nomatch e) ![i, j]) ∘ Sum.inr = ![v i, v j] := by
+    exact funext (Fin.forall_fin_two.mpr ⟨rfl, rfl⟩)
+  rw [h1, h2]
+
+/-- The nonzero elements below a given element or below a member of a given set, as a formula. The
+parameters are the set, the element and the code of zero, followed by the free variable. -/
+noncomputable def belowFormula {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
+    (A : MCompleteBooleanAlgebra M B) : BooleanNameFormula.Formula (Fin 4) :=
+  (Term.equal (Term.var 3) (Term.var 2)).not ⊓
+    (orderFormulaAt A 3 1 ⊔
+      (Formula.iExs (Fin 1)
+        (membershipSymbol.formula₂ (Term.var (Sum.inr 0)) (Term.var (Sum.inl 0)) ⊓
+          orderFormulaAt A (Sum.inl 3) (Sum.inr 0)) : BooleanNameFormula.Formula (Fin 4)))
+
+theorem belowFormula_realizes {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
+    (A : MCompleteBooleanAlgebra M B) (X : M.1.Carrier) (c b : B) :
+    (belowFormula A).Realize ![X, A.encode c, A.encode ⊥, A.encode b] ↔
+      b ≠ ⊥ ∧ (b ≤ c ∨ ∃ x, M.1.mem (A.encode x) X ∧ b ≤ x) := by
+  rw [belowFormula, Formula.realize_inf, Formula.realize_not, Formula.realize_equal,
+    Formula.realize_sup, orderFormulaAt_realizes, Formula.realize_iExs]
+  refine and_congr ?_ (or_congr ?_ ?_)
+  · change A.encode b ≠ A.encode ⊥ ↔ b ≠ ⊥
+    exact A.encode_injective.ne_iff
+  · constructor
+    · rintro ⟨b', c', hb, hc, hle⟩
+      have hb' : b' = b := A.encode_injective hb
+      have hc' : c' = c := A.encode_injective hc
+      rwa [hb', hc'] at hle
+    · exact fun h ↦ ⟨b, c, rfl, rfl, h⟩
+  · constructor
+    · rintro ⟨x, hx⟩
+      rw [Formula.realize_inf, Formula.realize_rel₂, MembershipModel.relMap_membership,
+        orderFormulaAt_realizes] at hx
+      obtain ⟨hx1, b', x', hb, hx', hle⟩ := hx
+      have hb' : b' = b := A.encode_injective hb
+      refine ⟨x', ?_, hb' ▸ hle⟩
+      rw [hx']
+      exact hx1
+    · rintro ⟨x, hx, hle⟩
+      refine ⟨fun _ ↦ A.encode x, ?_⟩
+      rw [Formula.realize_inf, Formula.realize_rel₂, MembershipModel.relMap_membership,
+        orderFormulaAt_realizes]
+      exact ⟨hx, b, x, rfl, rfl, hle⟩
+
+/-- **Genericity by joins and by dense sets**: [an ultrafilter on a Boolean algebra which is
+complete in M meets every set in M with join in the ultrafilter exactly when it meets every dense
+set of nonzero elements in M](goal).
+
+This is Proposition 11 of §3 of P. Corazza, *Forcing with non-wellfounded models*, Australasian
+Journal of Logic 5 (2007), 20–57, p. 34, DOI 10.26686/ajl.v5i0.1784. The algebra is represented by
+`A.encode`, and the nonzero elements by the code `A.positiveCarrierCode`. A dense set of nonzero
+elements has join 1. Conversely, for a set X with join s the nonzero elements below the complement
+of s or below an element of X form a dense set. -/
+theorem corazza_ch3_proposition11
     {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
     (A : MCompleteBooleanAlgebra M B) (U : MBooleanUltrafilter M A) :
-    IsMBooleanGeneric M A U.carrier ↔ MeetsMInternalDense M A U.carrier
+    IsMBooleanGeneric M A U.carrier ↔ MeetsMInternalDense M A U.carrier := by
+  constructor
+  · intro hU D hD
+    refine hU D (fun x hx ↦ ?_) ⊤ ⟨fun _ _ ↦ le_top, fun t ht ↦ ?_⟩ U.top_mem
+    · obtain ⟨b, hb, -⟩ := (A.positiveCarrierCode_mem_iff x).mp (hD.1 x hx)
+      exact (A.encode_mem_iff x).mpr ⟨b, hb⟩
+    · by_contra htop
+      have h1 : tᶜ ≠ ⊥ := fun h ↦ htop (compl_eq_bot.mp h).ge
+      obtain ⟨q, hq, hqt, hqD⟩ := hD.2 (A.encode tᶜ)
+        ((A.positiveCarrierCode_mem_iff _).mpr ⟨tᶜ, rfl, h1⟩)
+      obtain ⟨b, c, hb, hc, hle⟩ := (A.orderFormula_correct q (A.encode tᶜ)).mp hqt
+      obtain ⟨b', hb', hne⟩ := (A.positiveCarrierCode_mem_iff q).mp hq
+      have h2 : b' = b := A.encode_injective (hb'.trans hb.symm)
+      have h3 : c = tᶜ := A.encode_injective hc
+      refine hne (h2 ▸ ?_)
+      refine disjoint_self.mp ((disjoint_compl_right (a := t)).mono (ht b ?_) (h3 ▸ hle))
+      rw [hb]
+      exact hqD
+  · intro hU X hX s hs hsU
+    obtain ⟨D, hD, hDb⟩ := A.zfcModel_booleanSubsetOfFormula M (belowFormula A)
+      ![X, A.encode sᶜ, A.encode ⊥]
+    have hD' (b : B) : M.1.mem (A.encode b) D ↔
+        b ≠ ⊥ ∧ (b ≤ sᶜ ∨ ∃ x, M.1.mem (A.encode x) X ∧ b ≤ x) := by
+      rw [hDb, ← belowFormula_realizes]
+      have h1 : Fin.snoc ![X, A.encode sᶜ, A.encode ⊥] (A.encode b) =
+          ![X, A.encode sᶜ, A.encode ⊥, A.encode b] := by
+        refine funext (Fin.forall_fin_succ.mpr ⟨rfl, Fin.forall_fin_succ.mpr ⟨rfl, ?_⟩⟩)
+        exact Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
+      rw [h1]
+    have hdense : InternalDense A.forcingPreorder D := by
+      refine ⟨fun q hq ↦ ?_, fun p hp ↦ ?_⟩
+      · obtain ⟨b, hb⟩ := (A.encode_mem_iff q).mp (hD q hq)
+        rw [← hb] at hq
+        exact (A.positiveCarrierCode_mem_iff q).mpr ⟨b, hb, ((hD' b).mp hq).1⟩
+      · obtain ⟨b, hb, hne⟩ := (A.positiveCarrierCode_mem_iff p).mp hp
+        have key {d : B} (hd : d ≤ b) (hdD : M.1.mem (A.encode d) D) :
+            ∃ q, A.forcingPreorder.IsCondition q ∧ A.forcingPreorder.Strengthens q p ∧
+              M.1.mem q D :=
+          ⟨A.encode d, (A.positiveCarrierCode_mem_iff _).mpr ⟨d, rfl, ((hD' d).mp hdD).1⟩,
+            (A.orderFormula_correct _ _).mpr ⟨d, b, rfl, hb, hd⟩, hdD⟩
+        by_cases hbs : b ≤ sᶜ
+        · exact key le_rfl ((hD' b).mpr ⟨hne, Or.inl hbs⟩)
+        · obtain ⟨x, hx, hbx⟩ : ∃ x, M.1.mem (A.encode x) X ∧ b ⊓ x ≠ ⊥ := by
+            by_contra hcon
+            push Not at hcon
+            refine hbs (le_compl_comm.mp (hs.2 bᶜ fun x hx ↦ ?_))
+            exact (disjoint_iff.mpr (hcon x hx)).symm.le_compl_right
+          exact key inf_le_left ((hD' _).mpr ⟨hbx, Or.inr ⟨x, hx, inf_le_right⟩⟩)
+    obtain ⟨b, hbD, hbU⟩ := hU D hdense
+    obtain ⟨-, hbs | ⟨x, hx, hbx⟩⟩ := (hD' b).mp hbD
+    · exact ((U.compl_mem_iff s).mp (U.upward hbs hbU) hsU).elim
+    · exact ⟨x, hx, U.upward hbx hbU⟩
 
 /-- The carrier-level filter induced by an ultrafilter on the externalized Boolean algebra.
 Only positive Boolean elements are included, in agreement with Corazza's forcing order `B⁺`. -/
@@ -1615,8 +1726,8 @@ def genericCarrier {M : ZFCModel} {B : Type v} [BooleanAlgebra B]
   {p | ∃ b, A.encode b = p ∧ b ∈ U.carrier}
 
 /-- A Corazza-generic ultrafilter induces a filter generic for the positive-cone preorder.
-The only literature dependency is Corazza's Proposition 11, converting join-genericity to meeting
-all internally coded dense subsets of `B⁺`. This construction does not produce atomic forcing
+Corazza's Proposition 11, proved above, converts join-genericity to meeting all internally coded
+dense subsets of `B⁺`. This construction does not produce atomic forcing
 relations or a Boolean-valued name evaluation. -/
 theorem genericFilter_ofMGenericUltrafilter
     {M : ZFCModel} {B : Type v} [BooleanAlgebra B]

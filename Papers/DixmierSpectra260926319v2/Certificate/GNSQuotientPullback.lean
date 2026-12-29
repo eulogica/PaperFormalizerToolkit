@@ -20,7 +20,7 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 
 open Set
 open scoped CStarAlgebra
-open Toolkit.Tricks.Analysis.Normed
+open TopologicalSpace Toolkit.Tricks.Analysis.Normed
 open CollapseS2FixedDimensionRepresentationSpace
 open SurjectiveRepresentationPullback
 
@@ -106,6 +106,8 @@ theorem range_gnsCodePullback_saturated (q : A →⋆ₐ[ℂ] D) (hq : Function.
   simpa only [hz, ContinuousLinearMap.zero_apply, map_zero] using (hT a y).symm
 
 variable [SeparableSpace A] [SeparableSpace D]
+variable [MeasurableSpace (WeakDual ℂ A)] [BorelSpace (WeakDual ℂ A)]
+  [MeasurableSpace (WeakDual ℂ D)] [BorelSpace (WeakDual ℂ D)]
 
 /-- The countable-dimensional presentation of the dual embeds with Borel lifts. -/
 noncomputable def gnsCodeClasswiseEmbedding_of_surjective
@@ -118,10 +120,7 @@ noncomputable def gnsCodeClasswiseEmbedding_of_surjective
     (gnsCodePullback q hq) (gnsCodePullback_measurable q hq) (gnsCodePullback_injective q hq)
   exact ClasswiseBorelEmbedding.ofSaturatedMeasurableEmbedding hEmb
     (fun π ρ => (gnsCodeUnitaryEquivalent_pullback_iff q hq π ρ).symm)
-    (fun h hπ => range_gnsCodePullback_saturated q hq h hπ)
-
-variable [MeasurableSpace (WeakDual ℂ A)] [BorelSpace (WeakDual ℂ A)]
-  [MeasurableSpace (WeakDual ℂ D)] [BorelSpace (WeakDual ℂ D)]
+    (fun _ _ h hπ => range_gnsCodePullback_saturated q hq h hπ)
 
 /-- The same comparison on the paper's pure-state quotient presentations. -/
 noncomputable def pureStateClasswiseEmbedding_of_surjective
@@ -163,7 +162,7 @@ noncomputable def pureStateClasswiseEmbedding_of_unitizationSurjective
     standardBorelSpace_nonunitalGNSCodes
   let S := gnsCodeUnitaryBorelPresentation d hd hdOne
   let I := S.restrictEmbedding (measurableSet_unitizationNonzeroRestrictionCodes (A := D))
-    (fun h hπ => unitizationNonzeroRestrictionCodes_saturated h hπ)
+    (fun _ _ h hπ => unitizationNonzeroRestrictionCodes_saturated h hπ)
   let E := nonunitalGNSClasswiseBorelEquivalence d hd hdOne
   exact (pureStateGNSClasswiseBorelEquivalence a ha haOne).symm.toEmbedding.comp
     ((gnsCodeClasswiseEmbedding_of_surjective q hq a ha haOne d hd hdOne).comp

@@ -19,6 +19,8 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 
 open Set
 
+universe u v
+
 local notation "Cantor" => (ℕ → Bool)
 local notation "P₀" => parametrizedEventualEqualityPresentation
 
@@ -88,12 +90,12 @@ theorem parametrizedEventualEquality_change_parameter
     (r ∘ parametrizedE0Label S) (parametrizedE0Label T) hFLabel
     (fun q ↦ (congrArg r (hGLabel q)).trans (hSection (parametrizedE0Label T q)))
 
-/-- Combine an essentially hyperfinite idealistic presentation's Borel
+/-- Combine an essentially hyperfinite strongly idealistic presentation's Borel
 reduction with its quotient-measurable label. -/
 theorem labeledEssentiallyHyperfinite_reservoir
-    {X T : Type*} [MeasurableSpace X] [MeasurableSpace T]
+    {X : Type u} {T : Type v} [MeasurableSpace X] [MeasurableSpace T]
     [StandardBorelSpace X] [StandardBorelSpace T]
-    (P : BorelQuotientPresentation X) (hI : Idealistic P.relation)
+    (P : BorelQuotientPresentation X) (hI : StronglyIdealistic.{u, v} P.relation)
     (label : Quotient P.relation → T) (hLabel : Measurable label)
     (f : X → Cantor) (hf : Measurable f)
     (hReduce : ∀ x y, P.relation.r x y ↔ beckerKechrisE0 (f x) (f y)) :
@@ -111,7 +113,7 @@ theorem labeledEssentiallyHyperfinite_reservoir
 part of a Borel orbit quotient. The quotient of the saturated representative
 space is identified measurably with the actual subset of quotient points. -/
 theorem labeledOrbitPieceEssentiallyHyperfinite_reservoir
-    {G X T : Type*} [Group G] [MulAction G X] [TopologicalSpace G]
+    {G : Type*} {X : Type u} {T : Type v} [Group G] [MulAction G X] [TopologicalSpace G]
     [PolishSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
     [MeasurableSpace X] [StandardBorelSpace X] [MeasurableSpace T] [StandardBorelSpace T]
     (hAction : Measurable (fun p : G × X ↦ p.1 • p.2))
@@ -152,9 +154,10 @@ theorem labeledOrbitPieceEssentiallyHyperfinite_reservoir
   let c := (P.restrictQuotientEquiv hL hSat).trans eH
   have hc (x : L) : c (R.quotientMap x) = (⟨P.quotientMap x.val, x.property⟩ : H) :=
     Subtype.ext (P.restrictQuotientEquiv_apply_quotientMap hL hSat x)
-  have hI : Idealistic P.relation := idealistic_of_measurable_orbit_action hAction P.relation
-    (fun x y ↦ (hOrbit x y).trans MulAction.mem_orbit_iff)
-  have hIR : Idealistic R.relation := hI.restrict hL hSat
+  have hI : StronglyIdealistic.{u, v} P.relation :=
+    stronglyIdealistic_of_measurable_orbit_action hAction P.relation
+      (fun x y ↦ (hOrbit x y).trans MulAction.mem_orbit_iff)
+  have hIR : StronglyIdealistic.{u, v} R.relation := hI.restrict hL hSat
   obtain ⟨e, he, hLabelEq⟩ := labeledEssentiallyHyperfinite_reservoir R hIR
     (label ∘ c) (hLabel.comp c.measurable_toFun) f hf hReduce
   refine ⟨c, hc, e, fun x ↦ ?_, hLabelEq⟩

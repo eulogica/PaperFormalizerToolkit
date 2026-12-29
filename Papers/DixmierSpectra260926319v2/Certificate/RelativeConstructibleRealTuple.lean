@@ -56,7 +56,8 @@ theorem unarySetGraph_mem_relativeTaggedCarrier (slots : Fin k → ℕ → ℕ) 
     unarySetGraph.{u} (slots i) ∈ relativeConstructibleClass (taggedRealGraphs slots) := by
   let a := taggedRealGraphs.{u} slots
   have he : taggedSection a i.val = unarySetGraph (slots i) :=
-    ZFSet.ext fun z => (mem_taggedSection_iff a i.val z).trans (pair_mem_taggedRealGraphs_iff slots i z)
+    ZFSet.ext fun z =>
+      (mem_taggedSection_iff a i.val z).trans (pair_mem_taggedRealGraphs_iff slots i z)
   rw [← he]
   exact taggedSection_mem_transitiveZFC (relativeConstructibleClass_isTransitive a)
     (omega_mem_relativeConstructibleClass a) (jech_theorem_13_22_i_relative_inner_model a).1

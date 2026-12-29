@@ -75,10 +75,11 @@ theorem nonempty_classwiseEmbedding_of_arithmeticGraphCarrier
     (hY : Represents baireGenerator (presentation 1) Y)
     (hE : Represents (baireCarrierPairGenerator X X) (presentation 2) {p | P.relation.r p.1 p.2})
     (hR : Represents (baireCarrierPairGenerator Y Y) (presentation 3) {p | R.relation.r p.1 p.2})
-    (hInternal : letI :=
-        (setMembershipModel (arithmeticGraphCarrier.{u} presentation)).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure (arithmeticGraphCarrier.{u} presentation) :=
+        (setMembershipModel
+          (arithmeticGraphCarrier.{u} presentation)).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize
-        (setArithmeticParameters
+        (setArithmeticParameters (carrier := arithmeticGraphCarrier.{u} presentation)
           (relativeConstructibleClass_isTransitive (arithmeticGraphOracle presentation))
           (omega_mem_relativeConstructibleClass (arithmeticGraphOracle presentation))
           (arithmeticGraphCarrier_contains presentation))) :

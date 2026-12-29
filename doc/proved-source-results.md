@@ -1,0 +1,88 @@
+# Published results: proved and assumed
+
+Updated in December 2026. The papers in this repository cite published results that Mathlib does not
+contain. At first many of these results entered the Lean code as axioms. This note lists the ones that
+are now proved here, and the ones that are still assumed. Older notes in `doc/sources/` and
+`doc/proposals/` call the assumed results "source gates"; where they differ from this note, this note
+is right.
+
+`Papers/DixmierSpectra260926319v2/Certificate/PublishedAxiomAudit.lean` prints the axioms behind each
+declaration. A proved result depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+## Papers without assumed results
+
+The formalisations of the papers on liminary C\*-algebras, on Moore groups, on universal valued Abelian
+groups and on complexity classes of Polish subgroups use no assumed result. No module of `Toolkit`
+contains an axiom.
+
+## The paper on Dixmier's problem: proved
+
+The declarations are in `Papers/DixmierSpectra260926319v2`, unless a module of `Toolkit` is named.
+Fifty-eight of the seventy results that were assumed at first are proved.
+
+Operator algebras:
+
+- Murphy, *C\*-Algebras and Operator Theory*: 2.4.9 (the compact operators are in the range), 3.1.4,
+  3.1.5 and 3.1.6 (quotients, isometry, closed range), 4.1.12 (irreducibility and strong density),
+  4.3.3(3) (Kaplansky's density theorem), 6.1.3 (simplicity of a closed union of matrix algebras),
+  6.3.11 (its nuclearity), 6.4.15 (commutative algebras are nuclear), 6.4.18 (the least C\*-norm on a
+  tensor product), 6.5.1 (its functoriality) and 6.5.2 (nuclear algebras are exact). The proofs are in
+  `Toolkit/Staging/CStarTensorNorms`.
+- Lance (1973), Theorem 4.2, in the direction that the paper needs (a group with nuclear reduced
+  C\*-algebra is amenable), and its extension to reduced crossed products with an invariant probability
+  measure. The theorem of Choi, Effros and Kirchberg (Brown and Ozawa, Theorem 3.8.7) was used between
+  the two and is no longer needed.
+- Brown and Ozawa, Exercise 4.1.4, for an invariant probability measure on a compact space.
+- Dereziński and Gérard, 6.29 (intertwining spaces) and 6.36 (uniqueness of the GNS representation).
+- Glimm and Kadison (1960), Corollaries 8 and 9; Farah (2011), Proposition 7.
+- Katsura (2004), Theorem 6.2, and Kumjian (2004), Proposition 2.1 and Theorem 2.8, for the
+  correspondences of the paper. The general theorems on gauge-invariant uniqueness and compression are
+  in `Toolkit.Foundations.Operator`.
+- Palmer, Theorems 9.1.32, 9.1.35 and 9.1.39 on Hilbert–Schmidt and trace-class operators, for a
+  separable Hilbert space; Powers and Størmer (1970), Lemma 4.1
+  (`Toolkit.Foundations.Operator.Schatten`).
+- Bekka, de la Harpe and Valette, Theorem 1.1.6 (amenable groups with property (T) are compact, for
+  discrete groups) and Proposition 1.2.1.
+
+Descriptive set theory:
+
+- Kechris, *Classical Descriptive Set Theory*: 8.41, 8.46, 9.B.4, 9.B.6, 15.2, 16.1, 18.10.
+- Kechris, *The Theory of Countable Borel Equivalence Relations*: 2.3 (Feldman and Moore), and 5.10 in
+  the form in which it is used.
+- Becker and Kechris (1996), 3.4.5, 5.1.3(b), 5.1.6 and 5.2.1; Dougherty, Jackson and Kechris (1994),
+  Proposition 1.8; Motto Ros (2012), Proposition 2.3; Pinciroli (2007), Remark 3.
+- Kechris and Macdonald (2016), Lemma 3.8, for strongly idealistic equivalence relations.
+
+Set theory:
+
+- Jech, *Set Theory*: Corollary 2.16 and Theorem 6.11 inside a model, Theorem 6.11 for relations on
+  types, Lemma 6.3 with the definable rank, Lemma 14.4 (generic filters over countably many dense
+  sets), Lemma 14.14 (truth in quotients of Boolean-valued models).
+- Jech, Theorem 13.22(i) (the class L[a] is a model of ZFC that contains all ordinals) and Lemma 13.23
+  (the part of a in L[a] is an element of L[a]).
+- Kanamori, *The Higher Infinite*: the upward part of Theorem 13.15 (a Π¹₁ statement which holds in a
+  transitive class model of ZF is true).
+- Halbeisen, *Combinatorial Set Theory*: Theorem 4.11 and Proposition 4.12 (Specker).
+- Corazza, Chapter 3, Proposition 11.
+
+The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti project; see
+`Toolkit/Foundations/External/TauCeti/PORTING.md`.
+
+## The paper on Dixmier's problem: still assumed
+
+| Result | Module in `Certificate` |
+|---|---|
+| Glimm (1961), Theorem 1 | `GlimmWeakClosure` |
+| Glimm (1961), Theorem 2 | `GlimmMackeySmoothness` |
+| Farah (2011), Proposition 3 | `FarahCARLowerBound` |
+| Brown and Ozawa, Corollary 3.7.12 | `FreeGroupCStarNonexactness` |
+| Katsura (2004), Theorems 7.1 and 7.2 | `KatsuraWordToeplitzProperties` |
+| Kirchberg and Wassermann (1999), Theorem 5.2 | `RegularDiscreteGroupExactness` |
+| Guentner, Higson and Weinberger (2005), Theorem 6 | `PublishedExactnessInputs` |
+| Ara, Exel and Katsura (2013), Corollary 5.3 | `SL3DyadicPublishedExactness` |
+| Archbold and Spielberg (1994), Corollary to Theorem 1 | `ReducedPointCrossedSimplicity` |
+| Bekka, de la Harpe and Valette, Example 1.7.4(i) | `PublishedSL3PropertyT` |
+| Gödel (1939), relative consistency of CH | `InternalCHConsistency` |
+
+These are 12 axioms. Some parts of the paper are not formalised yet, or are formalised with
+hypotheses; the page `modernmath/myst/46-functional-analysis/01-dixmier-problem-spectra.md` lists them.

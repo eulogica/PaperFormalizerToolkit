@@ -7,9 +7,9 @@ public import Mathlib.Order.CompleteBooleanAlgebra
 /-!
 # Boolean-valued membership models and quotient truth
 
-A source-shaped interface for Jech's Boolean-valued-model quotient theorem. The model
-axioms and fullness are explicit and independent of any forcing or ground-model assumption.
--/
+This file defines Boolean-valued models of membership and proves Jech's theorem on truth in their
+quotients by ultrafilters. The laws of the model and fullness are explicit hypotheses, independent
+of any forcing or ground-model assumption. -/
 
 @[expose] public section
 
@@ -162,20 +162,105 @@ def quotientRealizes (U : BooleanUltrafilter B) {n : ℕ}
   exact φ.Realize (fun e => nomatch e)
     (fun i => Quotient.mk (S.nameSetoid U) (xs i))
 
+/-- [The value of a term in the quotient is the class of its value](goal). -/
+lemma realize_term_quotient (U : BooleanUltrafilter B) {n : ℕ}
+    (t : MembershipLanguage.Term (Empty ⊕ Fin n)) (xs : Fin n → Name) :
+    let _ : MembershipLanguage.Structure (Quotient (S.nameSetoid U)) :=
+      membershipStructure _ (S.extensionMember U)
+    t.realize (Sum.elim (fun e : Empty ↦ nomatch e)
+      fun i ↦ Quotient.mk (S.nameSetoid U) (xs i)) =
+        Quotient.mk (S.nameSetoid U) (termValue t xs) := by
+  intro _
+  cases t with
+  | var v =>
+    cases v with
+    | inl e => exact nomatch e
+    | inr i => rfl
+  | func f _ => exact nomatch f
+
+/-- For [a full Boolean-valued structure](hyp:hfull), [an infimum over all names lies in the
+ultrafilter exactly when all values do](goal). -/
+lemma iInf_formulaValue_mem_iff (U : BooleanUltrafilter B) (hfull : S.IsFull) {n : ℕ}
+    (φ : MembershipLanguage.BoundedFormula Empty (n + 1)) (xs : Fin n → Name) :
+    (⨅ a, S.formulaValue φ (Fin.snoc xs a)) ∈ U.carrier ↔
+      ∀ a, S.formulaValue φ (Fin.snoc xs a) ∈ U.carrier := by
+  refine ⟨fun h a ↦ U.upward (iInf_le _ a) h, fun h ↦ ?_⟩
+  obtain ⟨a, ha⟩ := hfull φ.not xs
+  have h1 (a : Name) : S.formulaValue φ.not (Fin.snoc xs a) =
+      (S.formulaValue φ (Fin.snoc xs a))ᶜ := by
+    change (S.formulaValue φ (Fin.snoc xs a))ᶜ ⊔ ⊥ = _
+    rw [sup_bot_eq]
+  simp only [h1] at ha
+  rw [← compl_iInf, compl_inj_iff] at ha
+  rw [← ha]
+  exact h a
+
+/-- **Truth in the quotient of a Boolean-valued model**: let S be [a full Boolean-valued
+structure](hyp:hfull) and U an ultrafilter on its Boolean algebra. [A formula holds in the quotient
+by U exactly when its Boolean value belongs to U](goal).
+
+This is Lemma 14.14 of T. Jech, *Set Theory* (Third Millennium Edition, Springer, 2003), Chapter 14,
+pp. 208–209, for bounded formulas. The proof is by induction on the formula; fullness is used for
+the quantifiers. The statement does not say that an arbitrary membership model carries such a
+Boolean-valued structure, or that the quotient is a generic forcing extension. -/
+theorem quotientRealizes_iff (U : BooleanUltrafilter B) (hfull : S.IsFull) {n : ℕ}
+    (φ : MembershipLanguage.BoundedFormula Empty n) (xs : Fin n → Name) :
+    S.quotientRealizes U φ xs ↔ S.formulaValue φ xs ∈ U.carrier := by
+  induction φ with
+  | falsum => exact ⟨fun h ↦ h.elim, fun h ↦ (U.bot_not_mem h).elim⟩
+  | equal t₁ t₂ =>
+    let _ : MembershipLanguage.Structure (Quotient (S.nameSetoid U)) :=
+      membershipStructure _ (S.extensionMember U)
+    change t₁.realize _ = t₂.realize _ ↔ S.equalValue _ _ ∈ U.carrier
+    rw [S.realize_term_quotient U t₁ xs, S.realize_term_quotient U t₂ xs]
+    exact Quotient.eq (r := S.nameSetoid U)
+  | @rel n l R ts =>
+    match l, R with
+    | 2, () =>
+      let _ : MembershipLanguage.Structure (Quotient (S.nameSetoid U)) :=
+        membershipStructure _ (S.extensionMember U)
+      change S.extensionMember U ((ts 0).realize _) ((ts 1).realize _) ↔ S.memberValue _ _ ∈ _
+      rw [S.realize_term_quotient U (ts 0) xs, S.realize_term_quotient U (ts 1) xs]
+      exact Iff.rfl
+  | imp φ ψ hφ hψ =>
+    change (S.quotientRealizes U φ xs → S.quotientRealizes U ψ xs) ↔
+      (S.formulaValue φ xs)ᶜ ⊔ S.formulaValue ψ xs ∈ U.carrier
+    rw [hφ, hψ, U.sup_mem_iff, U.compl_mem_iff]
+    exact imp_iff_not_or
+  | @all n φ hφ =>
+    have h1 : S.quotientRealizes U φ.all xs ↔ ∀ a, S.quotientRealizes U φ (Fin.snoc xs a) := by
+      have h2 (a : Name) : (fun i ↦ Quotient.mk (S.nameSetoid U) ((Fin.snoc xs a : _ → Name) i)) =
+          Fin.snoc (fun i ↦ Quotient.mk (S.nameSetoid U) (xs i))
+            (Quotient.mk (S.nameSetoid U) a) := by
+        funext i
+        refine Fin.lastCases ?_ (fun i ↦ ?_) i
+        · simp only [Fin.snoc_last]
+        · simp only [Fin.snoc_castSucc]
+      constructor
+      · intro h a
+        have h3 := h (Quotient.mk (S.nameSetoid U) a)
+        rw [← h2] at h3
+        exact h3
+      · intro h q
+        induction q using Quotient.inductionOn with
+        | h a =>
+          have h3 := h a
+          rw [quotientRealizes, h2] at h3
+          exact h3
+    rw [h1, forall_congr' fun a ↦ hφ (Fin.snoc xs a)]
+    exact (S.iInf_formulaValue_mem_iff U hfull φ xs).symm
+
 end BooleanValuedMembership
 
-/-- Jech, Set Theory (Third Millennium Edition, Springer, 2003), Chapter 14, Lemma 14.14,
-pp. 208–209. This is the bounded-formula specialization of the quotient-truth theorem for a
-full Boolean-valued model over a complete Boolean algebra and an ultrafilter. The model record
-encodes Jech's four Boolean-valued-model laws (14.9); IsFull is the required fullness law (14.10).
-This source gate does not assert that an arbitrary membership model carries such a Boolean-valued
-structure, or that the quotient is a generic forcing extension. -/
-axiom jech_ch14_lemma14_14_quotient_truth
+/-- Truth in the quotient of a Boolean-valued model, under the name of its source (Jech, *Set
+Theory*, Lemma 14.14). -/
+theorem jech_ch14_lemma14_14_quotient_truth
     {Name B : Type*} [CompleteBooleanAlgebra B]
     (S : BooleanValuedMembership Name B) (U : BooleanUltrafilter B)
     (hfull : S.IsFull) {n : ℕ}
     (φ : MembershipLanguage.BoundedFormula Empty n) (xs : Fin n → Name) :
-    S.quotientRealizes U φ xs ↔ S.formulaValue φ xs ∈ U.carrier
+    S.quotientRealizes U φ xs ↔ S.formulaValue φ xs ∈ U.carrier :=
+  S.quotientRealizes_iff U hfull φ xs
 
 end Toolkit.Foundations.SetTheory.BooleanValuedTruth
 

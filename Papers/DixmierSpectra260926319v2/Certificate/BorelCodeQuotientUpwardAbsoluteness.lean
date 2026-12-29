@@ -20,30 +20,16 @@ open Papers.DixmierSpectra260926319v2.ModelTheory
 universe u v
 variable {carrier : Set ZFSet.{u}}
 
-private theorem quotientReal_finite : Finite QuotientReal := by
-  let roles : Fin 7 → QuotientReal :=
-    ![.sourceCarrier, .targetCarrier, .sourceRelation, .targetRelation, .image, .forward, .backward]
-  apply Finite.of_surjective roles
-  intro r
-  cases r with
-  | sourceCarrier => exact ⟨0, rfl⟩
-  | targetCarrier => exact ⟨1, rfl⟩
-  | sourceRelation => exact ⟨2, rfl⟩
-  | targetRelation => exact ⟨3, rfl⟩
-  | image => exact ⟨4, rfl⟩
-  | forward => exact ⟨5, rfl⟩
-  | backward => exact ⟨6, rfl⟩
-
 /-- A fixed proposal accepted in the transitive model passes the same
 matrix for every ambient counterexample real. -/
 theorem mem_acceptedQuotientProposals_of_internal (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
     (p : QuotientProposal) (graphs : ContainsArithmeticGraphs carrier (quotientProposalCodes p))
-    (hInternal : letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure carrier :=
+        (setMembershipModel carrier).instMembershipLanguageStructure
       internalQuotientAcceptanceFormula.Realize (setArithmeticParameters hTrans hOmega graphs)) :
     p ∈ acceptedQuotientProposals := by
-  letI : Finite QuotientReal := quotientReal_finite
   have hMatrix := (internalQuotientAcceptanceFormula_realizes hTrans hOmega
       (quotientProposalCodes p) graphs).mp hInternal
   exact kanamori_theorem_13_15_upward_pi11 hTrans hOmega hZFC
@@ -55,11 +41,11 @@ theorem internalQuotientWitness_upward_same_codes (hTrans : IsTransitiveCarrier 
     (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
     (presentation : PresentationReals) (graphs : ContainsArithmeticGraphs carrier presentation)
-    (hInternal : letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure carrier :=
+        (setMembershipModel carrier).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs)) :
     ∃ witness : Fin 3 → ContainedBaire carrier,
       (presentation, packRealTuple (fun i => (witness i).val)) ∈ acceptedQuotientProposals := by
-  letI : Finite QuotientReal := quotientReal_finite
   obtain ⟨witness, hMatrix⟩ :=
     (internalQuotientWitnessExistenceFormula_realizes hTrans hOmega presentation graphs).mp hInternal
   let slots : Fin 3 → ℕ → ℕ := fun i => (witness i).val
@@ -88,7 +74,8 @@ theorem mem_quotientWitnessPresentationSet_of_internal (hTrans : IsTransitiveCar
     (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
     (presentation : PresentationReals) (graphs : ContainsArithmeticGraphs carrier presentation)
-    (hInternal : letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure carrier :=
+        (setMembershipModel carrier).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs)) :
     presentation ∈ quotientWitnessPresentationSet := by
   obtain ⟨witness, hAccepted⟩ :=
@@ -109,9 +96,11 @@ theorem internalQuotientWitnessExistence_of_subset {outer : Set ZFSet.{u}}
     (hOuter : IsTransitiveCarrier outer) (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
     (presentation : PresentationReals) (graphs : ContainsArithmeticGraphs carrier presentation)
-    (hInternal : letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure carrier :=
+        (setMembershipModel carrier).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs)) :
-    letI := (setMembershipModel outer).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure outer :=
+      (setMembershipModel outer).instMembershipLanguageStructure
     internalQuotientWitnessExistenceFormula.Realize
       (setArithmeticParameters hOuter (hSubset hOmega) (graphs.mono hSubset)) := by
   obtain ⟨witness, hAccepted⟩ :=
@@ -133,7 +122,8 @@ theorem codedQuotientEmbeddingWitness_of_internal
     (hTrans : IsTransitiveCarrier carrier) (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
     (graphs : ContainsArithmeticGraphs carrier presentation)
-    (hInternal : letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    (hInternal : letI : MembershipLanguage.Structure carrier :=
+        (setMembershipModel carrier).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs)) :
     Nonempty (CodedQuotientEmbeddingWitness P R (baireCarrierGenerator X) (baireCarrierGenerator Y)) :=
   (mem_quotientWitnessPresentationSet_iff P R presentation hX hY hE hR).mp

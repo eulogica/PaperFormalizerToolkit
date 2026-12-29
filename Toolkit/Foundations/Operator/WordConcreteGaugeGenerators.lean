@@ -24,13 +24,13 @@ variable {I J A H : Type*} [DecidableEq I]
   [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-local notation "L" => HilbertSumL2 I ℂ
 local notation "W" => WordHilbertSum I H
 local notation "Operators" => W →L[ℂ] W
 local notation "Column" => CStarStandardColumn I A
 
 variable (e : H ≃ₗᵢ[ℂ] HilbertSumL2 J ℂ)
-  (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (ρ : A →⋆ₐ[ℂ] (L →L[ℂ] L))
+  (π : A →⋆ₐ[ℂ] (H →L[ℂ] H))
+  (ρ : A →⋆ₐ[ℂ] (HilbertSumL2 I ℂ →L[ℂ] HilbertSumL2 I ℂ))
 
 theorem wordGauge_conj_creation (z : ℂ) (hz : ‖z‖ = 1) (x : Column) :
     (wordGaugeEquiv z hz).conjStarAlgEquiv (wordToeplitzCreation e π ρ x) =
@@ -41,7 +41,7 @@ theorem wordGauge_conj_creation (z : ℂ) (hz : ‖z‖ = 1) (x : Column) :
   let M : Column →L[ℂ] Operators := wordToeplitzCompletedRow B
   change F (M x) = z • M x
   refine Completion.induction_on x
-    (isClosed_eq ((map_continuous F).comp M.continuous) (continuous_const.smul M.continuous)) ?_
+    (isClosed_eq ((map_continuous F).comp M.continuous) (M.continuous.const_smul z)) ?_
   intro y
   change F (wordToeplitzCompletedRow B (y : Column)) = z • wordToeplitzCompletedRow B (y : Column)
   rw [wordToeplitzCompletedRow_coe, wordToeplitzFiniteRow_apply]

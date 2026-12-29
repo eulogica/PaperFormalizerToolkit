@@ -56,6 +56,8 @@ variable (ρ : A →⋆ₐ[ℂ] (L →L[ℂ] L)) (hρ : Function.Injective ρ)
 
 local notation "D" => WordToeplitzAlgebraAt (I := ℕ) (A := A) Unit (wordToeplitzCorrespondence ρ hρ)
 
+set_option maxHeartbeats 1000000 in
+-- Comparing the two universal algebras unfolds large definitions.
 theorem fockGNSCodeInduction_unitaryEquivalent_iff (π σ : GNSIrreducibleCodeSum A) :
     GNSCodeUnitaryEquivalent (fockGNSCodeInduction ρ hρ π) (fockGNSCodeInduction ρ hρ σ) ↔
       GNSCodeUnitaryEquivalent π σ := by

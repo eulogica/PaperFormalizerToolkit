@@ -48,7 +48,8 @@ theorem cofinal_core_and_topology_alignment
   · intro i
     obtain ⟨j, hClopenAt⟩ := hClopen i
     obtain ⟨n, hj⟩ := hCofinal j
-    exact ⟨n, hClopenAt.isClosed.mono (ht hj), hClopenAt.isOpen.mono (ht hj)⟩
+    exact ⟨n, IsClosed.mono (@IsClopen.isClosed X (t j) _ hClopenAt) (ht hj),
+      IsOpen.mono (@IsClopen.isOpen X (t j) _ hClopenAt) (ht hj)⟩
   · intro n x hx
     rw [hUnion]
     exact hCaptured n x hx

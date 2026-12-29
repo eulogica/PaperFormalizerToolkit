@@ -8,7 +8,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PublishedBorelResults
 
 On a good orbit closure, every closed section of the fixed orbit cover has empty
 relative interior. An interior would meet the dense orbit and give an open patch
-inside it, making that orbit locally closed. The named Kuratowski–Ulam axiom
+inside it, making that orbit locally closed. The Kuratowski–Ulam theorem
 then makes the restricted relation meager.
 -/
 

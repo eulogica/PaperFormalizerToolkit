@@ -1,13 +1,13 @@
 module
 
 public import Mathlib.Order.Basic
+public import Mathlib.Order.Monotone.Basic
 
 /-!
 # Countable generic filters
 
-A source gate for the countable generic-filter theorem used in forcing over countable models.
-The set-theoretic forcing construction is not reproved in this toolkit.
--/
+The Rasiowa–Sikorski lemma: countably many dense sets of a partial order meet a common filter
+through any given condition. It is used in forcing over countable models. -/
 
 @[expose] public section
 
@@ -23,21 +23,26 @@ def IsForcingFilter {P : Type*} [PartialOrder P] (G : Set P) : Prop :=
 def IsDenseSet {P : Type*} [PartialOrder P] (D : Set P) : Prop :=
   ∀ p, ∃ q, q ∈ D ∧ q ≤ p
 
-/-- **Source axiom: Rasiowa–Sikorski generic-filter theorem.**
+/-- **Rasiowa–Sikorski lemma**: for [countably many dense sets](hyp:D,hD) and [a condition
+p](hyp:p), [some filter contains p and meets all the dense sets](goal).
 
-Thomas Jech, *Set Theory: The Third Millennium Edition, revised and expanded* (Springer,
-2003), Chapter 14, Lemma 14.4, p. 203, states that for a partially ordered set and a countable
-collection of dense subsets, there is a generic filter through any prescribed condition. We use
-its sequence form for countably many dense sets. The publisher record is
-https://doi.org/10.1007/3-540-44761-X, and the chapter text is
-https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/14-forcing.pdf. The source statement
-is imported as an axiom; the diagonal construction is intentionally not reproduced here. -/
-
-axiom jech_ch14_lemma14_4_countable_dense_sets
+Thomas Jech, *Set Theory: The Third Millennium Edition, revised and expanded* (Springer, 2003),
+Chapter 14, Lemma 14.4, p. 203. Choose a decreasing sequence of conditions that starts with p and
+whose term n + 1 lies in the n-th dense set. The conditions above some term of the sequence form the
+filter. -/
+theorem jech_ch14_lemma14_4_countable_dense_sets
     {P : Type*} [PartialOrder P] (D : ℕ → Set P)
     (hD : ∀ n, IsDenseSet (D n)) (p : P) :
     ∃ G : Set P, p ∈ G ∧ IsForcingFilter G ∧
-      ∀ n, ∃ q, q ∈ G ∧ q ∈ D n
+      ∀ n, ∃ q, q ∈ G ∧ q ∈ D n := by
+  choose next hnext hle using hD
+  let c : ℕ → P := fun n ↦ Nat.rec p (fun k r ↦ next k r) n
+  have hc : Antitone c := antitone_nat_of_succ_le fun n ↦ hle n (c n)
+  refine ⟨{q | ∃ n, c n ≤ q}, ⟨0, le_rfl⟩, ⟨fun q r ⟨n, hn⟩ h ↦ ⟨n, hn.trans h⟩, ?_⟩,
+    fun n ↦ ⟨c (n + 1), ⟨n + 1, le_rfl⟩, hnext n (c n)⟩⟩
+  rintro q r ⟨n, hn⟩ ⟨m, hm⟩
+  exact ⟨c (max n m), ⟨_, le_rfl⟩, (hc (le_max_left n m)).trans hn,
+    (hc (le_max_right n m)).trans hm⟩
 
 end Toolkit.Foundations.SetTheory.CountableGenericFilter
 

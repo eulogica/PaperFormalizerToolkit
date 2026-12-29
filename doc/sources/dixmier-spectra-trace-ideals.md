@@ -1,5 +1,7 @@
 # Dixmier-spectra trace-ideal source gates
 
+**Update, December 2026.** The four results listed below, of Palmer and of Powers and Størmer, are now theorems, not axioms. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 This registry accompanies Toolkit.Foundations.Operator.Schatten. Each axiom is one distinct
 published result actually used by the current trace foundation. The paper helper re-exports these
 declarations; it does not redeclare them.

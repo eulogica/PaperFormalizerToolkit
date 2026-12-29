@@ -41,6 +41,7 @@ local instance : MeasurableSpace (RepOn D H) := borel _
 def fockSectorResidualTest (σ : RepOn D H) (n : ℕ) : ℂ :=
   gramSchmidtRowNormSq (fockSectorProjectionGram ρ hρ v σ) n
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem measurable_fockSectorResidualTest
     [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] (n : ℕ) :
     Measurable (fun σ : RepOn D H => fockSectorResidualTest ρ hρ v σ n) := by

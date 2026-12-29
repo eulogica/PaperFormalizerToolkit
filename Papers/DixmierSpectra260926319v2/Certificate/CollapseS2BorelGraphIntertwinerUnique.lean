@@ -4,10 +4,10 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PublishedResults
 /-!
 PF-039: the normalized-intertwiner uniqueness step in arXiv:2609.26319v2, §2.2, Lemma 2.6.
 
-The one-dimensionality of nonzero intertwiners is an explicit, separately cited Derezinski–Gérard
-Schur-lemma axiom. The proof below derives uniqueness after fixing the phase of a nonzero matrix
-coefficient; it does not assume the paper's representation-code space or its Borel graph.
--/
+The space of intertwiners of equivalent irreducible representations is one-dimensional by Schur's
+lemma, which is proved in the toolkit. The proof below derives uniqueness after fixing the phase of
+a nonzero matrix coefficient; it does not assume the paper's representation-code space or its Borel
+graph. -/
 
 @[expose] public section
 

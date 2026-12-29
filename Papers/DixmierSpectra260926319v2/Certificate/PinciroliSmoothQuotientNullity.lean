@@ -6,8 +6,8 @@ public import Mathlib.MeasureTheory.Measure.Restrict
 /-!
 # Smooth-event nullity using Pinciroli's Remark 3
 
-The published input is the smooth-to-no-law direction of Remark 3, specialized
-to equality on Cantor space. The ambient quotient plays no role in that input.
+The first theorem is the smooth-to-no-law direction of Remark 3, specialized
+to equality on Cantor space. The ambient quotient plays no role in it.
 The transport and nullity arguments below apply to the measurable-injection
 presentation of a smooth piece used at TeX lines 3835–3839.
 -/
@@ -22,14 +22,28 @@ local notation "Cantor" => (ℕ → Bool)
 
 /-- R. Pinciroli, *A “Feldman–Moore” representation theorem for countable
 Borel equivalence relations on quotient spaces*, Rend. Sem. Mat. Univ. Pol.
-Torino 65(3) (2007), Remark 3, pp. 391–392. Use the forward implication for
-the standard Borel Cantor space with the smooth equality relation. Its
-quotient Borel structure is the original product structure, and its classes
-are singletons. The corresponding author-version passage is Remark 3.3 of
-arXiv:math/0512626. -/
-axiom pinciroli2007_remark3_no_zeroOne_nullSingleton_cantor
+Torino 65(3) (2007), Remark 3, pp. 391–392 (Remark 3.3 of arXiv:math/0512626),
+forward implication for the smooth equality relation on Cantor space. For each
+coordinate, one of the two values is taken almost surely. The sequence of these
+values is an atom of measure one. -/
+theorem pinciroli2007_remark3_no_zeroOne_nullSingleton_cantor
     (ν : Measure Cantor) [IsProbabilityMeasure ν] [IsZeroOneMeasure ν]
-    (hSingleton : ∀ a : Cantor, ν {a} = 0) : False
+    (hSingleton : ∀ a : Cantor, ν {a} = 0) : False := by
+  have h1 (n : ℕ) : ∃ b : Bool, ∀ᵐ x ∂ν, x n = b := by
+    have hm (b : Bool) : MeasurableSet {x : Cantor | x n = b} :=
+      (measurable_pi_apply (X := fun _ : ℕ ↦ Bool) n) (measurableSet_singleton b)
+    rcases ν.zero_one {x : Cantor | x n = true} with h | h
+    · refine ⟨false, ?_⟩
+      filter_upwards [measure_eq_zero_iff_ae_notMem.mp h] with x hx
+      simpa using hx
+    · exact ⟨true, (prob_compl_eq_zero_iff (hm true)).mpr h⟩
+  choose b hb using h1
+  have h2 : ∀ᵐ x ∂ν, x ∈ ({b} : Set Cantor) := by
+    filter_upwards [ae_all_iff.mpr hb] with x hx
+    exact funext hx
+  have h3 : ν {b} = 1 := (mem_ae_iff_prob_eq_one (measurableSet_singleton b)).mp h2
+  rw [hSingleton b] at h3
+  exact zero_ne_one h3
 
 namespace QuotientRetraction
 

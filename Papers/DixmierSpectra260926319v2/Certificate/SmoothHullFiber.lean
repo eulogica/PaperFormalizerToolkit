@@ -3,6 +3,7 @@ module
 public import Papers.DixmierSpectra260926319v2.Certificate.SmoothHullWitness
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Topology.Baire.BaireMeasurable
+public import Toolkit.Foundations.Topology.CategoryQuantifier
 
 /-!
 # Smooth fibers of continuous invariant maps
@@ -23,13 +24,14 @@ open scoped Pointwise
 printed p. 55, gives the first topological zero-one law. The group acts by homeomorphisms
 because every scalar map and its inverse are continuous. The open-set condition is the
 homogeneity premise of the source. DOI 10.1007/978-1-4612-4190-4_8. -/
-axiom kechris1995_theorem_8_46 {G X : Type*}
+theorem kechris1995_theorem_8_46 {G X : Type*}
     [Group G] [MulAction G X] [TopologicalSpace X] [BaireSpace X] [ContinuousConstSMul G X]
     (hTransitive : ∀ U V : Set X, IsOpen U → IsOpen V → U.Nonempty → V.Nonempty →
       ∃ g : G, (((fun z : X ↦ g • z) '' U) ∩ V).Nonempty)
     (A : Set X) (hBaire : BaireMeasurableSet A)
     (hInvariant : ∀ (g : G) (z : X), g • z ∈ A ↔ z ∈ A) :
-    IsMeagre A ∨ A ∈ residual X
+    IsMeagre A ∨ A ∈ residual X :=
+  Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant hTransitive hBaire hInvariant
 
 private theorem open_transitive_of_dense_orbit {G X : Type*}
     [Group G] [MulAction G X] [TopologicalSpace X] {x : X}

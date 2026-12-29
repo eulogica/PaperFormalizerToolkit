@@ -6,6 +6,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PublishedReducedGroup
 
 namespace Papers.DixmierSpectra260926319v2.Certificate
 
-#print axioms not_hasUniqueCStarTensorNorm_of_reducedGroupCPRetract
+#print axioms lance1973_theorem_4_2_amenable_of_reduced_nuclear
+#print axioms not_hasUniqueCStarTensorNorm_of_expectation
 
 end Papers.DixmierSpectra260926319v2.Certificate

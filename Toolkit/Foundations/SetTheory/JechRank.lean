@@ -1,15 +1,16 @@
 module
 
 public import Papers.DixmierSpectra260926319v2.Helpers.ModelTheoryZF
+public import Toolkit.Foundations.SetTheory.MembershipRank
 
 /-!
 # Jech's definable ordinal rank
 
-This file isolates the as-used model-theoretic consequence of Jech's rank theorem. The source
-statement is about the cumulative hierarchy `Vα`; it is not itself a set-coded rank-graph theorem.
-The named source gate below packages Jech's definable class rank as a first-order formula, with
-unique ordinal values and strict decrease along membership. Set-sized graphs are constructed
-separately by the ZFC Replacement scheme in the paper helper.
+One first-order formula defines the rank of a set in all models of ZFC. The rank has unique ordinal
+values and decreases strictly along membership (T. Jech, *Set Theory*, Third Millennium Edition,
+Springer, 2003, §6, Lemma 6.3 and the definition after it). The rank function on a set is then a set
+by Replacement; this is carried out in the paper helper. The construction of the rank is in
+`Toolkit.Foundations.SetTheory.MembershipRank`.
 -/
 
 @[expose] public section
@@ -25,7 +26,7 @@ open FirstOrder.Language
 def IsTransitiveSet (M : MembershipModel) (s : M.Carrier) : Prop :=
   ∀ x, M.mem x s → ∀ y, M.mem y x → M.mem y s
 
-/-- The membership-theoretic von Neumann ordinal predicate used by the source boundary. -/
+/-- The membership-theoretic von Neumann ordinal predicate. -/
 def IsVonNeumannOrdinal (M : MembershipModel) (α : M.Carrier) : Prop :=
   IsTransitiveSet M α ∧
     (∀ x, M.mem x α → IsTransitiveSet M x) ∧
@@ -43,19 +44,24 @@ structure DefinableRank where
   lowers_membership : ∀ (Z : ZFCModel.{u}) (x y α β : Z.1.Carrier), Z.1.mem y x →
     formula.Realize ![x, α] → formula.Realize ![y, β] → Z.1.mem β α
 
-/-- **Source axiom (as-used definable-rank corollary of Jech Lemma 6.3).**
-
-Thomas Jech, *Set Theory: The Third Millennium Edition, revised and expanded* (Springer, 2003),
-§6, Lemma 6.3, pp. 64–65, proves that every set belongs to some cumulative-hierarchy stage `Vα`,
-defines `rank(x)` as the least α with `x ∈ V_{α+1}`, and states that `x ∈ y` implies
-`rank(x) < rank(y)`. The publisher record is https://doi.org/10.1007/3-540-44761-X.
-
-The source uses a definable class function. This gate records its as-used first-order
-internalization: a formula uniquely assigning an internal ordinal rank to each element of any
-semantic ZFC model, with strict membership decrease. It is a rank-class corollary of the cited
-lemma and definition, not the literal `Vα` sentence and not a set-graph conclusion. The graph on
-a chosen domain must still be constructed from the model's Replacement scheme. -/
-axiom jech_ch6_lemma6_3_definable_rank : DefinableRank
+/-- **The rank is definable**: there is [a first-order formula which defines the rank function in
+every model of ZFC](goal). T. Jech, *Set Theory* (Third Millennium Edition, Springer, 2003), §6, pp.
+64–65, defines rank(x) as the least α with x ∈ V_{α+1}, by Lemma 6.3, and notes that x ∈ y implies
+rank(x) < rank(y). Here the rank is defined by its recursion equation, without the sets V_α. -/
+noncomputable def jech_ch6_lemma6_3_definable_rank : DefinableRank.{u} where
+  formula := MembershipRank.uniformlyDefinable_isRank.{u}.choose
+  unique_value Z x := by
+    have hM := ModelZF.satisfiesZF_of_satisfiesZFC Z.2
+    have h := MembershipRank.uniformlyDefinable_isRank.{u}.choose_spec Z.1
+    obtain ⟨α, hα⟩ := MembershipRank.exists_isRank hM x
+    exact ⟨α, (h ![x, α]).mpr hα, fun β hβ ↦ ((h ![x, β]).mp hβ).unique hM hα⟩
+  ordinal_value Z x α hα :=
+    ((MembershipRank.uniformlyDefinable_isRank.{u}.choose_spec Z.1 ![x, α]).mp hα).isOrdinal
+      (ModelZF.satisfiesZF_of_satisfiesZFC Z.2)
+  lowers_membership Z x y α β hyx hα hβ :=
+    ((MembershipRank.uniformlyDefinable_isRank.{u}.choose_spec Z.1 ![x, α]).mp hα).mem
+      (ModelZF.satisfiesZF_of_satisfiesZFC Z.2)
+      ((MembershipRank.uniformlyDefinable_isRank.{u}.choose_spec Z.1 ![y, β]).mp hβ) hyx
 
 end Toolkit.Foundations.SetTheory.JechRank
 

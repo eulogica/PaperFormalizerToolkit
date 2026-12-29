@@ -44,7 +44,7 @@ private theorem slotEntryBounded_realizes (hTrans : IsTransitiveCarrier carrier)
   let N := standardOmegaOfTransitive carrier hTrans hOmega
   let p : carrier := ⟨binarySetGraph Nat.pair, hPair⟩
   let w : carrier := ⟨unarySetGraph witness.val, witness.property⟩
-  let V := Fin.snoc (Fin.snoc ![N.omega, p, w, N.numeral i] (N.numeral n)) z
+  let V : Fin 6 → carrier := Fin.snoc (Fin.snoc ![N.omega, p, w, N.numeral i] (N.numeral n)) z
   letI := M.instMembershipLanguageStructure
   change M.realizesBounded slotEntryBounded V ↔ _
   refine (Language.Formula.realize_relabel_sumInr slotEntryFormula).trans ?_
@@ -88,7 +88,7 @@ theorem unpackRealTuple_graph_mem (hTrans : IsTransitiveCarrier carrier)
   have hEntry (n : ℕ) (z : carrier) :
       M.realizesBounded slotEntryBounded (Fin.snoc (Fin.snoc params (N.numeral n)) z) ↔ z = entry n := by
     exact (slotEntryBounded_realizes hTrans hOmega hPair witness i.val n z).trans
-      ⟨Subtype.ext, fun h => congrArg Subtype.val h⟩
+      ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
   have hUnique (x : carrier) (hx : M.mem x N.omega) :
       ∃! y, M.realizesBounded slotEntryBounded (Fin.snoc (Fin.snoc params x) y) := by
     obtain ⟨n, rfl⟩ := N.covers_omega x hx

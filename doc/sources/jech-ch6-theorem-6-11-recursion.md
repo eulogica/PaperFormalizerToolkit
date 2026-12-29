@@ -1,5 +1,7 @@
 # Jech, Chapter 6, Theorem 6.11: well-founded recursion
 
+**Update, December 2026.** Both forms of Jech's Theorem 6.11 are now theorems, not axioms. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 ## Source
 
 Thomas Jech, *Set Theory: The Third Millennium Edition, revised and expanded*, Springer, 2003, Chapter 6, Theorem 6.11, printed p. 68 (scanned PDF p. 73). Publisher record: https://doi.org/10.1007/3-540-44761-X.

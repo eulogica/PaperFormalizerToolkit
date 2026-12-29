@@ -4,10 +4,10 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import Mathlib.Order.Filter.Finite
 
 /-!
-# The discrete-group Property (T) input
+# Property (T) for discrete groups
 
 The finite Kazhdan-pair definition specializes Bekka–de la Harpe–Valette
-Definition 1.1.3 to the discrete topology. The named input is the direction
+Definition 1.1.3 to the discrete topology. The theorem below is the direction
 of Proposition 1.2.1 used in the collapse proof.
 -/
 
@@ -35,11 +35,13 @@ def AlmostInvariantUnitVectors {Γ E : Type*} [Group Γ] [NormedAddCommGroup E]
 Proposition 1.2.1 (i) → (ii), specialized to discrete groups. The two
 predicates use Definitions 1.1.1 and 1.1.3, with compact sets replaced by
 finite sets. -/
-axiom bhv2008_proposition_1_2_1_discrete.{v, u}
+theorem bhv2008_proposition_1_2_1_discrete.{v, u}
     {Γ : Type v} [Group Γ] {E : Type u} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E]
     (π : Γ →* (E ≃ₗᵢ[ℂ] E)) (hT : DiscretePropertyT.{v, u} Γ)
     (hAlmost : AlmostInvariantUnitVectors π) :
-    ∃ ξ : E, ξ ≠ 0 ∧ ∀ g, π g ξ = ξ
+    ∃ ξ : E, ξ ≠ 0 ∧ ∀ g, π g ξ = ξ := by
+  obtain ⟨Q, ε, hε, h⟩ := hT
+  exact h E π (hAlmost Q ε hε)
 
 end Papers.DixmierSpectra260926319v2.Certificate

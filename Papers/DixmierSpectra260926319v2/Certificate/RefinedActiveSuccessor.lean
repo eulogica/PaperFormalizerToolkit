@@ -62,7 +62,7 @@ theorem exists_refinedActiveSuccessor
   letI : ContinuousSMul G U := continuousSMul_subMulAction U
   obtain ⟨data⟩ := activeAmbientSuccessor_of_clopenResidual P K' hOrbit hSmul hH hA hResidual hTest
     oldLabel hOldLabel hContinuous V hVOut hVLabel
-  exact ⟨standardBorelSpace_goodOrbitClosure (K'.restrictToSubMulAction U),
-    ⟨data.s (Classical.choice ‹Nonempty T›)⟩, ⟨data⟩⟩
+  have hD := standardBorelSpace_goodOrbitClosure (K'.restrictToSubMulAction U)
+  exact ⟨hD, ⟨data.s (Classical.choice ‹Nonempty T›)⟩, ⟨data⟩⟩
 
 end Papers.DixmierSpectra260926319v2.Certificate

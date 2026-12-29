@@ -33,12 +33,13 @@ theorem numberComparisonFormula_realizes (hTrans : IsTransitiveCarrier carrier)
     (v : α → carrier) (params : ArithmeticParameter ρ → α) (vars : Fin n → α) (xs : Fin n → ℕ)
     (hParams : ∀ p, v (params p) = setArithmeticParameters hTrans hOmega graphs p)
     (hVars : ∀ i, v (vars i) = (standardOmegaOfTransitive carrier hTrans hOmega).numeral (xs i)) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     (numberComparisonFormula strict t s params vars).Realize v ↔
       if strict then eval reals t xs < eval reals s xs else eval reals t xs = eval reals s xs := by
   let M := setMembershipModel carrier
   let N := standardOmegaOfTransitive carrier hTrans hOmega
-  letI := M.instMembershipLanguageStructure
+  let _ : MembershipLanguage.Structure carrier := M.instMembershipLanguageStructure
   let assignment (ys : Fin 2 → ℕ) : (α ⊕ Fin 2) → carrier := Sum.elim v (N.numeral ∘ ys)
   have hTerm (q : Term ρ n) (ys : Fin 2 → ℕ) (i : Fin 2) :
       (termValueFormula q (Sum.inl ∘ params) (Sum.inl ∘ vars) (.inr i)).Realize (assignment ys) ↔
@@ -50,14 +51,14 @@ theorem numberComparisonFormula_realizes (hTrans : IsTransitiveCarrier carrier)
           (assignment ys) ↔ if strict then ys 0 < ys 1 else ys 0 = ys 1 := by
     cases strict with
     | false =>
-        change (equalAt (.inr 0) (.inr 1)).Realize (assignment ys) ↔ ys 0 = ys 1
-        rw [equalAt_realizes M]
+        change N.numeral (ys 0) = N.numeral (ys 1) ↔ ys 0 = ys 1
         exact N.numeral_injective.eq_iff
     | true =>
         change (memAt (.inr 0) (.inr 1)).Realize (assignment ys) ↔ ys 0 < ys 1
-        rw [memAt_realizes M]
-        exact N.numeral_mem_iff (ys 0) (ys 1)
-  rw [numberComparisonFormula, existsNumbers_realizes N v (hParams .omega)]
+        exact (memAt_realizes M (assignment ys) (.inr 0) (.inr 1)).trans
+          (N.numeral_mem_iff (ys 0) (ys 1))
+  rw [numberComparisonFormula]
+  refine (existsNumbers_realizes N v (hParams .omega) _).trans ?_
   change (∃ ys : Fin 2 → ℕ,
     (termValueFormula t (Sum.inl ∘ params) (Sum.inl ∘ vars) (.inr 0) ⊓
       (termValueFormula s (Sum.inl ∘ params) (Sum.inl ∘ vars) (.inr 1) ⊓
@@ -88,16 +89,17 @@ theorem membershipArithmeticFormula_realizes (hTrans : IsTransitiveCarrier carri
     (hOmega : ZFSet.omega.{u} ∈ carrier) {reals : ρ → ℕ → ℕ}
     (graphs : ContainsArithmeticGraphs carrier reals) (φ : Formula ρ n) :
     let N := standardOmegaOfTransitive carrier hTrans hOmega
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     ∀ {α : Type w} (v : α → carrier) (params : ArithmeticParameter ρ → α) (vars : Fin n → α)
       (xs : Fin n → ℕ),
       (∀ p, v (params p) = setArithmeticParameters hTrans hOmega graphs p) →
       (∀ i, v (vars i) = N.numeral (xs i)) →
-      (membershipArithmeticFormula φ params vars).Realize v ↔ Holds reals φ xs := by
+      ((membershipArithmeticFormula φ params vars).Realize v ↔ Holds reals φ xs) := by
   dsimp only
   let M := setMembershipModel carrier
   let N := standardOmegaOfTransitive carrier hTrans hOmega
-  letI := M.instMembershipLanguageStructure
+  let _ : MembershipLanguage.Structure carrier := M.instMembershipLanguageStructure
   induction φ with
   | falsum =>
       intro α v params vars xs hParams hVars
@@ -112,11 +114,13 @@ theorem membershipArithmeticFormula_realizes (hTrans : IsTransitiveCarrier carri
         v params vars xs hParams hVars
   | imp p q ihp ihq =>
       intro α v params vars xs hParams hVars
-      rw [membershipArithmeticFormula, FirstOrder.Language.Formula.realize_imp, holds_imp,
-        ihp v params vars xs hParams hVars, ihq v params vars xs hParams hVars]
+      rw [membershipArithmeticFormula, holds_imp]
+      refine FirstOrder.Language.Formula.realize_imp.trans ?_
+      exact imp_congr (ihp v params vars xs hParams hVars) (ihq v params vars xs hParams hVars)
   | all p ih =>
       intro α v params vars xs hParams hVars
-      rw [membershipArithmeticFormula, forallNumber_realizes N v (hParams .omega), holds_all]
+      rw [membershipArithmeticFormula, holds_all]
+      refine (forallNumber_realizes N v (hParams .omega) _).trans ?_
       apply forall_congr'
       intro k
       apply ih (Sum.elim v (fun _ : Fin 1 => N.numeral k)) (Sum.inl ∘ params)
@@ -125,8 +129,9 @@ theorem membershipArithmeticFormula_realizes (hTrans : IsTransitiveCarrier carri
         exact hParams param
       · intro j
         refine Fin.lastCases ?_ (fun i => ?_) j
-        · simp only [Fin.snoc_last, Sum.elim_inr]
-        · simp only [Fin.snoc_castSucc, Function.comp_apply, Sum.elim_inl]
+        · simp only [Fin.snoc_last]
+          rfl
+        · simp only [Fin.snoc_castSucc, Function.comp_apply]
           exact hVars i
 
 /-- The actual packed quotient-witness number matrix expressed in the
@@ -138,7 +143,8 @@ noncomputable def membershipQuotientWitnessFormula :
 theorem membershipQuotientWitnessFormula_realizes (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (codes : QuotientReal → ℕ → ℕ) (counterexample : ℕ → ℕ)
     (graphs : ContainsArithmeticGraphs carrier (Sum.elim codes (fun _ : Unit => counterexample))) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     membershipQuotientWitnessFormula.Realize (setArithmeticParameters hTrans hOmega graphs) ↔
       Holds (Sum.elim codes (fun _ : Unit => counterexample)) packedQuotientWitnessFormula Fin.elim0 := by
   exact membershipArithmeticFormula_realizes hTrans hOmega graphs packedQuotientWitnessFormula

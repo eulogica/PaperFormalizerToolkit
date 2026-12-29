@@ -32,18 +32,18 @@ variable {A : Type u} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
 variable (ρ : A →⋆ₐ[ℂ] (HilbertSumL2 ℕ ℂ →L[ℂ] HilbertSumL2 ℕ ℂ))
   (hρ : Function.Injective ρ)
 
-local notation "D" => WordToeplitzAlgebraAt (I := ℕ) (A := A) H (wordToeplitzCorrespondence ρ hρ)
-
-variable (v : ℕ → H) (σ : RepOn D H)
+variable (v : ℕ → H)
+  (σ : RepOn (WordToeplitzAlgebraAt (I := ℕ) (A := A) H (wordToeplitzCorrespondence ρ hρ)) H)
 
 local notation "V" => orthogonalIsometryVacuum (wordToeplitzRepresentationLetter ρ hρ σ)
 
 def fockSectorProjectedSequence (n : ℕ) : V :=
-  V.orthogonalProjectionOnto (v n)
+  Submodule.orthogonalProjectionOnto V (v n)
 
 local notation "z" => fockSectorProjectedSequence ρ hρ v σ
 local notation "K" => fockSectorProjectionGram ρ hρ v σ
 
+omit [Nontrivial H] in
 theorem fockSectorProjectionGram_eq_subtype_inner (i j : ℕ) :
     K i j = inner ℂ (z i) (z j) := rfl
 
@@ -71,7 +71,8 @@ theorem orthonormal_fockSectorResidualBasisVector : Orthonormal ℂ b := by
   have hIndex : Function.Injective index := by
     intro i j h
     apply Subtype.ext
-    exact congrArg Subtype.val h
+    have h1 : (index i).val = (index j).val := congrArg Subtype.val h
+    exact h1
   exact (gramSchmidtNormed_orthonormal' (𝕜 := ℂ) z).comp index hIndex
 
 theorem dense_span_fockSectorResidualBasisVector (hv : DenseRange v) :
@@ -104,7 +105,7 @@ theorem fockSectorResidualBasisVector_coe (i : FockSectorResidualIndex ρ hρ v 
   rw [← gramRowEval_gramSchmidtNormalizedRow z
       (fockSectorProjectionGram_eq_subtype_inner ρ hρ v σ) i.val,
     ← gramRowEval_gramSchmidtNormalizedRow y hh i.val]
-  change V.subtype (gramRowEval z (i.val + 1) c) = gramRowEval y (i.val + 1) c
+  change Submodule.subtype V (gramRowEval z (i.val + 1) c) = gramRowEval y (i.val + 1) c
   simp only [gramRowEval_apply, map_sum, map_smul] <;> rfl
 
 theorem fockSectorResidualCoefficient_eq_compressed

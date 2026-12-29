@@ -1,5 +1,7 @@
 # Dixmier spectra: citation audit and external-gate inventory
 
+**Update, December 2026.** Many of the results recorded below as source gates are now theorems. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 **Snapshot:** 2026-11-05. **Source:** the source-role and publication audit in the companion formalization proof ledger for arXiv:2609.26319v2.
 
 Version provenance: the official [arXiv record](https://arxiv.org/abs/2609.26319), checked 2026-11-05, lists v2 dated 13 October 2026 as the latest version. The audited manuscript TeX copy `{workspace}/tmp/paperformalizer-arxiv-v2/dixmier-two-borel-structures.tex` has SHA-256 `95825C4128E954391A8402B9875E31FD0CFAD32B0730045143CC2C2CD554CBAA`; PaperFormalizer’s normalized `discovery/flat.tex` is a distinct representation with SHA-256 `CD1B43A3EEB4F97975C9A72452B7123B5625FEA417C1766E4D99C2AA8ED9B7D5`. `source/TC_EDITS.txt` records the renderer-only staging edits. These hashes identify processing representations of the same v2 source, not different arXiv versions.

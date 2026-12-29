@@ -8,10 +8,8 @@ arXiv:2609.26319v2, §2.2, Lemma 2.6.
 
 The graph, its Borelness, and uniqueness of its vertical fibers are explicit inputs. The module
 does not construct the fixed-dimension representation space, prove that the intertwining graph is
-Borel, or derive uniqueness from Schur's lemma. It uses the separately named Kechris
-Lusin–Souslin gate below for the measurable embedding of an injective Borel map between standard
-Borel spaces. Mathlib contains a proof of an equivalent theorem, but this paper-local bridge calls
-the cited gate so the literature dependency is explicit.
+Borel, or derive uniqueness from Schur's lemma. It uses the Lusin–Souslin theorem of Mathlib, that
+an injective Borel map between standard Borel spaces is a measurable embedding.
 -/
 
 @[expose] public section
@@ -27,10 +25,11 @@ standard Borel spaces is a measurable embedding. This is the Borel-image and Bor
 used for the normalized graph projection in arXiv:2609.26319v2, §2.2, Lemma 2.6, citing
 Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
 Springer-Verlag, New York, 1995, Corollary 15.2. -/
-axiom kechris1995_corollary_15_2_lusin_souslin
+theorem kechris1995_corollary_15_2_lusin_souslin
     {X : Type u} {Y : Type v} [MeasurableSpace X] [StandardBorelSpace X]
     [MeasurableSpace Y] [StandardBorelSpace Y] (f : X → Y)
-    (hf : Measurable f) (hinj : Function.Injective f) : MeasurableEmbedding f
+    (hf : Measurable f) (hinj : Function.Injective f) : MeasurableEmbedding f :=
+  hf.measurableEmbedding hinj
 
 variable {P : Type u} {Y : Type v}
   [MeasurableSpace P] [StandardBorelSpace P]

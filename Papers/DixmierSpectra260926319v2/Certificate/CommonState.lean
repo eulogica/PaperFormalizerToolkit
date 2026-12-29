@@ -24,9 +24,9 @@ Schatten operators. Separability of the representation Hilbert spaces is inherit
 paper's trace-class preliminaries.
 
 The proof follows the paper's common cyclic representation, ambient intertwiner, nonzero S₂ slice,
-and Schur steps. The density vectors are constructed from positive S₂ square roots using the
-source-gated Palmer interfaces; the GNS uniqueness and Schur steps use the separately named
-D–G Theorems 6.36 and 6.29 gates.
+and Schur steps. The density vectors are constructed from positive S₂ square roots with the trace
+ideals of the toolkit. The GNS uniqueness and Schur steps use Theorems 6.36 and 6.29 of Dereziński
+and Gérard, which are proved in `PublishedResults`.
 -/
 theorem paper_lem_common_state
     {A : Type u} [NonUnitalCStarAlgebra A]

@@ -1453,8 +1453,8 @@ theorem zfcModel_definableRankGraphOn (Z : ModelTheory.ZFCModel.{u})
     exact hrankUnique rank' hvalue'
 
 /-- Every closure-only internal name in a semantic ZFC model has the rank graph needed by the
-rank-coded presentation. The only nonstandard dependency is the named Jech 6.3 rank-class gate;
-the set graph itself is proved using the model's Replacement field. -/
+rank-coded presentation. The graph is a set by Replacement, applied to the definable rank of
+`Toolkit.Foundations.SetTheory.JechRank`. -/
 theorem zfcModel_rankCodedName_of_internalName (Z : ModelTheory.ZFCModel.{u})
     (P : InternalPreorder Z.1) (τ : Z.1.Carrier)
     (hτ : IsInternalName P τ) : IsRankCodedInternalName P τ := by

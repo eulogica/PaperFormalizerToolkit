@@ -24,7 +24,8 @@ variable {k : ℕ}
 abbrev PrimitiveUnaryGraphIndex := {f : ℕ → ℕ // Primrec f}
 abbrev PrimitiveBinaryGraphIndex := {f : ℕ → ℕ → ℕ // Primrec₂ f}
 
-abbrev ArithmeticGraphIndex (k : ℕ) := Fin k ⊕ (PrimitiveUnaryGraphIndex ⊕ PrimitiveBinaryGraphIndex)
+abbrev ArithmeticGraphIndex (k : ℕ) :=
+  Fin k ⊕ (PrimitiveUnaryGraphIndex ⊕ PrimitiveBinaryGraphIndex)
 
 private def CodesFunction (f : ℕ → ℕ) (n : ℕ) : Prop :=
   Nat.Partrec.Code.eval (Denumerable.ofNat Nat.Partrec.Code n) = PFun.lift f
@@ -140,10 +141,10 @@ theorem arithmeticGraphCarrier_contains (reals : Fin k → ℕ → ℕ) :
 /-- When the internal formula is true in the graph oracle's carrier,
 the existing upward transfer yields an ambient coded witness. -/
 theorem mem_quotientWitnessPresentationSet_of_arithmeticGraphCarrier (reals : PresentationReals)
-    (hInternal : letI :=
+    (hInternal : letI : MembershipLanguage.Structure (arithmeticGraphCarrier.{u} reals) :=
         (setMembershipModel (arithmeticGraphCarrier.{u} reals)).instMembershipLanguageStructure
       internalQuotientWitnessExistenceFormula.Realize
-        (setArithmeticParameters
+        (setArithmeticParameters (carrier := arithmeticGraphCarrier.{u} reals)
           (relativeConstructibleClass_isTransitive (arithmeticGraphOracle reals))
           (omega_mem_relativeConstructibleClass (arithmeticGraphOracle reals))
           (arithmeticGraphCarrier_contains reals))) :

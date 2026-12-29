@@ -37,7 +37,7 @@ variable {I A : Type} [DecidableEq I] [CStarAlgebra A] [PartialOrder A] [StarOrd
 local notation "L" => HilbertSumL2 I ℂ
 local notation "e" => LinearIsometryEquiv.refl ℂ (HilbertSumL2 I ℂ)
 
-variable (ρ : A →⋆ₐ[ℂ] (L →L[ℂ] L)) (hρ : Function.Injective ρ)
+variable (ρ : A →⋆ₐ[ℂ] (HilbertSumL2 I ℂ →L[ℂ] HilbertSumL2 I ℂ)) (hρ : Function.Injective ρ)
 
 set_option maxHeartbeats 2000000 in
 axiom katsura2004_theorem_7_1_wordToeplitz_exact :

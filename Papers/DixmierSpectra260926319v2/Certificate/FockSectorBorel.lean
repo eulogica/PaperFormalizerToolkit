@@ -27,6 +27,43 @@ open scoped BigOperators CStarAlgebra Topology
 
 universe u w
 
+/-- Applying a fixed algebra element to a varying vector is jointly continuous for pointwise SOT. -/
+theorem continuous_representation_joint_apply {D H : Type*} [CStarAlgebra D]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (a : D) :
+    let _ : TopologicalSpace (RepOn D H) := pointwiseSOTTopology D H
+    Continuous (fun p : RepOn D H × H => p.1 a p.2) := by
+  let _ : TopologicalSpace (RepOn D H) := pointwiseSOTTopology D H
+  apply continuous_iff_continuousAt.mpr
+  intro p
+  apply Metric.tendsto_nhds.2
+  intro ε hε
+  let C : ℝ := ‖a‖ + 1
+  have hC : 0 < C := by dsimp [C]; positivity
+  have hHalf : 0 < ε / 2 := by positivity
+  have hVec : ∀ᶠ q in 𝓝 p, dist q.2 p.2 < ε / 2 / C :=
+    Metric.tendsto_nhds.1 continuous_snd.continuousAt _ (div_pos hHalf hC)
+  have hEval : Continuous (fun q : RepOn D H × H => q.1 a p.2) :=
+    (continuous_pointwiseSOTEval D H a p.2).comp continuous_fst
+  have hAt : ∀ᶠ q in 𝓝 p, dist (q.1 a p.2) (p.1 a p.2) < ε / 2 :=
+    Metric.tendsto_nhds.1 hEval.continuousAt _ hHalf
+  filter_upwards [hVec, hAt] with q hq ht
+  have hChange : dist (q.1 a q.2) (q.1 a p.2) ≤ ε / 2 := by
+    calc
+      dist (q.1 a q.2) (q.1 a p.2) ≤ ‖a‖ * dist q.2 p.2 := by
+        rw [dist_eq_norm, dist_eq_norm, ← map_sub]
+        exact (ContinuousLinearMap.le_opNorm _ _).trans
+          (mul_le_mul_of_nonneg_right
+            (NonUnitalStarAlgHom.norm_apply_le q.1.toNonUnitalStarAlgHom a) (norm_nonneg _))
+      _ ≤ C * dist q.2 p.2 :=
+        mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) dist_nonneg
+      _ ≤ C * (ε / 2 / C) := mul_le_mul_of_nonneg_left hq.le hC.le
+      _ = ε / 2 := by rw [mul_comm, div_mul_cancel₀ _ hC.ne']
+  calc
+    dist (q.1 a q.2) (p.1 a p.2) ≤
+        dist (q.1 a q.2) (q.1 a p.2) + dist (q.1 a p.2) (p.1 a p.2) :=
+      dist_triangle _ _ _
+    _ < ε := by linarith
+
 variable {A : Type u} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]
   {H : Type w} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   [Nontrivial H]
@@ -83,8 +120,7 @@ theorem fockSector_vacuum_ne_bot_iff_exists_projection_ne_zero
   · rintro ⟨n, hn⟩ hV
     apply hn
     have hP : P (v n) ∈ V := (V.orthogonalProjectionOnto (v n)).property
-    rw [hV] at hP
-    exact (Submodule.mem_bot ℂ).mp hP
+    exact (Submodule.mem_bot ℂ).mp (hV.le hP)
 
 theorem measurableSet_fockSector_vacuum_ne_bot
     [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
@@ -93,7 +129,7 @@ theorem measurableSet_fockSector_vacuum_ne_bot
   have hset : {σ : RepOn D H | orthogonalIsometryVacuum (S σ) ≠ ⊥} =
       ⋃ n : ℕ, {σ : RepOn D H | fockSectorVacuumProjection ρ hρ σ (v n) ≠ 0} := by
     ext σ
-    simpa only [Set.mem_setOf_eq, Set.mem_iUnion] using
+    simpa only [Set.mem_ofPred_eq, Set.mem_iUnion] using
       fockSector_vacuum_ne_bot_iff_exists_projection_ne_zero ρ hρ v hv σ
   rw [hset]
   exact MeasurableSet.iUnion fun n =>
@@ -102,37 +138,8 @@ theorem measurableSet_fockSector_vacuum_ne_bot
 
 /-- Applying a fixed algebra element to a varying vector is jointly continuous for pointwise SOT. -/
 theorem continuous_fockSector_representation_joint_apply (a : D) :
-    Continuous (fun p : RepOn D H × H => p.1 a p.2) := by
-  apply continuous_iff_continuousAt.mpr
-  intro p
-  apply Metric.tendsto_nhds.2
-  intro ε hε
-  let C : ℝ := ‖a‖ + 1
-  have hC : 0 < C := by dsimp [C]; positivity
-  have hHalf : 0 < ε / 2 := by positivity
-  have hVec : ∀ᶠ q in 𝓝 p, dist q.2 p.2 < ε / 2 / C :=
-    Metric.tendsto_nhds.1 continuous_snd.continuousAt _ (div_pos hHalf hC)
-  have hEval : Continuous (fun q : RepOn D H × H => q.1 a p.2) :=
-    (continuous_pointwiseSOTEval D H a p.2).comp continuous_fst
-  have hAt : ∀ᶠ q in 𝓝 p, dist (q.1 a p.2) (p.1 a p.2) < ε / 2 :=
-    Metric.tendsto_nhds.1 hEval.continuousAt _ hHalf
-  filter_upwards [hVec, hAt] with q hq ht
-  have hChange : dist (q.1 a q.2) (q.1 a p.2) ≤ ε / 2 := by
-    calc
-      dist (q.1 a q.2) (q.1 a p.2) ≤ ‖a‖ * dist q.2 p.2 := by
-        rw [dist_eq_norm, dist_eq_norm, ← map_sub]
-        exact (ContinuousLinearMap.le_opNorm _ _).trans
-          (mul_le_mul_of_nonneg_right
-            (NonUnitalStarAlgHom.norm_apply_le q.1.toNonUnitalStarAlgHom a) (norm_nonneg _))
-      _ ≤ C * dist q.2 p.2 :=
-        mul_le_mul_of_nonneg_right (by dsimp [C]; linarith) dist_nonneg
-      _ ≤ C * (ε / 2 / C) := mul_le_mul_of_nonneg_left hq.le hC.le
-      _ = ε / 2 := by rw [mul_comm, div_mul_cancel₀ _ hC.ne']
-  calc
-    dist (q.1 a q.2) (p.1 a p.2) ≤
-        dist (q.1 a q.2) (q.1 a p.2) + dist (q.1 a p.2) (p.1 a p.2) :=
-      dist_triangle _ _ _
-    _ < ε := by linarith
+    Continuous (fun p : RepOn D H × H => p.1 a p.2) :=
+  @continuous_representation_joint_apply (D) H _ _ _ _ a
 
 /-- A fixed dense sequence projects to a dense sequence in the exact vacuum. -/
 theorem denseRange_fockSector_projectedSequence

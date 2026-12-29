@@ -10,11 +10,14 @@ tensor product against each test algebra. Lean compiled both modules and the alg
 
 The paper uses Brown–Ozawa Theorem 3.8.7 to pass between these formulations
 and Lance Theorem 4.2 to pass from nuclearity of the reduced group algebra to
-amenability. The paper's later amenable-group corollary uses the reverse
-direction of Lance's same declaration. The named assumptions are
-`brownOzawa2008_theorem_3_8_7_CE_Kirchberg` and
-`lance1973_theorem_4_2_reduced_nuclear_iff_amenable`, in
+amenability. The formalisation proves the needed direction directly with the
+second formulation, for the reduced group algebra
+(`lance1973_theorem_4_2_amenable_of_reduced_nuclear`) and for reduced crossed
+products with an invariant probability measure
+(`not_hasUniqueCStarTensorNorm_of_expectation`), in
 `Papers.DixmierSpectra260926319v2.Certificate.PublishedReducedGroupNuclearity`.
+Theorem 3.8.7 is not used any more. The paper's later amenable-group corollary uses
+the reverse direction of Lance's theorem and is not formalised.
 [Brown–Ozawa](https://doi.org/10.1090/gsm/088) · [Lance](https://doi.org/10.1016/0022-1236(73)90021-9).
 
 The invariant-state expectation can be cited as the special case of
@@ -22,7 +25,7 @@ equivariant complete positivity on reduced crossed products. The source
 version is stated in Kirchberg–Wassermann, *Permanence properties of
 C*-exact groups*, p. 516. Amrutam–Glasner–Glasner record the invariant-state
 formula before Proposition 5.2 and point to Brown–Ozawa Exercise 4.1.4.
-The paper certificate includes the corresponding named source candidate.
+The certificate proves this special case in `PublishedHaarRetraction`.
 [Kirchberg–Wassermann](https://ems.press/content/serial-article-files/25846#page=4) · [Amrutam–Glasner–Glasner, author version](https://arxiv.org/pdf/2306.14278v2#page=28) · [Journal version](https://doi.org/10.1016/j.jfa.2024.110456).
 
 The pinned toolchain is Lean `v4.33.0` and Mathlib
@@ -31,8 +34,8 @@ The pinned toolchain is Lean `v4.33.0` and Mathlib
 
 `Toolkit.Foundations.Operator.CStarTensorNormCompletion` proves uniqueness
 of a least norm and provides the Banach completion with the induced norm
-on algebraic tensors. The paper's `PublishedSpatialTensorNorm` separately
-names Murphy Theorem 6.4.18 as the source for existence of that least norm.
+on algebraic tensors. The existence of that least norm (Murphy, Theorem 6.4.18)
+is proved in `Toolkit.Staging.CStarTensorNorms.LeastNorm`.
 Check 126: `{workspace}/output/dixmier-spectra-2609.26319v2-audit/DixmierZFEndpoint-kernel-check-126.log:2905` · [Murphy, §6.4](https://bpb-us-e2.wpmucdn.com/sites.uci.edu/dist/9/3878/files/2023/10/Murphy.pdf).
 
 ## Verification and retrieval

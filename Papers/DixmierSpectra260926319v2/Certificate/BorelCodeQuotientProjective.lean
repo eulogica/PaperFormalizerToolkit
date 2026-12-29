@@ -45,20 +45,27 @@ theorem measurable_quotientMatrixParameters : Measurable quotientMatrixParameter
   cases symbol with
   | inl symbol =>
       cases symbol with
-      | sourceCarrier => exact (measurable_pi_apply (0 : Fin 4)).comp
-          (measurable_fst.comp measurable_fst)
-      | targetCarrier => exact (measurable_pi_apply (1 : Fin 4)).comp
-          (measurable_fst.comp measurable_fst)
-      | sourceRelation => exact (measurable_pi_apply (2 : Fin 4)).comp
-          (measurable_fst.comp measurable_fst)
-      | targetRelation => exact (measurable_pi_apply (3 : Fin 4)).comp
-          (measurable_fst.comp measurable_fst)
-      | image => exact (measurable_unpackRealTuple (0 : Fin 3)).comp
-          (measurable_snd.comp measurable_fst)
-      | forward => exact (measurable_unpackRealTuple (1 : Fin 3)).comp
-          (measurable_snd.comp measurable_fst)
-      | backward => exact (measurable_unpackRealTuple (2 : Fin 3)).comp
-          (measurable_snd.comp measurable_fst)
+      | sourceCarrier =>
+          exact (measurable_pi_apply (0 : Fin 4)).comp
+            (measurable_fst.comp measurable_fst)
+      | targetCarrier =>
+          exact (measurable_pi_apply (1 : Fin 4)).comp
+            (measurable_fst.comp measurable_fst)
+      | sourceRelation =>
+          exact (measurable_pi_apply (2 : Fin 4)).comp
+            (measurable_fst.comp measurable_fst)
+      | targetRelation =>
+          exact (measurable_pi_apply (3 : Fin 4)).comp
+            (measurable_fst.comp measurable_fst)
+      | image =>
+          exact (measurable_unpackRealTuple (0 : Fin 3)).comp
+            (measurable_snd.comp measurable_fst)
+      | forward =>
+          exact (measurable_unpackRealTuple (1 : Fin 3)).comp
+            (measurable_snd.comp measurable_fst)
+      | backward =>
+          exact (measurable_unpackRealTuple (2 : Fin 3)).comp
+            (measurable_snd.comp measurable_fst)
   | inr counterexample => exact measurable_snd
 
 /-- The matrix holds for this proposed witness and this counterexample input. -/
@@ -91,6 +98,9 @@ theorem compl_acceptedQuotientProposals :
 theorem analyticSet_compl_acceptedQuotientProposals :
     AnalyticSet acceptedQuotientProposalsᶜ := by
   rw [compl_acceptedQuotientProposals]
+  have : PolishSpace (QuotientProposal × Baire) := { }
+  have : BorelSpace QuotientProposal := inferInstance
+  have : BorelSpace (QuotientProposal × Baire) := inferInstance
   exact measurableSet_quotientAcceptanceMatrix.compl.analyticSet.image_of_continuous continuous_fst
 
 /-- Presentation codes with an accepted proposal. -/

@@ -7,8 +7,8 @@ public import Mathlib.Topology.Algebra.LinearMapCompletion
 # Exactness for the minimal tensor completion
 
 Use the actual factorwise map of algebraic tensor products, then extend it
-to the two Banach completions. The contractivity input is the corresponding
-part of Murphy's spatial tensor product theorem.
+to the two Banach completions. The map is contractive because the least
+C*-norm is functorial.
 -/
 
 @[expose] public section
@@ -23,12 +23,14 @@ variable {A D A' D' : Type*}
   [NonUnitalCStarAlgebra A'] [NonUnitalCStarAlgebra D']
 
 /-- Murphy, *C*-Algebras and Operator Theory*, Theorem 6.5.1,
-restricted to the norm bound for the factorwise map. -/
-axiom murphy1990_theorem_6_5_1_minimal_tensor_map_contractive
+restricted to the norm bound for the factorwise map. It is proved in
+`Toolkit.Staging.CStarTensorNorms.LeastNorm`. -/
+theorem murphy1990_theorem_6_5_1_minimal_tensor_map_contractive
     (φ : A →⋆ₙₐ[ℂ] A') (ψ : D →⋆ₙₐ[ℂ] D') (x : A ⊗[ℂ] D) :
     minimalCStarTensorNorm A' D'
         (TensorProduct.map (φ : A →ₗ[ℂ] A') (ψ : D →ₗ[ℂ] D') x) ≤
-      minimalCStarTensorNorm A D x
+      minimalCStarTensorNorm A D x :=
+  (isLeast_minimalCStarTensorNorm A D).map_le (isLeast_minimalCStarTensorNorm A' D') φ ψ x
 
 /-- Extend the algebraic map of the two factors to their spatial
 Banach completions. -/

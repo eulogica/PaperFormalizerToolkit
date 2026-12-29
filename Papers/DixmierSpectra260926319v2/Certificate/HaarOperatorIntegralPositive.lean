@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Algebra.Order.Star.Real
+public import Toolkit.Foundations.Operator.MatrixOperatorPositivity
 public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
@@ -71,15 +72,15 @@ theorem cstarMatrix_map_nonneg_of_representation_integral
     exact hΦ (M i j)
   rw [hEntry]
   let Mat := CStarMatrix (Fin n) (Fin n) E
-  letI : IsScalarTower ℝ Mat Mat := ⟨by
+  let _ : IsScalarTower ℝ Mat Mat := ⟨by
     intro r a b
     change (r • a) * b = r • (a * b)
     simp only [RCLike.real_smul_eq_coe_smul (K := ℂ), smul_mul_assoc]⟩
-  letI : SMulCommClass ℝ Mat Mat := ⟨by
+  let _ : SMulCommClass ℝ Mat Mat := ⟨by
     intro r a b
     change r • (a * b) = a * (r • b)
     simp only [RCLike.real_smul_eq_coe_smul (K := ℂ), mul_smul_comm]⟩
-  letI : StarModule ℝ Mat := ⟨by
+  let _ : StarModule ℝ Mat := ⟨by
     intro r a
     simp only [RCLike.real_smul_eq_coe_smul (K := ℂ), star_smul]
     change star (r : ℂ) • star a = (r : ℂ) • star a
@@ -108,25 +109,6 @@ theorem operator_eq_integral_of_integral_apply
     _ = (∫ x, T x a ∂μ) v :=
       (ContinuousLinearMap.apply ℂ H v).integral_comp_comm hInt
 
-/-- An injective star homomorphism reflects the positive cone. -/
-private theorem nonneg_of_injective_star_hom_apply_nonneg
-    {A E : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra E]
-    [PartialOrder A] [PartialOrder E] [StarOrderedRing A] [StarOrderedRing E]
-    (f : A →⋆ₙₐ[ℂ] E) (hf : Function.Injective f) {a : A} (ha : 0 ≤ f a) :
-    0 ≤ a := by
-  have hfa : IsSelfAdjoint (f a) := .of_nonneg ha
-  have hsa : IsSelfAdjoint a := by
-    change star a = a
-    apply hf
-    rw [map_star]
-    exact hfa
-  have hg : Continuous (fun r : ℝ => r⁺) := continuous_posPart
-  have hMap : f (a⁺) = (f a)⁺ := by
-    rw [CFC.posPart_def, CFC.posPart_def]
-    exact f.map_cfcₙ (·⁺ : ℝ → ℝ) a hg.continuousOn (by simp)
-      (map_continuous f) hsa hfa
-  exact (CFC.posPart_eq_self a).mp (hf (hMap.trans ((CFC.posPart_eq_self (f a)).mpr ha)))
-
 /-- Matrix order reflects along an injective coefficient star homomorphism. -/
 theorem cstarMatrix_nonneg_of_injective_star_hom_map_nonneg
     {A E : Type*} [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra E]
@@ -140,6 +122,6 @@ theorem cstarMatrix_nonneg_of_injective_star_hom_map_nonneg
     apply CStarMatrix.ext
     intro i j
     exact hf (congrArg (fun R : CStarMatrix (Fin n) (Fin n) E => R i j) hPQ)
-  exact nonneg_of_injective_star_hom_apply_nonneg F hF hM
+  exact Toolkit.Foundations.Operator.nonneg_of_injective_apply_nonneg F hF hM
 
 end Papers.DixmierSpectra260926319v2.Certificate

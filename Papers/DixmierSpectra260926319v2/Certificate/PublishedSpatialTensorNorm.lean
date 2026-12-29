@@ -1,6 +1,7 @@
 module
 
 public import Toolkit.Foundations.Operator.CStarTensorNormCompletion
+public import Toolkit.Staging.CStarTensorNorms.LeastNorm
 
 @[expose] public section
 
@@ -12,10 +13,11 @@ open scoped TensorProduct
 /-- Murphy, *C*-Algebras and Operator Theory*, Theorem 6.4.18.
 The spatial C*-norm is the least norm among the C*-norms on the
 algebraic tensor product. We use its existence in the intrinsic
-least-norm formulation. -/
-axiom murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm
+least-norm formulation. It is proved in `Toolkit.Staging.CStarTensorNorms.LeastNorm`. -/
+theorem murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm
     (A D : Type*) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra D] :
-    ∃ p : RingNorm (A ⊗[ℂ] D), IsLeastCStarTensorNorm p
+    ∃ p : RingNorm (A ⊗[ℂ] D), IsLeastCStarTensorNorm p :=
+  ⟨leastTensorNorm A D, isLeast_leastTensorNorm⟩
 
 /-- The least C*-tensor norm on the algebraic tensor product. -/
 noncomputable def minimalCStarTensorNorm

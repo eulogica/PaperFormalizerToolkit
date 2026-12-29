@@ -49,6 +49,8 @@ def fockSectorResidualCoefficient (σ : RepOn D H) (a : D) (i j : ℕ) : ℂ :=
 local instance : TopologicalSpace (RepOn D H) := pointwiseSOTTopology D H
 local instance : MeasurableSpace (RepOn D H) := borel _
 
+set_option synthInstance.maxHeartbeats 200000 in
+-- The word Toeplitz algebra is a deeply nested type, so instance search needs more steps.
 theorem measurable_fockSectorResidualCoefficient
     [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
     (a : D) (i j : ℕ) :

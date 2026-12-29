@@ -52,6 +52,7 @@ def fockSectorPositiveCompressionStratum : Option ℕ → Set Sector
   | none => Subtype.val ⁻¹' nonzeroGramRowInfiniteDomain q
   | some n => Subtype.val ⁻¹' nonzeroGramRowFiniteDomain q (n + 1)
 
+include hv in
 theorem fockSector_not_mem_zero_dimension (s : Sector) :
     s.val ∉ nonzeroGramRowFiniteDomain q 0 := by
   intro hz
@@ -67,6 +68,7 @@ theorem fockSector_not_mem_zero_dimension (s : Sector) :
     exact Fin.elim0 (e i)
   exact (Submodule.mem_bot ℂ).mpr (congrArg Subtype.val (b.repr.injective hCoordinate))
 
+include hv in
 theorem fockSectorPositiveCompressionStratum_cover :
     (⋃ i, fockSectorPositiveCompressionStratum ρ hρ v i) = (Set.univ : Set Sector) := by
   classical

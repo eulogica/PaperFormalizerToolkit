@@ -1658,8 +1658,8 @@ theorem zfcModel_unionNameClosures (Z : ZFCModel) (P : InternalPreorder Z.1)
     exact ⟨subname, condition, hcode, (hDomain subname).2 (Or.inr hsubname), hcondition⟩
 
 /-- Given two internal names, use their common symmetric subname closure and one uniform Jech
-rank graph to construct the name-pair node set U×U. The rank graph invokes the separately named
-Jech 6.3 definable-rank source gate; no forcing recursion result is assumed. -/
+rank graph to construct the name-pair node set U×U. The rank graph comes from the definable rank of
+`Toolkit.Foundations.SetTheory.JechRank`. -/
 theorem zfcModel_commonNamePairContext (Z : ZFCModel) (P : InternalPreorder Z.1)
     (leftName rightName : Z.1.Carrier)
     (hLeftName : IsInternalName P leftName) (hRightName : IsInternalName P rightName) :
@@ -1767,7 +1767,7 @@ theorem zfcModel_rankPairDomain_internallyWellFounded (Z : ZFCModel)
 
 /-- Two internal names have a common symmetric closure U, and the rank comparison pulls back to
 an internally well-founded, Separation-coded relation on U×U. This companion also returns the
-relation-on-domain fact required by the model-relative Jech recursion gate. -/
+relation-on-domain fact required by the recursion theorem inside a model. -/
 theorem zfcModel_commonNamePairRelation_internallyWellFounded_with_relationOn (Z : ZFCModel)
     (P : InternalPreorder Z.1) (leftName rightName : Z.1.Carrier)
     (hLeftName : IsInternalName P leftName) (hRightName : IsInternalName P rightName) :

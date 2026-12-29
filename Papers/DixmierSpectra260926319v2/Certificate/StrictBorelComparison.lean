@@ -3,13 +3,17 @@ module
 public import Papers.DixmierSpectra260926319v2.Certificate.PublishedResults
 public import Papers.DixmierSpectra260926319v2.PaperCantorBernsteinLifts
 public import Mathlib.SetTheory.Cardinal.Free
+public import Toolkit.Foundations.Topology.FreeGroupShiftComplexity
 
 /-!
 # The strict Borel comparison for the countable-quotient corollary
 
 Kechris's upper endpoint and the paper's chosen upper endpoint have different presentations.
-The local proof uses the Dougherty–Jackson–Kechris universality theorem and restriction to the
-free part of the shift to obtain the exact comparison in the paper.
+The strict comparison in the paper needs two facts about the shift of the free group on two
+generators: eventual equality reduces to it, and it doesn't reduce to eventual equality. Both are
+proved in `Toolkit.Foundations.Topology.FreeGroupShiftComplexity`, the second with the Haar measure
+of the shift on three symbols. Theorem 5.10 of Kechris's book, which also separates the free part of
+the shift from the universal relation, is only recorded here as a statement and isn't used.
 -/
 
 @[expose] public section
@@ -66,9 +70,10 @@ def kechrisEInfinity (p q : KechrisRealShift) : Prop := bernoulliOrbit p q
 Theorem 5.10 in Kechris, *The Theory of Countable Borel Equivalence Relations*, Cambridge
 Tracts in Mathematics 234, §5.4, p. 50, DOI 10.1017/9781009562256. The upper endpoint here is
 the book's invariantly universal real-valued shift from §5.3. The paper invokes this theorem
-at TeX 4348.
+at TeX 4348, for a comparison that is proved below without it. This is a statement, not an
+assumption.
 -/
-axiom kechrisCBER_theorem_5_10 :
+def KechrisCBERTheorem510 : Prop :=
     StrictBorelReduces beckerKechrisE0 freeBinaryOrbit ∧
       StrictBorelReduces freeBinaryOrbit kechrisEInfinity
 
@@ -76,14 +81,17 @@ axiom kechrisCBER_theorem_5_10 :
 Dougherty–Jackson–Kechris, *The Structure of Hyperfinite Borel Equivalence Relations*,
 Trans. Amer. Math. Soc. 341 (1994), Proposition 1.8, printed p. 197. Every countable Borel
 equivalence relation embeds by an injective Borel reduction in the full binary shift orbit
-relation. This is the result cited at TeX 3212 and used for the endpoint comparison at 4348.
+relation. This is the result cited at TeX 3212 and used for the endpoint comparison at 4348. It is
+proved in `Toolkit.Foundations.Topology.FreeGroupShift`.
 -/
-axiom doughertyJacksonKechris1994_proposition_1_8
+theorem doughertyJacksonKechris1994_proposition_1_8
     {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     (P : BorelQuotientPresentation X)
     (hCountable : ∀ x : X, Set.Countable {y | P.relation.r x y}) :
     ∃ f : X → PaperBinaryShift, Measurable f ∧ Function.Injective f ∧
-      ∀ x y, P.relation.r x y ↔ paperEInfinity (f x) (f y)
+      ∀ x y, P.relation.r x y ↔ paperEInfinity (f x) (f y) :=
+  Toolkit.Foundations.Topology.exists_injective_reduction_freeGroup_shift P.relation
+    P.relation_measurable hCountable
 
 private def bernoulliSetoid (G A : Type*) [Group G] : Setoid (G → A) where
   r := bernoulliOrbit
@@ -121,21 +129,9 @@ private def bernoulliPresentation (G A : Type*)
 /-- The strict comparison in TeX 4347–4348, with the paper's actual upper endpoint. -/
 theorem e0_strictBorelReduces_paperEInfinity :
     StrictBorelReduces beckerKechrisE0 paperEInfinity := by
-  have hCountable : ∀ p : KechrisRealShift,
-      Set.Countable {q | (bernoulliPresentation (FreeGroup ℕ) ℝ).relation.r p q} := by
-    intro p
-    change (Set.range fun g : FreeGroup ℕ ↦ bernoulliShift g p).Countable
-    exact Set.countable_range _
-  obtain ⟨f, hfm, _, hf⟩ := doughertyJacksonKechris1994_proposition_1_8
-    (bernoulliPresentation (FreeGroup ℕ) ℝ) hCountable
-  have hFromBook : BorelReduces kechrisEInfinity paperEInfinity := ⟨f, hfm, hf⟩
-  have hInclusion : BorelReduces freeBinaryOrbit paperEInfinity :=
-    ⟨Subtype.val, measurable_subtype_coe, fun _ _ ↦ Iff.rfl⟩
-  have hLower : BorelReduces beckerKechrisE0 freeBinaryOrbit :=
-    kechrisCBER_theorem_5_10.1.1
-  refine ⟨hLower.trans hInclusion, ?_⟩
-  intro hReverse
-  exact kechrisCBER_theorem_5_10.2.2 ((hFromBook.trans hReverse).trans hLower)
+  obtain ⟨θ, hθ, -, h⟩ := Toolkit.Foundations.Topology.exists_reduction_eventuallyEq_freeGroup_shift
+  exact ⟨⟨θ, hθ, h⟩,
+    Toolkit.Foundations.Topology.not_exists_reduction_freeGroup_shift_eventuallyEq⟩
 
 /-- The paper's full binary shift, with its original quotient sigma-algebra. -/
 @[no_expose] def paperEInfinityPresentation : BorelQuotientPresentation PaperBinaryShift :=

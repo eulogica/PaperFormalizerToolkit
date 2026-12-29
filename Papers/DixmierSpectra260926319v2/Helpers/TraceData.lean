@@ -3,7 +3,7 @@ public import Toolkit.Foundations.Operator.Schatten
 
 /-!
 Compatibility exports for the Dixmier-spectra paper. The source-backed declarations live once
-in Toolkit.Foundations.Operator.Schatten; this module adds no source axioms.
+in Toolkit.Foundations.Operator.Schatten, with their proofs.
 -/
 
 public section

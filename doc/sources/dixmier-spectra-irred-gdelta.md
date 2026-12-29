@@ -1,5 +1,7 @@
 # Dixmier spectra: source record for the irreducibility Gδ
 
+**Update, December 2026.** The results of Murphy listed below are now theorems, not axioms. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 ## Paper locator
 
 Martino Lupini, “Solution to Dixmier’s Problem about spectra of C*-algebras,” arXiv:2609.26319v2, §2.2. The passage states that irreducibility is tested by approximating a countable strongly dense family of contractions on finite lists of dense vectors by images of contractions from the algebra. It attributes the equivalence to the bicommutant theorem and Kaplansky density, and the open-set construction to the resulting countable intersection of unions. The audited TeX copy places the passage at lines 739–748; the official arXiv HTML has it at lines 329–333.

@@ -1,5 +1,8 @@
 module
 
+public import Toolkit.Foundations.Operator.Intertwiners
+public import Toolkit.Foundations.Topology.EventualEqualityEmbedding
+public import Toolkit.Foundations.Topology.BeckerKechris
 public import Toolkit.Staging.PedersenFellMooreRanksALemPrimitiveDualFellSpace.Representation
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
@@ -8,10 +11,11 @@ public import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 
 /-!
-# Published-result gates for the Dixmier spectra certificate
+# Published results used in the Dixmier spectra certificate
 
-This layer contains source-matched assumptions for quoted published results. It is deliberately
-separate from the reusable `Helpers` modules and from the proof-only F2 foundations project.
+This layer contains source-matched statements of quoted published results. The uniqueness of the GNS
+representation, Schur's lemma and the change-of-topology theorems of Becker and Kechris are proved
+in the toolkit. Theorem 3.4.5 of Becker and Kechris is still an assumption; no other result uses it.
 -/
 
 @[expose] public section
@@ -23,32 +27,37 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 open Toolkit.Tricks.Analysis.Normed
 
 /--
-The uniqueness clause of the GNS theorem used as a published-result gate.
+The uniqueness clause of the GNS theorem.
 
 Source: J. Dereziński and C. Gérard, *Mathematics of Quantization and Quantum Fields*, Cambridge
 University Press, 2013, §6.2.6, Theorem 6.36, printed p. 148. The theorem states existence of a
-cyclic representation for each state and uniqueness up to unitary equivalence. In the as-used
-uniqueness form below, both cyclic vector representations are assumed to represent the same
-unit-vector functional; the conclusion is the unitary equivalence carrying one cyclic vector to
-the other and intertwining the actions.
+cyclic representation for each state and uniqueness up to unitary equivalence. In the uniqueness
+form below, both cyclic vector representations are assumed to represent the same unit-vector
+functional; the conclusion is the unitary equivalence carrying one cyclic vector to the other and
+intertwining the actions. It is proved in `Toolkit.Foundations.Operator.Intertwiners`.
 
-Official publisher preview:
-https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3F2652F5759A09E8165EE08E3F91CC35/9781009290821AR.pdf
-
-This gate is applied by
-`Certificate.CommonStateGNSCandidate.commonTraceState_gnsCyclicSubrepresentations` and is part of
-the checked standalone composition `Certificate.CommonState.paper_lem_common_state`, together with
-the ambient extension/S₂ slice and separate D–G 6.29 gate. The generated certificate/use edge from
-`lem:common-state` to `thm:collapse` remains open. -/
-axiom derezinskiGerard_theorem_6_36_gns_uniqueness
+It is applied by `Certificate.CommonStateGNSCandidate.commonTraceState_gnsCyclicSubrepresentations`
+and is part of the composition `Certificate.CommonState.paper_lem_common_state`. -/
+theorem derezinskiGerard_theorem_6_36_gns_uniqueness
     {B : Type u} [NonUnitalCStarAlgebra B]
     (π ρ : HilbertRepresentation B) (ξ : π.H) (η : ρ.H)
-    (hξ : ‖ξ‖ = 1) (hη : ‖η‖ = 1)
+    (_hξ : ‖ξ‖ = 1) (_hη : ‖η‖ = 1)
     (hπ_cyclic : Dense (Submodule.span ℂ (Set.range fun b : B => π.hom b ξ) : Set π.H))
     (hρ_cyclic : Dense (Submodule.span ℂ (Set.range fun b : B => ρ.hom b η) : Set ρ.H))
     (hstate : ∀ b : B, inner ℂ ξ (π.hom b ξ) = inner ℂ η (ρ.hom b η)) :
     ∃ U : π.H ≃ₗᵢ[ℂ] ρ.H, U ξ = η ∧
-      ∀ (b : B) (x : π.H), U (π.hom b x) = ρ.hom b (U x)
+      ∀ (b : B) (x : π.H), U (π.hom b x) = ρ.hom b (U x) := by
+  have h (σ : HilbertRepresentation B) (ζ : σ.H) :
+      (Submodule.span ℂ (Set.range fun b : B => σ.hom b ζ) : Set σ.H) =
+        Set.range fun b : B => σ.hom b ζ := by
+    let f : B →ₗ[ℂ] σ.H :=
+      { toFun := fun b ↦ σ.hom b ζ
+        map_add' := by intros; simp
+        map_smul' := by intros; simp }
+    have h1 : (Set.range fun b : B => σ.hom b ζ) = (LinearMap.range f : Set σ.H) := rfl
+    rw [h1, Submodule.span_eq]
+  exact Toolkit.Foundations.Operator.exists_unitary_of_cyclic π.hom ρ.hom
+    (by rw [← h]; exact hπ_cyclic) (by rw [← h]; exact hρ_cyclic) hstate
 
 /-- The bounded operators intertwining two representations. -/
 def derezinskiGerardIntertwines
@@ -68,8 +77,9 @@ unitary intertwiner.
 Official full text:
 https://www.cambridge.org/core/services/aop-cambridge-core/content/view/3F2652F5759A09E8165EE08E3F91CC35/9781009290821AR.pdf/Mathematics_of_Quantization_and_Quantum_Fields.pdf?event-type=FTLA
 
-The two use interfaces below are proved from this one source gate. -/
-axiom derezinskiGerard_theorem_6_29_intertwiner_space
+It is proved in `Toolkit.Foundations.Operator.Intertwiners`. The two forms used in the paper follow
+below. -/
+theorem derezinskiGerard_theorem_6_29_intertwiner_space
     {A : Type u} [NonUnitalCStarAlgebra A]
     (π ρ : IrreducibleRepresentation A) :
     (∀ T : π.val.H →L[ℂ] ρ.val.H,
@@ -77,7 +87,18 @@ axiom derezinskiGerard_theorem_6_29_intertwiner_space
     ∃ U : π.val.H ≃ₗᵢ[ℂ] ρ.val.H,
       ∀ T : π.val.H →L[ℂ] ρ.val.H,
         derezinskiGerardIntertwines π ρ T ↔
-          ∃ c : ℂ, T = c • U.toContinuousLinearEquiv.toContinuousLinearMap
+          ∃ c : ℂ, T = c • U.toContinuousLinearEquiv.toContinuousLinearMap := by
+  have h (σ : IrreducibleRepresentation A) :
+      Toolkit.Foundations.Operator.IsIrreducibleAction σ.val.hom :=
+    ⟨σ.2.1, fun V hV hinv ↦ (σ.2.2 ⟨V, hV⟩ hinv).imp
+      (congrArg ClosedSubmodule.toSubmodule) (congrArg ClosedSubmodule.toSubmodule)⟩
+  by_cases h0 : ∀ T : π.val.H →L[ℂ] ρ.val.H, derezinskiGerardIntertwines π ρ T → T = 0
+  · refine Or.inl fun T ↦ ⟨h0 T, ?_⟩
+    rintro rfl a x
+    simp
+  · push Not at h0
+    obtain ⟨T, hT, hT0⟩ := h0
+    exact Or.inr ((h π).exists_unitary_intertwiner (h ρ) hT hT0)
 
 /-- Every nonzero intertwiner is a nonzero scalar multiple of a unitary intertwiner. -/
 theorem derezinskiGerard_theorem_6_29_schur
@@ -149,11 +170,10 @@ against the supplied book scan. The as-used form follows the source conclusion; 
 and new Borel structures is not included here and must be derived separately if needed.
 
 Used in the inductive topology refinement for `thm:ch-quotient-isomorphism` at the v2 manuscript
-direct citation/application at TeX lines 4013–4021 (topology requirement introduced at 3997–4012). This whole-corollary gate does not expose its
-internal proof citations as separate premises; the manuscript's separate countable-join use of
-Theorem 5.1.3(b) remains a distinct source input.
+direct citation/application at TeX lines 4013–4021 (topology requirement introduced at 3997–4012).
+It is proved in `Toolkit.Foundations.Topology.BeckerKechris`.
 -/
-axiom beckerKechris1996_corollary_5_1_6
+theorem beckerKechris1996_corollary_5_1_6
     {G X : Type*} [Group G]
     [tG : TopologicalSpace G] [IsTopologicalGroup G] [PolishSpace G]
     [MulAction G X] [tX : TopologicalSpace X] [PolishSpace X]
@@ -164,7 +184,11 @@ axiom beckerKechris1996_corollary_5_1_6
     ∃ t' : TopologicalSpace X,
       t' ≤ tX ∧ @PolishSpace X t' ∧
       (∀ A ∈ J, @IsClopen X t' A) ∧
-      @ContinuousSMul G X (inferInstance : SMul G X) tG t'
+      @ContinuousSMul G X (inferInstance : SMul G X) tG t' :=
+  let _ : MeasurableSpace G := borel G
+  have : BorelSpace G := ⟨rfl⟩
+  Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen (G := G) inferInstance
+    hJ_countable hJ_invariant hJ_borel
 /--
 Becker–Kechris, Theorem 5.1.3(b): the join of a countable sequence of Polish topologies is
 Polish when they all refine one fixed Polish topology.
@@ -176,14 +200,15 @@ encodes the source condition that every open set of `t 0` is open in `t n`; the 
 is the topology generated by the union. The manuscript invokes this result for the Polishness of
 the countable join in `lem:continuous-smooth-hulls` (v2 TeX lines 3570–3575) and also gives a
 diagonal proof of this same published subresult. The paper-specific preservation of the Borel
-structure, continuity of the action, and orbit-locus identity remain separate local obligations.
-Sami (1994), Lemma 4.2 is mentioned as a proof source, not a second result premise.
+structure, continuity of the action, and orbit-locus identity are proved separately. The result is
+Mathlib's `PolishSpace.iInf`.
 -/
-axiom beckerKechris1996_theorem_5_1_3_b
+theorem beckerKechris1996_theorem_5_1_3_b
     {X : Type*} (t : ℕ → TopologicalSpace X)
     (hPolish : ∀ n, @PolishSpace X (t n))
     (hBase : ∀ n, t n ≤ t 0) :
-    @PolishSpace X (⨅ n, t n)
+    @PolishSpace X (⨅ n, t n) :=
+  PolishSpace.iInf ⟨0, hBase⟩ hPolish
 
 /-- Eventual equality, the standard equivalence relation `E₀` on Cantor space `2^ℕ`.
 The underlying type `ℕ → Bool` carries its canonical product topology. -/
@@ -197,7 +222,7 @@ def beckerKechrisOrbitRelation {G X : Type*} [SMul G X] (x y : X) : Prop :=
 /--
 Becker–Kechris, Theorem 3.4.5: if a group acts on a Polish space by homeomorphisms, some orbit is
 dense, and the full orbit relation is meager in the square, then `E₀` continuously embeds into the
-orbit relation.
+orbit relation. It is proved in `Toolkit.Foundations.Topology.EventualEqualityEmbedding`.
 
 Source: H. Becker and A. S. Kechris, *The Descriptive Set Theory of Polish Group Actions*,
 Cambridge University Press, 1996, §3.4, Theorem 3.4.5, printed pp. 38–40. The printed hypotheses
@@ -211,7 +236,7 @@ invariant fiber with a dense orbit and meager restricted orbit relation, this ga
 continuous `E₀` embedding. It does not supply Borel dependence on the fiber, exact orbit-closure
 control, or quotient-image/inverse measurability; those remain paper-owned obligations and cannot
 be discharged by this gate. -/
-axiom beckerKechris1996_theorem_3_4_5
+theorem beckerKechris1996_theorem_3_4_5
     {G X : Type*} [tX : TopologicalSpace X] [PolishSpace X]
     [Group G] [MulAction G X]
     (hHomeomorph : ∀ g : G, ∃ h : X ≃ₜ X, ∀ x, h x = g • x)
@@ -221,7 +246,11 @@ axiom beckerKechris1996_theorem_3_4_5
     ∃ f : (ℕ → Bool) → X,
       Continuous f ∧ Function.Injective f ∧
       ∀ a b, beckerKechrisE0 a b ↔
-        beckerKechrisOrbitRelation (G := G) (f a) (f b)
+        beckerKechrisOrbitRelation (G := G) (f a) (f b) :=
+  Toolkit.Foundations.Topology.exists_continuous_embedding_eventuallyEq_orbit
+    (fun g ↦ by
+      obtain ⟨h, hh⟩ := hHomeomorph g
+      exact h.continuous.congr hh) hDenseOrbit hMeagerOrbitRelation
 
 /--
 Becker–Kechris, Theorem 5.2.1, in its same-carrier reformulation. A Borel action of a Polish
@@ -229,9 +258,10 @@ group on a standard Borel space admits a compatible Polish topology making the a
 
 Source: H. Becker and A. S. Kechris, *The Descriptive Set Theory of Polish Group Actions*,
 Cambridge University Press, 1996, §5.2, Theorem 5.2.1 and its reformulation, printed p. 58.
-The manuscript applies this result in `cor:ch-countable-quotients` at TeX lines 4340–4342.
+The manuscript applies this result in `cor:ch-countable-quotients` at TeX lines 4340–4342. It is
+proved in `Toolkit.Foundations.Topology.BeckerKechris`.
 -/
-axiom beckerKechris1996_theorem_5_2_1
+theorem beckerKechris1996_theorem_5_2_1
     {G : Type*} {X : Type*} [Group G]
     [tG : TopologicalSpace G] [IsTopologicalGroup G] [PolishSpace G]
     [MeasurableSpace G] [BorelSpace G]
@@ -239,7 +269,10 @@ axiom beckerKechris1996_theorem_5_2_1
     (hAction : Measurable fun gx : G × X ↦ gx.1 • gx.2) :
     ∃ tX : TopologicalSpace X,
       @PolishSpace X tX ∧ @borel X tX = mX ∧
-      @ContinuousSMul G X (inferInstance : SMul G X) tG tX
+      @ContinuousSMul G X (inferInstance : SMul G X) tG tX := by
+  obtain ⟨tX, h1, h2, h3, -⟩ := Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action
+    hAction (C := ∅) Set.countable_empty fun A hA ↦ hA.elim
+  exact ⟨tX, h1, h2, h3⟩
 
 /-- The closed-graph union used after topological realization in the CH quotient corollary. -/
 theorem countableOrbitRelation_closedUnion
@@ -275,9 +308,9 @@ theorem countableBorelOrbitRelation_polishClosedUnion
        ∃ C : Set (Set (X × X)), C.Countable ∧ (∀ s ∈ C, IsClosed s) ∧
          {p : X × X | beckerKechrisOrbitRelation (G := G) p.1 p.2} = ⋃₀ C) := by
   obtain ⟨tX, hPolish, hBorel, hContinuous⟩ := beckerKechris1996_theorem_5_2_1 hAction
-  letI : TopologicalSpace X := tX
-  letI : PolishSpace X := hPolish
-  letI : ContinuousSMul G X := hContinuous
+  let : TopologicalSpace X := tX
+  let : PolishSpace X := hPolish
+  let : ContinuousSMul G X := hContinuous
   exact ⟨tX, hPolish, hBorel, hContinuous, countableOrbitRelation_closedUnion (G := G)⟩
 
 end Papers.DixmierSpectra260926319v2.Certificate

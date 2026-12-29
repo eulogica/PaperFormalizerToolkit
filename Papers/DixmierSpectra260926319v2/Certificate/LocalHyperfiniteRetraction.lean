@@ -8,7 +8,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.OrbitRetractionFromCo
 /-!
 # Retractions fixing countably many quotient tests
 
-The idealistic selector supplies the smooth summand of the core. The
+The selector for strongly idealistic relations supplies the smooth summand of the core. The
 compatible topology makes the test profile continuous, and the resulting
 core and Cantor family supply the measure-one extension.
 -/
@@ -19,17 +19,19 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 
 open Set Topology TopologicalSpace
 
-variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
+universe u
+
+variable {X : Type u} [MeasurableSpace X] [StandardBorelSpace X]
 
 /-- The Borel right inverse of a smooth classifier on a saturated carrier. -/
 theorem hasSmoothQuotientSelectors_of_idealistic
-    (P : BorelQuotientPresentation X) (hI : Idealistic P.relation) :
+    (P : BorelQuotientPresentation X) (hI : StronglyIdealistic.{u, 0} P.relation) :
     HasSmoothQuotientSelectors P := by
   intro L hL hInv c hc hReduce
   letI : StandardBorelSpace L := hL.standardBorel
   let R := P.restrict hL
   let B := equalityQuotientPresentation (ℕ → Bool)
-  have hRI : Idealistic R.relation := hI.restrict hL hInv
+  have hRI : StronglyIdealistic.{u, 0} R.relation := hI.restrict hL hInv
   have hEq : saturatedReductionImage B.relation c (univ : Set L) = range c := by
     ext t
     change (∃ x ∈ (univ : Set L), c x = t) ↔ ∃ x, c x = t
@@ -70,12 +72,12 @@ variable {G : Type*} [Group G] [MulAction G X]
   [tG : TopologicalSpace G] [IsTopologicalGroup G] [PolishSpace G]
   [tX : TopologicalSpace X] [PolishSpace X] [ContinuousSMul G X] [BorelSpace X]
 
-/-- The local hyperfinite retraction, with the idealisticity of the orbit
+/-- The local hyperfinite retraction, with the strong idealisticity of the orbit
 relation supplied. The topology refinement uses the same quotient
 sigma-algebra, and the original closed cover remains closed. -/
 theorem localHyperfiniteRetraction_of_idealistic
     (P : BorelQuotientPresentation X) (K : ClosedOrbitCover G X)
-    (hI : Idealistic P.relation) (hNS : ¬ QuotientHasBorelClassifier P)
+    (hI : StronglyIdealistic.{u, 0} P.relation) (hNS : ¬ QuotientHasBorelClassifier P)
     (hOrbit : ∀ x y : X, P.relation.r x y ↔ y ∈ MulAction.orbit G x)
     (A : Set (Set (Quotient P.relation))) (hCount : A.Countable)
     (hTests : ∀ B ∈ A, MeasurableSet B) :
@@ -107,7 +109,8 @@ theorem localHyperfiniteRetraction
   letI : MeasurableSpace G := borel G
   letI : BorelSpace G := ⟨rfl⟩
   have hAction : Measurable (fun p : G × X ↦ p.1 • p.2) := continuous_smul.measurable
-  have hI := idealistic_of_measurable_orbit_action hAction P.relation
+  have hI : StronglyIdealistic.{u, 0} P.relation :=
+    stronglyIdealistic_of_measurable_orbit_action hAction P.relation
     (fun x y ↦ (hOrbit x y).trans MulAction.mem_orbit_iff)
   exact localHyperfiniteRetraction_of_idealistic P K hI hNS hOrbit A hCount hTests
 

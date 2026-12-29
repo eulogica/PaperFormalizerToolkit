@@ -7,7 +7,7 @@ public import Papers.DixmierSpectra260926319v2.PaperCantorBernsteinLifts
 # Borel inverse lifts from countable source relations
 
 The inverse-incidence relation of a Borel reduction has countable sections over
-the target. The named Lusin–Novikov axiom gives the Borel saturation and a
+the target. The Lusin–Novikov theorem gives the Borel saturation and a
 representative-level inverse lift. This yields the classwise Borel embedding
 used by the paper's quotient Cantor–Bernstein argument.
 -/

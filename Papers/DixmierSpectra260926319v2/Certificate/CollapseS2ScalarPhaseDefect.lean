@@ -5,7 +5,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.PublishedResults
 PF-040: the scalar phase in the composition defect of three unitary intertwiners, used in §4,
 Theorem 4.1, equation (4.4).
 
-The scalar-multiple statement is the separately cited Schur axiom in `PublishedResults`. This module
+The scalar-multiple statement is Schur's lemma in `PublishedResults`, proved there. This module
 proves that the scalar has modulus one by using the isometry of each intertwiner.
 -/
 

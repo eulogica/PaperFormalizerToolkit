@@ -14,8 +14,7 @@ universe u
 
 /-- Paper-facing form of Lemma `lem:sqrt`: the positive trace-class square-root map
 satisfies the Powers--Størmer squared estimate and is continuous into the Hilbert--Schmidt
-class. The quoted Powers--Størmer input is used through the separately named source gate in
-`Toolkit.Foundations.Operator.Schatten`. -/
+class. The inequality of Powers and Størmer is proved in `Toolkit.Foundations.Operator.Schatten`. -/
 theorem paper_lem_sqrt
     (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     [SecondCountableTopology H] :

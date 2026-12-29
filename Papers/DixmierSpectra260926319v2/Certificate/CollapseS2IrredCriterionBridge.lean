@@ -5,13 +5,10 @@ public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredSource
 /-!
 PF-047 paper-owned assembly bridge for arXiv:2609.26319v2, §2.2.
 
-This module assembles the existing, separately named Murphy source gates with the already checked
-countable-density and source-ball modules. It proves the local rescaling step from density of the
-represented unit ball to strong density of the full image. It does not introduce a combined source
-gate and does not reprove Murphy's irreducibility, Kaplansky-density, quotient, isometry, or
-closed-range theorems. The source-ball theorem transitively consumes the distinct Murphy
-§3.1.4/§3.1.5 gates; this module directly uses the existing §4.1.12, §4.3.3(3), and shared
-§3.1.6 gates. The final equivalence is conditional on precisely those imported literature gates.
+This module combines the density theorem for irreducible representations, Kaplansky's density
+theorem, closed ranges of representations and lifts of contractions, all proved in the toolkit, with
+the countable-density module. It proves the local rescaling step from density of the represented
+unit ball to strong density of the full image.
 -/
 
 @[expose] public section
@@ -51,7 +48,7 @@ private def scaleContinuousLinearMap (c : ℂ) (T : H →L[ℂ] H) : H →L[ℂ]
 
 /-- For a fixed-carrier representation, strong density of the full image is equivalent to strong
 density of the source unit ball inside the operator unit ball. The forward implication is the
-paper-owned combination of Murphy's Kaplansky gate with the separately proved source-ball lift;
+combination of Kaplansky's density theorem with the lift of contractions;
 the reverse implication is the local scalar-rescaling argument. -/
 theorem strongOperatorDenseImage_iff_strongDenseContractiveImage
     (π : RepOn D H) :
@@ -73,16 +70,12 @@ theorem strongOperatorDenseImage_iff_strongDenseContractiveImage
     obtain ⟨s, hsNorm, hsApprox⟩ :=
       murphy_4_3_3_3_kaplansky_unitBall_strongDense S hSclosed T hTclosure F δ hδ
     have hsRange : (s : H →L[ℂ] H) ∈ π.range := s.property
-    obtain ⟨a, haNorm, haApprox⟩ :=
-      representationRange_sourceBall_finiteVector π ⟨s, hsRange⟩ hsNorm F hδ
+    obtain ⟨a, haNorm, haEq⟩ := representationRange_sourceBall π ⟨s, hsRange⟩ hsNorm
     refine ⟨⟨a, haNorm⟩, ?_⟩
     intro ξ hξ
-    calc
-      dist (π a ξ) (T.1 ξ) ≤
-          dist (π a ξ) ((s : H →L[ℂ] H) ξ) +
-            dist ((s : H →L[ℂ] H) ξ) (T.1 ξ) := dist_triangle _ _ _
-      _ < δ + δ := add_lt_add (haApprox ξ hξ) (hsApprox ξ hξ)
-      _ < ε := by dsimp [δ]; linarith
+    change dist (π a ξ) (T.1 ξ) < ε
+    rw [haEq]
+    exact (hsApprox ξ hξ).trans (by dsimp [δ]; linarith)
   · intro hcontract T F ε hε
     let R : ℝ := ‖T‖ + 1
     have hRpos : 0 < R := by dsimp [R]; positivity
@@ -142,9 +135,7 @@ theorem strongOperatorDenseImage_iff_strongDenseContractiveImage
         field_simp [ne_of_gt hRpos]
 
 /-- The paper's countable finite-vector condition is equivalent to irreducibility on a fixed
-nonzero Hilbert carrier, under the separately named Murphy source gates imported by the two
-support modules. This is the paper-specific assembly theorem; it does not assume the desired
-countable criterion as a premise. -/
+nonzero Hilbert carrier. -/
 theorem irreducible_iff_countableApproximationCondition
     [Nontrivial H]
     {A O V : Type*}

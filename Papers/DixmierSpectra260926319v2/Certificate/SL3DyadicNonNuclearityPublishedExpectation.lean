@@ -8,8 +8,8 @@ public import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCompactActio
 # Nonnuclearity using the published expectation
 
 Apply the invariant-state expectation to Haar probability on the dyadic
-completion. The contractive completely positive retract gives the same
-nonnuclearity conclusion on the concrete crossed product.
+completion. This gives the same nonnuclearity conclusion on the concrete
+crossed product.
 -/
 
 @[expose] public section
@@ -51,14 +51,11 @@ citation for the Haar conditional expectation. -/
 theorem sl3DyadicCrossedProduct_not_nuclear_of_published_expectation :
     ¬ HasUniqueCStarTensorNorm.{0, 0} B := by
   let μ := compactNormalizedHaar K
-  letI : IsProbabilityMeasure μ := compactNormalizedHaar_isProbabilityMeasure
+  let _ : IsProbabilityMeasure μ := compactNormalizedHaar_isProbabilityMeasure
   obtain ⟨_, _, _, _, hInv, _, _, _⟩ := sl3DyadicCompactAction
-  obtain ⟨r, hr, hri, _⟩ :=
+  obtain ⟨r, hr, hri, hform⟩ :=
     brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation Γ K μ hInv
-  let inc := (reducedRegularGroupInclusion Γ K).toNonUnitalStarAlgHom
-  let i : G →CP B := CompletelyPositiveMapClass.toCompletelyPositiveLinearMap inc
-  exact not_hasUniqueCStarTensorNorm_of_reducedGroupCPRetract sl3Integer_not_amenable
-    i r (NonUnitalStarAlgHom.norm_apply_le inc) hr hri
+  exact not_hasUniqueCStarTensorNorm_of_expectation sl3Integer_not_amenable μ hInv r hr hri hform
 
 #print axioms sl3DyadicCrossedProduct_not_nuclear_of_published_expectation
 

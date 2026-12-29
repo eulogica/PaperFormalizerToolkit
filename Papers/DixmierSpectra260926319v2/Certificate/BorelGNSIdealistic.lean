@@ -15,7 +15,7 @@ existing category-quantifier construction supplies the orbit ideals.
 
 namespace Papers.DixmierSpectra260926319v2.Certificate
 
-open Toolkit.Tricks.Analysis.Normed
+open TopologicalSpace Toolkit.Tricks.Analysis.Normed
 
 universe u v
 

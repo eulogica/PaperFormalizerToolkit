@@ -6,7 +6,7 @@ public import Papers.DixmierSpectra260926319v2.Certificate.BorelGNSPureVectorSta
 # The right inverse to GNS coding up to unitary equivalence
 
 Strong operator density gives a cyclic orbit for each unit vector in an
-irreducible code. The existing GNS uniqueness axiom applies after lifting
+irreducible code. The uniqueness of the GNS representation applies after lifting
 the fixed Hilbert-space models to the universe of the algebra.
 -/
 

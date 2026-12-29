@@ -24,7 +24,7 @@ theorem exists_containedBaire_of_exists_arithmetic
     {carrier : Set ZFSet.{u}} (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier)
     (hZFC : (setMembershipModel carrier).SatisfiesZFC)
-    {ρ : Type v} [Finite ρ] (matrix : Formula (ρ ⊕ Unit) 0)
+    {ρ : Type v} (matrix : Formula (ρ ⊕ Unit) 0)
     (parameters : ρ → ℕ → ℕ)
     (hParameters : ∀ r, unarySetGraph (parameters r) ∈ carrier)
     (hAmbient : ∃ b : ℕ → ℕ,

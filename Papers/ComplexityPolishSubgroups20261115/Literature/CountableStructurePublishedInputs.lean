@@ -1,5 +1,6 @@
 module
 
+public import Papers.ComplexityPolishSubgroups20261115.Foundations.GaoPolishActionTopology
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.CountableStructureDirectCollapse
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.CountableStructureRelativeCollapse
 public import Papers.ComplexityPolishSubgroups20261115.Helpers.FriedmanBinaryRelationReduction
@@ -14,12 +15,13 @@ boundedness theorem (`FriedmanBoundednessStatement`), the Becker–Kechris theor
 (`Literature.Gao446Statement`) and the collapse of Hjorth, Kechris and Louveau
 (`Literature.Gao1257SigmaCollapseStatement`). That derivation is
 `CosetComplexity.isSigma_two_of_isSigma_three_of_countableStructuresClassifiability`, with the three
-statements as hypotheses. The formalisation of Theorem 7.7 does not use it: the direct proof in
-`CosetComplexity.relativeCountableStructureCollapse` needs none of the three theorems.
+statements as hypotheses. All three theorems are proved, in
+`CountableStructures.friedmanBoundedness`, `Literature.gao446` and
+`Literature.gaoPermOrbitSigmaCollapse`. So the derivation in the paper holds without hypotheses; it
+is `CosetComplexity.relativeCountableStructureCollapse_of_published` below.
 
-The first and the third theorem are proved, in `CountableStructures.friedmanBoundedness` and
-`Literature.gaoPermOrbitSigmaCollapse`. The Becker–Kechris theorem is stated and not proved. It is
-not assumed as an axiom, and it is used only as a hypothesis of the derivation above.
+The formalisation of Theorem 7.7 does not use this derivation: the direct proof in
+`CosetComplexity.relativeCountableStructureCollapse` needs none of the three theorems.
 -/
 
 @[expose] public section
@@ -82,5 +84,28 @@ theorem exists_borel_permutation_orbit_target {X : Type u} [MeasurableSpace X]
 
 end Papers.ComplexityPolishSubgroups20261115.Literature
 
+namespace Papers.ComplexityPolishSubgroups20261115.CosetComplexity
+
+open Set BorelHierarchy CountableStructures
+
+/-- The relative clause of Theorem 7.7, derived as in the paper from Friedman's boundedness theorem,
+the theorem of Becker and Kechris and the collapse of Hjorth, Kechris and Louveau, which are proved
+here. Another proof is `CosetComplexity.relativeCountableStructureCollapse`. -/
+theorem relativeCountableStructureCollapse_of_published
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [PolishSpace G]
+    {N K : PolishSubgroup G} (hNK : N.subgroup ≤ K.subgroup)
+    (hAmbient : @CountableStructuresClassifiability G (borel G)
+      (fun x y ↦ (x, y) ∈ relation N.subgroup))
+    (hN : @IsSigma K.subgroup K.topology 3
+      ((PolishSubgroup.inclusion hNK).range : Set K.subgroup)) :
+    intrinsicCosetBorelIndex hNK ≤ FractionalOrdinal.half CountableOrdinal.zero :=
+  intrinsicCosetBorelIndex_le_half_of_isSigma_three_of_countableStructuresClassifiability
+    friedmanBoundedness Literature.gao446 Literature.gaoPermOrbitSigmaCollapse hNK hAmbient hN
+
+end Papers.ComplexityPolishSubgroups20261115.CosetComplexity
+
 open Papers.ComplexityPolishSubgroups20261115 in
 #print axioms Literature.exists_borel_permutation_orbit_target
+
+open Papers.ComplexityPolishSubgroups20261115 in
+#print axioms CosetComplexity.relativeCountableStructureCollapse_of_published

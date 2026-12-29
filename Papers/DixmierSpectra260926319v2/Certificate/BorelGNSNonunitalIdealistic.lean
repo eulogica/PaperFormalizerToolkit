@@ -16,7 +16,7 @@ uniform Borel section test on the original pure-state carrier.
 
 namespace Papers.DixmierSpectra260926319v2.Certificate
 
-open Toolkit.Tricks.Analysis.Normed
+open TopologicalSpace Toolkit.Tricks.Analysis.Normed
 
 universe u v
 

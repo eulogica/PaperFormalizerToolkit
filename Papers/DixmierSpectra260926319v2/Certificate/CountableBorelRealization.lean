@@ -2,6 +2,7 @@ module
 
 public import Papers.DixmierSpectra260926319v2.Certificate.PublishedResults
 public import Papers.DixmierSpectra260926319v2.PaperCantorBernsteinLifts
+public import Toolkit.Foundations.Topology.FeldmanMoore
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Instances.Discrete
 public import Mathlib.Topology.Instances.Nat
@@ -9,9 +10,9 @@ public import Mathlib.Topology.Instances.Nat
 /-!
 # Topological realizations of countable Borel equivalence relations
 
-The Feldman–Moore axiom supplies a Borel action on the existing representative space. The
-subsequent proof equips its countable group with the discrete Polish topology, calls the
-Becker–Kechris axiom, and shows that the original relation is a countable union of closed sets.
+The Feldman–Moore theorem supplies a Borel action on the existing representative space. The
+subsequent proof equips its countable group with the discrete Polish topology, applies the theorem
+of Becker and Kechris, and shows that the original relation is a countable union of closed sets.
 -/
 
 @[expose] public section
@@ -44,13 +45,29 @@ Equivalence Relations*, Cambridge Tracts in Mathematics 234, §2.2, Theorem 2.3,
 printed p. 5, DOI 10.1017/9781009562256.
 
 A countable Borel equivalence relation on a standard Borel space is the orbit relation
-of a Borel action of a countable group. The paper uses this at TeX 4337–4340.
+of a Borel action of a countable group. The paper uses this at TeX 4337–4340. It is proved in
+`Toolkit.Foundations.Topology.FeldmanMoore`.
 -/
-axiom kechrisCBER_theorem_2_3_feldmanMoore
+theorem kechrisCBER_theorem_2_3_feldmanMoore
     {X : Type*} [MeasurableSpace X] [StandardBorelSpace X]
     (P : BorelQuotientPresentation X)
     (hCountable : ∀ x : X, Set.Countable {y | P.relation.r x y}) :
-    Nonempty (CountableBorelActionPresentation X P.relation)
+    Nonempty (CountableBorelActionPresentation X P.relation) := by
+  obtain ⟨φ, hφ, h⟩ := Toolkit.Foundations.Topology.exists_freeGroup_action_of_countable_classes
+    P.relation P.relation_measurable hCountable
+  let action : MulAction (FreeGroup ℕ) X := MulAction.compHom X φ
+  have : Countable (FreeGroup ℕ) :=
+    Function.Surjective.countable (f := FreeGroup.mk (α := ℕ))
+      Quot.mk_surjective
+  exact ⟨{
+    G := FreeGroup ℕ
+    group := inferInstance
+    countable := this
+    action := action
+    borel_action := by
+      let _ : MeasurableSpace (FreeGroup ℕ) := ⊤
+      exact measurable_from_prod_countable_right fun w ↦ hφ w
+    orbit_iff := h }⟩
 
 private theorem polishSpace_of_countable_discrete (A : Type*)
     [Countable A] [TopologicalSpace A] [DiscreteTopology A] : PolishSpace A := by

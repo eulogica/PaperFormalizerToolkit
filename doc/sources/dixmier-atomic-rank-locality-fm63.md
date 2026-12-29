@@ -1,5 +1,7 @@
 # FM-63 source map — atomic rank-recursion comparison
 
+**Update, December 2026.** The results of Jech listed below are now theorems, not axioms. See [`doc/proved-source-results.md`](../proved-source-results.md) for the results that are proved and those that are still assumed. The rest of this file is an older record.
+
 ## Published premises actually used
 
 | Lean source gate | Published source | Use in FM-63 |

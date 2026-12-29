@@ -9,12 +9,13 @@ public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.GDelta.Basic
+public import Toolkit.Foundations.Topology.CategoryQuantifier
 
 /-!
 # Idealisticity of Borel Polish group actions
 
 The ideal on an orbit class is defined by pulling a subset of the class back to
-the acting group and testing meagreness there. Kechris's category-quantifier
+the acting group and testing meagreness there. The category-quantifier
 theorem supplies the Borel section test; the ideal properties themselves are
 proved directly from the action and invariance of meagreness under translations.
 -/
@@ -26,13 +27,13 @@ namespace Papers.DixmierSpectra260926319v2.Certificate
 open Set
 
 /-!
-## Published category-quantifier input
+## Category quantifiers
 
 Theorem 16.1 is stated for a measurable parameter space, a Polish space, and
 a set measurable in the product with the Borel sigma-algebra of the Polish
-space. Its co-meager-section conclusion for the whole Polish space is the
-only external input below. The meager-section version is derived by applying
-this statement to the complement.
+space. The toolkit proves it in `Toolkit.Foundations.Topology.CategoryQuantifier`.
+The meager-section version is derived by applying the co-meager-section
+statement to the complement.
 -/
 
 /--
@@ -41,11 +42,12 @@ Kechris, *Classical Descriptive Set Theory* (1995), Theorem 16.1
 case, printed p. 94. The theorem is stated for arbitrary measurable parameter
 spaces and measurable subsets of the product with a Polish space.
 -/
-axiom kechris1995_theorem_16_1_comeager_sections
+theorem kechris1995_theorem_16_1_comeager_sections
     {P G : Type*} [MeasurableSpace P] [TopologicalSpace G] [MeasurableSpace G]
     [PolishSpace G] [BorelSpace G]
     (A : Set (P × G)) (hA : MeasurableSet A) :
-    MeasurableSet {p : P | {g : G | (p, g) ∈ A} ∈ residual G}
+    MeasurableSet {p : P | {g : G | (p, g) ∈ A} ∈ residual G} :=
+  Toolkit.Foundations.Topology.measurableSet_section_mem_residual hA
 
 /-- The meager-section test follows from the co-meager-section case by complement. -/
 theorem measurableSet_meagre_sections

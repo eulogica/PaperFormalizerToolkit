@@ -32,14 +32,25 @@ theorem existsBaireGraphs_realizes (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (v : α → carrier) {omega : α}
     (hParam : v omega = (standardOmegaOfTransitive carrier hTrans hOmega).omega)
     {k : ℕ} (body : MemFormula (α ⊕ Fin k)) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     (existsBaireGraphs omega body).Realize v ↔
       ∃ bs : Fin k → ContainedBaire carrier,
         body.Realize (Sum.elim v (fun i => ⟨unarySetGraph (bs i).val, (bs i).property⟩)) := by
   let M := setMembershipModel carrier
-  letI := M.instMembershipLanguageStructure
-  simp only [existsBaireGraphs, Language.Formula.realize_iExs, Language.Formula.realize_inf,
-    finiteConjunction_realizes M, omegaFunctionGraphAt_realizes M, Sum.elim_inl, Sum.elim_inr, hParam]
+  let _ : MembershipLanguage.Structure carrier := M.instMembershipLanguageStructure
+  have hGraph (values : Fin k → carrier) :
+      (Language.Formula.iInf (fun i : Fin k => omegaFunctionGraphAt (α := α ⊕ Fin k)
+        (.inl omega) (.inr i))).Realize (Sum.elim v values) ↔
+        ∀ i, IsOmegaFunctionGraph M (standardOmegaOfTransitive carrier hTrans hOmega).omega
+          (values i) := by
+    refine (finiteConjunction_realizes M _ _).trans (forall_congr' fun i => ?_)
+    refine (omegaFunctionGraphAt_realizes M _ _ _).trans ?_
+    rw [Sum.elim_inl, Sum.elim_inr, hParam]
+  rw [existsBaireGraphs]
+  refine (Language.Formula.realize_iExs).trans ?_
+  refine (exists_congr fun values => (Language.Formula.realize_inf).trans
+    (and_congr_left' (hGraph values))).trans ?_
   constructor
   · rintro ⟨values, hGraphs, hBody⟩
     have hReal (i : Fin k) : ∃ b : ℕ → ℕ, (values i).val = unarySetGraph b :=
@@ -116,17 +127,20 @@ private theorem bindQuotientWitness_parameters (hTrans : IsTransitiveCarrier car
 theorem internalQuotientWitnessExistenceFormula_realizes (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (presentation : PresentationReals)
     (graphs : ContainsArithmeticGraphs carrier presentation) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs) ↔
       ∃ witness : Fin 3 → ContainedBaire carrier, ∀ b : ContainedBaire carrier,
         Holds (Sum.elim (combineQuotientCodes presentation (fun i => (witness i).val))
           (fun _ : Unit => b.val)) packedQuotientWitnessFormula Fin.elim0 := by
-  letI := (setMembershipModel carrier).instMembershipLanguageStructure
-  rw [internalQuotientWitnessExistenceFormula,
-    existsBaireGraphs_realizes hTrans hOmega (setArithmeticParameters hTrans hOmega graphs)
-      (omega := .omega) rfl]
+  let _ : MembershipLanguage.Structure carrier :=
+    (setMembershipModel carrier).instMembershipLanguageStructure
+  rw [internalQuotientWitnessExistenceFormula]
+  refine (existsBaireGraphs_realizes hTrans hOmega (setArithmeticParameters hTrans hOmega graphs)
+    (omega := .omega) rfl _).trans ?_
   refine exists_congr fun witness => ?_
-  rw [Language.Formula.realize_relabel, bindQuotientWitness_parameters hTrans hOmega graphs witness]
+  refine (Language.Formula.realize_relabel).trans ?_
+  rw [bindQuotientWitness_parameters hTrans hOmega graphs witness]
   exact internalQuotientAcceptanceFormula_realizes hTrans hOmega
     (combineQuotientCodes presentation (fun i => (witness i).val)) (containsWitnessGraphs graphs witness)
 
@@ -135,13 +149,16 @@ the same packed matrix, restricted to the reals of the carrier. -/
 theorem internalQuotientWitnessExistence_onPresentation (hTrans : IsTransitiveCarrier carrier)
     (hOmega : ZFSet.omega.{u} ∈ carrier) (presentation : PresentationReals)
     (graphs : ContainsArithmeticGraphs carrier presentation) :
-    letI := (setMembershipModel carrier).instMembershipLanguageStructure
+    letI : MembershipLanguage.Structure carrier :=
+      (setMembershipModel carrier).instMembershipLanguageStructure
     internalQuotientWitnessExistenceFormula.Realize (setArithmeticParameters hTrans hOmega graphs) ↔
       ∃ witness : Fin 3 → ContainedBaire carrier, ∀ b : ContainedBaire carrier,
         ((presentation, packRealTuple (fun i => (witness i).val)), b.val) ∈ quotientAcceptanceMatrix := by
-  letI := (setMembershipModel carrier).instMembershipLanguageStructure
-  rw [internalQuotientWitnessExistenceFormula_realizes hTrans hOmega presentation graphs]
-  simp only [quotientAcceptanceMatrix, Set.mem_setOf_eq, quotientMatrixParameters,
+  let _ : MembershipLanguage.Structure carrier :=
+    (setMembershipModel carrier).instMembershipLanguageStructure
+  refine
+    (internalQuotientWitnessExistenceFormula_realizes hTrans hOmega presentation graphs).trans ?_
+  simp only [quotientAcceptanceMatrix, Set.mem_ofPred_eq, quotientMatrixParameters,
     combineQuotientCodes, unpackRealTuple_packRealTuple]
 
 end Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic

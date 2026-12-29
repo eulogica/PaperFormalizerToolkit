@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredRepresentationIsGdelta
+public import Toolkit.Foundations.Operator.CompactsInRange
 
 /-!
 # Fixed compact-operator avoidance in the representation space
@@ -100,15 +101,18 @@ section Representations
 variable {D : Type u} {H : Type v} [CStarAlgebra D]
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- Murphy, C*-Algebras and Operator Theory (Academic Press, 1990),
-Theorem 2.4.9, printed pp. 58–59. The norm-closed irreducibly acting image contains every compact
-operator if it contains a nonzero compact operator. This is the represented
-subalgebra specialization used for the fixed-carrier criterion. -/
-axiom murphy_2_4_9_compacts_of_nonzero
+/-- Murphy, *C\*-Algebras and Operator Theory* (1990), Theorem 2.4.9, printed pp. 58–59. The
+image of an irreducible representation contains every compact operator if it contains a nonzero
+compact operator. The toolkit proves this for irreducible representations of C*-algebras. -/
+theorem murphy_2_4_9_compacts_of_nonzero
     [Nontrivial H] (π : RepOn D H) (hπ : IsIrreducibleRep π)
-    (hclosed : IsClosed (Set.range π))
     (h : ∃ T : H →L[ℂ] H, IsCompactOperator T ∧ T ≠ 0 ∧ T ∈ Set.range π) :
-    ∀ T : H →L[ℂ] H, IsCompactOperator T → T ∈ Set.range π
+    ∀ T : H →L[ℂ] H, IsCompactOperator T → T ∈ Set.range π := by
+  obtain ⟨_, hc, h0, a, rfl⟩ := h
+  have hρ : Toolkit.Foundations.Operator.IsIrreducibleAction π.toNonUnitalStarAlgHom :=
+    ⟨⟨a, h0⟩, fun K hK hinv ↦ hπ K hK fun a ξ hξ ↦ hinv a ξ hξ⟩
+  exact fun T hT ↦
+    Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator hρ hc h0 hT
 
 /-- The paper's countable test with a fixed operator (in particular, a rank-one
 projection) on the chosen carrier. -/
@@ -117,7 +121,7 @@ def CompactAvoidanceTest (d : ℕ → D) (p : H →L[ℂ] H) (π : RepOn D H) : 
 
 /-- In an irreducible representation, the range fails to contain all compact
 operators exactly when the countable test succeeds for the chosen nonzero
-compact operator. The closed-range theorem is the existing Murphy 3.1.6 axiom. -/
+compact operator. -/
 theorem not_contains_all_compacts_iff_avoidanceTest
     [Nontrivial H] {d : ℕ → D} (hd : DenseRange d) (π : RepOn D H)
     (hπ : IsIrreducibleRep π) {p : H →L[ℂ] H} (hp : IsCompactOperator p) (hpne : p ≠ 0) :
@@ -133,7 +137,7 @@ theorem not_contains_all_compacts_iff_avoidanceTest
     simpa only [CompactAvoidanceTest, dist_eq_norm] using
       not_mem_range_iff_exists_rat_distance hcont hclosed hd p
   rw [← htest]
-  exact ⟨fun h hpIn => h (murphy_2_4_9_compacts_of_nonzero π hπ hclosed
+  exact ⟨fun h hpIn => h (murphy_2_4_9_compacts_of_nonzero π hπ
     ⟨p, hp, hpne, hpIn⟩), fun h hall => h (hall p hp)⟩
 
 local instance : TopologicalSpace (RepOn D H) := pointwiseSOTTopology D H
