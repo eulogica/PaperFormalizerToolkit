@@ -135,9 +135,6 @@
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.groupFellRank_finite_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'Papers.PedersenFellMooreRanks.coefficientKernelWeakContainment_holds' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -184,11 +181,15 @@
 'Papers.PedersenFellMooreRanks.isOpen_groupDimension_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.localConstancyLocus' does not depend on any axioms
 'Papers.PedersenFellMooreRanks.orderRankData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.preliminary_derivative_closed_locus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.PedersenFellMooreRanks.preliminary_derivative_exhausts' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.PedersenFellMooreRanks.preliminary_stratum_polish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.weightDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.weightDerivative_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.weightStratum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.weakContainmentData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.compactGroup_fellRank' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -201,6 +202,11 @@
 'Papers.PedersenFellMooreRanks.dihedral_rankPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.gammaGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.gamma_rankPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.compactGroup_pedersenRank_eq_iSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.PedersenFellMooreRanks.dihedral_times_gamma_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Papers.PedersenFellMooreRanks.dihedral_times_su2_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellConstraintFCSubgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.PedersenFellMooreRanks.fellDerivativeHomogeneousLocalForm' depends on axioms: [propext,
  Classical.choice,

@@ -1022,18 +1022,35 @@ def:fmr-derivatives:
       Strata as differences of consecutive derivatives. Lean marker `-- @node: def:strata`.
     checked: 2026-12-20
 lem:fmr-derivative-exhaustion:
-  - decl: Papers.PedersenFellMooreRanks.preliminary_derivative_exhausts
+  - decl: Papers.PedersenFellMooreRanks.weightDerivative_antitone
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Gives the countable stage at which the derivative is empty; closedness and nonemptiness of the local constancy locus are auxiliary lemmas of the same file. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      The derivatives form a descending chain. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.PedersenFellMooreRanks.preliminary_derivative_closed_locus
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      They are closed, and the locus of local constancy of a nonempty derivative is open in it and
+      not empty. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.preliminary_stratum_polish
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Every stratum is Polish. Lean marker `-- @node: helper:preliminary-stratum-polish`. Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      Every stratum is Polish. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.PedersenFellMooreRanks.preliminary_derivative_exhausts
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The derivative is empty at some countable ordinal. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 def:fmr-order-rank:
   - decl: Papers.PedersenFellMooreRanks.orderRankData
     source: paperformalizertoolkit
@@ -1444,18 +1461,28 @@ lem:fmr-compact-groups:
       `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-28
 prop:fmr-compact-ranks:
+  - decl: Papers.PedersenFellMooreRanks.compactGroup_pedersenRank_eq_iSup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Pedersen rank is the supremum of the dimensions. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.compactGroup_pedersenRank_le_omega
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The bound by omega. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      The bound by omega. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.compactGroup_fellRank
     source: paperformalizertoolkit
     match: same
     note: >-
-      Proved through the discreteness of the dual rather than through the Fell constraint. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
-    checked: 2026-12-20
+      The Fell rank. It is proved through the discreteness of the dual rather than through the
+      Fell constraint. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 def:fmr-gamma:
   - decl: Papers.PedersenFellMooreRanks.gammaGroup
     source: paperformalizertoolkit
@@ -1498,24 +1525,28 @@ prop:fmr-dihedral-ranks:
       Fell rank one is derived from the Pedersen rank omega+1. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
     checked: 2026-12-29
 prop:fmr-fell-rank-one-products:
-  - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank
+  - decl: Papers.PedersenFellMooreRanks.dihedral_times_su2_ranks
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Adding n dihedral factors to a Moore group of Pedersen rank omega m + k gives omega (m+n) + k. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
-    checked: 2026-12-20
-  - decl: Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      Dihedral factors do not change the Fell rank. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+      Item 1 and the Fell rank. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
     checked: 2026-12-29
-  - decl: Papers.PedersenFellMooreRanks.rankPairRealizableByProducts_su2
+  - decl: Papers.PedersenFellMooreRanks.dihedral_times_gamma_ranks
     source: paperformalizertoolkit
-    match: related
+    match: same
     note: >-
-      Multiplying by SU(2) turns Pedersen rank omega n + k into omega (n+1), for realisations by products. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
-    checked: 2026-12-20
+      Item 2 and the Fell rank. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.PedersenFellMooreRanks.withDihedralFactors_pedersenRank, Papers.PedersenFellMooreRanks.withDihedralFactors_fellRank]
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      The effect of dihedral factors on the ranks of any Moore group whose Pedersen rank is not a
+      multiple of omega. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 def:fmr-lies-over:
   - decl: Papers.PedersenFellMooreRanks.liesOver
     source: paperformalizertoolkit
@@ -1664,21 +1695,24 @@ prop:fmr-second-family:
 prop:fmr-remaining-pairs:
   - decl: Papers.PedersenFellMooreRanks.firstFamily_times_su2_ranks
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Item 1. No paper-level marker (auxiliary declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
-    checked: 2026-12-20
+      Item 1 and the Fell rank. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_su2_ranks
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Item 2. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+      Item 2 and the Fell rank. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
     checked: 2026-12-29
   - decl: Papers.PedersenFellMooreRanks.secondFamily_dihedral_times_gamma_ranks
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      Item 3. No paper-level marker (auxiliary declaration). Its proof uses no axiom beyond those of Lean and Mathlib.
+      Item 3 and the Fell rank. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
     checked: 2026-12-29
 thm:fmr-classification:
   - decl: Papers.PedersenFellMooreRanks.classification

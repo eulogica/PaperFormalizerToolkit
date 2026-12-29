@@ -42,7 +42,7 @@ Let $\Gamma$ be a group, $K\subseteq\Gamma$, $a\in\Gamma$ and $L\in\mathbb{N}$. 
 
 If $\Gamma$ is a topological group, a *bounded invariant neighbourhood* in $\Gamma$ is a neighbourhood $K$ of $1$ that has compact closure and satisfies $K^{-1}=K$ and $gKg^{-1}=K$ for all $g\in\Gamma$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.SeparatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L145-L146); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L150-L151); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsBoundedInvariantNhd`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L156-L160).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.SeparatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L145-L146); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L150-L151); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsBoundedInvariantNhd`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L156-L160).
 :::
 
 If $K$ and $K'$ are bounded invariant neighbourhoods in a Hausdorff group, so is $KK'$, and $KK'$ contains $K$ and $K'$.
@@ -60,7 +60,7 @@ Let $K$ be a bounded invariant neighbourhood in a Hausdorff topological group $\
 
 - (d) If all conjugacy classes of $\Gamma$ have compact closure, then every compact subset of $\Gamma$ is contained in a bounded invariant neighbourhood, and so is every conjugacy class.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_separatesConjugates_or_coversConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L215-L219); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.not_separatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L224-L238); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.inv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L248-L254); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L259-L294); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L327-L345); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_invariant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L305-L322).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_separatesConjugates_or_coversConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L215-L219); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.not_separatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L224-L238); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.inv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L248-L254); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.CoversConjugates.mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L259-L294); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L327-L345); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_invariant`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L305-L322).
 :::
 
 :::{prf:proof}
@@ -81,7 +81,7 @@ Write $x\sim y$ if $xy^{-1}\in K$. This relation is reflexive and symmetric, and
 
 Let $T_0\subseteq T_1\subseteq\cdots$ be subsets of a group $\Gamma$ with $1\in T_0$, $T_m^{-1}=T_m$ and $T_mT_m\subseteq T_{m+1}$ for all $m$. If finitely many translates $fT_0$ cover $\Gamma$, then there are an $m$ and a subgroup $H$ of finite index with $T_0\subseteq H\subseteq T_m$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_subgroup_of_sequence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L94-L136).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_subgroup_of_sequence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L94-L136).
 :::
 
 :::{prf:proof}
@@ -94,7 +94,7 @@ The union $H$ of the sets $T_m$ is a subgroup. Let $F$ be a finite set with $\Ga
 
 Let $K$ be a bounded invariant neighbourhood in a topological group $\Gamma$, and let $c\in\Gamma$ be an element whose conjugacy class has compact closure. There is a partition of $\Gamma$ into finitely many sets such that $[c,f^{-1}g]\in K$ whenever $f$ and $g$ belong to the same set.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_coloring_commutator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L349-L375).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_coloring_commutator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L349-L375).
 :::
 
 :::{prf:proof}
@@ -113,7 +113,7 @@ and $K$ is invariant.
 
 Let $\Gamma$ be a Hausdorff topological group in which every conjugacy class has compact closure and which has a bounded invariant neighbourhood. Suppose that there are a compact set $K_0\subseteq\Gamma$ and numbers $r$ and $L$ such that among any $r$ elements of $\Gamma$ there are two different ones, $x$ and $y$, for which no set of $L+1$ elements separates the conjugates of $x^{-1}y$ modulo $K_0$. Then there are a subgroup $N$ of finite index in $\Gamma$ and a set $C\subseteq\Gamma$ with compact closure such that $[g,x]\in C$ for all $g\in\Gamma$ and $x\in N$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_not_separates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L472-L510); Related declaration in the PaperFormalizer toolkit: [`Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_covers`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L382-L465).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_not_separates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L472-L510); Related declaration in the PaperFormalizer toolkit: [`Papers.PedersenFellMooreRanks.exists_subgroup_commutators_of_covers`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/BoundedCommutators.lean#L382-L465).
 :::
 
 :::{prf:proof}
@@ -159,7 +159,7 @@ $$
 
 for all $i\in I$ and $v\in H_{\rho_i}$, then the same inequality holds for $\tau$ and all $v\in H_\tau$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_norm_sq_le_of_kernel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L59-L81).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_norm_sq_le_of_kernel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L59-L81).
 :::
 
 :::{prf:proof}
@@ -172,7 +172,7 @@ Let $a=\sum_jb_j^*b_j-\sum_jc_j^*c_j$. For every representation $\rho$, $\langle
 
 Let $\tau$ be a representation of a C*-algebra $A$, $b,c_1,\dots,c_k\in A$ and $\varepsilon>0$. Suppose that there is $e\in H_\tau$ with $\tau(b)e\neq0$ and $\tau(c_j)e=0$ for all $j$. Then there is $a\in A$ with $\tau(a)\neq0$ and the following property: for every representation $\rho$ of $A$ with $\rho(a)\neq0$ there is $v\in H_\rho$ with $\rho(b)v\neq0$ and $\|\rho(c_j)v\|\leq\varepsilon\|\rho(b)v\|$ for all $j$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_approximate_vector`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L106-L134).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_approximate_vector`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L106-L134).
 :::
 
 :::{prf:proof}
@@ -185,7 +185,7 @@ Let $a=(\varepsilon^2b^*b-\sum_jc_j^*c_j)_+$. By {prf:ref}`lem-wkc-cutoff`, $\rh
 
 Let $E$ be a Hilbert space with an orthonormal basis $u_1,\dots,u_n$, and let $E'$ be a Hilbert space of dimension at most $n$. Let $t_1,\dots,t_n\in E'$ and $\delta\geq0$ with $|\langle t_j,t_k\rangle-\delta_{jk}|\leq\delta$ for all $j,k$, where $\delta_{jk}$ is Kronecker's symbol, and $n^2\delta<1$. Then there is a unitary operator $U\colon E\to E'$ with $\|t_j-Uu_j\|\leq n^2\delta$ for all $j$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_linearIsometryEquiv_of_inner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L231-L265).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_linearIsometryEquiv_of_inner`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L231-L265).
 :::
 
 :::{prf:proof}
@@ -202,7 +202,7 @@ $$
 \|\rho(x)U-U\tau(x)\|\leq\varepsilon\qquad(x\in X).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_approximate_unitaryEquivalence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L281-L419).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_approximate_unitaryEquivalence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/ApproximateUnitaryEquivalence.lean#L281-L419).
 :::
 
 :::{prf:proof}
@@ -237,7 +237,7 @@ Let $A$ be a C*-algebra all of whose irreducible representations are finite dime
 
 - (b) Let $\varphi$ be a nonzero representation of $A$. There are an irreducible representation $\pi$ of $A$ with $\ker(\pi)\supseteq\ker(\varphi)$ and an element $a\in A$ with $\pi(a)\neq0$ such that $\dim\sigma\leq\dim\pi$ for every irreducible representation $\sigma$ with $\ker(\sigma)\supseteq\ker(\varphi)$ and $\sigma(a)\neq0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isClosed_finrank_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L46-L75); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_locally_maximal_finrank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L84-L125).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isClosed_finrank_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L46-L75); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_locally_maximal_finrank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L84-L125).
 :::
 
 :::{prf:proof}
@@ -254,7 +254,7 @@ Now let $G$ be a locally compact group. The operators $\sigma(g)$ and $\sigma(c)
 
 A *multiplier* of the locally compact group $G$ is a family $m=(m_\sigma)$ of bounded operators $m_\sigma$ on $H_\sigma$, one for every unitary representation $\sigma$ of $G$, such that for every $a\in C^*(G)$ there is $b\in C^*(G)$ with $\sigma(b)=m_\sigma\sigma(a)$ for all $\sigma$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L79-L81).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L79-L81).
 :::
 
 :::{prf:lemma} Properties of multipliers
@@ -266,7 +266,7 @@ Let $G$ be a locally compact group.
 
 - (b) Let $a\in C^*(G)$. For $g\in G$ let $ga\in C^*(G)$ be the element with $\sigma(ga)=\sigma(g)\sigma(a)$ for all $\sigma$. The map $g\mapsto ga$ from $G$ to $C^*(G)$ is continuous.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_algebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L101-L103); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_group`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L106-L139); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.add`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L150-L156); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L175-L179); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.smul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L159-L163); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_continuous_translate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L57-L76).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_algebra`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L101-L103); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.of_group`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L106-L139); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.add`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L150-L156); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L175-L179); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.IsGroupMultiplier.smul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/GroupMultipliers.lean#L159-L163); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_continuous_translate`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L57-L76).
 :::
 
 :::{prf:proof}
@@ -285,7 +285,7 @@ $$
 
 for every irreducible $\sigma\prec\lambda$ with $\sigma(a)\neq0$. Then the inequality holds for $\sigma=\lambda$ and all vectors $w=\lambda(a)v$ with $v\in H_\lambda$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_norm_sq_multiplier_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L177-L196).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_norm_sq_multiplier_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L177-L196).
 :::
 
 :::{prf:proof}
@@ -302,7 +302,7 @@ $$
 \|\sigma(q)U-U\pi_0(q)\|\leq\varepsilon\quad(q\in Q)\qquad\text{and}\qquad\|\sigma(x)U-U\pi_0(x)\|\leq\varepsilon\quad(x\in X).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_group_frame`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L225-L294).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_group_frame`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreFrame.lean#L225-L294).
 :::
 
 :::{prf:proof}
@@ -328,7 +328,7 @@ Let $E$ be a Hilbert space of finite dimension $n\geq1$ with an orthonormal basi
 
 - (b) Among any $n^2+1$ invertible operators $S_0,\dots,S_{n^2}$ on $E$ there are two with different indices $i,j$ and $|\operatorname{tr}(S_i^{-1}S_j)|\geq1/n$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_inner_smul_eq_trace_smul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L43-L51); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_one_div_le_norm_trace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L55-L97).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.sum_inner_smul_eq_trace_smul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L43-L51); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_one_div_le_norm_trace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L55-L97).
 :::
 
 :::{prf:proof}
@@ -353,7 +353,7 @@ $$
 E^b_\sigma(g)=\sum_{i,j=1}^n\sigma(b_{ij})\sigma(g)\sigma(b_{ij})^* .
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.traceOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L172-L174).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.traceOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyCounting.lean#L172-L174).
 :::
 
 By {prf:ref}`lem-rob-multipliers`(a) the family $(E^b_\sigma(g))_\sigma$ is a multiplier, and for $\xi\in H_\sigma$
@@ -376,7 +376,7 @@ $$
 \|E(x^{-1}y)\xi\|\geq\frac{\|\xi\|}{4n(n^2+1)} .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_trace_frame`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L35-L172).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_trace_frame`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L35-L172).
 :::
 
 :::{prf:proof}
@@ -415,7 +415,7 @@ The *regular representation* $\lambda$ of $G$ on $L^2(G)$ is given by $(\lambda(
 
 Let $\lambda$ be the regular representation of a locally compact group $G$, $\xi,\eta\in L^2(G)$ and $\varepsilon>0$. There is a compact set $Q\subseteq G$ with $|\langle\lambda(x)\xi,\eta\rangle|<\varepsilon$ for all $x\in G\setminus Q$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_regular_coefficient_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/RegularRepresentation.lean#L129-L132).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_regular_coefficient_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/RegularRepresentation.lean#L129-L132).
 :::
 
 :::{prf:proof}
@@ -434,7 +434,7 @@ $$
 
 There are a compact set $K_0\subseteq G$ and a number $L$ such that $\|E(a^{-1})\xi\|\leq2\theta\|\xi\|$ for every $a\in G$ whose conjugates are separated modulo $K_0$ by a set of $L+1$ elements.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_norm_traceOperator_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L179-L262).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_norm_traceOperator_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L179-L262).
 :::
 
 :::{prf:proof}
@@ -463,7 +463,7 @@ Let $G$ be a Moore group.
 
 - (b) $G$ has a bounded invariant neighbourhood.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_not_separatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L268-L287); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L292-L370).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isCompact_not_separatesConjugates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L268-L287); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_isBoundedInvariantNhd_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreConjugacyClasses.lean#L292-L370).
 :::
 
 :::{prf:proof}
@@ -480,7 +480,7 @@ Let $\lambda$ be the regular representation of $G$, and let $n$ and $b$ be as in
 
 In a Moore group $G$ the elements whose conjugacy class has compact closure form an open subgroup $G_{\mathrm{FC}}$ of finite index.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpen_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L224-L232); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteIndex_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L237-L256).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpen_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L224-L232); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteIndex_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L237-L256).
 :::
 
 :::{prf:proof}
@@ -500,7 +500,7 @@ By the preceding results a Moore group has a subgroup of finite index whose comm
 
 If $\pi$ is an irreducible unitary representation of a group on a finite-dimensional space, then the operators $\pi(g)$ span $B(H_\pi)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_span_range_op`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L43-L72).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mem_span_range_op`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L43-L72).
 :::
 
 :::{prf:proof}
@@ -519,7 +519,7 @@ Let $E$ be a Hilbert space of finite dimension $n\geq1$.
 
 - (c) For every $\omega>0$ there is $\delta>0$ such that $|\det(S)-\det(T)|<\omega$ for all operators $S,T$ on $E$ with $\|S\|,\|T\|\leq2$ and $\|S-T\|<\delta$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_sub_smul_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L68-L108); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_sub_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L112-L125); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_det_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L129-L138).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_sub_smul_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L68-L108); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_sub_one_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L112-L125); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_norm_det_sub_lt`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L129-L138).
 :::
 
 :::{prf:proof}
@@ -548,7 +548,7 @@ $$
 
 satisfies $\|S(h)-S_0(h)\|\leq\rho$ for all $h\in[\Gamma,\Gamma]$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_commutator_rigidity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L149-L299).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_commutator_rigidity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/CommutatorRigidity.lean#L149-L299).
 :::
 
 :::{prf:proof}
@@ -571,7 +571,7 @@ The determinants of $S(h)$ and $S_0(h)$ are $1$, because $h$ is a product of com
 
 Let $G$ be a Moore group all of whose commutators lie in a compact set $K\subseteq G$. Then $\overline{[G,G]}$ is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_commutator_of_isCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L84-L187).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isCompact_closure_commutator_of_isCompact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L84-L187).
 :::
 
 :::{prf:proof}
@@ -592,7 +592,7 @@ In this case $|\langle\lambda(h^{-1}g)\xi,\xi\rangle|\geq\frac12\|\xi\|^2$, and 
 
 Every Moore group $G$ has a closed normal subgroup $N$ of finite index such that $\overline{[N,N]}$ is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_closed_normal_finiteIndex_isCompact_commutator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L287-L344).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_closed_normal_finiteIndex_isCompact_commutator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/MooreCompactCommutator.lean#L287-L344).
 :::
 
 :::{prf:proof}
@@ -612,7 +612,7 @@ $$
 \int_Kh(k)\sigma(j(k))w\,dk\neq0 .
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_integral_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L134-L233).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_integral_ne_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L134-L233).
 :::
 
 :::{prf:proof}
@@ -633,7 +633,7 @@ a contradiction.
 
 Let $L$ be a topological group that admits a continuous injective homomorphism $f$ into a compact group $C$ and for which $\overline{[L,L]}$ is compact. Then every irreducible unitary representation of $L$ is finite dimensional.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_compact_commutator_closure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L268-L303).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isMooreGroup_of_compact_commutator_closure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers/TakahashiMoore.lean#L268-L303).
 :::
 
 :::{prf:proof}
@@ -659,7 +659,7 @@ Let $G$ be a locally compact group.
 
 - (b) If $G$ is a Moore group, then $G$ admits a continuous injective homomorphism into a compact group.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.exists_irreducible_unitary_separating`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L206-L216); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isMaximallyAlmostPeriodic_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L257-L265).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.exists_irreducible_unitary_separating`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L206-L216); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isMaximallyAlmostPeriodic_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L257-L265).
 :::
 
 :::{prf:proof}
@@ -674,7 +674,7 @@ Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.exists_ir
 
 Let $G$ be a locally compact group with a dense subgroup $H$ such that $H$ admits a continuous injective homomorphism into a compact group and $[H,H]$ has compact closure in $H$. Then $G$ admits a continuous injective homomorphism into a compact group, and $\overline{[G,G]}$ is compact and contained in $H$.
 
-Formalised in part in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.dense_compact_derivedClosure_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/DenseCompactEmbedding.lean#L67-L99); Formalised in part in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.dense_compact_embedding_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/DenseCompactEmbedding.lean#L103-L133).
+Formalised in part in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.dense_compact_derivedClosure_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/DenseCompactEmbedding.lean#L67-L99); Formalised in part in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.StructuralSupport.dense_compact_embedding_product`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/DenseCompactEmbedding.lean#L103-L133).
 :::
 
 :::{prf:proof}
@@ -691,7 +691,7 @@ A subgroup of a topological group $G$ is called *characteristic* here if every a
 
 A locally compact group $G$ is a Moore group if and only if it has a characteristic subgroup $H$ of finite index that admits a continuous injective homomorphism into a compact group and whose commutator subgroup $[H,H]$ has compact closure in $H$. If $G$ is a Moore group, then $H=G_{\mathrm{FC}}$ has these properties.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.robertsonStatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/T4.lean#L26-L36); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L467-L480); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isTopologicallyCharacteristic_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L128-L133); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L321-L352).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.robertsonStatement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/T4.lean#L26-L36); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isMoore_iff_exists_characteristic_finiteIndex`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L467-L480); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.isTopologicallyCharacteristic_relativelyCompactConjugacySubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L128-L133); Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Topology.hasCompactCommutator_relativelyCompactConjugacySubgroup_of_isMoore`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Staging/PedersenFellMooreRanksAThmRobertson/MooreGroups.lean#L321-L352).
 :::
 
 :::{prf:proof}
@@ -714,4 +714,4 @@ The proof of the converse does not use that $H$ is characteristic. So it suffice
 :::
 
 % formalisation-note
-Every theorem, proposition, lemma and corollary of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/PedersenFellMooreRanks/Helpers) (commit `909e982`, Lean 4.33.0 with Mathlib). The files `BoundedCommutators`, `ApproximateUnitaryEquivalence`, `GroupMultipliers`, `MooreFrame`, `RegularRepresentation`, `MooreConjugacyCounting`, `MooreConjugacyClasses`, `CommutatorRigidity`, `MooreCompactCommutator` and `TakahashiMoore` of `Papers/PedersenFellMooreRanks/Helpers` contain the proofs of [](#sec-rob-commutators) to [](#sec-rob-sufficiency). The results of [](#sec-rob-theorem) are in the modules `DenseCompactEmbedding` and `MooreGroups` of `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the elements that separate the conjugates of a group element form a finite set of group elements, as in {prf:ref}`def-rob-separated`, families of representations of a C*-algebra are indexed by a type together with a condition on the indices, and groups, C*-algebras and Hilbert spaces belong to the same universe. In the formal version of {prf:ref}`prop-rob-dense` the homomorphism of the Abelian group $G/\overline{[G,G]}$ into a compact group is a hypothesis, which is verified in the proof of {prf:ref}`thm-rob-robertson`. The examples are not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed Robertson's theorem as an axiom.
+Every theorem, proposition, lemma and corollary of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/PedersenFellMooreRanks/Helpers) (commit `b9f5eda`, Lean 4.33.0 with Mathlib). The files `BoundedCommutators`, `ApproximateUnitaryEquivalence`, `GroupMultipliers`, `MooreFrame`, `RegularRepresentation`, `MooreConjugacyCounting`, `MooreConjugacyClasses`, `CommutatorRigidity`, `MooreCompactCommutator` and `TakahashiMoore` of `Papers/PedersenFellMooreRanks/Helpers` contain the proofs of [](#sec-rob-commutators) to [](#sec-rob-sufficiency). The results of [](#sec-rob-theorem) are in the modules `DenseCompactEmbedding` and `MooreGroups` of `Toolkit/Staging/PedersenFellMooreRanksAThmRobertson`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the elements that separate the conjugates of a group element form a finite set of group elements, as in {prf:ref}`def-rob-separated`, families of representations of a C*-algebra are indexed by a type together with a condition on the indices, and groups, C*-algebras and Hilbert spaces belong to the same universe. In the formal version of {prf:ref}`prop-rob-dense` the homomorphism of the Abelian group $G/\overline{[G,G]}$ into a compact group is a hypothesis, which is verified in the proof of {prf:ref}`thm-rob-robertson`. The examples are not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed Robertson's theorem as an axiom.

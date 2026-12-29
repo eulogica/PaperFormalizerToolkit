@@ -3,16 +3,16 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 909e9825a302c75a5a0ea5bf61f01043202c3649
+commit: b9f5edada1ca66a647f9cd1b7aaa380600226885
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 23:44 UTC
+date: 2026-12-29 23:56 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 331 of 331 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 345 of 345 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
-  PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
+  PedersenFellMooreRanks : 414 of 414 printed together (lean exit code 0)
   Toolkit : 396 of 396 printed together (lean exit code 0)
 ```
 
@@ -21,7 +21,7 @@ groups, run by hand:
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-mathematical-logic/02-constructible-classes-models-zfc` | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `22-topological-groups/02-ranks-moore-groups` | 135 | 135 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/02-ranks-moore-groups` | 139 | 139 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 56 | 56 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/05-weak-containment-coefficients` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -40,7 +40,7 @@ groups, run by hand:
 | `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/19-unitary-duals-free-amenable-groups` | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/20-unitary-cocycles-equivalence-relations` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 111 | 111 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 128 | 128 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |

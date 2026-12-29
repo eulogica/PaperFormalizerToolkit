@@ -7,7 +7,7 @@ paperformalizertoolkit:
   about: the Lean project in this repository; Papers/ holds one module tree per formalised paper, Toolkit/ the reusable results
   kind: lean
   repository: https://github.com/eulogica/PaperFormalizerToolkit
-  commit: 909e9825a302c75a5a0ea5bf61f01043202c3649
+  commit: b9f5edada1ca66a647f9cd1b7aaa380600226885
   date: 2026-12-29
   lean: leanprover/lean4:v4.33.0
   mathlib: db584cd6d46c92f209a44c0f1c829460d327499d

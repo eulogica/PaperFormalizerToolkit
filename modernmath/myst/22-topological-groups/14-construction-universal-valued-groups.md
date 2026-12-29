@@ -48,7 +48,7 @@ is a semivalue on $G_1\oplus G_2$ with the following properties.
 
 - (c) If $p_2(\beta(e))\leq p_1(\alpha(e))+\gamma(e)$ for all $e\in E$, then $s(0,y)=p_2(y)$ for all $y\in G_2$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L39-L66); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_le_add`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L80-L81); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_diag_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L85-L86); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inl`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L91-L98); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L103-L110).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L39-L66); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_le_add`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L80-L81); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_diag_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L85-L86); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inl`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L91-L98); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.glueSeminorm_inr`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L103-L110).
 :::
 
 :::{prf:proof}
@@ -83,7 +83,7 @@ There are a group $D\in\mathfrak{G}_r(N)$ and isometric homomorphisms $w_1\colon
 
 If only $|\beta(e)|\leq|\alpha(e)|+\gamma(e)$ is assumed for $e\in E$, the same holds, except that $|w_1(x)|\leq|x|$ for $x\in G_1$ replaces the condition that $w_1$ is isometric.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_class_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L311-L329); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_class_amalgam`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L255-L305).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_class_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L311-L329); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_class_amalgam`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Glue.lean#L255-L305).
 :::
 
 :::{prf:proof}
@@ -100,7 +100,7 @@ We shall regard $G_1$ and $G_2$ as subgroups of $D$ when $w_1$ and $w_2$ are iso
 
 Let $\varphi_1\colon G_0\to G_1$ and $\varphi_2\colon G_0\to G_2$ be isometric homomorphisms between groups of the class $\mathfrak{G}_r(N)$. There are a group $D\in\mathfrak{G}_r(N)$ and isometric homomorphisms $\psi_1\colon G_1\to D$ and $\psi_2\colon G_2\to D$ with $\psi_1\circ\varphi_1=\psi_2\circ\varphi_2$. If $G_1$ and $G_2$ are finite, then $D$ can be chosen finite. If moreover the values of $G_1$ and $G_2$ belong to a set $Q\subseteq[0,\infty)$ with $0\in Q$ and $Q+Q\subseteq Q$, then $D$ can be chosen such that its values belong to $Q$ as well.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165).
 :::
 
 :::{prf:proof}
@@ -117,7 +117,7 @@ The second part of {prf:ref}`prop-nug-amalgam` is used to embed a group without 
 
 Let $x$ be an element of a valued Abelian group with $\lim_{n\to\infty}|nx|/n=0$, and let $\varepsilon>0$. There are $m\geq1$ and $M\geq0$ such that $|kx|\leq\varepsilon|k|$ for all $k\in m\mathbb{Z}$ and $|kx|\leq M+\varepsilon|k|$ for all $k\in\mathbb{Z}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_mod_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L68-L103).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_mod_bound`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L68-L103).
 :::
 
 :::{prf:proof}
@@ -130,7 +130,7 @@ Choose $m\geq1$ with $|jx|\leq\varepsilon j$ for all $j\geq m$, and let $M=\sum_
 
 Every group in $\mathfrak{G}_r(0)$ embeds isometrically into a group in $\mathfrak{G}_r(0)$ in which the elements of finite order are dense.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_torsion_enlargement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L123-L196).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_torsion_enlargement`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionEnlargement.lean#L123-L196).
 :::
 
 :::{prf:proof}
@@ -160,7 +160,7 @@ $$
 \bigl|\,|\psi(h)|-|h|\,\bigr|\leq\varepsilon\quad(h\in H)\qquad\text{and}\qquad|\psi(k)-\varphi(k)|\leq\varepsilon\quad(k\in K).
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L21-L24); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L29-L33).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L21-L24); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L29-L33).
 :::
 
 The countable groups that one can construct directly have extension properties only for finite groups with values in a given set $Q$. So the values of a finite group have to be changed a little, without changing those on a subgroup that already belong to $Q$.
@@ -170,7 +170,7 @@ The countable groups that one can construct directly have extension properties o
 
 Let $p$ be a value on a finite Abelian group $D$, let $K$ be a subgroup of $D$, and let $Q$ be a dense subset of $[0,\infty)$ with $Q+Q\subseteq Q$ and $p(K)\subseteq Q$. For every $\delta>0$ there is a value $q$ on $D$ with $q(D)\subseteq Q$, $q|_K=p|_K$ and $|q(d)-p(d)|\leq\delta$ for all $d\in D$. If $p\leq1$, then one can choose $q\leq1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_round_norm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/RoundValues.lean#L143-L190).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_round_norm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/RoundValues.lean#L143-L190).
 :::
 
 :::{prf:proof}
@@ -199,7 +199,7 @@ If $p\leq1$, there is $c\in Q$ with $0<c\leq1$, $c\geq1-\delta$ and $c\geq p(k)$
 
 Let $Q$ be a dense subset of $[0,\infty)$ with $Q+Q\subseteq Q$. Let $G\in\mathfrak{G}_r(N)$ be a valued group with values in $Q$ in which the elements of finite order are dense. Assume that for every finite $H\in\mathfrak{G}_r(N)$ with values in $Q$, every subgroup $K$ of $H$, every isometric homomorphism $\varphi\colon K\to G$ and every $\varepsilon\in(0,1)$ there is an $\varepsilon$-almost isometric homomorphism $\psi\colon H\to G$ with $|\psi(k)-\varphi(k)|\leq\varepsilon$ for all $k\in K$. Then the completion of $G$ belongs to $\mathfrak{G}_r(N)$ and has the approximate extension property for $\mathfrak{G}_r(N)$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.hasApproximateExtension_of_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L147-L239); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.InNormedClass.of_denseRange`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L26-L54).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.hasApproximateExtension_of_dense`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L147-L239); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.InNormedClass.of_denseRange`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L26-L54).
 :::
 
 :::{prf:proof}
@@ -232,7 +232,7 @@ $$
 
 for some $\varepsilon\geq0$. For every $\delta>0$ there is a homomorphism $\psi'\colon H\to X$ that satisfies these inequalities with $\delta$ in place of $\varepsilon$, and $|\psi'(h)-\psi(h)|\leq2\varepsilon+2\delta$ for all $h\in H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_better_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L250-L317).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_better_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L250-L317).
 :::
 
 :::{prf:proof}
@@ -251,7 +251,7 @@ $$
 
 If a complete valued group $X\in\mathfrak{G}_r(N)$ has the approximate extension property for $\mathfrak{G}_r(N)$, then it has the finite extension property for $\mathfrak{G}_r(N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension.hasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L321-L358).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasApproximateExtension.hasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/FiniteExtensionProperty.lean#L321-L358).
 :::
 
 :::{prf:proof}
@@ -267,7 +267,7 @@ Let $K\subseteq H$ and $\varphi\colon K\to X$ be as in {prf:ref}`def-nug-extensi
 
 Let $X$ and $Y$ be complete groups in $\mathfrak{G}_r(N)$ in which the elements of finite order are dense and which have the finite extension property for $\mathfrak{G}_r(N)$. Every isometric isomorphism from a finite subgroup of $X$ onto a finite subgroup of $Y$ extends to an isometric isomorphism of $X$ onto $Y$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_equiv_of_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/BackAndForth.lean#L167-L197).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_equiv_of_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/BackAndForth.lean#L167-L197).
 :::
 
 :::{prf:proof}
@@ -286,7 +286,7 @@ For a complete valued group $X\in\mathfrak{G}_r(N)$ the following are equivalent
 
 - (ii) The elements of finite order are dense in $X$, every finite group in $\mathfrak{G}_r(N)$ embeds isometrically into $X$, and every isometric isomorphism between finite subgroups of $X$ extends to an isometric automorphism of $X$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.universalGroupSpecification_of_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L158-L170); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.hasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L188-L194).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.universalGroupSpecification_of_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L158-L170); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.hasFiniteExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L188-L194).
 :::
 
 :::{prf:proof}
@@ -299,7 +299,7 @@ If (i) holds, the finite extension property for the trivial subgroup gives the e
 
 For every $r\in\{1,\infty\}$ and $N\in\{0,2,3,\ldots\}$ there is a complete group in $\mathfrak{G}_r(N)$ that satisfies the equivalent conditions of {prf:ref}`prop-nug-descriptions`. It is unique up to isometric isomorphism.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_universalGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L246-L270); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_universalGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L246-L270); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299).
 :::
 
 :::{prf:proof}
@@ -318,7 +318,7 @@ The group in {prf:ref}`thm-nug-characterisation` is Niemiec's group $\mathbb{G}_
 
 If $Q$ is an admissible set and $G$ satisfies the hypotheses of {prf:ref}`prop-nug-dense`, then the completion of $G$ is isometrically isomorphic to $\mathbb{G}_r(N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312).
 :::
 
 :::{prf:proof}
@@ -336,7 +336,7 @@ The finite extension property concerns homomorphisms on finite groups. In this s
 
 Let $X\in\mathfrak{G}_r(N)$ be complete, with the finite extension property for $\mathfrak{G}_r(N)$ and with a dense set of elements of finite order. Let $L\in\mathfrak{G}_r(N)$, let $K$ be a subgroup of $L$ and let $H$ be a finite subgroup of $L$. Every isometric homomorphism $\varphi\colon K\to X$ with totally bounded range extends to an isometric homomorphism $K+H\to X$, and the range of the extension is totally bounded.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L149-L183); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_approximate_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L67-L102); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_better_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L107-L145).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L149-L183); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_approximate_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L67-L102); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_better_compact_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L107-L145).
 :::
 
 :::{prf:proof}
@@ -361,7 +361,7 @@ By the two steps there are homomorphisms $\psi_n\colon H\to X$ with error at mos
 
 Let $X$ be as in {prf:ref}`lem-nug-compact-step`, let $L\in\mathfrak{G}_r(N)$ and let $K$ be a subgroup of $L$. Every isometric homomorphism $\varphi\colon K\to X$ with totally bounded range extends to an isometric homomorphism $L\to X$.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_extension_of_seminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L26-L52); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_isometric_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L188-L226).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_extension_of_seminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L26-L52); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsoGraph.exists_isometric_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CompactExtension.lean#L188-L226).
 :::
 
 :::{prf:proof}
@@ -376,7 +376,7 @@ To treat homomorphisms that are not isometric, one changes the value on the larg
 
 Let $H$ be a valued Abelian group with value $p$, let $K$ be a closed subgroup of $H$, and let $s$ be a continuous semivalue on $K$ with $s\leq M$ for some $M>0$. There is a continuous semivalue $t$ on $H$ with $t|_K=s$, $t\leq M$ and $\{t=0\}\subseteq K$. If $s$ defines the topology of $K$, then $t$ defines the topology of $H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_seminorm_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L143-L241).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_seminorm_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L143-L241).
 :::
 
 :::{prf:proof}
@@ -405,7 +405,7 @@ Finally let $s$ define the topology of $K$, and let $\varepsilon\in(0,1)$. There
 
 Let $H\in\mathfrak{G}_r(N)$, let $K$ be a closed subgroup of $H$, and let $\varphi\colon K\to\mathbb{G}_r(N)$ be a continuous homomorphism whose range has compact closure. Then $\varphi$ extends to a continuous homomorphism $\Phi\colon H\to\mathbb{G}_r(N)$ with $\ker\Phi=\ker\varphi$. If $\varphi$ is a homeomorphism onto its range, one can choose $\Phi$ with the same property, and if $\varphi$ is isometric, one can choose an isometric homomorphism $\Phi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_continuous_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L255-L344).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_continuous_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L255-L344).
 :::
 
 :::{prf:proof}
@@ -433,7 +433,7 @@ $$
 
 For $r\in\{1,\infty\}$ the space $X$ has the *one-point extension property* for $r$ if its diameter is at most $r$ and for every finite set $A\subseteq X$ and every Katětov function $f\colon A\to[0,\infty)$ with $f\leq r$ there is a point $x\in X$ with $d(x,a)=f(a)$ for all $a\in A$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsKatetov`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L20-L21); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasPointExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L26-L28).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsKatetov`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L20-L21); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasPointExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L26-L28).
 :::
 
 If $x$ is a point of a metric space that contains $A$, then $a\mapsto d(x,a)$ is a Katětov function on $A$. Conversely, the values of a Katětov function that vanishes nowhere are the distances of a new point.
@@ -443,7 +443,7 @@ If $x$ is a point of a metric space that contains $A$, then $a\mapsto d(x,a)$ is
 
 Let $r\in\{1,\infty\}$. A complete separable metric space of diameter at most $r$ has the one-point extension property for $r$ if and only if it is a Urysohn space of diameter $r$. If $X$ and $Y$ are two such spaces, then every isometry between finite subsets of $X$ and $Y$ extends to an isometry of $X$ onto $Y$. In particular $X$ and $Y$ are isometric.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasPointExtension.urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L19-L35); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification.hasPointExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L71-L118); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_isometryEquiv_extending`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L187-L241).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasPointExtension.urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L19-L35); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification.hasPointExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L71-L118); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_isometryEquiv_extending`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/MetricBackAndForth.lean#L187-L241).
 :::
 
 :::{prf:proof}
@@ -462,7 +462,7 @@ We show that $\mathbb{G}_r(0)$ and $\mathbb{G}_r(2)$ have the one-point extensio
 
 Let $N\in\{0,2\}$, let $H\in\mathfrak{G}_r(N)$ be finite, and let $f\colon H\to(0,\infty)$ be a Katětov function with $f\leq r$. There are a finite group $D\in\mathfrak{G}_r(N)$ that contains $H$ isometrically and an element $b\in D$ with $|b-x|=f(x)$ for all $x\in H$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L136-L266); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension_two`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L272-L333).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L136-L266); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_group_point_extension_two`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L272-L333).
 :::
 
 :::{prf:proof}
@@ -509,7 +509,7 @@ and $|-z|=|z|$ for all $z\in H$. The triangle inequality holds because the value
 
 For $r\in\{1,\infty\}$ and $N\in\{0,2\}$ the metric space underlying $\mathbb{G}_r(N)$ is a Urysohn space of diameter $r$. In particular there are Urysohn spaces of diameter $1$ and of infinite diameter, and each of them carries an Abelian group structure for which its metric is invariant.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L58-L62); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L58-L62); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405).
 :::
 
 :::{prf:proof}
@@ -528,4 +528,4 @@ is a positive Katětov function on $X$ that extends $f$. Choose for every $a\in 
 :::
 
 % formalisation-note
-Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/909e9825a302c75a5a0ea5bf61f01043202c3649/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `909e982`, Lean 4.33.0 with Mathlib). The proofs are in the files `Glue`, `AmalgamationProof`, `TorsionEnlargement`, `RoundValues`, `FiniteExtensionProperty`, `BackAndForth`, `NiemiecCharacterization`, `CompactExtension`, `ExtensionTheorem`, `KatetovExtension`, `MetricBackAndForth` and `UrysohnGroups` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation a homomorphism on a subgroup $K$ of $H$ is often replaced by a pair of homomorphisms with equal values from a third group into $H$ and into $X$, and isometric isomorphisms between subgroups are described by their graphs. The formal proof of the existence in {prf:ref}`thm-nug-characterisation` does not use a sequence of finite groups. It takes the completion of the countable group $\Gamma_N$ for a generic value, as in {prf:ref}`thm-uvg-generic-completion`, and the results of [](#sec-nug-extension) are applied to this group. {prf:ref}`ex-nug-exponent-three` is not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`lem-nug-amalgamation` and {prf:ref}`thm-nug-characterisation`, {prf:ref}`thm-nug-criterion`, {prf:ref}`thm-nug-extension` and {prf:ref}`thm-nug-urysohn` (for $N=0$).
+Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `b9f5eda`, Lean 4.33.0 with Mathlib). The proofs are in the files `Glue`, `AmalgamationProof`, `TorsionEnlargement`, `RoundValues`, `FiniteExtensionProperty`, `BackAndForth`, `NiemiecCharacterization`, `CompactExtension`, `ExtensionTheorem`, `KatetovExtension`, `MetricBackAndForth` and `UrysohnGroups` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation a homomorphism on a subgroup $K$ of $H$ is often replaced by a pair of homomorphisms with equal values from a third group into $H$ and into $X$, and isometric isomorphisms between subgroups are described by their graphs. The formal proof of the existence in {prf:ref}`thm-nug-characterisation` does not use a sequence of finite groups. It takes the completion of the countable group $\Gamma_N$ for a generic value, as in {prf:ref}`thm-uvg-generic-completion`, and the results of [](#sec-nug-extension) are applied to this group. {prf:ref}`ex-nug-exponent-three` is not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`lem-nug-amalgamation` and {prf:ref}`thm-nug-characterisation`, {prf:ref}`thm-nug-criterion`, {prf:ref}`thm-nug-extension` and {prf:ref}`thm-nug-urysohn` (for $N=0$).

@@ -31,6 +31,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_measurable_codeIntertwiner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -49,6 +52,24 @@
 'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNSClasswiseBorelEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonunitalCodeFirstVectorPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNS_firstVector_leftInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNS_firstVector_rightInverse_mod_unitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.nonunitalPureStateGNSCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_nonunitalCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -56,6 +77,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.repOnVectorState_isPure_of_irreducible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.measurableSet_gnsCodeUnitaryEquivalent' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.exists_isCompression_car' depends on axioms: [propext,
@@ -114,6 +141,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.borelReduces_car_of_not_isTypeI' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.exists_continuous_car_reduction' depends on axioms: [propext,
@@ -719,6 +749,9 @@
 'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSSetoid' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.continuousSMul_unitaryPureStateAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -726,6 +759,12 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_9_pure_state_norm_lt_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_nonaugmentation_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_unitary_orbit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.pureState_norm_sub_eq_two_of_not_gns_equivalent' depends on axioms: [propext,
@@ -892,6 +931,9 @@
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.unitaryDual_strictBorelReduces_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.continuousSMul_unitizationNonAugmentation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.SpectrumBorelEmbeds.antisymm' depends on axioms: [propext,

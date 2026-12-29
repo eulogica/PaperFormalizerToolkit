@@ -150,95 +150,68 @@ def:dsp-spectrum:
       bundled irreducible Hilbert-space representation.
     checked: 2026-12-20
 lem:dsp-intertwiner-selector:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.measurableSet_gnsCodeUnitaryEquivalent
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The relation is Borel, for unital algebras. For an algebra without unit the representations
+      are those of the unitisation that do not vanish on the algebra, and the relation is its
+      restriction to this Borel set. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_measurable_codeIntertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The Borel choice of unitary intertwiners on the equivalent pairs in one dimension, for the
+      strong operator topology. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_fixedCarrierBorelIntertwinerSelector
     source: paperformalizertoolkit
-    match: partial
+    match: general
     note: >-
-      For two Borel families of irreducible representations on one fixed separable Hilbert space,
-      indexed by a standard Borel parameter space, the set of parameters where they are equivalent
-      is Borel and carries a Borel selector of unitary intertwiners; applied to the projections of
-      Irr_d x Irr_d this is the paper's statement on one dimension stratum. The union over
-      dimensions and the Borelness of the whole relation on Irr(D) are not stated as one
-      declaration. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      The same for two Borel families of irreducible representations on one separable Hilbert
+      space, also for algebras without unit. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 prop:dsp-gns-presentation:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap, Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState]
     source: paperformalizertoolkit
-    match: partial
+    match: definition
     note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      The maps g and v for unital algebras. The coordinates come from the Gram-Schmidt process on
+      a dense sequence that begins with the unit.
     checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_pureStateGNSCodeMap
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.measurable_pureStateGNSCodeMap, Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState, Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState_leftInverse, Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap_rightInverse_mod_unitary, Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent]
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      For unital algebras: g and v are Borel, v(g(f)) = f, g(v(p)) is unitarily equivalent to p,
+      and g reduces the relation of the pure states to unitary equivalence. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nonunitalPureStateGNSCode, Papers.DixmierSpectra260926319v2.Certificate.nonunitalCodeFirstVectorPureState]
     source: paperformalizertoolkit
-    match: partial
+    match: definition
     note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      The maps g and v for an algebra without unit, by extension to the unitisation and
+      restriction.
     checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNS_firstVector_leftInverse, Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNS_firstVector_rightInverse_mod_unitary, Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_nonunitalCode]
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      The same properties for an algebra without unit. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState_leftInverse
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.nonunitalGNSClasswiseBorelEquivalence
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
-    checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap_rightInverse_mod_unitary
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
-    checked: 2026-12-29
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent
-    source: paperformalizertoolkit
-    match: partial
-    note: >-
-      The Borel GNS code map g (Gram-Schmidt on a dense sequence with first term 1, so for unital
-      algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
-      equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
-      (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
-      `Quot.sound`.
+      The classwise Borel isomorphism of the two quotients, with the Borel lifts g and v, for
+      every separable C*-algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 def:dsp-measurable-embedding:
   - decl: Papers.DixmierSpectra260926319v2.ClasswiseBorelEmbedding
@@ -345,11 +318,25 @@ thm:dsp-schur-intertwiners:
 thm:dsp-irreducible-strongly-dense:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_4_1_12_irreducible_iff_strongOperatorDense
     source: paperformalizertoolkit
-    match: partial
+    match: same
     note: >-
-      The equivalence, for unital representations on nonzero Hilbert spaces. That every nonzero
-      vector is cyclic is a consequence; that its vector state is pure is proved elsewhere. No
-      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+      The equivalence. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      Any two unit vectors are exchanged by a unitary element of the algebra. So every nonzero
+      vector is cyclic. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.repOnVectorState_isPure_of_irreducible
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The vector states are pure. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-polish-unitary-groups:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish
@@ -808,13 +795,27 @@ prop:dsp-simple-crossed-product:
       `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-farah-car-lower-bound:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.borelReduces_car_of_not_isTypeI
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For algebras that are not of type I, which by the next declaration are the algebras with a
+      nonsmooth relation. The reduction is continuous. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.borelReduces_eq_iff_isTypeI
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The relation is smooth if and only if the algebra is of type I. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth
     source: paperformalizertoolkit
-    match: partial
+    match: related
     note: >-
-      For unital algebras. The general case is
-      Papers.DixmierSpectra260926319v2.Certificate.borelReduces_car_of_not_isTypeI with Glimm's
-      theorem. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+      The statement for unital algebras, from the smoothness of the relation. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-borel-definable-separation:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_canonical_simple_separation
@@ -1116,15 +1117,35 @@ thm:dsp-farah-fsigma:
       `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 lem:dsp-pure-state-fsigma:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The relation is a countable union of closed sets. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_unitary_orbit, Papers.DixmierSpectra260926319v2.Certificate.continuousSMul_unitaryPureStateAction]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For unital algebras: the relation is the orbit relation of the action of the unitary group,
+      and this action is continuous. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_nonaugmentation_orbit, Papers.DixmierSpectra260926319v2.Certificate.continuousSMul_unitizationNonAugmentation]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For algebras without unit, with the unitary group of the unitisation, on the pure states of
+      the unitisation that do not vanish on the algebra. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_CHPolishOrbitRealization_pureState
     source: paperformalizertoolkit
-    match: partial
+    match: related
     note: >-
-      Produces, for a separable C*-algebra, a realisation of F_D as the orbit relation of a
-      continuous Polish group action (unitary group of the unitisation acting by conjugation) on the
-      pure-state space with a countable closed cover, which is the form used by the CH theorem; the
-      two assertions of the lemma are packaged together rather than stated separately. No `sorry`
-      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+      Both assertions together, in the form used for the theorem under CH. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:dsp-ch-spectra:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
@@ -1156,10 +1177,12 @@ thm:dsp-measurable-dixmier:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the implication from CH to Phi (indeed to the isomorphism of the pure-state quotients of
-      any two separable non-type-I algebras). The Sacks-model half, the universal algebra U and the
-      consistency statements are not formalised (only Sacks-tree and forcing helpers exist in
-      Helpers/). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+      Only the implication from CH to the assertion of the theorem, and in fact for any two
+      separable C*-algebras that are not of type I. The algebra of the theorem and its properties
+      are formalised, see the section on the universal simple spectrum. The statement on the Sacks
+      model and the consistency statements are not formalised; only preliminaries on Sacks trees
+      and forcing are present. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
     checked: 2026-12-29
 
 thm:dsp-nuclear-spectra:
