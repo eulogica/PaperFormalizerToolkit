@@ -1,5 +1,6 @@
 module
 
+import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicPublishedExactness
 import Papers.DixmierSpectra260926319v2.Certificate.CARStructuralProperties
 import Papers.DixmierSpectra260926319v2.Certificate.Published
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedExactnessInputs
@@ -63,3 +64,4 @@ repository depend on the three axioms of Lean's logic only. -/
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct

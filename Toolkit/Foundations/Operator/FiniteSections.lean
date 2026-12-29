@@ -148,4 +148,50 @@ theorem norm_sectionMatrix_le (hext : ∀ (K : Finset Γ) (x : Γ → E), (∀ t
   rw [Finset.sum_coe_sort K fun s ↦ ‖val s (T F)‖ ^ 2]
   exact sum_le_hasSum _ (fun _ _ ↦ sq_nonneg _) (hval (T F))
 
+omit [CompleteSpace E] in
+/-- **The norm is attained on finite sections, lower bound by approximation**: let [the norm of a
+function be the ℓ²-norm of its values](hyp:hval) and [T act by the matrix with entries b(s, s
+t⁻¹)](hyp:hb,hT). If [the finitely supported functions are approximated, value by value, by elements
+of the space with the same support](hyp:hext), then [the finite submatrices have norm at most the
+norm of T](goal). -/
+theorem norm_sectionMatrix_le_of_approx (hext : ∀ (K : Finset Γ) (x : Γ → E) (ε : ℝ), 0 < ε →
+      ∃ F : V, (∀ t ∉ K, val t F = 0) ∧ ∀ t ∈ K, ‖val t F - x t‖ < ε) (K : Finset Γ) :
+    ‖matrixOperatorFun (sectionMatrix b K)‖ ≤ ‖T‖ := by
+  classical
+  let M := matrixOperatorFun (sectionMatrix b K)
+  let P : V → PiLp 2 (fun _ : K ↦ E) := fun F ↦ WithLp.toLp 2 fun t : K ↦ val t F
+  have h1 (F : V) (hF : ∀ t ∉ K, val t F = 0) : ‖M (P F)‖ ≤ ‖T‖ * ‖P F‖ := by
+    have h2 : ‖F‖ ^ 2 = ‖P F‖ ^ 2 := by
+      refine (hval F).unique ?_
+      rw [PiLp.norm_sq_eq_of_L2]
+      change HasSum _ (∑ t : K, ‖val t F‖ ^ 2)
+      rw [Finset.sum_coe_sort K fun t ↦ ‖val t F‖ ^ 2]
+      refine hasSum_sum_of_ne_finset_zero fun t ht ↦ ?_
+      rw [hF t ht, norm_zero, zero_pow two_ne_zero]
+    have h2' : ‖F‖ = ‖P F‖ := (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
+    have h3 (s : K) : M (P F) s = val s (T F) := by
+      rw [matrixOperatorFun_apply, hT]
+      exact sum_section_eq (K := K) (x := fun t ↦ val t F) (hb s) (s : Γ) fun g _ h' ↦ hF _ h'
+    rw [← h2']
+    refine le_trans ?_ (T.le_opNorm F)
+    refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp only [h3]
+    rw [Finset.sum_coe_sort K fun s ↦ ‖val s (T F)‖ ^ 2]
+    exact sum_le_hasSum _ (fun _ _ ↦ sq_nonneg _) (hval (T F))
+  refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun ξ ↦ ?_
+  have hclosed : IsClosed {ξ : PiLp 2 (fun _ : K ↦ E) | ‖M ξ‖ ≤ ‖T‖ * ‖ξ‖} :=
+    isClosed_le (by fun_prop) (by fun_prop)
+  let x : Γ → E := fun t ↦ if ht : t ∈ K then ξ ⟨t, ht⟩ else 0
+  have hx (t : K) : x t = ξ t := dif_pos t.2
+  choose F hF0 hF using fun n : ℕ ↦ hext K x (1 / ((n : ℝ) + 1)) Nat.one_div_pos_of_nat
+  have hlim : Filter.Tendsto (fun n ↦ P (F n)) Filter.atTop (nhds ξ) := by
+    refine ((PiLp.continuous_toLp 2 _).tendsto ξ.ofLp).comp (tendsto_pi_nhds.mpr fun t ↦ ?_)
+    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine squeeze_zero (fun _ ↦ norm_nonneg _) (fun n ↦ ?_) tendsto_one_div_add_atTop_nhds_zero_nat
+    rw [← hx]
+    exact (hF n t t.2).le
+  exact hclosed.closure_subset
+    (mem_closure_of_tendsto hlim (Filter.Eventually.of_forall fun n ↦ h1 _ (hF0 n)))
+
 end Toolkit.Foundations.Operator

@@ -1,15 +1,16 @@
 module
 
-public import Papers.DixmierSpectra260926319v2.Certificate.RegularDiscreteGroupExactness
+public import Papers.DixmierSpectra260926319v2.Certificate.RegularCrossedExactness
 public import Papers.DixmierSpectra260926319v2.Certificate.RegularUnitalCrossedClosure
 public import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedRegularRealization
 public import Papers.DixmierSpectra260926319v2.Certificate.SpatialTensorEquivalence
 public import Papers.DixmierSpectra260926319v2.Certificate.SL3DyadicCompactAction
 
 /-!
-# Dyadic exactness using the published preservation theorem
+# Dyadic exactness through the preservation theorem
 
-This is the citation replacement for the exactness subargument in §6.2.
+Reduced crossed products of exact C*-algebras by exact groups are exact. This gives
+the exactness subargument in §6.2.
 The regular operator closure is identified with the concrete point-family
 algebra whose other properties occur in the certificate.
 -/
@@ -24,12 +25,13 @@ open scoped CStarAlgebra ENNReal
 
 /-- Ara–Exel–Katsura, *Dynamical systems of type (m,n) and their C*-algebras*,
 Ergodic Theory Dynam. Systems **33** (2013), Corollary 5.3 in the author text,
-in its global-action case. DOI: 10.1017/S0143385712000405. -/
-axiom araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct
+in its global-action case. DOI: 10.1017/S0143385712000405. The proof identifies the
+tensor products of the crossed product with the crossed products of the tensor products. -/
+theorem araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct
     {Γ A : Type} [Group Γ] [DecidableEq Γ] [NonUnitalCStarAlgebra A]
-    (s : FaithfulRegularSystem.{0,0,0} Γ A) :
-    RegularDiscreteGroupExact.{0,0,0} Γ →
-      CStarExact.{0,0} A → CStarExact.{0,0} s.Algebra
+    (s : FaithfulRegularSystem.{0,0,0} Γ A) (hΓ : RegularDiscreteGroupExact.{0,0,0} Γ)
+    (hA : CStarExact.{0,0} A) : CStarExact.{0,0} s.Algebra :=
+  s.cstarExact_algebra hΓ hA
 
 section Compact
 
@@ -113,8 +115,7 @@ local instance dyadicExactnessActionContinuous : ContinuousConstSMul SL3Integer 
     change Continuous (fun x : SL3DyadicCompletion => sl3DyadicCompletionMap g * x)
     exact continuous_const.mul continuous_id
 
-/-- The concrete dyadic crossed product is exact, using the published
-exactness-preservation theorem. -/
+/-- The concrete dyadic crossed product is exact, by the preservation theorem. -/
 theorem sl3DyadicCrossedProduct_exact_of_published_preservation :
     CStarExact.{0,0} (ReducedPointCrossedProduct SL3Integer SL3DyadicCompletion) := by
   classical
