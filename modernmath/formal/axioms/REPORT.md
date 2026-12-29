@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: 105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f
+commit: d278e8f2ee7fda2ce0e7f05938f673266668f329
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 20:00 UTC
+date: 2026-12-29 21:06 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 251 of 251 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 282 of 282 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 265 of 265 printed together (lean exit code 0)
+  Toolkit : 303 of 303 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -39,7 +39,7 @@ groups, run by hand:
 | `22-topological-groups/17-extremely-amenable-completions` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/19-unitary-duals-free-amenable-groups` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 108 | 108 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 110 | 110 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -60,6 +60,8 @@ groups, run by hand:
 | `46-functional-analysis/19-averaging-irreducible-representations` | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/20-universal-simple-spectrum` | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/21-square-summable-product-states` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/22-nuclear-algebras-car-algebra` | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/23-cuntz-algebras` | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
@@ -268,6 +270,16 @@ No problems.
 
 
 ## `46-functional-analysis/21-square-summable-product-states`
+
+No problems.
+
+
+## `46-functional-analysis/22-nuclear-algebras-car-algebra`
+
+No problems.
+
+
+## `46-functional-analysis/23-cuntz-algebras`
 
 No problems.
 

@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds forty-four encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-six, arranged by topic, prove published results that these papers cite and that the repository formalises as well; four of them, on averaging in irreducible representations, on unitary duals, on Fock induction and on square summable sequences, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds forty-six encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-eight, arranged by topic, prove published results that these papers cite and that the repository formalises as well; six of them, on averaging in irreducible representations, on unitary duals, on Fock induction, on square summable sequences, on nuclear C*-algebras and on Cuntz algebras, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -25,7 +25,7 @@ Results of the papers:
 | Complexity classes of Polish subgroups | M. Lupini, [arXiv:2202.01965v2](https://arxiv.org/abs/2202.01965v2); the Lean code follows the manuscript of 15 November 2026 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 140 | 113 | 140 |
 | Universal valued Abelian groups | A. Codenotti and M. Lupini, [arXiv:2609.25151v1](https://arxiv.org/abs/2609.25151v1) | `22-topological-groups/01-universal-valued-abelian-groups` | 63 | 29 | 55 |
 | Fell and Pedersen ranks of Moore groups | A. Codenotti, M. Lupini and F. Milizia, [Zenodo 10.5281/zenodo.25120297](https://doi.org/10.5281/zenodo.25120297), version 3 | `22-topological-groups/02-ranks-moore-groups` | 96 | 60 | 88 |
-| Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 18 | 46 |
+| Dixmier's problem on spectra of C*-algebras | M. Lupini, [arXiv:2609.26319v2](https://arxiv.org/abs/2609.26319v2) | `46-functional-analysis/01-dixmier-problem-spectra` | 49 | 19 | 47 |
 | A characterisation of liminary and preliminary C*-algebras | M. Lupini, [arXiv:2509.20980v6](https://arxiv.org/abs/2509.20980v6) | `46-functional-analysis/02-liminary-c-star-algebras` | 69 | 45 | 69 |
 
 Published results that the papers cite, with the proofs that the toolkit formalises:
@@ -67,6 +67,8 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Averaging in irreducible representations | Dixmier's problem | `46-functional-analysis/19-averaging-irreducible-representations` | 10 | 7 | 9 |
 | Fock induction and a simple C*-algebra with a universal spectrum | Dixmier's problem | `46-functional-analysis/20-universal-simple-spectrum` | 11 | 9 | 10 |
 | Product states and square summable sequences | Dixmier's problem | `46-functional-analysis/21-square-summable-product-states` | 10 | 8 | 9 |
+| Nuclear C\*-algebras as compressions of the CAR algebra | Dixmier's problem | `46-functional-analysis/22-nuclear-algebras-car-algebra` | 18 | 15 | 17 |
+| Cuntz algebras | Dixmier's problem | `46-functional-analysis/23-cuntz-algebras` | 10 | 8 | 10 |
 | Baire category, uniformisation and countable Borel equivalence relations | Dixmier's problem, Polish subgroups | `54-general-topology/02-category-uniformisation-countable-relations` | 16 | 15 | 16 |
 
 Background from the libraries:
@@ -87,7 +89,7 @@ Not every result is formalised. In particular, the Dixmier formalisation covers 
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `d278e8f2ee7fda2ce0e7f05938f673266668f329` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -173,7 +175,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `105b2cf`, the commit that the pages link to. Lean checked all 1452 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `d278e8f`, the commit that the pages link to. Lean checked all 1521 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

@@ -50,7 +50,7 @@ $$
 \int_G\int_L\varphi(g,l)\,dl\,dg=c\int_{G\times L}\varphi(x)\,dx\qquad(\varphi\in C_c(G\times L)).
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.HaarProduct.exists_iterated_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/HaarProductIntegral.lean#L181-L200).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.HaarProduct.exists_iterated_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/HaarProductIntegral.lean#L181-L200).
 :::
 
 :::{prf:proof}
@@ -65,7 +65,7 @@ We choose the Haar measure of $G\times L$ so that $c=1$. For functions $f$ on $G
 
 Let $X$ and $Y$ be locally compact Hausdorff spaces and $F\in C_c(X\times Y)$. There is a compact set $K\subseteq X\times Y$ such that for every $\varepsilon>0$ there are finitely many $f_i\in C_c(X)$ and $h_i\in C_c(Y)$ for which $F-\sum_if_i\times h_i$ vanishes outside $K$ and has absolute value at most $\varepsilon$ everywhere.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_sum_products_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L132-L217).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_sum_products_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L132-L217).
 :::
 
 :::{prf:proof}
@@ -93,7 +93,7 @@ Let $A$ and $B$ be C*-algebras. There are a C*-algebra $A\otimes_{\max}B$ and a 
 
 - (b) If $\varphi\colon A\to D$ and $\psi\colon B\to D$ are $*$-homomorphisms into a C*-algebra $D$ with commuting ranges, there is a unique $*$-homomorphism $\varphi\times\psi\colon A\otimes_{\max}B\to D$ with $(\varphi\times\psi)(a\otimes b)=\varphi(a)\psi(b)$ for all $a\in A$ and $b\in B$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.maximalCStarTensorProductData`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MaximalCStarTensorProduct.lean#L47-L56); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.maximalCStarTensorProduct_universal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MaximalCStarTensorProduct.lean#L83-L90).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.maximalCStarTensorProductData`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MaximalCStarTensorProduct.lean#L47-L56); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.maximalCStarTensorProduct_universal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MaximalCStarTensorProduct.lean#L83-L90).
 :::
 
 :::{prf:proof}
@@ -108,7 +108,7 @@ The proof shows that $\|a\otimes b\|\leq\|a\|\,\|b\|$. The next statement is a c
 
 Let $\tau$ be an irreducible representation of $A\otimes_{\max}B$ on a Hilbert space $H$. There are nondegenerate representations $\varphi$ of $A$ and $\psi$ of $B$ on $H$ with commuting ranges such that $\tau(a\otimes b)=\varphi(a)\psi(b)$ for all $a\in A$ and $b\in B$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_commuting_factors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MaximalTensorFactorization.lean#L272-L288).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_commuting_factors`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MaximalTensorFactorization.lean#L272-L288).
 :::
 
 :::{prf:proof}
@@ -136,7 +136,7 @@ So $\varphi$ is linear and multiplicative, as one sees by evaluating on $H_0$. I
 
 Let $R$ be a unitary representation of $G\times L$. Then $R_G(f)R_L(h)=R(f\times h)$ for all $f\in C_c(G)$ and $h\in C_c(L)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_integratedForm_mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L267-L310).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_integratedForm_mul`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L267-L310).
 :::
 
 :::{prf:proof}
@@ -155,7 +155,7 @@ by {prf:ref}`lem-pdp-fubini`, applied to the function $(g,l)\mapsto f(g)h(l)\lan
 
 Let $\varphi$ and $\psi$ be nondegenerate representations of $C^*(G)$ and $C^*(L)$ on the same Hilbert space, with commuting ranges. There is a unitary representation $R$ of $G\times L$ on this space with $R_G(a)=\varphi(a)$ and $R_L(b)=\psi(b)$ for all $a\in C^*(G)$ and $b\in C^*(L)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_product_of_commuting`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L377-L415).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_product_of_commuting`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L377-L415).
 :::
 
 :::{prf:proof}
@@ -180,7 +180,7 @@ $$
 
 for every unitary representation $R$ of $G\times L$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_productGroupAlgebra_equiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L434-L525).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_productGroupAlgebra_equiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebra.lean#L434-L525).
 :::
 
 :::{prf:proof}
@@ -202,7 +202,7 @@ From now on we identify $C^*(G\times L)$ with $C^*(G)\otimes_{\max}C^*(L)$ by me
 
 Let $\pi$ and $\sigma$ be unitary representations of $G$ and $L$. The representation $\pi\otimes\sigma$ of $G\times L$ on the Hilbert space tensor product $H_\pi\otimes H_\sigma$ is given by $(\pi\otimes\sigma)(g,l)=\pi(g)\otimes\sigma(l)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductRepresentations.lean#L277-L284).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductRepresentations.lean#L277-L284).
 :::
 
 It is a unitary representation. The restrictions to the factors are $g\mapsto\pi(g)\otimes1$ and $l\mapsto1\otimes\sigma(l)$.
@@ -212,7 +212,7 @@ It is a unitary representation. The restrictions to the factors are $g\mapsto\pi
 
 Let $\pi$ and $\sigma$ be unitary representations of $G$ and $L$. Then $(\pi\otimes\sigma)(a\otimes b)=\pi(a)\otimes\sigma(b)$ for all $a\in C^*(G)$ and $b\in C^*(L)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L122-L145); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.leftForm_mul_rightForm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L104-L114).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.choi_productGroupAlgebra_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L122-L145); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.leftForm_mul_rightForm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductGroupAlgebraTensor.lean#L104-L114).
 :::
 
 :::{prf:proof}
@@ -229,7 +229,7 @@ Let $\pi$ and $\pi'$ be unitary representations of $G$, and $\sigma$ and $\sigma
 
 - (b) If the four representations are irreducible, then $\pi\otimes\sigma$ and $\pi'\otimes\sigma'$ are equivalent if and only if $\pi$ is equivalent to $\pi'$ and $\sigma$ is equivalent to $\sigma'$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L340-L363); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isIrreducible_of_tensor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L367-L393); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L397-L432); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.equivalent_of_tensor_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L436-L467).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation_isIrreducible`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L340-L363); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isIrreducible_of_tensor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L367-L393); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.tensorGroupRepresentation_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L397-L432); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.equivalent_of_tensor_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L436-L467).
 :::
 
 :::{prf:proof}
@@ -252,7 +252,7 @@ The next proposition recognises tensor products. Its proof uses the following re
 
 Let $R$ be an irreducible unitary representation of $G\times L$ on $H$ and $p\neq0$ a projection on $H$ that commutes with $R(1,l)$ for all $l\in L$. Suppose that $p\,R(g,1)\,p$ is a scalar multiple of $p$ for every $g\in G$. Then $R$ is equivalent to $\pi\otimes\sigma$ for some irreducible unitary representations $\pi$ of $G$ and $\sigma$ of $L$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_tensor_equivalent_of_projection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L543-L641).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_tensor_equivalent_of_projection`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TensorIrreducible.lean#L543-L641).
 :::
 
 :::{prf:proof}
@@ -292,7 +292,7 @@ $$
 
 The set $C_\varphi$ is closed in $\widehat A$ and is a Baire space, and $\varphi(a)=0$ if and only if $\tau(a)=0$ for all $[\tau]\in C_\varphi$. If $\varphi$ has prime image, any two nonempty relatively open subsets of $C_\varphi$ have a common point.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isClosed_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L70-L77); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.algebraDual_baireSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L34-L38); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.apply_eq_zero_iff_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L47-L59); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isPreirreducible_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L96-L114).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isClosed_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L70-L77); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.algebraDual_baireSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L34-L38); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.apply_eq_zero_iff_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L47-L59); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isPreirreducible_kernelHull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L96-L114).
 :::
 
 :::{prf:proof}
@@ -305,7 +305,7 @@ The kernel $I$ of $\varphi$ is a closed ideal. The first statement about $\varph
 
 If $A$ is separable and $\varphi$ has prime image, there is an irreducible representation of $A$ with the same kernel as $\varphi$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_kernel_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L118-L150).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_irreducible_kernel_eq`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L118-L150).
 :::
 
 :::{prf:proof}
@@ -324,7 +324,7 @@ Let $\varphi$ be a nonzero $*$-homomorphism from a C*-algebra $A$ to $B(H)$ with
 
 Then $\varphi(A)$ contains a projection $p\neq0$ such that $pTp$ is a scalar multiple of $p$ for every $T\in\varphi(A)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_minimalProjection_of_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L379-L529); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_minimalProjection_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L155-L192).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_minimalProjection_of_finite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L379-L529); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_minimalProjection_of_separable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MinimalProjection.lean#L155-L192).
 :::
 
 :::{prf:proof}
@@ -346,7 +346,7 @@ Let $b\in\varphi(A)$ be self-adjoint and $d=pbp$. This is a self-adjoint element
 
 Let $R$ be an irreducible unitary representation of $G\times L$ on $H$. The representation $R_G$ of $C^*(G)$ has prime image.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.leftForm_prime`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductDualFactorization.lean#L103-L142).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.leftForm_prime`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductDualFactorization.lean#L103-L142).
 :::
 
 :::{prf:proof}
@@ -359,7 +359,7 @@ Let $a,b\in C^*(G)$ with $R_G(a)R_G(x)R_G(b)=0$ for all $x\in C^*(G)$, and let $
 
 Let $G$ and $L$ be locally compact groups, one of which is a Moore group, or is second countable and of type I. Every irreducible unitary representation of $G\times L$ is equivalent to $\pi\otimes\sigma$ for some irreducible unitary representations $\pi$ of $G$ and $\sigma$ of $L$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_tensor_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductDualFactorization.lean#L250-L260).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_tensor_equivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductDualFactorization.lean#L250-L260).
 :::
 
 :::{prf:proof}
@@ -380,7 +380,7 @@ $$
 
 form a neighbourhood of $[\pi]$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.image_mem_nhds_of_mem_pointedNhds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L102-L134).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.image_mem_nhds_of_mem_pointedNhds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L102-L134).
 :::
 
 :::{prf:proof}
@@ -393,7 +393,7 @@ By {prf:ref}`thm-kte-excision` there is $b\in C^*(G)$ with $\pi(b^*b)\neq0$ such
 
 Let $G$ and $L$ be locally compact groups, one of which is a Moore group, or is second countable and of type I. The map $([\pi],[\sigma])\mapsto[\pi\otimes\sigma]$ is a homeomorphism from $\widehat G\times\widehat L$ onto $\widehat{G\times L}$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.choi_productDual_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L487-L498).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.choi_productDual_exists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/ProductDualTopology.lean#L487-L498).
 :::
 
 :::{prf:proof}
@@ -428,4 +428,4 @@ The representation $R$ is not equivalent to a tensor product $\pi\otimes\sigma$.
 :::
 
 % formalisation-note
-Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers) (commit `105b2cf`, Lean 4.33.0 with Mathlib), in the files `HaarProductIntegral`, `MaximalCStarTensorProduct`, `MaximalTensorFactorization`, `ProductGroupAlgebra`, `ProductGroupAlgebraTensor`, `TensorIrreducible`, `MinimalProjection`, `ProductDualFactorization` and `ProductDualTopology` of `Papers/PedersenFellMooreRanks/Helpers`. The code contains no `sorry`, and the results of this entry depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. The construction of the maximal tensor product for unital algebras is taken from external files that the toolkit includes. The formalisation constructs the maximal tensor product of nonunital algebras $A$ and $B$ as the closed span of the elements $a\otimes b$ in the maximal tensor product of their unitisations, and it proves {prf:ref}`prop-pdp-factors` by extending $\tau$ from this ideal to the whole algebra; the proof given here is more direct. The Haar measure of $G\times L$ is not normalised in the formalisation, so the constant $c$ of {prf:ref}`lem-pdp-fubini` appears in {prf:ref}`lem-pdp-elementary`. In {prf:ref}`thm-pdp-minimal-projection`, instead of two spectral values of $d$ the formalisation compares the equations $(d+rp)^2=s(d+rp)$ for $r=0,1,2$. The groups in the formalisation belong to the same universe, and the unitary dual consists of the classes of the irreducible representations on Hilbert spaces in that universe. {prf:ref}`ex-pdp-icc` is not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed {prf:ref}`thm-pdp-group-algebra` and {prf:ref}`thm-pdp-dual` as axioms.
+Every theorem, proposition and lemma of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers) (commit `d278e8f`, Lean 4.33.0 with Mathlib), in the files `HaarProductIntegral`, `MaximalCStarTensorProduct`, `MaximalTensorFactorization`, `ProductGroupAlgebra`, `ProductGroupAlgebraTensor`, `TensorIrreducible`, `MinimalProjection`, `ProductDualFactorization` and `ProductDualTopology` of `Papers/PedersenFellMooreRanks/Helpers`. The code contains no `sorry`, and the results of this entry depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. The construction of the maximal tensor product for unital algebras is taken from external files that the toolkit includes. The formalisation constructs the maximal tensor product of nonunital algebras $A$ and $B$ as the closed span of the elements $a\otimes b$ in the maximal tensor product of their unitisations, and it proves {prf:ref}`prop-pdp-factors` by extending $\tau$ from this ideal to the whole algebra; the proof given here is more direct. The Haar measure of $G\times L$ is not normalised in the formalisation, so the constant $c$ of {prf:ref}`lem-pdp-fubini` appears in {prf:ref}`lem-pdp-elementary`. In {prf:ref}`thm-pdp-minimal-projection`, instead of two spectral values of $d$ the formalisation compares the equations $(d+rp)^2=s(d+rp)$ for $r=0,1,2$. The groups in the formalisation belong to the same universe, and the unitary dual consists of the classes of the irreducible representations on Hilbert spaces in that universe. {prf:ref}`ex-pdp-icc` is not formalised. Until December 2026 the formalisation of the paper on Moore groups assumed {prf:ref}`thm-pdp-group-algebra` and {prf:ref}`thm-pdp-dual` as axioms.

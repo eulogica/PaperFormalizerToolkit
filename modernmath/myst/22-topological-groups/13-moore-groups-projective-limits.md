@@ -36,7 +36,7 @@ A product $\prod_nG_n$ of compact groups is determined by its finite subproducts
 
 Let $G$ be a topological group and $(N_i)_{i\in I}$ a family of normal subgroups of $G$. The *projective limit* $\varprojlim G/N_i$ is the subgroup of $\prod_{i\in I}G/N_i$ consisting of the families $(x_i)_{i\in I}$ such that $x_i$ is mapped to $x_j$ by the homomorphism $G/N_i\to G/N_j$ whenever $N_i\subseteq N_j$. It carries the topology induced by the product of the quotient topologies. The *canonical homomorphism* $G\to\varprojlim G/N_i$ maps $g$ to the family $(gN_i)_{i\in I}$. The family $(N_i)$ is *directed* if $I\neq\varnothing$ and for all $i,j\in I$ there is $k\in I$ with $N_k\subseteq N_i\cap N_j$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitBond`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L37-L40); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitSubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L45-L57); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L61-L67).
+Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitBond`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L37-L40); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitSubgroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L45-L57); Defined in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L61-L67).
 :::
 
 The canonical homomorphism is continuous, and its kernel is $\bigcap_iN_i$. In general it is neither onto nor open.
@@ -46,7 +46,7 @@ The canonical homomorphism is continuous, and its kernel is $\bigcap_iN_i$. In g
 
 Let $G$ be a Hausdorff topological group and $(N_i)_{i\in I}$ a directed family of compact normal subgroups with $\bigcap_iN_i=\{1\}$. Then the canonical homomorphism $G\to\varprojlim G/N_i$ is an isomorphism of topological groups.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L152-L165); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L80-L84); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L88-L119); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpenMap_toQuotientInverseLimit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L124-L147).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.quotientInverseLimitEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L152-L165); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L80-L84); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.toQuotientInverseLimit_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L88-L119); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isOpenMap_toQuotientInverseLimit`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L124-L147).
 :::
 
 :::{prf:proof}
@@ -74,7 +74,7 @@ so $\tau(y)\leq n$, and equality holds only for $y=1$. Let $N$ be a subgroup of 
 
 Let $N$ be a subgroup of $U(n)$. There is a neighbourhood $V$ of $1$ in $U(n)$ such that for every $x\in V$ the function $\tau$ attains its maximum on the coset $xN$ at most at one point.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.eventually_unique_maximum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L45-L200).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.eventually_unique_maximum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L45-L200).
 :::
 
 :::{prf:proof}
@@ -113,7 +113,7 @@ If $N$ is closed, it is a Lie group by Cartan's theorem, and one can prove {prf:
 
 Let $F$ be a subgroup of finite index of a group $G$, $f\colon G\to C$ a homomorphism into a compact group and $V$ a neighbourhood of $1$ in $C$. If a subgroup $H$ of $G$ contains every $g\in F$ with $f(g)\in V$, then $H$ has finite index in $G$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteIndex_of_compact_hom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L212-L241).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.finiteIndex_of_compact_hom`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L212-L241).
 :::
 
 :::{prf:proof}
@@ -130,7 +130,7 @@ $$
 [gd,x]\in D\cap\ker f\qquad\text{for all }x\in F.
 $$
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.eventually_exists_commutator_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L251-L280).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.eventually_exists_commutator_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L251-L280).
 :::
 
 :::{prf:proof}
@@ -149,7 +149,7 @@ belongs to $gD$, and $\tau(f(xgdx^{-1}))=\tau(f(gd))$. By uniqueness $f(xgdx^{-1
 
 Let $G$ be a topological group, $D$ a compact normal subgroup of $G$ and $F$ an open subgroup of finite index with $D\subseteq F$ and $[x,y]\in D$ for all $x,y\in F$. Let $f\colon G\to U(n)$ be a continuous homomorphism and $K=D\cap\ker f$. Then $G/K$ has an open subgroup $H$ of finite index such that $H/Z(H)$ is compact.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.exists_open_finiteIndex_compactSpace_quotient_center`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L287-L349).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.PedersenFellMooreRanks.exists_open_finiteIndex_compactSpace_quotient_center`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TraceMaximum.lean#L287-L349).
 :::
 
 :::{prf:proof}
@@ -169,7 +169,7 @@ Let $G$ be a Moore group. There is a directed family $(K_i)_{i\in I}$ of compact
 
 - (b) Every $G/K_i$ has an open subgroup $H$ of finite index such that $H/Z(H)$ is compact.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_compact_kernels`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/FiniteDimensionalKernels.lean#L186-L234); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mooreInverseLimitStructure_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L205-L217).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_compact_kernels`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/FiniteDimensionalKernels.lean#L186-L234); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.mooreInverseLimitStructure_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/MooreInverseLimitStructure.lean#L205-L217).
 :::
 
 :::{prf:proof}
@@ -209,4 +209,4 @@ But no open subgroup $H$ of finite index in $G$ has a compact quotient by its ce
 :::
 
 % formalisation-note
-Every theorem and lemma of this entry, and {prf:ref}`prop-mpl-commute`, are proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f) (commit `105b2cf`, Lean 4.33.0 with Mathlib), in the files `TraceMaximum`, `FiniteDimensionalKernels` and `MooreInverseLimitStructure` of `Papers/PedersenFellMooreRanks/Helpers`. {prf:ref}`prop-mpl-converse` and {prf:ref}`ex-mpl-not-central` are not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the results of [](#sec-mpl-maximum) and [](#sec-mpl-centres) are proved for the unitary group of a real normed $*$-algebra with compact unitary group, on which $\tau$ is a continuous linear functional with the three properties listed in the introduction; they are applied to finite products of the algebras of operators on finite-dimensional Hilbert spaces, instead of direct sums of representations. Ultrafilters take the place of subsequences. Until December 2026 the formalisation of {cite}`CodenottiLupiniMilizia2026` assumed {prf:ref}`thm-mpl-moore` as an axiom ({prf:ref}`lem-fmr-moore-structure`).
+Every theorem and lemma of this entry, and {prf:ref}`prop-mpl-commute`, are proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329) (commit `d278e8f`, Lean 4.33.0 with Mathlib), in the files `TraceMaximum`, `FiniteDimensionalKernels` and `MooreInverseLimitStructure` of `Papers/PedersenFellMooreRanks/Helpers`. {prf:ref}`prop-mpl-converse` and {prf:ref}`ex-mpl-not-central` are not formalised. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the results of [](#sec-mpl-maximum) and [](#sec-mpl-centres) are proved for the unitary group of a real normed $*$-algebra with compact unitary group, on which $\tau$ is a continuous linear functional with the three properties listed in the introduction; they are applied to finite products of the algebras of operators on finite-dimensional Hilbert spaces, instead of direct sums of representations. Ultrafilters take the place of subsequences. Until December 2026 the formalisation of {cite}`CodenottiLupiniMilizia2026` assumed {prf:ref}`thm-mpl-moore` as an axiom ({prf:ref}`lem-fmr-moore-structure`).

@@ -558,7 +558,7 @@ Every irreducible unitary representation of a compact group is
 finite-dimensional, and every unitary representation of a compact group is the
 Hilbert direct sum of irreducible subrepresentations.
 
-Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54).
+Formalised in part in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactIrreducible_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L52-L54).
 :::
 
 :::{prf:proof}
@@ -594,7 +594,7 @@ invariant subspace, against maximality. So $H$ is the Hilbert direct sum of the 
 The unitary dual of a compact group, the set of equivalence classes of its
 irreducible unitary representations with the Fell topology, is discrete.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.compactFullDualDiscreteStatement_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/CitedCompactGroups.lean#L106-L107).
 :::
 
 :::{prf:proof}

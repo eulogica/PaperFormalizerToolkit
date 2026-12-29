@@ -43,6 +43,9 @@
 'Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.CompletelyPositiveApproximationProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.CreationSystem.adjoin_le_words' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.CreationSystem.col' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.CreationSystem.col_mul_star_mem_core' depends on axioms: [propext,
@@ -416,6 +419,81 @@
 'Toolkit.Staging.GlimmTower.IsStage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.IsTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Staging.GlimmTower.exists_isTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.map_star_cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.norm_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.norm_map_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.star_mul_self_le_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCompression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCompression.exists_eq_pull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCompression.isPureState_pull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCompression.pull_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.star_wordProd_mul_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.sum_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.cuntzDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.cuntzDown_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.cuntzUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.cuntzUp_cuntzDown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.cuntzUp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.CuntzAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.CuntzAlgebra.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.CuntzAlgebra.isCuntzFamily' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.GeneratesCStarAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.isCuntzFamily_cuntzOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.dense_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.eq_bot_or_eq_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.exists_starAlgEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.exists_starAlgHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.not_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.pairElt_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.separableSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.IsCuntzFamily.unitalApproximationProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.starAlgHom_ext_of_generates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.unitalApproximationProperty_of_almostInvariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.exists_kraus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.NuclearCompressions.UnitalApproximationProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.exists_multiplicative_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.unitalApproximationProperty_of_contractive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.NuclearCompressions.unitalApproximationProperty_unitization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.sq_infDist_closedIdeal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra' depends on axioms: [propext,

@@ -30,7 +30,7 @@ The tensor product $\otimes_{\min}$ is that of [](#sec-tnn-least), and exactness
 
 Let $G$ be a discrete group. For a finitely supported function $c$ on $G$ let $\|c\|$ be the supremum of the norms $\bigl\|\sum_gc(g)w_g\bigr\|$ for all homomorphisms $g\mapsto w_g$ from $G$ to the unitary group of a unital C*-algebra. The *full C*-algebra* $C^*(G)$ is the completion of the group algebra $\mathbb{C}[G]$ for this norm. The image of $g\in G$ is denoted by $u_g$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.MaximalGroupCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L126-L127).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.MaximalGroupCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L126-L127).
 :::
 
 The supremum is at most $\sum_g|c(g)|$, and it is a norm because of the left regular representation. If $p\colon G\to\Gamma$ is a homomorphism of discrete groups, then the regular representation of $\Gamma$ gives a $*$-homomorphism $\lambda_p\colon C^*(G)\to B(\ell^2(\Gamma))$ with $\lambda_p(u_g)=\lambda_{p(g)}$.
@@ -44,7 +44,7 @@ The supremum is at most $\sum_g|c(g)|$, and it is a norm because of the left reg
 
 - (c) Let $F$ be a free group of countably infinite rank. Every separable unital C*-algebra is a quotient of $C^*(F)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_existsUnique_lift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L213-L250); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_separableSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L277-L279); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.freeCStar_exists_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L310-L314).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_existsUnique_lift`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L213-L250); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_separableSpace`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L277-L279); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.freeCStar_exists_surjective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/DiscreteFullGroupCStar.lean#L310-L314).
 :::
 
 :::{prf:proof}
@@ -70,7 +70,7 @@ defines a linear functional $\psi$ on $A\odot A$ with $\psi(u_g\otimes u_h)=1$ i
 
 - (b) If $A$ is exact, then $|\psi(y)|\leq\|(\mathrm{id}\otimes\lambda_p)(y)\|_{\min}$ for $y\in A\odot A$, where the norm is that of $A\otimes_{\min}B(\ell^2(\Gamma))$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L308-L320); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le_of_exact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L324-L332).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L308-L320); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le_of_exact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L324-L332).
 :::
 
 :::{prf:proof}
@@ -91,7 +91,7 @@ so $\psi$ is a vector functional of the representation $\lambda_p\otimes\lambda_
 
 Let $p\colon G\to\Gamma$ be a homomorphism of discrete groups, let $\Gamma$ be residually finite and let $C^*(G)$ be exact. Then there is a finitely additive probability measure $\mu$ on the set of all subsets of $\Gamma$ with $\mu(p(g)S)=\mu(S)$ for $g\in G$ and $S\subseteq\Gamma$. In particular, a residually finite group whose full C*-algebra is exact is amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.exists_invariant_mean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L476-L497).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.exists_invariant_mean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FullGroupNonexactness.lean#L476-L497).
 :::
 
 :::{prf:proof}
@@ -120,7 +120,7 @@ $$
 
 There is no finitely additive probability measure $\mu$ on the set of all subsets of $\mathrm{SL}_2(\mathbb{Z})$ with $\mu(aS)=\mu(bS)=\mu(S)$ for all $S$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.exists_injOn_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Toolkit/Foundations/Algebra/IntegerMatrixMean.lean#L135-L163); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.false_of_invariant_mean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Toolkit/Foundations/Algebra/IntegerMatrixMean.lean#L58-L131).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.exists_injOn_reduction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Algebra/IntegerMatrixMean.lean#L135-L163); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.false_of_invariant_mean`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Algebra/IntegerMatrixMean.lean#L58-L131).
 :::
 
 :::{prf:proof}
@@ -135,7 +135,7 @@ Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Algebra.exist
 
 Let $A$ and $B$ be C*-algebras with $*$-homomorphisms $f\colon A\to B$ and $r\colon B\to A$ such that $r\circ f=\mathrm{id}_A$. If $B$ is exact, then $A$ is exact.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_starAlgRetract`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L60-L93).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_starAlgRetract`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L60-L93).
 :::
 
 :::{prf:proof}
@@ -148,7 +148,7 @@ Let $0\to I\to D\to Q\to0$ be exact and let $x\in A\otimes_{\min}D$ be in the ke
 
 The full C*-algebras of the free group on two generators and of the free group of countably infinite rank are not exact. In particular they are not nuclear.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L102-L116); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.freeCStar_nonexact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L128-L130).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L102-L116); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.freeCStar_nonexact`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/FreeGroupCStarNonexactness.lean#L128-L130).
 :::
 
 :::{prf:proof}
@@ -159,4 +159,4 @@ Let $F_2$ be free on $x$ and $y$ and let $p\colon F_2\to\mathrm{SL}_2(\mathbb{Z}
 The reduced C*-algebras of free groups, on the other hand, are exact: a free group of finite rank is isomorphic to a subgroup of $\mathrm{SL}_2(\mathbb{Z})$, and {prf:ref}`thm-rcp-linear-groups` applies. They are not nuclear by {prf:ref}`thm-rcp-lance`, since free groups with at least two generators are not amenable.
 
 % formalisation-note
-Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `105b2cf`](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate), Lean 4.33.0 with Mathlib), in the files `FullGroupNonexactness`, `FreeGroupCStarNonexactness`, `FreeGroupCStarQuotient` and `FullGroupCStarFunctoriality` of `Papers/DixmierSpectra260926319v2/Certificate`, in `Toolkit/Foundations/Operator/DiscreteFullGroupCStar` and in `Toolkit/Foundations/Algebra/IntegerMatrixMean`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The final remark on reduced C*-algebras is not part of the formalisation. In Lean the full C*-algebra of $G$ is a subalgebra of a product of C*-algebras over the unitary representations of $G$ in the C*-algebras of a universe, and exactness refers to the exact sequences of a universe. The proof replaces an axiom of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, which quoted (Corollary 3.7.12 of {cite}`BrownOzawa2008`).
+Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `d278e8f`](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate), Lean 4.33.0 with Mathlib), in the files `FullGroupNonexactness`, `FreeGroupCStarNonexactness`, `FreeGroupCStarQuotient` and `FullGroupCStarFunctoriality` of `Papers/DixmierSpectra260926319v2/Certificate`, in `Toolkit/Foundations/Operator/DiscreteFullGroupCStar` and in `Toolkit/Foundations/Algebra/IntegerMatrixMean`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The final remark on reduced C*-algebras is not part of the formalisation. In Lean the full C*-algebra of $G$ is a subalgebra of a product of C*-algebras over the unitary representations of $G$ in the C*-algebras of a universe, and exactness refers to the exact sequences of a universe. The proof replaces an axiom of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, which quoted (Corollary 3.7.12 of {cite}`BrownOzawa2008`).

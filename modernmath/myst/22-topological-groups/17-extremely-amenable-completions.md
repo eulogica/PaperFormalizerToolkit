@@ -36,7 +36,7 @@ $$
 
 there is $c\in G$ such that $c+A\subseteq B$ and $|f_i(c+a)-f_i(c+b)|<\varepsilon$ for all $a,b\in A$ and all $i$. The value $\lambda$ satisfies the *oscillation condition* if for all $k$, $L$, $A$ and $\varepsilon$ there is a $(k,L,A,\varepsilon)$-good set.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.OscGood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L31-L34); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L84-L85).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.OscGood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L31-L34); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.HasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L84-L85).
 :::
 
 It is enough to consider $\varepsilon=1/(n+1)$ with $n\in\mathbb{N}$. So there are only countably many conditions if $G$ is countable.
@@ -46,7 +46,7 @@ It is enough to consider $\varepsilon=1/(n+1)$ with $n\in\mathbb{N}$. So there a
 
 Let $G$ be a countable Abelian group and let $\lambda$ be a value on $G$. The completion $\widehat{(G,\lambda)}$ is extremely amenable if and only if $\lambda$ satisfies the oscillation condition.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_valuedCompletion_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L435-L438); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.hasOscillation_of_extremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L106-L290); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_of_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L294-L421).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_valuedCompletion_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L435-L438); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.hasOscillation_of_extremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L106-L290); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.extremelyAmenable_of_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L294-L421).
 :::
 
 :::{prf:proof}
@@ -91,7 +91,7 @@ A fixed point of the action is a constant map. But constant maps do not belong t
 
 Let $G$ be a countable Abelian group. For all $k$, $L$, $A$, $\varepsilon$ and every finite set $B\subseteq G$ the set of all $\lambda\in\mathfrak{M}_\infty(G)$ for which $B$ is $(k,L,A,\varepsilon)$-good is open. The set of all $\lambda\in\mathfrak{M}_\infty(G)$ that satisfy the oscillation condition is a $G_\delta$ set.
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.isOpen_oscGood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L38-L80); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.isGδ_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L89-L96).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.isOpen_oscGood`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L38-L80); Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.isGδ_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/OscillationCriterion.lean#L89-L96).
 :::
 
 :::{prf:proof}
@@ -113,7 +113,7 @@ Let $G$ be an Abelian group that is unbounded, or of bounded exponent and satisf
 
 - (b) Let $x_q\in\mathbb{T}$ for $q\in Q$, and assume that every $x_q$ is a coordinate of an element of $\rho(G)$. Then there is $c\in G$ with $\|\rho(c)\|\leq\kappa$ and $\|\chi_q(c)-x_q\|\leq\kappa$ for all $q\in Q$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_characters`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L674-L695); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_unbounded`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L360-L411); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_bounded`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L628-L661).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_characters`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L674-L695); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_unbounded`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L360-L411); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_independent_of_bounded`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/CircleCharacters.lean#L628-L661).
 :::
 
 :::{prf:proof}
@@ -144,7 +144,7 @@ $$
 t(x)\leq C\|x\|\ \text{ for all }x\in\mathbb{T}^R\qquad\text{and}\qquad t(\rho(a))=\lambda(a)\ \text{ for all }a\in D.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_torus_seminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L75-L208).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_torus_seminorm`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L75-L208).
 :::
 
 :::{prf:proof}
@@ -172,7 +172,7 @@ $$
 \frac1{|S|^m}\sum_{s\in S^m}(g(s)-e)^2\leq mb^2.
 $$
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_sum_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L20-L85).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_sum_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L20-L85).
 :::
 
 :::{prf:proof}
@@ -189,7 +189,7 @@ $$
 |g_i(s_1+d_j,\ldots,s_m+d_j)-e_i|\leq\tau\qquad(1\leq i\leq k,\ 1\leq j\leq l).
 $$
 
-Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_concentrated_point`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L92-L132).
+Formalised in the PaperFormalizer toolkit, in a more general form, as [`Papers.NiemiecUniversalGroups260925151v1.exists_concentrated_point`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/CubeConcentration.lean#L92-L132).
 :::
 
 :::{prf:proof}
@@ -202,7 +202,7 @@ Let $e_i$ be the number of {prf:ref}`lem-eac-variance` for $g_i$. The map $s\map
 
 Let $G$ be an Abelian group that is unbounded, or of bounded exponent and satisfies the exponent condition. Let $\lambda$ be a value on $G$, let $D\subseteq G$ be finite and $\varepsilon>0$. Let $k,L\in\mathbb{N}$, $A\subseteq G$ finite and $\eta>0$. Then there is a value $\mu$ on $G$ with $|\mu(a)-\lambda(a)|<\varepsilon$ for all $a\in D$ that has a $(k,L,A,\eta)$-good set.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_value_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L220-L410).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_value_near`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L220-L410).
 :::
 
 :::{prf:proof}
@@ -257,7 +257,7 @@ Let $c=c(s)$. Then $c+A\subseteq B$ and $|f_i(c+a)-f_i(c+b)|\leq4\tau<\eta$ for 
 
 Let $G$ be a countable Abelian group that is unbounded, or of bounded exponent and satisfies the exponent condition. Then the set of all $\lambda\in\mathfrak{M}_\infty(G)$ for which the completion $\widehat{(G,\lambda)}$ is extremely amenable is a dense $G_\delta$ subset of $\mathfrak{M}_\infty(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.dense_isGδ_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L465-L488).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.dense_isGδ_hasOscillation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L465-L488).
 :::
 
 :::{prf:proof}
@@ -282,4 +282,4 @@ Let $p$ be a prime and let $G$ be a direct sum of cyclic groups of order $p$. If
 :::
 
 % formalisation-note
-Every definition, theorem, proposition, lemma and corollary of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `105b2cf`, Lean 4.33.0 with Mathlib). The proofs are in the files `OscillationCriterion`, `CircleCharacters`, `CubeConcentration` and `GenericAmenability` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the oscillation condition is stated with $\varepsilon=1/(n+1)$ and for arbitrary functions $\lambda\colon G\to\mathbb{R}$. The formal proof of {prf:ref}`lem-eac-variance` is by induction on $m$. The remark and the example are not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`thm-eac-melleray-tsankov`.
+Every definition, theorem, proposition, lemma and corollary of this entry is formalised in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/NiemiecUniversalGroups260925151v1/Helpers) (commit `d278e8f`, Lean 4.33.0 with Mathlib). The proofs are in the files `OscillationCriterion`, `CircleCharacters`, `CubeConcentration` and `GenericAmenability` of `Papers/NiemiecUniversalGroups260925151v1/Helpers`. The code contains no `sorry`, and the results depend on no axioms other than `propext`, `Classical.choice` and `Quot.sound`. In the formalisation the oscillation condition is stated with $\varepsilon=1/(n+1)$ and for arbitrary functions $\lambda\colon G\to\mathbb{R}$. The formal proof of {prf:ref}`lem-eac-variance` is by induction on $m$. The remark and the example are not formalised. Until December 2026 the formalisation of the paper on Niemiec's groups assumed {prf:ref}`thm-eac-melleray-tsankov`.

@@ -34,7 +34,7 @@ Irreducible representations are those of {prf:ref}`def-kte-irreducible`. The ima
 
 Let $\rho$ be a faithful irreducible representation of a C*-algebra $A$ on $H$. If there are $b\in A$ with $b\neq0$ and $y\in H$ such that $\rho(b)$ vanishes on the orthogonal complement of $y$, then $\mathcal{K}(H)\subseteq\rho(A)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L156-L185).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L156-L185).
 :::
 
 :::{prf:proof}
@@ -55,7 +55,7 @@ For an element $d$ of a C*-algebra $A$ we write $dA=\{da:a\in A\}$.
 
 Let $\rho$ be an irreducible representation of a C*-algebra $A$ on $H$, and let $d\in A$ be an element such that $\rho(d)\neq0$ and $\rho(d)$ does not vanish on the orthogonal complement of any vector of $H$. Then there are nonzero $d_1,d_2\in dA$ with $d_1^*d_2=0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_orthogonal_multiples`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L97-L151).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_orthogonal_multiples`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L97-L151).
 :::
 
 :::{prf:proof}
@@ -76,7 +76,7 @@ Put $d_1=cc_+=c_+^2$ and $d_2=cc_-=-c_-^2$. These elements belong to $dA$ becaus
 
 Let $S$ and $T$ be self-adjoint operators on a Hilbert space with $\|S\|\leq1$, $\|T\|\leq1$ and $ST=0$. Then $\|Sx\|^2+\|Tx\|^2\leq\|x\|^2$ for every vector $x$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.norm_sq_add_norm_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L45-L82).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.norm_sq_add_norm_sq_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L45-L82).
 :::
 
 :::{prf:proof}
@@ -94,7 +94,7 @@ If $K_0\supseteq K_1\supseteq\dots$ are nonempty compact subsets of a Hausdorff 
 
 Let $y$ be an element of norm one of a C*-algebra $A$ and $b=yy^*$. There are a self-adjoint element $e$ with $\|e\|\leq1$ and an element $d\neq0$ such that $e,d\in bA$ and $ed=d$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Analysis.Normed.exists_cutoff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace/PrimitiveSpectrumBaire.lean#L196-L220).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Analysis.Normed.exists_cutoff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace/PrimitiveSpectrumBaire.lean#L196-L220).
 :::
 
 :::{prf:proof}
@@ -113,7 +113,7 @@ and put $e=g(b)$ and $d=h(b)$. Since $gh=h$, $ed=d$. Since $h(1)=1$, $d\neq0$. B
 
 Let $A$ be a C*-algebra. For $n\in\mathbb{N}$ let $b_n=y_ny_n^*$ with $y_n\in A$ and $\|y_n\|=1$, and let $e_n\in A$ be self-adjoint with $\|e_n\|\leq1$. If $e_nb_{n+1}=b_{n+1}$ and $b_{n+1}\in b_nA$ for all $n$, then there is a pure state $f$ of $A$ with $f(e_n^2)=1$ for all $n$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Analysis.Normed.exists_isPureState_of_nested`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace/PrimitiveSpectrumBaire.lean#L225-L270).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Tricks.Analysis.Normed.exists_isPureState_of_nested`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace/PrimitiveSpectrumBaire.lean#L225-L270).
 :::
 
 :::{prf:proof}
@@ -131,7 +131,7 @@ Let $N\in\mathbb{N}$. By {prf:ref}`thm-prm-norm-attained` there is an irreducibl
 
 Let $A$ be a separable C*-algebra and $\rho$ a faithful irreducible representation of $A$ on $H$ with $\mathcal{K}(H)\not\subseteq\rho(A)$. Then $A$ has a faithful irreducible representation that is not unitarily equivalent to $\rho$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_faithful_not_unitaryEquivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L208-L348); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L156-L185).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_faithful_not_unitaryEquivalent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L208-L348); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.exists_apply_eq_of_isCompactOperator`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L156-L185).
 :::
 
 :::{prf:proof}
@@ -178,7 +178,7 @@ For a separable C*-algebra $A$ the following are equivalent.
 
 The implications from (a) to the other three and the equivalence of (b), (c) and (d) hold for all C*-algebras.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeI_iff_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L52-L55); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeI_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L23-L26); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isTypeIAlgebra_of_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L352-L397); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L34-L42); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.primitive_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L47-L62); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L84-L89); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernelHomeomorph_of_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L94-L100).
+Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeI_iff_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L52-L55); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeI_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L23-L26); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.isTypeIAlgebra_of_primitiveKernel_injective`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/InequivalentRepresentation.lean#L352-L397); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.typeIPrimitiveKernelHomeomorph`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/TypeIKernelCharacterization.lean#L34-L42); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.primitive_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L47-L62); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernel_injective_of_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L84-L89); Formalised in the PaperFormalizer toolkit as [`Papers.PedersenFellMooreRanks.PrimitiveSpectrumBridge.kernelHomeomorph_of_t0`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/PedersenFellMooreRanks/Helpers/PrimitiveKernelTopology.lean#L94-L100).
 :::
 
 :::{prf:proof}
@@ -195,4 +195,4 @@ Let $A$ be a simple separable C*-algebra with a unit and of infinite dimension, 
 :::
 
 % formalisation-note
-Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f) (commit `105b2cf`, Lean 4.33.0 with Mathlib); {prf:ref}`ex-gli-simple` is not formalised. The lemmas of [](#sec-gli-nested) are in the file `PrimitiveSpectrumBaire` of `Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace`, and the other results in the files `InequivalentRepresentation`, `TypeIKernelCharacterization` and `PrimitiveKernelTopology` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and in the formal version of {prf:ref}`thm-gli-inequivalent` the hypothesis is that no nonzero element is represented by an operator that vanishes on the orthogonal complement of a vector; {prf:ref}`lem-gli-hyperplane` connects it with the hypothesis given here. The irreducible representations considered are those on Hilbert spaces in the universe of $A$. Until December 2026 the formalisation of {cite}`CodenottiLupiniMilizia2026` assumed the implication from (b) to (a) of {prf:ref}`thm-gli-type-one` as an axiom ({prf:ref}`lem-fmr-type-i-kernels`).
+Every theorem and lemma of this entry is proved in Lean in the [PaperFormalizer toolkit](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329) (commit `d278e8f`, Lean 4.33.0 with Mathlib); {prf:ref}`ex-gli-simple` is not formalised. The lemmas of [](#sec-gli-nested) are in the file `PrimitiveSpectrumBaire` of `Toolkit/Staging/PedersenFellMooreRanksALemPrimitiveDualFellSpace`, and the other results in the files `InequivalentRepresentation`, `TypeIKernelCharacterization` and `PrimitiveKernelTopology` of `Papers/PedersenFellMooreRanks/Helpers`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean inner products are linear in the second variable, and in the formal version of {prf:ref}`thm-gli-inequivalent` the hypothesis is that no nonzero element is represented by an operator that vanishes on the orthogonal complement of a vector; {prf:ref}`lem-gli-hyperplane` connects it with the hypothesis given here. The irreducible representations considered are those on Hilbert spaces in the universe of $A$. Until December 2026 the formalisation of {cite}`CodenottiLupiniMilizia2026` assumed the implication from (b) to (a) of {prf:ref}`thm-gli-type-one` as an axiom ({prf:ref}`lem-fmr-type-i-kernels`).

@@ -16,7 +16,7 @@ $$
 
 on the trace class $\mathcal{S}_1(H)$ that preserves the trace. For $D=M_n(\mathbb{C})$ and the family $n^{-1/2}e_{ij}$ the result is $n^{-1}\operatorname{Tr}(T)1$, so an operator of trace zero is averaged to zero. This entry is about algebras for which the same happens in the limit: there is one sequence of families $b_n$ such that $\mathcal{A}_{b_n}^\pi(T)\to0$ in trace norm for all irreducible $\pi$ and all $T$ of trace zero.
 
-Such averages are the input of the collapse theorem of Lupini ({prf:ref}`thm-dsp-collapse`). It says that an ergodic action of a group with property (T) has only trivial Borel families of irreducible representations of $D$. Lupini proves that averages exist for full C*-algebras of amenable groups, for AF algebras, and for all separable nuclear C*-algebras (Section 5 of {cite}`LupiniDixmierSpectra2026`). The first two cases are proved here, and the third is reduced to a theorem of Haagerup.
+Such averages are the input of the collapse theorem of Lupini ({prf:ref}`thm-dsp-collapse`). It says that an ergodic action of a group with property (T) has only trivial Borel families of irreducible representations of $D$. Lupini proves that averages exist for full C*-algebras of amenable groups, for AF algebras, and for all separable nuclear C*-algebras (Section 5 of {cite}`LupiniDixmierSpectra2026`). The first two cases are proved here, and the third is reduced to a theorem of Haagerup. The consequence for group actions holds for all separable nuclear C*-algebras by another argument, {prf:ref}`thm-ncc-collapse`.
 
 This entry contains:
 
@@ -44,7 +44,7 @@ $$
 
 for every irreducible representation $\pi$ of $D$ on a separable Hilbert space $H$ and every $T\in\mathcal{S}_1(H)$ with $\operatorname{Tr}T=0$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L136-L141); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseFiniteMatrixAverage.lean#L69-L71).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L136-L141); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseFiniteMatrixAverage.lean#L69-L71).
 :::
 
 :::{prf:proposition} Properties of the averages
@@ -54,7 +54,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Cer
 
 - (b) If a separable unital C*-algebra $D$ has an averaging, then the maps $\mathcal{A}_{b_n}^\pi$ satisfy all hypotheses of {prf:ref}`thm-dsp-collapse`. Therefore the conclusions of {prf:ref}`thm-dsp-collapse` and {prf:ref}`cor-dsp-positive-restrictions` hold for $D$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_nonneg`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L145-L153); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.trace_traceFiniteMatrixAverage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L156-L167); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.norm_traceFiniteMatrixAverage_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseMatrixAverageContraction.lean#L133-L154); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_natural`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseRepresentedMatrixAverage.lean#L101-L108); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.exists_averages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L174-L212); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.nonempty_naturalTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseNaturalCodes.lean#L219-L248); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.collapsingMeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseNaturalCodes.lean#L170-L185).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_nonneg`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L145-L153); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.trace_traceFiniteMatrixAverage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L156-L167); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.norm_traceFiniteMatrixAverage_le`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseMatrixAverageContraction.lean#L133-L154); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.traceFiniteMatrixAverage_natural`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseRepresentedMatrixAverage.lean#L101-L108); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.exists_averages`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAverageMeasurability.lean#L174-L212); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasTraceAveraging.nonempty_naturalTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseNaturalCodes.lean#L219-L248); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.NaturalTraceAveraging.collapsingMeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseNaturalCodes.lean#L170-L185).
 :::
 
 :::{prf:proof}
@@ -83,7 +83,7 @@ $$
 
 for every representation $\pi$ of $D$ on a separable Hilbert space $H$, every $a\in S$ and every $T\in\mathcal{S}_1(H)$, then $(b_n)$ is an averaging of $D$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_commutators`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L154-L213); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.tendsto_average_of_trace_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L76-L129).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_commutators`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L154-L213); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.tendsto_average_of_trace_eq_zero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseTraceAveraging.lean#L76-L129).
 :::
 
 :::{prf:proof}
@@ -105,7 +105,7 @@ As this is $0$ for all $T$, the operator $X$ commutes with $\pi(a)$ for $a\in S$
 
 Let $G$ be a countable amenable group and let $D$ be a unital C*-algebra that is generated by the range of a homomorphism $u$ from $G$ to the unitary group of $D$. Then $D$ has an averaging. In particular, the full C*-algebra $C^*(G)$ has an averaging.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAmenableGroupAveraging.lean#L110-L202); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging_maximalGroupCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAmenableGroupAveraging.lean#L229-L231).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAmenableGroupAveraging.lean#L110-L202); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.DiscreteGroupAmenable.hasTraceAveraging_maximalGroupCStar`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAmenableGroupAveraging.lean#L229-L231).
 :::
 
 :::{prf:proof}
@@ -143,7 +143,7 @@ $$
 
 for all $a\in E$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Toolkit/Foundations/Operator/FiniteDimensionalAverage.lean#L99-L185).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.Operator.exists_unitary_average`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Toolkit/Foundations/Operator/FiniteDimensionalAverage.lean#L99-L185).
 :::
 
 :::{prf:proof}
@@ -168,7 +168,7 @@ So $r$ satisfies the required identity for $a=v$. Every element of $E$ is a line
 
 Let $D$ be a separable unital C*-algebra such that for every finite set $F\subseteq D$ and every $\varepsilon>0$ there is a finite-dimensional C*-subalgebra $E$ with $1\in E$ and $\operatorname{dist}(a,E)<\varepsilon$ for $a\in F$. Then $D$ has an averaging. In particular, this holds if $D$ is the closure of the union of an increasing sequence of finite-dimensional C*-subalgebras that contain the unit.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_finiteDimensional_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAFTraceAveraging.lean#L122-L173); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_iUnion_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapseAFTraceAveraging.lean#L177-L196).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_finiteDimensional_approximation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAFTraceAveraging.lean#L122-L173); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.hasTraceAveraging_of_iUnion_finiteDimensional`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapseAFTraceAveraging.lean#L177-L196).
 :::
 
 :::{prf:proof}
@@ -204,7 +204,7 @@ $$
 \Bigl\|\sum_jax_j^*\otimes x_j-\sum_jx_j^*\otimes x_ja\Bigr\|_\pi<\varepsilon\qquad(a\in F).
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L39-L42); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.ProjectiveNormLT`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L32-L33).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L39-L42); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.ProjectiveNormLT`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L32-L33).
 :::
 
 :::{prf:lemma} Normalisation
@@ -212,7 +212,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Cer
 
 Let $s\in D$ be self-adjoint with $\|s-1\|<\frac12$. There is a self-adjoint $q\in D$ with $qsq=1$ and $\|q-1\|\leq2\|s-1\|$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_normalising_factor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L46-L84).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_normalising_factor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L46-L84).
 :::
 
 :::{prf:proof}
@@ -231,7 +231,7 @@ because $t^{1/2}(1+t^{1/2})\geq t\geq\frac12$. So $\|q-1\|\leq2\|s-1\|$.
 
 Every separable unital C*-algebra with a positive approximate diagonal has an averaging.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal.hasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L103-L240).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.HasPositiveApproximateDiagonal.hasTraceAveraging`](https://github.com/eulogica/PaperFormalizerToolkit/blob/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate/CollapsePositiveDiagonal.lean#L103-L240).
 :::
 
 :::{prf:proof}
@@ -256,8 +256,8 @@ Hence $\mathcal{A}_{b_n}^\pi(R)\to0$, and {prf:ref}`thm-air-criterion` applies.
 :::{prf:remark} Nuclear C*-algebras
 :label: rem-air-nuclear
 
-Haagerup proved that every nuclear C*-algebra is amenable (Theorem 3.1 of {cite}`Haagerup1983`). In the form that every unital nuclear C*-algebra has a positive approximate diagonal, the theorem is stated in (Lemma 3.1 of {cite}`ChristensenSinclairSmithWhiteWinter2012`). So by {prf:ref}`thm-air-diagonal` every separable unital nuclear C*-algebra has an averaging, and the conclusion of the collapse theorem holds for it (Theorem F of {cite}`LupiniDixmierSpectra2026`). Haagerup's theorem depends on the work of Connes on injective factors. It is not proved here.
+Haagerup proved that every nuclear C*-algebra is amenable (Theorem 3.1 of {cite}`Haagerup1983`). In the form that every unital nuclear C*-algebra has a positive approximate diagonal, the theorem is stated in (Lemma 3.1 of {cite}`ChristensenSinclairSmithWhiteWinter2012`). So by {prf:ref}`thm-air-diagonal` every separable unital nuclear C*-algebra has an averaging, and the conclusion of the collapse theorem holds for it (Theorem F of {cite}`LupiniDixmierSpectra2026`). Haagerup's theorem depends on the work of Connes on injective factors. It is not proved here. The conclusion of the collapse theorem for nuclear C*-algebras does not need it: in {prf:ref}`thm-ncc-collapse` it is deduced from the case of the CAR algebra.
 :::
 
 % formalisation-note
-Every theorem, proposition and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `105b2cf`](https://github.com/eulogica/PaperFormalizerToolkit/tree/105b2cf1eaceb0ab0a80f5a7dc0f96480b396c1f/Papers/DixmierSpectra260926319v2/Certificate), Lean 4.33.0 with Mathlib), in the files `CollapseTraceAveraging`, `CollapseAverageMeasurability`, `CollapseNaturalCodes`, `CollapseAmenableGroupAveraging`, `CollapseAFTraceAveraging` and `CollapsePositiveDiagonal` of `Papers/DixmierSpectra260926319v2/Certificate` and in `Toolkit/Foundations/Operator/FiniteDimensionalAverage`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the collapse theorem asks for the properties of the averages only on projections of rank one. Haagerup's theorem is not formalised, so the case of nuclear C*-algebras in {prf:ref}`rem-air-nuclear` is not either. The remark on quotients after {prf:ref}`thm-air-amenable` is not formalised separately.
+Every theorem, proposition and lemma of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `d278e8f`](https://github.com/eulogica/PaperFormalizerToolkit/tree/d278e8f2ee7fda2ce0e7f05938f673266668f329/Papers/DixmierSpectra260926319v2/Certificate), Lean 4.33.0 with Mathlib), in the files `CollapseTraceAveraging`, `CollapseAverageMeasurability`, `CollapseNaturalCodes`, `CollapseAmenableGroupAveraging`, `CollapseAFTraceAveraging` and `CollapsePositiveDiagonal` of `Papers/DixmierSpectra260926319v2/Certificate` and in `Toolkit/Foundations/Operator/FiniteDimensionalAverage`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the collapse theorem asks for the properties of the averages only on projections of rank one. Haagerup's theorem is not formalised, so the existence of an averaging of every nuclear C*-algebra in {prf:ref}`rem-air-nuclear` is not either. The remark on quotients after {prf:ref}`thm-air-amenable` is not formalised separately.
