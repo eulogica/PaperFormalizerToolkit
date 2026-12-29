@@ -3,17 +3,17 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: bb588eeb0e0e33dbae9a941716b0f7b05ad21adf
+commit: acd74a46de479440dfc91f5da8ca53ea11dd6b41
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 05:42 UTC
+date: 2026-12-29 17:13 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 140 of 140 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 79 of 79 printed together (lean exit code 0)
+  Toolkit : 239 of 239 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
@@ -36,7 +36,8 @@ groups, run by hand:
 | `22-topological-groups/15-concentration-whirly-amenability` | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/17-extremely-amenable-completions` | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 45 | 0 | 0 | 0 | 0 |
+| `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 105 | 105 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -47,6 +48,14 @@ groups, run by hand:
 | `46-functional-analysis/09-irreducible-representations-transitivity` | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/10-upper-multiplicity` | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/11-representations-same-kernel` | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/12-hilbert-schmidt-trace-class` | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/13-unitary-equivalence-pure-states` | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/14-tensor-norms-nuclearity` | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/15-reduced-crossed-products` | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/16-full-c-star-algebras-free-groups` | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/17-toeplitz-algebras-creation-operators` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/18-glimm-dichotomy` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
 
@@ -138,57 +147,15 @@ No problems.
 No problems.
 
 
+## `22-topological-groups/18-property-t-sums-of-squares`
+
+No problems.
+
+
 ## `46-functional-analysis/01-dixmier-problem-spectra`
 
 No problems.
 
-Axioms beyond the standard ones, with the number of linked declarations that depend on each:
-
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelector.kechris1995_corollary_15_2_lusin_souslin`: 16
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_3_1_6_starHom_range_closed`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_4_1_12_irreducible_iff_strongOperatorDense`: 16
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_4_3_3_3_kaplansky_unitBall_strongDense`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredSourceBallLift.murphy_3_1_4_closedIdeal_quotient_cstar`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredSourceBallLift.murphy_3_1_5_injective_starAlgHom_isometric`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_corollary_5_1_6`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_1_3_b`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_2_1`: 5
-* `Papers.DixmierSpectra260926319v2.Certificate.bhv2008_example_1_7_4_i_SL3Z`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.bhv2008_proposition_1_2_1_discrete`: 6
-* `Papers.DixmierSpectra260926319v2.Certificate.bhv2008_theorem_1_1_6_amenable_propertyT_finite`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_theorem_3_8_7_CE_Kirchberg`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_29_intertwiner_space`: 9
-* `Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_36_gns_uniqueness`: 13
-* `Papers.DixmierSpectra260926319v2.Certificate.doughertyJacksonKechris1994_proposition_1_8`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover`: 4
-* `Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_1_a2_a5`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a1_a3`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy`: 4
-* `Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_6_strongUnitaryPolish`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_16_1_comeager_sections`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_18_10_lusin_novikov`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_8_41_kuratowski_ulam`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_2_3_feldmanMoore`: 5
-* `Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_5_10`: 2
-* `Papers.DixmierSpectra260926319v2.Certificate.kechrisMacdonald2016_lemma_3_8`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_reduced_nuclear_iff_amenable`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_15_commutative_nuclear`: 3
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm`: 9
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_1_minimal_tensor_map_contractive`: 8
-* `Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_2_exact_of_nuclear`: 4
-* `Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32`: 10
-* `Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35`: 10
-* `Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39`: 6
-* `Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1`: 8
 
 ## `46-functional-analysis/02-liminary-c-star-algebras`
 
@@ -236,5 +203,45 @@ No problems.
 
 
 ## `46-functional-analysis/11-representations-same-kernel`
+
+No problems.
+
+
+## `46-functional-analysis/12-hilbert-schmidt-trace-class`
+
+No problems.
+
+
+## `46-functional-analysis/13-unitary-equivalence-pure-states`
+
+No problems.
+
+
+## `46-functional-analysis/14-tensor-norms-nuclearity`
+
+No problems.
+
+
+## `46-functional-analysis/15-reduced-crossed-products`
+
+No problems.
+
+
+## `46-functional-analysis/16-full-c-star-algebras-free-groups`
+
+No problems.
+
+
+## `46-functional-analysis/17-toeplitz-algebras-creation-operators`
+
+No problems.
+
+
+## `46-functional-analysis/18-glimm-dichotomy`
+
+No problems.
+
+
+## `54-general-topology/02-category-uniformisation-countable-relations`
 
 No problems.

@@ -20,6 +20,7 @@ stem	primary	secondary	note
 22-topological-groups/15-concentration-whirly-amenability	22F05	28C10 43A07 54H11 60E15	
 22-topological-groups/16-pathological-submeasures-exotic-groups	22A25	28A12 43A65 06E15	
 22-topological-groups/17-extremely-amenable-completions	22A05	20K45 43A07 54E52 54H11	
+22-topological-groups/18-property-t-sums-of-squares	22D55	22D10 20H05
 46-functional-analysis/01-dixmier-problem-spectra	46L05	03E15 03E35 03E50 46L30 46L55	
 46-functional-analysis/02-liminary-c-star-algebras	46L05	46L35 03E15 54D35	
 46-functional-analysis/03-c-star-algebras-operators	46L05	46C05 47B07 47A05 47B65 46L30	
@@ -31,4 +32,12 @@ stem	primary	secondary	note
 46-functional-analysis/09-irreducible-representations-transitivity	46L05	46L30	
 46-functional-analysis/10-upper-multiplicity	46L05	46L30	
 46-functional-analysis/11-representations-same-kernel	46L05	46L30	
+46-functional-analysis/12-hilbert-schmidt-trace-class	47B10	47B07 46L05
+46-functional-analysis/13-unitary-equivalence-pure-states	46L30	46L05 03E15
+46-functional-analysis/14-tensor-norms-nuclearity	46L06	46L05
+46-functional-analysis/15-reduced-crossed-products	46L55	46L06 46L05
+46-functional-analysis/16-full-c-star-algebras-free-groups	46L05	46L06 22D25
+46-functional-analysis/17-toeplitz-algebras-creation-operators	46L08	46L05 46L06
+46-functional-analysis/18-glimm-dichotomy	46L05	46L30 03E15
 54-general-topology/01-polish-spaces-borel-sets	54H05	03E15 54E52 28A05 22A05 03E10	
+54-general-topology/02-category-uniformisation-countable-relations	03E15	54E52 54H05 22F10

@@ -3997,3 +3997,73 @@ thm:eac-melleray-tsankov:
     note: >-
       The same set described by the oscillation condition. No axioms beyond Lean's.
     checked: 2026-12-29
+
+# 18-property-t-sums-of-squares
+
+def:pts-laplacian:
+  - decl: [Toolkit.Foundations.Operator.PropertyT.laplacian, Toolkit.Foundations.Operator.PropertyT.energy]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:pts-averaging:
+  - decl: [Toolkit.Foundations.Operator.PropertyT.inner_laplacian, Toolkit.Foundations.Operator.PropertyT.energy_eq, Toolkit.Foundations.Operator.PropertyT.energy_averagingStep_le, Toolkit.Foundations.Operator.PropertyT.norm_averagingStep_sub_sq_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Symmetry, the formula for the energy, and the two estimates for the averaging step. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pts-spectral-gap:
+  - decl: Toolkit.Foundations.Operator.PropertyT.exists_invariant_of_spectralGap
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement; the last one is contained in it. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pts-certificate:
+  - decl: Toolkit.Foundations.Operator.PropertyT.le_of_certificate
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For lists of integers and an algorithm which collects the coefficients c(g). No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pts-generation:
+  - decl: Toolkit.Foundations.Operator.PropertyT.closure_sl3Generators
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pts-sl3-gap:
+  - decl: [Toolkit.Foundations.Operator.PropertyT.sl3_spectralGap, Toolkit.Foundations.Operator.PropertyT.check_sl3Certificate]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inequality, and the verification of the certificate. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pts-sl3:
+  - decl: Toolkit.Foundations.Operator.PropertyT.sl3_exists_invariant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The precise form with the constant 1/3000. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_example_1_7_4_i_SL3Z
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Property (T). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29

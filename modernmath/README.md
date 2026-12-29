@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds thirty encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Twenty-two, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds thirty-nine encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Thirty-one, arranged by topic, prove published results that these papers cite and that the repository formalises as well. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -14,7 +14,7 @@ Each page has a LaTeX version and a MyST version with the same wording, statemen
 | Stated, without a proof, in … as | is the statement of a cited published result, which Lean neither proves nor assumes |
 | Related declaration in …: | is related, but its statement differs |
 
-Every page ends with a formalisation note. It names the version of the paper that the Lean code follows. It lists which results are formalised and where the formal statements differ from the printed ones. It also lists the axioms and hypotheses through which cited results enter.
+Every page ends with a formalisation note. It names the version of the paper that the Lean code follows. It lists which results are formalised and where the formal statements differ from the printed ones. If a cited result is assumed, as an axiom or as a hypothesis, the note says so.
 
 ## The pages
 
@@ -46,6 +46,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Concentration of measure and whirly amenability | universal valued Abelian groups | `22-topological-groups/15-concentration-whirly-amenability` | 8 | 7 | 7 |
 | Pathological submeasures and groups without representations | universal valued Abelian groups | `22-topological-groups/16-pathological-submeasures-exotic-groups` | 13 | 10 | 11 |
 | Extremely amenable completions of countable Abelian groups | universal valued Abelian groups | `22-topological-groups/17-extremely-amenable-completions` | 11 | 8 | 9 |
+| Property (T) by sums of squares | Dixmier's problem | `22-topological-groups/18-property-t-sums-of-squares` | 7 | 6 | 7 |
 | Pure states, ideals and the primitive ideal space | Moore groups; liminary C*-algebras | `46-functional-analysis/04-primitive-ideal-space` | 16 | 15 | 16 |
 | Hereditary subalgebras and their representations | Moore groups; liminary C*-algebras | `46-functional-analysis/05-hereditary-subalgebras` | 13 | 10 | 12 |
 | Traces and ranks along convergent representations | Moore groups; liminary C*-algebras | `46-functional-analysis/06-trace-estimate-rank-functions` | 11 | 10 | 10 |
@@ -54,6 +55,14 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Irreducible representations: density, transitivity and excision | Moore groups; Dixmier's problem | `46-functional-analysis/09-irreducible-representations-transitivity` | 15 | 13 | 14 |
 | Upper multiplicity of irreducible representations | Moore groups | `46-functional-analysis/10-upper-multiplicity` | 9 | 6 | 8 |
 | Inequivalent representations with the same kernel | Moore groups | `46-functional-analysis/11-representations-same-kernel` | 8 | 7 | 7 |
+| Hilbert–Schmidt and trace-class operators | Dixmier's problem | `46-functional-analysis/12-hilbert-schmidt-trace-class` | 15 | 11 | 14 |
+| Unitary equivalence of pure states | Dixmier's problem | `46-functional-analysis/13-unitary-equivalence-pure-states` | 10 | 10 | 10 |
+| C*-norms on tensor products and nuclear C*-algebras | Dixmier's problem | `46-functional-analysis/14-tensor-norms-nuclearity` | 15 | 13 | 15 |
+| Reduced crossed products: exactness, nuclearity, simplicity | Dixmier's problem | `46-functional-analysis/15-reduced-crossed-products` | 17 | 14 | 17 |
+| Full C*-algebras of free groups are not exact | Dixmier's problem | `46-functional-analysis/16-full-c-star-algebras-free-groups` | 7 | 6 | 7 |
+| Toeplitz algebras generated by creation operators | Dixmier's problem | `46-functional-analysis/17-toeplitz-algebras-creation-operators` | 11 | 8 | 11 |
+| Glimm's dichotomy for the spectrum | Dixmier's problem | `46-functional-analysis/18-glimm-dichotomy` | 14 | 11 | 14 |
+| Baire category, uniformisation and countable Borel equivalence relations | Dixmier's problem, Polish subgroups | `54-general-topology/02-category-uniformisation-countable-relations` | 16 | 15 | 16 |
 
 Background from the libraries:
 
@@ -67,13 +76,13 @@ Background from the libraries:
 
 "Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
 
-Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra, and most of its modules are not imported by `Papers.lean`. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisations of the papers on universal valued Abelian groups, on Moore groups and on complexity classes of Polish subgroups are complete as well: they declare no axioms, every result of these papers is proved from Lean's standard axioms alone, and so are the published results that the proofs use, in the form in which they are used. In the paper on Dixmier's problem some cited results enter as axioms. Each page's formalisation note lists what is assumed, and flags any axiom that is not a published result.
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B and C and the continuum-hypothesis half of Theorem A. It does not cover the Sacks-model half, Theorem G, or Theorems D–F beyond the case of the CAR algebra. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisations of the papers on universal valued Abelian groups, on Moore groups and on complexity classes of Polish subgroups are complete as well: they declare no axioms, every result of these papers is proved from Lean's standard axioms alone, and so are the published results that the proofs use, in the form in which they are used. The part of the paper on Dixmier's problem that is formalised rests on no assumed result either. No Lean file of the toolkit declares an axiom.
 
 ## Pinned commits
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `bb588eeb0e0e33dbae9a941716b0f7b05ad21adf` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `acd74a46de479440dfc91f5da8ca53ea11dd6b41` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -140,7 +149,7 @@ The converter handles the LaTeX that the entries use:
 
 ## Checking the axioms with Lean
 
-Each page's formalisation note lists the axioms through which cited results enter the formalisation. Lean itself confirms these lists: `#print axioms` names every axiom that a declaration depends on.
+Each page's formalisation note says which axioms the formalisation rests on. Lean itself confirms this: `#print axioms` names every axiom that a declaration depends on.
 
 1. `python3 modernmath/tools/axiom_checks.py` writes `formal/axioms/Check<Group>.lean`, one file for each paper and one for `Toolkit/`. Each file imports the modules that hold the linked declarations and runs `#print axioms` on each of them.
 2. On a machine where the toolkit builds, `modernmath/tools/axiom-check.ps1` builds those modules, runs the files with `lake env lean`, and saves Lean's output in `formal/axioms/output/`. If a paper's modules can't be built or imported together, it checks them one module at a time. In Windows PowerShell, from the toolkit root:
@@ -159,7 +168,7 @@ Each page's formalisation note lists the axioms through which cited results ente
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `bb588ee`, the commit that the pages link to. Lean checked all 1112 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `acd74a4`, the commit that the pages link to. Lean checked all 1315 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

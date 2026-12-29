@@ -638,16 +638,13 @@ thm:cps-friedman-boundedness:
       64-65). No result of the paper depends on them. No axioms beyond Lean's.
     checked: 2026-12-29
 thm:cps-becker-kechris:
-  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.Gao446Statement
+  - decl: Papers.ComplexityPolishSubgroups20261115.Literature.gao446
     source: paperformalizertoolkit
-    match: stated
+    match: same
     note: >-
-      The declaration is the statement of the theorem, in the form given by Gao (2009),
-      Theorem 4.4.6, p. 113. It is not proved and not assumed: no linked declaration depends
-      on it. It is a hypothesis of
-      `CosetComplexity.isSigma_two_of_isSigma_three_of_countableStructuresClassifiability`,
-      the derivation of the additive collapse in the manuscript, which the proof of Theorem
-      7.7 no longer uses.
+      The proof is in `Toolkit.Foundations.Topology.BeckerKechris`. No other linked declaration of
+      this page depends on the theorem: the proof of Theorem 7.7 in the formalisation does not use
+      it. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 thm:cps-hkl-collapse:
   - decl:

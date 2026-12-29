@@ -1,7 +1,32 @@
+'Toolkit.Foundations.Algebra.exists_injOn_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Algebra.false_of_invariant_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Algebra.Module.End.isSimpleRing_of_finiteDimensional' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'SetRel.HasCountableBorelColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TauCeti.orientedGS' does not depend on any axioms
+'TauCeti.g0_dichotomy_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BaireMeasurableSet.eventually_eventually_left_iff_mem_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.exists_almost_invariant_unit_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.exists_norm_sub_lt_of_bicommutant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.norm_add_eq_max_of_star_mul_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.tmul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.tmul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.apply_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.eq_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.le_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_hilbertBasis_eigenvectors' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.IsCompactOperator.star' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,6 +40,37 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.isCompactOperator_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.adjoin_le_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.col_mul_star_mem_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.coreAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCreationSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_norm_le_one_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.eq_zero_of_mem_closure_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.injective_of_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.CreationSystem.norm_map_of_mem_closure_iUnion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsVacuumProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.basisSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.basisSum_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.basisSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.hilbertSchmidtIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_intertwiner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.exists_unitary_of_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_invariant_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction.eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_isSelfAdjoint_norm_sub_lt' depends on axioms: [propext,
@@ -24,6 +80,9 @@
  Classical.choice,
  Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.polishSpace_linearIsometryEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_apply_eq' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -47,6 +106,52 @@
 'Toolkit.Foundations.Operator.exists_unitary_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.inner_starLift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.inner_starLift_starLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsStrongLimit.exists_approx_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.exists_norm_le_one_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.strongClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.hasFiniteKernels_specialLinearGroup_int' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.hasLocalKernels_generalLinearGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.HasFiniteKernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.HasLocalKernels.hasFiniteKernels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.HasLocalKernels.of_fibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.eq_bot_or_eq_top_of_dense_matrix_stages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.isCompactOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.powersStormer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.le_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.closure_sl3Generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.sl3_exists_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.sl3_spectralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.check_sl3Certificate' does not depend on any axioms
+'Toolkit.Foundations.Operator.PropertyT.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.energy_averagingStep_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.exists_invariant_of_spectralGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.inner_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.PropertyT.norm_averagingStep_sub_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Operator.IsIrreducibleAction.exists_excision' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -59,27 +164,206 @@
 'Toolkit.Foundations.Operator.re_inner_le_of_mem_closure_range' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32' depends on axioms: [propext,
+'Toolkit.Foundations.Operator.exists_almost_invariant_of_card_le_norm' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32]
-'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35]
-'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39' depends on axioms: [propext,
- Classical.choice,
- Quot.sound,
- Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32,
- Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35,
- Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39]
+ Quot.sound]
+'Toolkit.Foundations.Operator.spatialSeminorm_sum_regular_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1' depends on axioms: [propext,
  Classical.choice,
- Quot.sound,
- Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1]
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.norm_schurMul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm_spatialSeminorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.spatialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.exists_apply_eq_norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.isClosed_range_starHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.ToeplitzRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_adjoint_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_leftMultiply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceClassIdeal.equivTraceSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.absOp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.exists_factorisation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.finiteRank_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_op_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_sum_inner_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.TraceSpace.sum_norm_diag_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.diagSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.diagSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.diagSum_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.exists_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.exists_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.exists_traceSpace_of_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.norm_diagSum_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.traceClassIdeal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.traceFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.traceFunctional_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.traceSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.exists_tracePairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.norm_tracePairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Schatten.traceDualIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.UniversalToeplitzAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.isCompactOperator_of_leftAction_mem_compactSpan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.exists_star_mul_mul_eq_one_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.wordToeplitzCorrespondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.injective_wordToeplitzInduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.measurableSet_isMeagre_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Topology.measurableSet_nonmeagreOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Topology.measurableSet_section_mem_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.exists_continuous_embedding_eventuallyEq_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.exists_freeGroup_action_of_countable_classes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.feldman_moore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Topology.exists_injective_reduction_freeGroup_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.exists_reduction_eventuallyEq_freeGroup_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.not_exists_reduction_freeGroup_shift_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.exists_uniformization_of_ideals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Toolkit.Foundations.Topology.OnePoint.secondCountableTopology' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_forall_orientedGS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.lusin_novikov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Topology.polishSpace_of_continuous_open_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.sum_tmul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.le_leastTensorNorm_of_creationSystem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.completion_shortExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.exists_lift_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.IsCStarTensorNorm.spatialSeminorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.isLeast_spatialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_matrix_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.exists_almost_invariant_of_nuclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.exists_norm_excision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm_tensorQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.le_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.IsCStarSeminorm.le_of_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.of_controls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Operator.Nuclearity.controlsTensorNorms_of_vacuum_of_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.Supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.Under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.map_cut_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.supports_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.Acts.norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.Acts.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.acts_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.norm_compression_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.norm_lift_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_conj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient.isPureState_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.IsDominatedSubquotient.lift_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Staging.GlimmTower.Supports.exists_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.Supports.exists_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.exists_first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.exists_second_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.exists_subquotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.IsStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.IsTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toolkit.Staging.GlimmTower.exists_isTower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.sq_infDist_closedIdeal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotientMap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Toolkit.Tricks.Analysis.Normed.closedIdealQuotient_nonUnitalCStarAlgebra' depends on axioms: [propext,

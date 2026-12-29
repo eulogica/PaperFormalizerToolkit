@@ -155,19 +155,13 @@ lem:dsp-intertwiner-selector:
     match: partial
     note: >-
       For two Borel families of irreducible representations on one fixed separable Hilbert space,
-      indexed by a standard Borel parameter space, the set of parameters where they are equivalent is
-      Borel and carries a Borel selector of unitary intertwiners; applied to the projections of Irr_d
-      x Irr_d this is the paper's statement on one dimension stratum. The union over dimensions and
-      the Borelness of the whole relation on Irr(D) are not stated as one declaration. No `-- @node`
-      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's root
-      file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
-      declaration and the helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995,
-      Corollary 15.2 (Lusin-Souslin)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-
-      Gerard, Theorem 6.29 (Schur's lemma)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995,
-      Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction)).
-    checked: 2026-12-20
+      indexed by a standard Borel parameter space, the set of parameters where they are equivalent
+      is Borel and carries a Borel selector of unitary intertwiners; applied to the projections of
+      Irr_d x Irr_d this is the paper's statement on one dimension stratum. The union over
+      dimensions and the Borelness of the whole relation on Irr(D) are not stated as one
+      declaration. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 prop:dsp-gns-presentation:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap
     source: paperformalizertoolkit
@@ -177,13 +171,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_pureStateGNSCodeMap
     source: paperformalizertoolkit
     match: partial
@@ -192,13 +182,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState
     source: paperformalizertoolkit
     match: partial
@@ -207,13 +193,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.measurable_gnsCodeFirstVectorPureState
     source: paperformalizertoolkit
     match: partial
@@ -222,13 +204,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.gnsCodeFirstVectorPureState_leftInverse
     source: paperformalizertoolkit
     match: partial
@@ -237,13 +215,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSCodeMap_rightInverse_mod_unitary
     source: paperformalizertoolkit
     match: partial
@@ -252,13 +226,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_iff_codeUnitaryEquivalent
     source: paperformalizertoolkit
     match: partial
@@ -267,13 +237,9 @@ prop:dsp-gns-presentation:
       algebras), the first-vector state v, their measurability, v(g(phi)) = phi, g(v(pi)) unitarily
       equivalent to pi, and the equivalence of F_D with unitary equivalence of codes. The idealistic
       (Borel-definable) part of Proposition 2.8 and the nonunital convention are not part of these
-      declarations. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness)).
-    checked: 2026-12-20
+      declarations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 def:dsp-measurable-embedding:
   - decl: Papers.DixmierSpectra260926319v2.ClasswiseBorelEmbedding
     source: paperformalizertoolkit
@@ -302,126 +268,114 @@ lem:dsp-measurable-cantor-bernstein:
     note: >-
       The first clause is paper_lem_cb_measurable_clause (PaperCantorBernstein.lean), which is
       Mathlib's MeasurableEmbedding.schroederBernstein; the classwise clause is
-      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q minus
-      g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `-- @node` marker (the Dixmier formalisation has
-      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
-      does not compile it. Neither rests on any axiom beyond Lean's (by name reachability).
-    checked: 2026-12-20
+      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q
+      minus g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.MeasurableCantorBernstein.classwiseBorelEquivalence
     source: paperformalizertoolkit
     match: same
     note: >-
       The first clause is paper_lem_cb_measurable_clause (PaperCantorBernstein.lean), which is
       Mathlib's MeasurableEmbedding.schroederBernstein; the classwise clause is
-      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q minus
-      g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `-- @node` marker (the Dixmier formalisation has
-      none). The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers`
-      does not compile it. Neither rests on any axiom beyond Lean's (by name reachability).
-    checked: 2026-12-20
+      classwiseBorelEquivalence (PaperCantorBernsteinLifts.lean), built from the stages Q_0 = Q
+      minus g(R), Q_{n+1} = g(f(Q_n)) as in the paper. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-schatten-ideals:
   - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_32
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Palmer, Banach algebras vol. II, Theorem 9.1.32 (Hilbert-Schmidt ideal; data-
-      carrying axiom, an axiomatised construction); the formalisation assumes it. These axioms are
-      data-carrying: they postulate the ideal (with its operations and the listed properties) rather
-      than construct it, so they are axiomatised constructions packaging Palmer's theorems. Module:
-      Toolkit/Foundations/Operator/Schatten.lean.
-    checked: 2026-12-20
+      The Hilbert-Schmidt ideal with the listed properties is constructed in HilbertSchmidt.lean of
+      the same folder. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_35
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying axiom, an
-      axiomatised construction); the formalisation assumes it. These axioms are data-carrying: they
-      postulate the ideal (with its operations and the listed properties) rather than construct it, so
-      they are axiomatised constructions packaging Palmer's theorems. Module:
-      Toolkit/Foundations/Operator/Schatten.lean.
-    checked: 2026-12-20
+      The trace class with its norm, its trace and the listed properties is constructed in
+      TraceClass.lean of the same folder. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Toolkit.Foundations.Operator.Schatten.palmer_theorem_9_1_39
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom); the formalisation
-      assumes it. These axioms are data-carrying: they postulate the ideal (with its operations and
-      the listed properties) rather than construct it, so they are axiomatised constructions packaging
-      Palmer's theorems. Module: Toolkit/Foundations/Operator/Schatten.lean.
-    checked: 2026-12-20
+      The duality of the trace class and the bounded operators is proved in TraceDuality.lean of the
+      same folder. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-powers-stormer:
   - decl: Toolkit.Foundations.Operator.Schatten.powers_stormer_lemma_4_1
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Powers-Stormer 1970, Lemma 4.1 (positive trace-class case); the formalisation
-      assumes it. Stated for positive elements of the postulated trace class, with square roots in the
-      postulated Hilbert-Schmidt class. Module: Toolkit/Foundations/Operator/Schatten.lean.
-    checked: 2026-12-20
+      The roots are given as positive Hilbert-Schmidt operators whose squares are the two
+      trace-class operators. The proof is in PowersStormer.lean of the same folder. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:dsp-square-root-continuity:
   - decl: Papers.DixmierSpectra260926319v2.paper_lem_sqrt
     source: paperformalizertoolkit
     match: same
     note: >-
       States the inequality and the continuity of the square-root map on positive trace-class
-      operators of a separable complex Hilbert space, in the postulated Schatten classes. The
-      inequality is obtained directly from the axiom powers_stormer_lemma_4_1, so the paper's proof of
-      it is not formalised; only the continuity is derived. No `-- @node` marker (the Dixmier
-      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
-      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
-      helpers it uses): palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
-      axiom, an axiomatised construction)); powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1
-      (positive trace-class case)).
-    checked: 2026-12-20
+      operators of a separable complex Hilbert space, in the Schatten classes constructed in the
+      toolkit. The inequality is that of Theorem~\ref{thm:dsp-powers-stormer}. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-gns-uniqueness:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_36_gns_uniqueness
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Derezinski-Gerard, Theorem 6.36 (GNS uniqueness); the formalisation assumes it.
-      Module: Certificate/PublishedResults.lean (not imported by Papers.lean).
-    checked: 2026-12-20
+      Proved in Toolkit.Foundations.Operator.Intertwiners. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-schur-intertwiners:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.derezinskiGerard_theorem_6_29_intertwiner_space
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Derezinski-Gerard, Theorem 6.29 (Schur's lemma); the formalisation assumes it.
-      Module: Certificate/PublishedResults.lean (not imported by Papers.lean).
-    checked: 2026-12-20
+      Proved in Toolkit.Foundations.Operator.Intertwiners. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-irreducible-strongly-dense:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapseS2IrredCountableDensityBridge.murphy_4_1_12_irreducible_iff_strongOperatorDense
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Murphy, Theorem 4.1.12; the formalisation assumes it. Stated for unital
-      representations on nonzero Hilbert spaces; the module CollapseS2IrredCountableDensityBridge is
-      imported by Papers.lean.
-    checked: 2026-12-20
+      The equivalence, for unital representations on nonzero Hilbert spaces. That every nonzero
+      vector is cyclic is a consequence; that its vector state is pure is proved elsewhere. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-polish-unitary-groups:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_4_strongUnitaryPolish
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 1995, Section 9.B, Example 4; the formalisation assumes it. Example 4 is
-      the finite-dimensional case, Example 6 the infinite-dimensional one.
-    checked: 2026-12-20
+      The finite-dimensional case. It follows from the theorem on isometry groups in
+      Toolkit.Foundations.Operator.IsometryGroupPolish. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_example_9B_6_strongUnitaryPolish
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 1995, Section 9.B, Example 6; the formalisation assumes it. Example 4 is
-      the finite-dimensional case, Example 6 the infinite-dimensional one.
-    checked: 2026-12-20
+      The infinite-dimensional case. It follows from the theorem on isometry groups in
+      Toolkit.Foundations.Operator.IsometryGroupPolish. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-lusin-souslin:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.CollapseS2BorelGraphSelector.kechris1995_corollary_15_2_lusin_souslin
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 1995, Corollary 15.2 (Lusin-Souslin); the formalisation assumes it. The
-      module CollapseS2BorelGraphSelector is imported by Papers.lean.
-    checked: 2026-12-20
+      It follows from Mathlib's theorem on injective measurable maps between standard Borel spaces.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:dsp-common-state:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.CommonState.paper_lem_common_state
     source: paperformalizertoolkit
@@ -430,18 +384,10 @@ lem:dsp-common-state:
       For irreducible representations of a nonunital C*-algebra on separable Hilbert spaces and
       positive trace-one trace-class operators S, T with Tr(S pi(a)) = theta(a) = Tr(T rho(a)), it
       gives a unitary intertwiner; theta is an arbitrary function (no state hypothesis), so the
-      statement is slightly more general. The docstring of the GNS-uniqueness axiom says the edge from
-      this lemma to the collapse theorem 'remains open', but the collapse proof
-      (CollapseErgodicTraceState.lean) does call this declaration. No `-- @node` marker (the Dixmier
-      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
-      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
-      helpers it uses): derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem
-      6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem
-      6.36 (GNS uniqueness)); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
-      axiom, an axiomatised construction)).
-    checked: 2026-12-20
+      statement is slightly more general. The proof of the collapse theorem uses it
+      (CollapseErgodicTraceState.lean). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 def:dsp-property-t:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.DiscretePropertyT
     source: paperformalizertoolkit
@@ -461,50 +407,25 @@ thm:dsp-collapse:
       preserving the measure ergodically, and a separable (possibly nonunital) C*-algebra: Borel
       families of irreducible representations on fixed separable Hilbert spaces indexed by an
       invariant countable dimension label, orbitwise equivalent, with averaging maps (continuous
-      linear maps on the postulated trace class, depending on the point) that are Borel, positive,
-      trace-preserving and natural on the rank-one projection onto a fixed unit vector and coalescent
-      on differences of rank-one projections, are equivalent almost everywhere on one dimension
-      stratum. The averaging maps are indexed by points of the space rather than defined on all of
-      Irr_d, which is weaker than hypotheses (i)-(iii) on all of Irr_d. No `-- @node` marker (the
-      Dixmier formalisation has none). The module is not imported by the toolkit's root file
-      Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
-      declaration and the helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995,
-      Corollary 15.2 (Lusin-Souslin)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-
-      Gerard, Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-
-      Gerard, Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995,
-      Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace; data-carrying
-      axiom, an axiomatised construction)); powers_stormer_lemma_4_1 (Powers-Stormer 1970, Lemma 4.1
-      (positive trace-class case)).
-    checked: 2026-12-20
+      linear maps on the trace class, depending on the point) that are Borel, positive,
+      trace-preserving and natural on the rank-one projection onto a fixed unit vector and
+      coalescent on differences of rank-one projections, are equivalent almost everywhere on one
+      dimension stratum. The averaging maps are indexed by points of the space rather than defined
+      on all of Irr_d, which is weaker than hypotheses (i)-(iii) on all of Irr_d. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 cor:dsp-positive-restrictions:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_pushforward_car_collapse_on_positive_restriction
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the essential-constancy clause, only for the CAR algebra and for the push-forward
-      of Haar measure under a measurable embedding of the dyadic completion into the pure
-      states of B that reduces the orbit relation to a given relation, with homomorphisms on a
-      positive-measure Borel set of pure states. The general corollary and its non-reduction
-      clause are not stated separately (the non-reduction is part of the separation theorem).
-      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by
-      the toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms
-      reached (by name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette, Example 1.7.4(i));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29
-      (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard,
-      Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II,
-      Theorem 9.1.32 (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised
-      construction)); palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with
-      trace; data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39
-      (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
-    checked: 2026-12-20
+      Only the essential-constancy clause, only for the CAR algebra and for the push-forward of Haar
+      measure under a measurable embedding of the dyadic completion into the pure states of B that
+      reduces the orbit relation to a given relation, with homomorphisms on a positive-measure Borel
+      set of pure states. The general corollary and its non-reduction clause are not stated
+      separately (the non-reduction is part of the separation theorem). No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-glimm-kadison-transitivity:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_7_unitary_transitivity
     source: paperformalizertoolkit
@@ -520,27 +441,14 @@ prop:dsp-af-averaging:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the CAR algebra (the concrete matrix-limit completion), and only in combination
-      with Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting
-      measurably, preserving a probability ergodically, a Borel map into the pure states of
-      CAR that is constant up to GNS equivalence along orbits is constant up to equivalence
-      almost everywhere. The matrix averages and their coalescence (Collapse*Matrix* modules)
-      are formalised for the CAR stages only; the general AF statement is not. No `-- @node`
-      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's
-      root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by
-      name, from the declaration and the helpers it uses):
-      kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard, Theorem 6.29
-      (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard,
-      Theorem 6.36 (GNS uniqueness)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris
-      1995, Section 9.B, Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II,
-      Theorem 9.1.32 (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised
-      construction)); palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with
-      trace; data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39
-      (Palmer, Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)).
-    checked: 2026-12-20
+      Only the CAR algebra (the concrete matrix-limit completion), and only in combination with
+      Theorem 4.1 and Proposition 2.8: for any countable property-(T) group acting measurably,
+      preserving a probability ergodically, a Borel map into the pure states of CAR that is constant
+      up to GNS equivalence along orbits is constant up to equivalence almost everywhere. The matrix
+      averages and their coalescence (Collapse*Matrix* modules) are formalised for the CAR stages
+      only; the general AF statement is not. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 def:dsp-dyadic-crossed-product:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.SL3Integer
     source: paperformalizertoolkit
@@ -698,658 +606,452 @@ def:dsp-dyadic-crossed-product:
 thm:dsp-kazhdan-sl3:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_example_1_7_4_i_SL3Z
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Bekka-de la Harpe-Valette, Example 1.7.4(i); the formalisation assumes it. Stated
-      with the Kazhdan-pair definition of property (T). Module: Certificate/PublishedSL3PropertyT.lean
-      (not imported by Papers.lean).
-    checked: 2026-12-20
+      Stated with a Kazhdan pair. The proof checks a sum of squares in the group ring in integer
+      arithmetic; see the modules in Toolkit/Foundations/Operator/PropertyT. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:dsp-compact-action:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3DyadicCompactAction
     source: paperformalizertoolkit
     match: same
     note: >-
       Freeness, minimality, a Haar probability measure invariant under the action, measure
-      preservation, ergodicity, null singletons (nonatomic), and property (T) of SL(3, Z). No `--
-      @node` marker (the Dixmier formalisation has none). The module is not imported by the toolkit's
-      root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from
-      the declaration and the helpers it uses): bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-
-      Valette, Example 1.7.4(i)).
-    checked: 2026-12-20
+      preservation, ergodicity, null singletons (nonatomic), and property (T) of SL(3, Z). No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 prop:dsp-point-representations:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.isIrreducibleRep_reducedPointCrossedRepresentation
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossed_unitaryEquivalent_iff_orbit
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedPureState_apply
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.continuous_reducedPointCrossedPureState
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.injective_reducedPointCrossedPureState
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.reducedPointCrossedPureState_gnsEquivalent_iff_orbit
     source: paperformalizertoolkit
     match: general
     note: >-
       Proved for any countable discrete group acting freely by homeomorphisms on a compact Hausdorff
-      (normal) space, with B the concrete closure model of the reduced crossed product: irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x = ev_x o
-      E for the pure state, its continuity and injectivity in x, and the reduction of the orbit
-      relation to F_B. No `-- @node` marker (the Dixmier formalisation has none). The module is not
-      imported by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it.
-      Axioms reached: none for irreducibility; murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12) for the other declarations; in addition
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36) for the reduction
-      to F_B.
-    checked: 2026-12-20
+      (normal) space, with B the concrete closure model of the reduced crossed product:
+      irreducibility of pi_x, pi_x equivalent to pi_y iff y in the orbit of x, the formula phi_x =
+      ev_x o E for the pure state, its continuity and injectivity in x, and the reduction of the
+      orbit relation to F_B. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-archbold-spielberg:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Archbold-Spielberg 1994, Corollary to Theorem 1 (free minimal case); the
-      formalisation assumes it. Specialised to free minimal actions on compact Hausdorff spaces and to
-      the concrete closure model of the reduced crossed product.
-    checked: 2026-12-20
+      The reduced crossed product is the norm closure of the algebra generated by the point
+      representations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-exactness-inputs:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_specialLinearGroup_int
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Guentner-Higson-Weinberger 2005, Theorem 6; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (a) for the groups SL(n, Z), which is the case that the paper uses. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kirchberg-Wassermann 1999 (Math. Ann.), Theorem 5.2; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Ara-Exel-Katsura 2013, Corollary 5.3 (not used in the paper); the formalisation
-      assumes it.
-    checked: 2026-12-20
+      Clause (c), for algebras and groups in the lowest universe. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_15_commutative_nuclear
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Murphy, Theorem 6.4.15; the formalisation assumes it.
-    checked: 2026-12-20
+      The first assertion of clause (d), for unital algebras. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Murphy, Theorem 6.4.18; the formalisation assumes it.
-    checked: 2026-12-20
+      The second assertion of clause (d): there is a least C*-norm. That it is the spatial norm of
+      any pair of faithful representations is proved in Toolkit.Staging.CStarTensorNorms.LeastNorm.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_1_minimal_tensor_map_contractive
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Murphy, Theorem 6.5.1; the formalisation assumes it.
-    checked: 2026-12-20
+      The third assertion of clause (d). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_2_exact_of_nuclear
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Murphy, Theorem 6.5.2; the formalisation assumes it.
-    checked: 2026-12-20
+      The last assertion of clause (d). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-nonnuclearity-inputs:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_theorem_3_8_7_CE_Kirchberg
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_amenable_of_reduced_nuclear
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Brown-Ozawa, Theorem 3.8.7 (Choi-Effros-Kirchberg); the formalisation assumes it.
-    checked: 2026-12-20
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_reduced_nuclear_iff_amenable
-    source: paperformalizertoolkit
-    match: statement
-    note: >-
-      Axiom stating Lance 1973, Theorem 4.2; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (b), the direction that the paper uses: a group with nuclear reduced C*-algebra is
+      amenable. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_theorem_1_1_6_amenable_propertyT_finite
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Bekka-de la Harpe-Valette, Theorem 1.1.6; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Brown-Ozawa, Exercise 4.1.4; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (d). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-matrix-limits:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Murphy, Theorem 6.1.3 (matrix-limit case); the formalisation assumes it.
-      Specialised to a dense increasing union of unital full matrix stages.
-    checked: 2026-12-20
+      Simplicity. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Murphy, Theorem 6.3.11 (matrix-limit case); the formalisation assumes it.
-      Specialised to a dense increasing union of unital full matrix stages.
-    checked: 2026-12-20
+      Nuclearity, as the uniqueness of the C*-norm on the algebraic tensor products. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 prop:dsp-simple-crossed-product:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties
     source: paperformalizertoolkit
     match: same
     note: >-
-      B (concrete closure model) is topologically simple, separable, exact, not nuclear (not of unique
-      C*-tensor norm), and no nonzero element is mapped to a compact operator by an irreducible
-      representation (the form of antiliminarity proved in the paper); unitality is part of the
-      algebra structure. Exactness is derived from the Ara-Exel-Katsura axiom rather than from the
-      paper's direct argument, and the conditional expectation onto the reduced group algebra is taken
-      from the Brown-Ozawa exercise axiom. No `-- @node` marker (the Dixmier formalisation has none).
-      The module is not imported by the toolkit's root file Papers.lean, so `lake build Papers` does
-      not compile it. Axioms reached (by name, from the declaration and the helpers it uses):
-      araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct (Ara-Exel-Katsura 2013, Corollary
-      5.3 (not used in the paper));
-      archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct (Archbold-Spielberg
-      1994, Corollary to Theorem 1 (free minimal case)); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la
-      Harpe-Valette, Example 1.7.4(i)); bhv2008_theorem_1_1_6_amenable_propertyT_finite (Bekka-de la
-      Harpe-Valette, Theorem 1.1.6); brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
-      (Brown-Ozawa, Exercise 4.1.4); brownOzawa2008_theorem_3_8_7_CE_Kirchberg (Brown-Ozawa, Theorem
-      3.8.7 (Choi-Effros-Kirchberg));
-      guentnerHigsonWeinberger2005_theorem_6_exact_reduced_linear_group (Guentner-Higson-Weinberger
-      2005, Theorem 6); kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences (Kirchberg-
-      Wassermann 1999 (Math. Ann.), Theorem 5.2); lance1973_theorem_4_2_reduced_nuclear_iff_amenable
-      (Lance 1973, Theorem 4.2); murphy1990_theorem_6_3_11_nuclear_of_dense_full_matrix_stages
-      (Murphy, Theorem 6.3.11 (matrix-limit case)); murphy1990_theorem_6_4_15_commutative_nuclear
-      (Murphy, Theorem 6.4.15); murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm (Murphy,
-      Theorem 6.4.18); murphy1990_theorem_6_5_1_minimal_tensor_map_contractive (Murphy, Theorem
-      6.5.1); murphy1990_theorem_6_5_2_exact_of_nuclear (Murphy, Theorem 6.5.2).
-    checked: 2026-12-20
+      B (concrete closure model) is topologically simple, separable, exact, not nuclear (not of
+      unique C*-tensor norm), and no nonzero element is mapped to a compact operator by an
+      irreducible representation (the form of antiliminarity proved in the paper); unitality is part
+      of the algebra structure. Exactness is derived from the theorem of Ara, Exel and Katsura
+      rather than from the paper's direct argument, and nonnuclearity directly from the conditional
+      expectation onto the reduced group algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-farah-car-lower-bound:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.farah2011_proposition_3_car_reduction_of_nonsmooth
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Farah 2011, Proposition 3 (arXiv v2 numbering); the formalisation assumes it.
-      Stated for unital separable C*-algebras with nonsmooth pure-state relation and the concrete CAR
-      algebra, in the pure-state presentation.
-    checked: 2026-12-20
+      For unital algebras. The general case is
+      Papers.DixmierSpectra260926319v2.Certificate.borelReduces_car_of_not_isTypeI with Glimm's
+      theorem. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-borel-definable-separation:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_canonical_simple_separation
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_strict_spectrum
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_simple_separation_measure
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_simple
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_nuclear
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_exact
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carAlgebra_antiliminary
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.carCompletionSeparableSpace
     source: paperformalizertoolkit
     match: same
     note: >-
-      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of
-      unitary equivalence of irreducible-representation codes of CAR to that of B (= the
-      strict Borel-definable comparison of spectra, since Borel-definable injections are Borel
-      reductions of these code relations), and clauses (i)-(iii) for the push-forward of Haar
-      measure under the point-state map; sl3Dyadic_strict_spectrum and
-      sl3Dyadic_simple_separation_measure give (b) and (c) separately, the latter also
-      excluding a Borel reduction of F_B to F_A. Part (a) is sl3Dyadic_structural_properties
-      for B and the CAR declarations (simple, nuclear, exact, antiliminary in the
-      compact-operator form, separable; unital by construction). B is the concrete closure
-      model of the reduced crossed product. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake
-      build Papers` does not compile it. Axioms reached by
-      sl3Dyadic_canonical_simple_separation: kechris1995_corollary_15_2_lusin_souslin (Kechris
-      1995, Corollary 15.2 (Lusin-Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense
-      (Murphy, Theorem 4.1.12); bhv2008_example_1_7_4_i_SL3Z (Bekka-de la Harpe-Valette,
-      Example 1.7.4(i)); derezinskiGerard_theorem_6_29_intertwiner_space (Derezinski-Gerard,
-      Theorem 6.29 (Schur's lemma)); derezinskiGerard_theorem_6_36_gns_uniqueness
-      (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah2011_proposition_3_car_reduction_of_nonsmooth (Farah 2011, Proposition 3 (arXiv v2
-      numbering)); kechris1995_example_9B_4_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 4); kechris1995_example_9B_6_strongUnitaryPolish (Kechris 1995, Section 9.B,
-      Example 6); palmer_theorem_9_1_32 (Palmer, Banach algebras vol. II, Theorem 9.1.32
-      (Hilbert-Schmidt ideal; data-carrying axiom, an axiomatised construction));
-      palmer_theorem_9_1_35 (Palmer, Theorem 9.1.35 (trace-class ideal with trace;
-      data-carrying axiom, an axiomatised construction)); palmer_theorem_9_1_39 (Palmer,
-      Theorem 9.1.39 (trace duality; data-carrying axiom)); powers_stormer_lemma_4_1
-      (Powers-Stormer 1970, Lemma 4.1 (positive trace-class case)); part (a) adds the axioms
-      listed for Proposition 6.3 and
-      murphy1990_theorem_6_1_3_simple_of_dense_full_matrix_stages (Murphy, Theorem 6.1.3).
-    checked: 2026-12-20
+      sl3Dyadic_canonical_simple_separation proves (b) and (c): strict Borel reducibility of unitary
+      equivalence of irreducible-representation codes of CAR to that of B (= the strict
+      Borel-definable comparison of spectra, since Borel-definable injections are Borel reductions
+      of these code relations), and clauses (i)-(iii) for the push-forward of Haar measure under the
+      point-state map; sl3Dyadic_strict_spectrum and sl3Dyadic_simple_separation_measure give (b)
+      and (c) separately, the latter also excluding a Borel reduction of F_B to F_A. Part (a) is
+      sl3Dyadic_structural_properties for B and the CAR declarations (simple, nuclear, exact,
+      antiliminary in the compact-operator form, separable; unital by construction). B is the
+      concrete closure model of the reduced crossed product. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-classical-dst:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_8_41_kuratowski_ulam
     source: paperformalizertoolkit
-    match: statement
+    match: general
     note: >-
-      Axiom stating Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam); the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (a). Only the second space has to be second countable. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_16_1_comeager_sections
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 1995, Theorem 16.1 (Montgomery-Novikov); the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechris1995_theorem_18_10_lusin_novikov
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 1995, Theorem 18.10 (Lusin-Novikov); the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-finer-polish-topologies:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_1_3_b
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Becker-Kechris, Theorem 5.1.3(b); the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_corollary_5_1_6
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Becker-Kechris, Corollary 5.1.6; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.beckerKechris1996_theorem_5_2_1
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Becker-Kechris, Theorem 5.2.1; the formalisation assumes it.
-    checked: 2026-12-20
+      Clause (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-kechris-macdonald:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisMacdonald2016_lemma_3_8
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Kechris-Macdonald 2016, Lemma 3.8; the formalisation assumes it.
-    checked: 2026-12-20
+      For strongly idealistic relations, where the test sets may depend on a parameter from a
+      standard Borel space. This is the form of the published corrections and of the paper. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-feldman-moore:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_2_3_feldmanMoore
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore); the formalisation assumes it.
-    checked: 2026-12-20
+      Proved in Toolkit.Foundations.Topology.FeldmanMoore. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-djk-universal:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.doughertyJacksonKechris1994_proposition_1_8
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Dougherty-Jackson-Kechris 1994, Proposition 1.8; the formalisation assumes it.
-    checked: 2026-12-20
+      Proved in Toolkit.Foundations.Topology.FreeGroupShift. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-e0-strict:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.kechrisCBER_theorem_5_10
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.KechrisCBERTheorem510
     source: paperformalizertoolkit
-    match: statement
+    match: stated
     note: >-
-      Axiom stating Kechris 2024 (CBER), Theorem 5.10; the formalisation assumes it. The entry's
-      description of the two relations follows the Lean statement; check against the book.
-    checked: 2026-12-20
+      The statement of the theorem, with the shifts of the two free groups as above. The paper uses
+      only the comparison of eventual equality with the full shift of F_2, which is proved in
+      e0_strictBorelReduces_paperEInfinity.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.e0_strictBorelReduces_paperEInfinity
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      Eventual equality is strictly Borel reducible to the orbit relation of the shift of F_2 on all
+      of 2^{F_2}. This is the comparison that the paper uses. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-ch-quotient-isomorphism:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_of_CH
     source: paperformalizertoolkit
     match: same
     note: >-
       nonempty_measurableQuotientEquiv_of_CH: for two Polish group actions (same universe) with
-      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth (no
-      Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the quotients;
-      nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the normalisation to
-      2^N/E_0 for a continuous action with countable closed cover. No `-- @node` marker (the Dixmier
-      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
-      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
-      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
-      Souslin)); beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8). The second declaration also
-      reaches beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1) and
-      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024, Theorem 2.3).
-    checked: 2026-12-20
+      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth
+      (no Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the
+      quotients; nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the
+      normalisation to 2^N/E_0 for a continuous action with countable closed cover. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
     source: paperformalizertoolkit
     match: same
     note: >-
       nonempty_measurableQuotientEquiv_of_CH: for two Polish group actions (same universe) with
-      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth (no
-      Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the quotients;
-      nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the normalisation to
-      2^N/E_0 for a continuous action with countable closed cover. No `-- @node` marker (the Dixmier
-      formalisation has none). The module is not imported by the toolkit's root file Papers.lean, so
-      `lake build Papers` does not compile it. Axioms reached (by name, from the declaration and the
-      helpers it uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
-      Souslin)); beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8). The second declaration also
-      reaches beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1) and
-      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024, Theorem 2.3).
-    checked: 2026-12-20
+      retained Polish action topologies and fixed closed covers of the orbit relations, nonsmooth
+      (no Borel classifier), CH (continuum = aleph_1) gives a measurable equivalence of the
+      quotients; nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma gives the
+      normalisation to 2^N/E_0 for a continuous action with countable closed cover. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 cor:dsp-ch-countable-quotients:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_of_CH_countable
     source: paperformalizertoolkit
@@ -1357,92 +1059,64 @@ cor:dsp-ch-countable-quotients:
     note: >-
       nonempty_measurableQuotientEquiv_of_CH_countable: CH implies that any two nonsmooth countable
       Borel equivalence relations on standard Borel spaces have measurably equivalent quotients;
-      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are measurably
-      equivalent and E_0 is strictly below E_infinity. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached (by name, from the declaration and the helpers it
-      uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8);
-      beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1);
-      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore)). The
-      second declaration also reaches doughertyJacksonKechris1994_proposition_1_8 (Dougherty-Jackson-
-      Kechris, Proposition 1.8) and kechrisCBER_theorem_5_10 (Kechris 2024, Theorem 5.10).
-    checked: 2026-12-20
+      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are
+      measurably equivalent and E_0 is strictly below E_infinity. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.paper_eventualEquality_paperEInfinity_of_CH
     source: paperformalizertoolkit
     match: same
     note: >-
       nonempty_measurableQuotientEquiv_of_CH_countable: CH implies that any two nonsmooth countable
       Borel equivalence relations on standard Borel spaces have measurably equivalent quotients;
-      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are measurably
-      equivalent and E_0 is strictly below E_infinity. No `-- @node` marker (the Dixmier formalisation
-      has none). The module is not imported by the toolkit's root file Papers.lean, so `lake build
-      Papers` does not compile it. Axioms reached (by name, from the declaration and the helpers it
-      uses): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-Souslin));
-      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8);
-      beckerKechris1996_theorem_5_2_1 (Becker-Kechris, Theorem 5.2.1);
-      kechrisCBER_theorem_2_3_feldmanMoore (Kechris 2024 (CBER), Theorem 2.3 (Feldman-Moore)). The
-      second declaration also reaches doughertyJacksonKechris1994_proposition_1_8 (Dougherty-Jackson-
-      Kechris, Proposition 1.8) and kechrisCBER_theorem_5_10 (Kechris 2024, Theorem 5.10).
-    checked: 2026-12-20
+      paper_eventualEquality_paperEInfinity_of_CH: the quotients of E_0 and E_infinity are
+      measurably equivalent and E_0 is strictly below E_infinity. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-glimm-type-i:
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_1_a2_a5
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a3_a5
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Glimm 1961, Theorem 1 (a2)<=>(a5); the formalisation assumes it. Condition (a) is
-      the weak-closure (von Neumann) form of type I and (b) the GCR form used as the toolkit's
-      IsTypeI.
-    checked: 2026-12-20
-  - decl: Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a1_a3
+      The equivalence of (b) and (c), for the quotient measurable structure of the irreducible
+      representations. Condition (a) isn't formalised. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.borelReduces_eq_iff_isTypeI
     source: paperformalizertoolkit
-    match: statement
+    match: partial
     note: >-
-      Axiom stating Glimm 1961, Theorem 2 (a1)<=>(a3); the formalisation assumes it. Condition (a) is
-      the weak-closure (von Neumann) form of type I and (b) the GCR form used as the toolkit's
-      IsTypeI.
-    checked: 2026-12-20
+      The last assertion: (b) holds if and only if the relation of equivalence of pure states is
+      Borel reducible to equality on the Cantor space. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-glimm-kadison-conjugacy:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Glimm-Kadison 1960, Corollary 8; the formalisation assumes it. Unital case; the
-      formalisation applies it to the algebra or its unitisation.
-    checked: 2026-12-20
+      Proved from the transitivity theorem. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-farah-fsigma:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover
     source: paperformalizertoolkit
-    match: statement
+    match: same
     note: >-
-      Axiom stating Farah 2011, Proposition 7 (arXiv v2 numbering); the formalisation assumes it.
-    checked: 2026-12-20
+      Proved in Certificate/PureStateOrbitPublishedResults.lean and the modules it imports. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 lem:dsp-pure-state-fsigma:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_CHPolishOrbitRealization_pureState
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Produces, for a separable C*-algebra, a realisation of F_D as the orbit relation of a continuous
-      Polish group action (unitary group of the unitisation acting by conjugation) on the pure-state
-      space with a countable closed cover, which is the form used by the CH theorem; the two
-      assertions of the lemma are packaged together rather than stated separately. No `-- @node`
-      marker (the Dixmier formalisation has none). The module is not imported by the toolkit's root
-      file Papers.lean, so `lake build Papers` does not compile it. Axioms reached (by name, from the
-      declaration and the helpers it uses): derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-
-      Gerard, Theorem 6.36 (GNS uniqueness)); farah_proposition_7_pure_state_equivalence_closed_cover
-      (Farah 2011, Proposition 7 (arXiv v2 numbering)); glimmKadison_corollary_8_pure_state_conjugacy
-      (Glimm-Kadison 1960, Corollary 8).
-    checked: 2026-12-20
+      Produces, for a separable C*-algebra, a realisation of F_D as the orbit relation of a
+      continuous Polish group action (unitary group of the unitisation acting by conjugation) on the
+      pure-state space with a countable closed cover, which is the form used by the CH theorem; the
+      two assertions of the lemma are packaged together rather than stated separately. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-ch-spectra:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma
     source: paperformalizertoolkit
@@ -1450,52 +1124,24 @@ thm:dsp-ch-spectra:
     note: >-
       Part (a) is nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma. Part (b) is
       nonempty_pureStateQuotientEquiv_of_CH: for separable, possibly nonunital, C*-algebras that are
-      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence are
-      measurably equivalent; the spectrum is thus taken in its pure-state presentation (the transfer
-      to the representation-code presentation by Proposition 2.8 is not composed in this declaration).
-      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by the
-      toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached by
-      part (b): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
-      Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah_proposition_7_pure_state_equivalence_closed_cover (Farah 2011, Proposition 7 (arXiv v2
-      numbering)); glimm1961_theorem_1_a2_a5 (Glimm 1961, Theorem 1 (a2)<=>(a5));
-      glimm1961_theorem_2_a1_a3 (Glimm 1961, Theorem 2 (a1)<=>(a3));
-      glimmKadison_corollary_8_pure_state_conjugacy (Glimm-Kadison 1960, Corollary 8);
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8); part (a) as for Theorem
-      14.2.
-    checked: 2026-12-20
+      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence
+      are measurably equivalent; the spectrum is thus taken in its pure-state presentation (the
+      transfer to the representation-code presentation by Proposition 2.8 is not composed in this
+      declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH
     source: paperformalizertoolkit
     match: same
     note: >-
       Part (a) is nonempty_measurableQuotientEquiv_eventualEquality_of_CH_fsigma. Part (b) is
       nonempty_pureStateQuotientEquiv_of_CH: for separable, possibly nonunital, C*-algebras that are
-      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence are
-      measurably equivalent; the spectrum is thus taken in its pure-state presentation (the transfer
-      to the representation-code presentation by Proposition 2.8 is not composed in this declaration).
-      No `-- @node` marker (the Dixmier formalisation has none). The module is not imported by the
-      toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms reached by
-      part (b): kechris1995_corollary_15_2_lusin_souslin (Kechris 1995, Corollary 15.2 (Lusin-
-      Souslin)); murphy_4_1_12_irreducible_iff_strongOperatorDense (Murphy, Theorem 4.1.12);
-      beckerKechris1996_corollary_5_1_6 (Becker-Kechris, Corollary 5.1.6);
-      beckerKechris1996_theorem_5_1_3_b (Becker-Kechris, Theorem 5.1.3(b));
-      derezinskiGerard_theorem_6_36_gns_uniqueness (Derezinski-Gerard, Theorem 6.36 (GNS uniqueness));
-      farah_proposition_7_pure_state_equivalence_closed_cover (Farah 2011, Proposition 7 (arXiv v2
-      numbering)); glimm1961_theorem_1_a2_a5 (Glimm 1961, Theorem 1 (a2)<=>(a5));
-      glimm1961_theorem_2_a1_a3 (Glimm 1961, Theorem 2 (a1)<=>(a3));
-      glimmKadison_corollary_8_pure_state_conjugacy (Glimm-Kadison 1960, Corollary 8);
-      kechris1995_theorem_16_1_comeager_sections (Kechris 1995, Theorem 16.1 (Montgomery-Novikov));
-      kechris1995_theorem_18_10_lusin_novikov (Kechris 1995, Theorem 18.10 (Lusin-Novikov));
-      kechris1995_theorem_8_41_kuratowski_ulam (Kechris 1995, Theorem 8.41(ii) (Kuratowski-Ulam));
-      kechrisMacdonald2016_lemma_3_8 (Kechris-Macdonald 2016, Lemma 3.8); part (a) as for Theorem
-      14.2.
-    checked: 2026-12-20
+      not of type I (GCR sense) and CH, the quotients of the pure-state spaces by GNS equivalence
+      are measurably equivalent; the spectrum is thus taken in its pure-state presentation (the
+      transfer to the representation-code presentation by Proposition 2.8 is not composed in this
+      declaration). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
 thm:dsp-measurable-dixmier:
   - decl: Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH
     source: paperformalizertoolkit
@@ -1504,10 +1150,8 @@ thm:dsp-measurable-dixmier:
       Only the implication from CH to Phi (indeed to the isomorphism of the pure-state quotients of
       any two separable non-type-I algebras). The Sacks-model half, the universal algebra U and the
       consistency statements are not formalised (only Sacks-tree and forcing helpers exist in
-      Helpers/). No `-- @node` marker (the Dixmier formalisation has none). The module is not imported
-      by the toolkit's root file Papers.lean, so `lake build Papers` does not compile it. Axioms as
-      listed for Theorem B (b).
-    checked: 2026-12-20
+      Helpers/). No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
 
 # 02-liminary-c-star-algebras
 def:lim-spectrum:
@@ -3617,4 +3261,851 @@ thm:gli-type-one:
       The equivalence of (a) and (b) for separable algebras and its two implications, the
       homeomorphism of (c), and the relation of (d) with (b) and (c). No `sorry` and no axioms
       other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 12-hilbert-schmidt-trace-class
+
+thm:hst-eigenbasis:
+  - decl: Toolkit.Foundations.Operator.exists_hilbertBasis_eigenvectors
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:hst-square-sum:
+  - decl: [Toolkit.Foundations.Operator.Schatten.basisSum_adjoint, Toolkit.Foundations.Operator.Schatten.basisSum_congr]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two equalities, for sums in the extended nonnegative reals. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:hst-hilbert-schmidt:
+  - decl: [Toolkit.Foundations.Operator.Schatten.IsHilbertSchmidt, Toolkit.Foundations.Operator.Schatten.basisSum]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The condition for some Hilbert basis, and the square sum; that a finite sum for one basis
+      gives a finite sum for every basis is `IsHilbertSchmidt.basisSum_ne_top`.
+    checked: 2026-12-29
+
+thm:hst-hilbert-schmidt:
+  - decl: Toolkit.Foundations.Operator.Schatten.hilbertSchmidtIdeal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The construction of an ideal with the properties (a), (b) and the density in (c), listed in
+      the structure `HilbertSchmidtIdeal`, for a separable Hilbert space. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_inner, Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_adjoint_adjoint, Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.inner_leftMultiply, Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.isCompactOperator]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inner product in terms of any basis, the two identities for it in (b), and compactness.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:hst-polar:
+  - decl: Toolkit.Foundations.Operator.Schatten.exists_polar
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:hst-trace-class:
+  - decl: [Toolkit.Foundations.Operator.Schatten.traceSubmodule, Toolkit.Foundations.Operator.Schatten.diagSum]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The span of the products of two Hilbert-Schmidt operators and the diagonal sum over a
+      Hilbert basis.
+    checked: 2026-12-29
+
+lem:hst-trace:
+  - decl: [Toolkit.Foundations.Operator.Schatten.HilbertSchmidtIdeal.hasSum_diag, Toolkit.Foundations.Operator.Schatten.diagSum_congr, Toolkit.Foundations.Operator.Schatten.diagSum_cyclic, Toolkit.Foundations.Operator.Schatten.norm_diagSum_mul_le, Toolkit.Foundations.Operator.Schatten.traceFunctional_rankOne]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The formula in (a), the independence of the basis, (b), (c) and (d). No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:hst-trace-norm:
+  - decl: [Toolkit.Foundations.Operator.Schatten.TraceSpace, Toolkit.Foundations.Operator.Schatten.traceFunctional]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The norm of an element T of `TraceSpace` is the norm of the functional A ↦ Tr(AT).
+    checked: 2026-12-29
+
+lem:hst-finite-sums:
+  - decl: [Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_sum_inner_le, Toolkit.Foundations.Operator.Schatten.TraceSpace.sum_norm_diag_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:hst-criterion:
+  - decl: Toolkit.Foundations.Operator.Schatten.exists_traceSpace_of_sum_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:hst-trace-norm:
+  - decl: [Toolkit.Foundations.Operator.Schatten.exists_sqrt, Toolkit.Foundations.Operator.Schatten.TraceSpace.absOp_mem, Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_eq, Toolkit.Foundations.Operator.Schatten.TraceSpace.exists_factorisation]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a), the two statements of (b), and (c). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:hst-trace-class:
+  - decl: Toolkit.Foundations.Operator.Schatten.traceClassIdeal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The construction of a Banach space of operators with the listed properties, recorded in the
+      structure `TraceClassIdeal`, for a separable Hilbert space. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.Schatten.TraceSpace.norm_op_le, Toolkit.Foundations.Operator.Schatten.TraceSpace.finiteRank_dense, Toolkit.Foundations.Operator.Schatten.TraceClassIdeal.equivTraceSpace]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The comparison with the operator norm, part (c), and the uniqueness of the trace class among
+      the ideals with the listed properties. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:hst-duality:
+  - decl: [Toolkit.Foundations.Operator.Schatten.traceDualIsometry, Toolkit.Foundations.Operator.Schatten.norm_tracePairing, Toolkit.Foundations.Operator.Schatten.exists_tracePairing_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The isometry, its norm and its surjectivity. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:hst-powers-stormer:
+  - decl: Toolkit.Foundations.Operator.Schatten.powersStormer
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 13-unitary-equivalence-pure-states
+
+thm:ueq-minimal-lift:
+  - decl: [Toolkit.Foundations.Operator.exists_apply_eq_norm_eq, Toolkit.Foundations.Operator.isClosed_range_starHom]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-bicommutant:
+  - decl: Toolkit.Foundations.Operator.exists_norm_sub_lt_of_bicommutant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:ueq-adjoint:
+  - decl: [Toolkit.Foundations.Operator.IsStrongLimit.exists_approx_adjoint, Toolkit.Foundations.Operator.strongClosure]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a *-algebra that contains the identity; the second declaration is the *-algebra of the
+      strong limits. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-kaplansky:
+  - decl: Toolkit.Foundations.Operator.exists_norm_le_one_approx
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-cyclic:
+  - decl: Toolkit.Foundations.Operator.exists_unitary_of_cyclic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-schur:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.exists_unitary_intertwiner
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-compacts:
+  - decl: Toolkit.Foundations.Operator.IsIrreducibleAction.mem_range_of_isCompactOperator
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:ueq-disjoint-density:
+  - decl: Toolkit.Foundations.Operator.exists_norm_le_one_of_disjoint
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-glimm-kadison:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_8_pure_state_conjugacy, Papers.DixmierSpectra260926319v2.Certificate.glimmKadison_corollary_9_pure_state_norm_lt_two, Papers.DixmierSpectra260926319v2.Certificate.pureState_norm_sub_eq_two_of_not_gns_equivalent]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a), the implication from a distance less than two to equivalence, and (b). No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:ueq-farah:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.farah_proposition_7_pure_state_equivalence_closed_cover
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 14-tensor-norms-nuclearity
+
+lem:tnn-action:
+  - decl: Toolkit.Foundations.Operator.IsCStarSeminorm.apply_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-unique-norm:
+  - decl: [Toolkit.Foundations.Operator.IsCStarSeminorm.le_norm, Toolkit.Foundations.Operator.IsCStarSeminorm.eq_norm]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two statements. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:tnn-comparison:
+  - decl: [Toolkit.Foundations.Operator.IsCStarSeminorm.le_of_le_mul, Toolkit.Foundations.Operator.IsCStarSeminorm.le_of_growth]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-cross-norm:
+  - decl: [Toolkit.Foundations.Operator.IsCStarSeminorm.tmul_le, Toolkit.Foundations.Operator.IsCStarSeminorm.tmul_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inequality for seminorms and the equality for norms. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:tnn-spatial:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm, Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm_spatialSeminorm, Toolkit.Foundations.Operator.Nuclearity.spatialNorm]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The seminorm, the proof that it is a C*-seminorm, and the norm for faithful representations.
+    checked: 2026-12-29
+
+lem:tnn-domination:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.spatialSeminorm_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:tnn-excision:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.exists_norm_excision
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-takesaki:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.IsCStarTensorNorm.spatialSeminorm_le, Toolkit.Foundations.Operator.Nuclearity.isLeast_spatialNorm, Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_4_18_exists_least_cstar_tensor_norm]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inequality for all pairs of representations, the case of faithful representations, and
+      the existence of a least C*-norm. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-functorial:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map_le, Toolkit.Foundations.Operator.Nuclearity.IsLeastCStarTensorNorm.map_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The inequality, and the equality for injective homomorphisms. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:tnn-nuclear:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Existence and uniqueness of a C*-norm on the tensor products with all C*-algebras of a
+      universe.
+    checked: 2026-12-29
+
+lem:tnn-quotient:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.isCStarSeminorm_tensorQuotient
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For an exact sequence of C*-algebras. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-exactness:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_2_exact_of_nuclear, Toolkit.Foundations.Operator.Nuclearity.exists_lift_lt, Toolkit.Foundations.Operator.Nuclearity.completion_shortExact]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The theorem for nuclear algebras, the lifts without increase of the norm for one algebra
+      D/I, and the passage to the completions. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:tnn-words:
+  - decl: Toolkit.Foundations.Operator.IsCStarSeminorm.sum_tmul_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-commutative:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_comm
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:tnn-matrix-limits:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.hasUniqueCStarTensorNorm_of_matrix_approximation, Toolkit.Foundations.Operator.eq_bot_or_eq_top_of_dense_matrix_stages]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+# 15-reduced-crossed-products
+
+def:rcp-reduced-crossed-product:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem, Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.Algebra, Papers.DixmierSpectra260926319v2.Certificate.ReducedRegularGroupAlgebra]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A coefficient algebra with an action and a faithful representation, the closure of the
+      finite sums, and the reduced group algebra.
+    checked: 2026-12-29
+
+thm:rcp-finite-sections:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.norm_regularHilbertFiniteOperator_le, Papers.DixmierSpectra260926319v2.Certificate.norm_coefficientSection_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two inequalities of part (a). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.norm_regularHilbertFiniteOperator_mapRange_le, Papers.DixmierSpectra260926319v2.Certificate.norm_regularHilbertFiniteOperator_mapRange, Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.Equivariant.injective_map, Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.surjective_map]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b): contractivity, the isometric case, injectivity and surjectivity. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.coefficient, Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.norm_apply_le_norm_finite, Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.coefficient_map]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:rcp-exact:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.CStarExact, Papers.DixmierSpectra260926319v2.Certificate.RegularDiscreteGroupExact]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      For the exact sequences of C*-algebras of a universe.
+    checked: 2026-12-29
+
+lem:rcp-bounded-lifts:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.minimalCStarTensorMap_shortExact_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-kirchberg-wassermann:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences, Papers.DixmierSpectra260926319v2.Certificate.reducedRegularGroupAlgebra_exact]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-exact-crossed-products:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.FaithfulRegularSystem.cstarExact_algebra
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rcp-schur:
+  - decl: Toolkit.Foundations.Operator.norm_schurMul_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:rcp-finite-kernels:
+  - decl: Toolkit.Foundations.Operator.HasFiniteKernels
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:rcp-kernels-exact:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.regularDiscreteGroupExact_of_hasFiniteKernels
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rcp-fibration:
+  - decl: Toolkit.Foundations.Operator.HasLocalKernels.of_fibration
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For a group with a size function and a subset closed under products. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-linear-groups:
+  - decl: [Toolkit.Foundations.Operator.hasLocalKernels_generalLinearGroup, Toolkit.Foundations.Operator.HasLocalKernels.hasFiniteKernels]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The general linear group has local kernels, and the passage to groups with finitely many
+      elements of bounded size. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Operator.hasFiniteKernels_specialLinearGroup_int, Papers.DixmierSpectra260926319v2.Certificate.specialLinearGroup_int_regularExact, Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_specialLinearGroup_int]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The groups SL(n, ℤ), the exactness of their crossed products, and that of their reduced
+      group algebras. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-day:
+  - decl: [Toolkit.Foundations.Operator.exists_almost_invariant_unit_vector, Toolkit.Foundations.Operator.exists_invariant_mean]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications of part (a). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.bhv2008_theorem_1_1_6_amenable_propertyT_finite
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rcp-absorption:
+  - decl: [Toolkit.Foundations.Operator.spatialSeminorm_sum_regular_le, Toolkit.Foundations.Operator.exists_almost_invariant_of_card_le_norm]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-invariant-states:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.exists_almost_invariant_of_nuclear, Toolkit.Foundations.Operator.exists_invariant_mean]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The almost invariant vectors, and the passage to an invariant mean. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-averaging:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-lance:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_amenable_of_reduced_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.not_hasUniqueCStarTensorNorm_of_expectation, Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b), in the form that the crossed product is not nuclear if the group is not amenable.
+      The first declaration takes the averaging map as an argument, and the second provides it. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rcp-simplicity:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 16-full-c-star-algebras-free-groups
+
+def:nex-full-group-algebra:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.MaximalGroupCStar
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A closed subalgebra of the product over all unitary representations in C*-algebras of a
+      universe.
+    checked: 2026-12-29
+
+thm:nex-universal:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_existsUnique_lift, Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.maximalGroupCStar_separableSpace]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.DiscreteFullGroupCStar.freeCStar_exists_surjective
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:nex-diagonal:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le, Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.norm_pairing_le_of_exact]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:nex-exact-invariant-mean:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.FullGroupNonexactness.exists_invariant_mean
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:nex-sl2:
+  - decl: [Toolkit.Foundations.Algebra.exists_injOn_reduction, Toolkit.Foundations.Algebra.false_of_invariant_mean]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:nex-retract:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.CStarExact.of_starAlgRetract
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:nex-free-groups:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_corollary_3_7_12_rankTwo_full_group_nonexact, Papers.DixmierSpectra260926319v2.Certificate.freeCStar_nonexact]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The free group on two generators and that of countably infinite rank. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 17-toeplitz-algebras-creation-operators
+
+def:cre-system:
+  - decl: [Toolkit.Foundations.Operator.IsCreationSystem, Toolkit.Foundations.Operator.CreationSystem.core, Toolkit.Foundations.Operator.CreationSystem.col]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The relations, the steps of the core and the columns. The gauge action appears as a
+      hypothesis of the theorems.
+    checked: 2026-12-29
+
+lem:cre-core:
+  - decl: [Toolkit.Foundations.Operator.CreationSystem.coreAlgebra, Toolkit.Foundations.Operator.CreationSystem.col_mul_star_mem_core, Toolkit.Foundations.Operator.CreationSystem.adjoin_le_words, Toolkit.Foundations.Operator.CreationSystem.eq_zero_of_mem_closure_sandwich]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The steps of the core as *-subalgebras and the products of columns, part (b), and part (c).
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cre-vacuum:
+  - decl: Toolkit.Foundations.Operator.IsVacuumProjection
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:cre-uniqueness:
+  - decl: [Toolkit.Foundations.Operator.CreationSystem.norm_map_of_mem_closure_iUnion_core, Toolkit.Foundations.Operator.CreationSystem.injective_of_gauge]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a) and (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cre-norms:
+  - decl: Toolkit.Foundations.Operator.Nuclearity.le_leastTensorNorm_of_creationSystem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cre-nuclear-exact:
+  - decl: [Toolkit.Foundations.Operator.Nuclearity.controlsTensorNorms_of_vacuum_of_gauge, Toolkit.Foundations.Operator.Nuclearity.HasUniqueCStarTensorNorm.of_controls]
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The implication for nuclear algebras, for creation systems whose coefficient algebra acts by
+      a representation on the space L. The implication for exact algebras is formalised for
+      Toeplitz algebras, in the theorem on these algebras below. No `sorry` and no axioms other
+      than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cre-toeplitz:
+  - decl: [Toolkit.Foundations.Operator.wordToeplitzCorrespondence, Toolkit.Foundations.Operator.ToeplitzRepresentation, Toolkit.Foundations.Operator.UniversalToeplitzAlgebra]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The correspondence of a representation on ℓ²(I), the representations of a correspondence,
+      and the universal algebra.
+    checked: 2026-12-29
+
+thm:cre-fock:
+  - decl: Toolkit.Foundations.Operator.injective_wordToeplitzInduced
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For L = ℓ²(I). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cre-toeplitz-nuclear:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz_nuclear, Papers.DixmierSpectra260926319v2.Certificate.wordToeplitz_exact]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two implications, for L = ℓ²(I). No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cre-compression:
+  - decl: Toolkit.Foundations.Operator.exists_star_mul_mul_eq_one_word
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For L = ℓ²(I). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cre-compacts:
+  - decl: Toolkit.Foundations.Operator.isCompactOperator_of_leftAction_mem_compactSpan
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For L = ℓ²(I). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+# 18-glimm-dichotomy
+
+def:gdi-local-units:
+  - decl: [Toolkit.Staging.GlimmTower.Under, Toolkit.Staging.GlimmTower.Supports, Toolkit.Staging.GlimmTower.flat, Toolkit.Staging.GlimmTower.cut]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The relation between y and c, the condition on c, and the two cutoffs.
+    checked: 2026-12-29
+
+lem:gdi-cutoffs:
+  - decl: [Toolkit.Staging.GlimmTower.supports_flat, Toolkit.Staging.GlimmTower.map_cut_ne_zero, Toolkit.Staging.GlimmTower.Supports.exists_under, Toolkit.Staging.GlimmTower.Supports.exists_fixed]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Parts (a), (b) and (c). No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gdi-first-step:
+  - decl: Toolkit.Staging.GlimmTower.exists_first_step
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:gdi-second-step:
+  - decl: Toolkit.Staging.GlimmTower.exists_second_step
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:gdi-tower:
+  - decl: [Toolkit.Staging.GlimmTower.IsStage, Toolkit.Staging.GlimmTower.IsTower]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The words are numbered from 0 to 2ⁿ - 1 by given bijections.
+    checked: 2026-12-29
+
+thm:gdi-tower:
+  - decl: Toolkit.Staging.GlimmTower.exists_isTower
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:gdi-dominated:
+  - decl: Toolkit.Staging.GlimmTower.IsDominatedSubquotient
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The subalgebra is given by an isometric homomorphism.
+    checked: 2026-12-29
+
+lem:gdi-matrices:
+  - decl: [Toolkit.Staging.GlimmTower.Acts.norm_le, Toolkit.Staging.GlimmTower.Acts.step, Toolkit.Staging.GlimmTower.acts_lift, Toolkit.Staging.GlimmTower.norm_lift_one_le, Toolkit.Staging.GlimmTower.norm_compression_sub_le]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The two statements of (a), part (b), and the two statements of (c). No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-subquotient:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_dominatedSubquotient_CAR
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Staging.GlimmTower.exists_subquotient
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For any limit of the matrix algebras of size 2ⁿ, from a given tower. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-lifting:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_continuous_pureState_lift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For pure states: the extension as a continuous map which preserves and reflects equivalence.
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_lift, Toolkit.Staging.GlimmTower.IsDominatedSubquotient.lift_unique, Toolkit.Staging.GlimmTower.IsDominatedSubquotient.isPureState_lift, Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_conj, Toolkit.Staging.GlimmTower.IsDominatedSubquotient.exists_vector]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Existence, uniqueness, part (b) and the two directions of (c). No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-car-nonsmooth:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.exists_cantorPureState, Papers.DixmierSpectra260926319v2.Certificate.continuous_cantorPureState, Papers.DixmierSpectra260926319v2.Certificate.pureStateGNSEquivalent_of_eventuallyEqual, Papers.DixmierSpectra260926319v2.Certificate.eventuallyEqual_of_pureStateGNSEquivalent, Papers.DixmierSpectra260926319v2.Certificate.not_borelReduces_car_eq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The product states, their continuity, the two directions of the equivalence, and the last
+      assertion. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-smooth:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.borelReduces_eq_of_isTypeI
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-reduction:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_continuous_car_reduction
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:gdi-dichotomy:
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.borelReduces_eq_iff_isTypeI, Papers.DixmierSpectra260926319v2.Certificate.glimm1961_theorem_2_a3_a5]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The equivalence of (a) and (b), and that of (a) and (c). No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29

@@ -482,3 +482,135 @@ def:bgt-coset-equivalence:
       entry; leftRel_apply says that leftRel s x y holds if and only if
       x⁻¹ * y ∈ s.
     checked: 2026-12-20
+
+# 02-category-uniformisation-countable-relations
+
+thm:cuc-kuratowski-ulam:
+  - decl: [BaireMeasurableSet.eventually_isMeagre_curry_left_iff_isMeagre, BaireMeasurableSet.eventually_eventually_left_iff_mem_residual]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The meagre and the comeagre form. Copied from the library Tau Ceti. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-montgomery-novikov:
+  - decl: [Toolkit.Foundations.Topology.measurableSet_nonmeagreOn, Toolkit.Foundations.Topology.measurableSet_isMeagre_section, Toolkit.Foundations.Topology.measurableSet_section_mem_residual]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-zero-one:
+  - decl: Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_invariant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-open-image:
+  - decl: Toolkit.Foundations.Topology.polishSpace_of_continuous_open_surjection
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-isometry-group:
+  - decl: Toolkit.Foundations.Operator.polishSpace_linearIsometryEquiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:cuc-g0:
+  - decl: [SetRel.HasCountableBorelColoring, TauCeti.orientedGS]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Copied from the library Tau Ceti.
+    checked: 2026-12-29
+
+thm:cuc-g0:
+  - decl: TauCeti.g0_dichotomy_oriented
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Copied from the library Tau Ceti. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:cuc-g0-zero-one:
+  - decl: Toolkit.Foundations.Topology.isMeagre_or_mem_residual_of_forall_orientedGS
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-lusin-novikov:
+  - decl: Toolkit.Foundations.Topology.lusin_novikov
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-ideals:
+  - decl: Toolkit.Foundations.Topology.exists_uniformization_of_ideals
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-feldman-moore:
+  - decl: [Toolkit.Foundations.Topology.feldman_moore, Toolkit.Foundations.Topology.exists_freeGroup_action_of_countable_classes]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-universal:
+  - decl: Toolkit.Foundations.Topology.exists_injective_reduction_freeGroup_shift
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-not-hyperfinite:
+  - decl: [Toolkit.Foundations.Topology.exists_reduction_eventuallyEq_freeGroup_shift, Toolkit.Foundations.Topology.not_exists_reduction_freeGroup_shift_eventuallyEq]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-e0-embedding:
+  - decl: Toolkit.Foundations.Topology.exists_continuous_embedding_eventuallyEq_orbit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:cuc-realisation:
+  - decl: Toolkit.Foundations.Topology.exists_polish_topology_of_borel_action
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:cuc-invariant-clopen:
+  - decl: Toolkit.Foundations.Topology.exists_finer_polish_topology_isClopen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

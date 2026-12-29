@@ -147,7 +147,7 @@ ComplexityPolishSubgroups20261115:
     def:cps-banach-tree-spaces: The tree spaces
   notes:
     - The comments in the Lean files use the numbers of the manuscript of 15 November 2026, some of which differ from those of the arXiv version. The statements that are more general in the arXiv version, such as Proposition 3.1, Lemma 6.5 and Proposition 9.6, are proved in that form.
-    - Theorem 7.7 has a direct proof here. It does not use the theorems of Friedman, of Becker and Kechris and of Hjorth, Kechris and Louveau, from which the paper derives it. The first and the third of these are proved too. The theorem of Becker and Kechris is only stated, as `Literature.Gao446Statement`, and nothing in the list below depends on it.
+    - Theorem 7.7 has a direct proof here. It does not use the theorems of Friedman, of Becker and Kechris and of Hjorth, Kechris and Louveau, from which the paper derives it. All three are proved too; no other statement in the list below depends on the theorem of Becker and Kechris.
     - The multiplicative classes in the Banach list are realised by weighted sums of operators from Section 12, instead of the operators of Saint Raymond. The latter are constructed and proved to be compact (Lemma 13.8), but that their ranges have the stated classes is not proved.
     - The folder `Toolkit/Foundations/BorelDeterminacy` proves Borel determinacy, which Wadge's theorem needs. It is adapted from Sven Manthe's formalisation (arXiv:2502.03432).
     - Remarks 6.8, 9.10, 12.2 and 13.6, which compare results and methods, are not listed.

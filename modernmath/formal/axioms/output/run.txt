@@ -1,11 +1,11 @@
-commit: bb588eeb0e0e33dbae9a941716b0f7b05ad21adf
+commit: acd74a46de479440dfc91f5da8ca53ea11dd6b41
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 05:42 UTC
+date: 2026-12-29 17:13 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 97 of 97 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 140 of 140 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 410 of 410 printed together (lean exit code 0)
-  Toolkit : 79 of 79 printed together (lean exit code 0)
+  Toolkit : 239 of 239 printed together (lean exit code 0)
