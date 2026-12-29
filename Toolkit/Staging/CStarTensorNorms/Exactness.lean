@@ -119,27 +119,25 @@ lemma norm_completion_apply {j : E →L[ℂ] F} (hj : ∀ x, ‖j x‖ = ‖x‖
   refine Completion.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) fun x ↦ ?_
   rw [ContinuousLinearMap.completion_apply_coe, Completion.norm_coe, Completion.norm_coe, hj]
 
-/-- **Completion of exact sequences**: let [j be isometric](hyp:hj), [q lift elements without
-increase of the norm](hyp:hq) and [the kernel of q be the range of j](hyp:hex). Then [the completed
+/-- **Completion of exact sequences**: let [j be isometric](hyp:hj), [q lift elements with a uniform
+bound on the norm](hyp:hq) and [the kernel of q be the range of j](hyp:hex). Then [the completed
 sequence is short exact](goal). -/
-theorem completion_shortExact {j : E →L[ℂ] F} {q : F →L[ℂ] G} (hj : ∀ x, ‖j x‖ = ‖x‖)
-    (hq : ∀ y c, ‖y‖ < c → ∃ x, q x = y ∧ ‖x‖ < c) (hex : ∀ x, q x = 0 ↔ x ∈ Set.range j) :
+theorem completion_shortExact_of_bounded_lift {j : E →L[ℂ] F} {q : F →L[ℂ] G}
+    (hj : ∀ x, ‖j x‖ = ‖x‖) {K : ℝ} (hq : ∀ y, ∃ x, q x = y ∧ ‖x‖ ≤ K * ‖y‖)
+    (hex : ∀ x, q x = 0 ↔ x ∈ Set.range j) :
     Function.Injective j.completion ∧ Function.Surjective q.completion ∧
       ∀ x, q.completion x = 0 ↔ x ∈ Set.range j.completion := by
   have hiso : Isometry j.completion :=
     AddMonoidHomClass.isometry_of_norm _ (norm_completion_apply hj)
   let f : NormedAddGroupHom F G := q.toLinearMap.toAddMonoidHom.mkNormedAddGroupHom ‖q‖ q.le_opNorm
   have hf (x : Completion F) : f.completion x = q.completion x := rfl
-  have hlift (y : G) : ∃ x, f x = y ∧ ‖x‖ ≤ 2 * ‖y‖ := by
-    obtain hy | hy := (norm_nonneg y).eq_or_lt
-    · refine ⟨0, ?_, ?_⟩
-      · rw [map_zero, norm_eq_zero.mp hy.symm]
-      · rw [norm_zero, ← hy, mul_zero]
-    · obtain ⟨x, hx, hxn⟩ := hq y (2 * ‖y‖) (by linarith)
-      exact ⟨x, hx, hxn.le⟩
+  have hlift (y : G) : ∃ x, f x = y ∧ ‖x‖ ≤ max K 1 * ‖y‖ := by
+    obtain ⟨x, hx, hxn⟩ := hq y
+    exact ⟨x, hx, hxn.trans (by gcongr; exact le_max_left _ _)⟩
   refine ⟨hiso.injective, fun y ↦ ?_, fun x ↦ ⟨fun hx ↦ ?_, ?_⟩⟩
   · have h1 := controlled_closure_range_of_complete (f := f.completion)
-      (j := NormedAddCommGroup.toCompl (G := G)) NormedAddCommGroup.norm_toCompl two_pos one_pos
+      (j := NormedAddCommGroup.toCompl (G := G)) NormedAddCommGroup.norm_toCompl
+      (lt_max_of_lt_right one_pos) one_pos
       (fun k ↦ by
         obtain ⟨x, hx, hxn⟩ := hlift k
         refine ⟨(x : Completion F), ?_, ?_⟩
@@ -150,7 +148,7 @@ theorem completion_shortExact {j : E →L[ℂ] F} {q : F →L[ℂ] G} (hj : ∀ 
       NormedAddCommGroup.denseRange_toCompl y
     obtain ⟨x, hx, -⟩ := h1 y h2
     exact ⟨x, (hf x).symm.trans hx⟩
-  · have h1 := NormedAddGroupHom.ker_completion (f := f) (C := 2) fun y _ ↦ hlift y
+  · have h1 := NormedAddGroupHom.ker_completion (f := f) (C := max K 1) fun y _ ↦ hlift y
     have h2 : x ∈ (f.completion.ker : Set (Completion F)) := hx
     rw [h1] at h2
     have h3 : IsClosed (Set.range j.completion) := hiso.isClosedEmbedding.isClosed_range
@@ -163,6 +161,52 @@ theorem completion_shortExact {j : E →L[ℂ] F} {q : F →L[ℂ] G} (hj : ∀ 
     rw [ContinuousLinearMap.completion_apply_coe, ContinuousLinearMap.completion_apply_coe,
       (hex _).mpr ⟨z, rfl⟩]
     rfl
+
+/-- **Completion of exact sequences**: let [j be isometric](hyp:hj), [q lift elements without
+increase of the norm](hyp:hq) and [the kernel of q be the range of j](hyp:hex). Then [the completed
+sequence is short exact](goal). -/
+theorem completion_shortExact {j : E →L[ℂ] F} {q : F →L[ℂ] G} (hj : ∀ x, ‖j x‖ = ‖x‖)
+    (hq : ∀ y c, ‖y‖ < c → ∃ x, q x = y ∧ ‖x‖ < c) (hex : ∀ x, q x = 0 ↔ x ∈ Set.range j) :
+    Function.Injective j.completion ∧ Function.Surjective q.completion ∧
+      ∀ x, q.completion x = 0 ↔ x ∈ Set.range j.completion := by
+  refine completion_shortExact_of_bounded_lift (K := 2) hj (fun y ↦ ?_) hex
+  obtain hy | hy := (norm_nonneg y).eq_or_lt
+  · refine ⟨0, ?_, ?_⟩
+    · rw [map_zero, norm_eq_zero.mp hy.symm]
+    · rw [norm_zero, ← hy, mul_zero]
+  · obtain ⟨x, hx, hxn⟩ := hq y (2 * ‖y‖) (by linarith)
+    exact ⟨x, hx, hxn.le⟩
+
+/-- **Lifts with a uniform bound**: let [j be isometric](hyp:hj), [q be surjective](hyp:hq) and [q
+vanish on the range of j](hyp:hqj). If [the completed map of q is surjective](hyp:hsurj) and [its
+kernel is contained in the range of the completed map of j](hyp:hker), then [the elements of G lift
+to F with a uniform bound on the norm](goal). This is the open mapping theorem. -/
+theorem exists_bounded_lift_of_completion {j : E →L[ℂ] F} {q : F →L[ℂ] G}
+    (hj : ∀ x, ‖j x‖ = ‖x‖) (hq : Function.Surjective q) (hqj : ∀ x, q (j x) = 0)
+    (hsurj : Function.Surjective q.completion)
+    (hker : ∀ x, q.completion x = 0 → x ∈ Set.range j.completion) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ y, ∃ x, q x = y ∧ ‖x‖ ≤ K * ‖y‖ := by
+  obtain ⟨C, hC, hlift⟩ := q.completion.exists_preimage_norm_le hsurj
+  refine ⟨C + 1, by positivity, fun y ↦ ?_⟩
+  obtain hy | hy := (norm_nonneg y).eq_or_lt
+  · refine ⟨0, ?_, ?_⟩
+    · rw [map_zero, norm_eq_zero.mp hy.symm]
+    · rw [norm_zero, ← hy, mul_zero]
+  obtain ⟨x, rfl⟩ := hq y
+  obtain ⟨z, hz, hzn⟩ := hlift (q x : Completion G)
+  rw [Completion.norm_coe] at hzn
+  obtain ⟨w, hw⟩ := hker ((x : Completion F) - z) (by
+    rw [map_sub, hz, ContinuousLinearMap.completion_apply_coe, sub_self])
+  obtain ⟨_, ⟨w', rfl⟩, hw'⟩ := Metric.mem_closure_iff.mp
+    (Completion.denseRange_coe (α := E) w) _ hy
+  refine ⟨x - j w', by rw [map_sub, hqj, sub_zero], ?_⟩
+  have h1 : ((x - j w' : F) : Completion F) = z + j.completion (w - (w' : Completion E)) := by
+    rw [map_sub, hw, ContinuousLinearMap.completion_apply_coe, Completion.coe_sub]
+    abel
+  rw [← Completion.norm_coe, h1]
+  refine (norm_add_le _ _).trans ?_
+  rw [norm_completion_apply hj, ← dist_eq_norm]
+  linarith
 
 end Completion
 

@@ -19,8 +19,10 @@ public import Toolkit.Foundations.Operator.CreationSystem
 public import Toolkit.Foundations.Operator.CreationSystemCompression
 public import Toolkit.Foundations.Operator.CreationSystemRepresentation
 public import Toolkit.Foundations.Operator.DenseStarGeneratorIntertwiner
+public import Toolkit.Foundations.Operator.DenseStarHom
 public import Toolkit.Foundations.Operator.DiscreteFullGroupCStar
 public import Toolkit.Foundations.Operator.DisjointRepresentations
+public import Toolkit.Foundations.Operator.FiniteSections
 public import Toolkit.Foundations.Operator.GaugeUniqueness
 public import Toolkit.Foundations.Operator.HilbertSchmidt
 public import Toolkit.Foundations.Operator.HilbertSumOperators
@@ -60,6 +62,7 @@ public import Toolkit.Foundations.Operator.SchattenInterface
 public import Toolkit.Foundations.Operator.SchurLemma
 public import Toolkit.Foundations.Operator.SpatialTensorNorm
 public import Toolkit.Foundations.Operator.StarHomLift
+public import Toolkit.Foundations.Operator.TensorDensity
 public import Toolkit.Foundations.Operator.ToeplitzCompression
 public import Toolkit.Foundations.Operator.ToeplitzDenseGenerators
 public import Toolkit.Foundations.Operator.ToeplitzGaugeAction

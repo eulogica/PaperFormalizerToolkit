@@ -5,6 +5,7 @@ public import Toolkit.Foundations.Operator.NuclearTensorNorm
 public import Toolkit.Staging.CStarTensorNorms.NonNuclear
 public import Papers.DixmierSpectra260926319v2.Certificate.PublishedDiscreteAmenability
 public import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointHaarRetraction
+public import Papers.DixmierSpectra260926319v2.Certificate.ReducedRegularGroupUnitary
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
 
 /-!
@@ -34,22 +35,6 @@ variable (Γ : Type u) [Group Γ]
 local notation "H" => CrossedPointL2 Γ
 local notation "Op" => CrossedPointL2 Γ →L[ℂ] CrossedPointL2 Γ
 local notation "G" => ReducedRegularGroupAlgebra Γ
-
-/-- The unitaries of the regular representation, as elements of the reduced group algebra. -/
-noncomputable def reducedRegularGroupUnitary : Γ →* unitary G where
-  toFun g := ⟨⟨reducedRegularGroupOperator Γ g,
-    StarSubalgebra.le_topologicalClosure _ (StarAlgebra.subset_adjoin ℂ _ ⟨g, rfl⟩)⟩, by
-      let u : unitary Op := Unitary.linearIsometryEquiv.symm (regularPointLeftShift Γ g)
-      exact ⟨Subtype.ext u.2.1, Subtype.ext u.2.2⟩⟩
-  map_one' := by
-    refine Subtype.ext (Subtype.ext (ContinuousLinearMap.ext fun v ↦ ?_))
-    exact congrArg (fun e : H ≃ₗᵢ[ℂ] H ↦ e v) (map_one (regularPointLeftShift Γ))
-  map_mul' g h := by
-    refine Subtype.ext (Subtype.ext (ContinuousLinearMap.ext fun v ↦ ?_))
-    exact congrArg (fun e : H ≃ₗᵢ[ℂ] H ↦ e v) (map_mul (regularPointLeftShift Γ) g h)
-
-lemma reducedRegularGroupUnitary_val (g : Γ) :
-    (reducedRegularGroupUnitary Γ g : G).val = reducedRegularGroupOperator Γ g := rfl
 
 variable {Γ}
 

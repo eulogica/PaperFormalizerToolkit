@@ -5,6 +5,8 @@ import Papers.DixmierSpectra260926319v2.Certificate.Published
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedExactnessInputs
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedHaarRetraction
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedReducedGroupNuclearity
+import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedSimplicity
+import Papers.DixmierSpectra260926319v2.Certificate.RegularDiscreteGroupExactness
 
 /-! Print the axioms behind the published results that the paper uses. Those proved in this
 repository depend on the three axioms of Lean's logic only. -/
@@ -59,3 +61,5 @@ repository depend on the three axioms of Lean's logic only. -/
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_2_exact_of_nuclear
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.lance1973_theorem_4_2_amenable_of_reduced_nuclear
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.brownOzawa2008_exercise_4_1_4_invariantProbabilityExpectation
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences

@@ -11,9 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Pos
 /-!
 # Positivity of matrices of operators
 
-A matrix T of operators on a Hilbert space H acts on the direct sum Hⁿ. The matrix is positive if
-and only if all sums Σ ⟨ξ_i, T_ij ξ_j⟩ are nonnegative. The proof uses the general fact that an
-injective *-homomorphism of C*-algebras reflects positivity. -/
+A matrix T of operators on a Hilbert space H acts on the direct sum of copies of H. The matrix is
+positive if and only if all sums Σ ⟨ξ_i, T_ij ξ_j⟩ are nonnegative. The proof uses the general fact
+that an injective *-homomorphism of C*-algebras reflects positivity. -/
 
 @[expose] public section
 
@@ -34,36 +34,38 @@ theorem nonneg_of_injective_apply_nonneg {A E : Type*} [NonUnitalCStarAlgebra A]
     exact f.map_cfcₙ (·⁺ : ℝ → ℝ) a hg.continuousOn (by simp) (map_continuous f) hsa hfa
   exact (CFC.posPart_eq_self a).mp (hf (hMap.trans ((CFC.posPart_eq_self (f a)).mpr ha)))
 
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {n : ℕ}
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  {n : Type*} [Fintype n]
 
-/-- [The action of a matrix of operators on the direct sum Hⁿ](goal). -/
-noncomputable def matrixOperatorFun (T : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H)) :
-    PiLp 2 (fun _ : Fin n ↦ H) →L[ℂ] PiLp 2 (fun _ : Fin n ↦ H) :=
-  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin n ↦ H)).symm.toContinuousLinearMap ∘L
+/-- [The action of a matrix of operators on the direct sum of copies of H](goal). -/
+noncomputable def matrixOperatorFun (T : CStarMatrix (n) (n) (H →L[ℂ] H)) :
+    PiLp 2 (fun _ : n ↦ H) →L[ℂ] PiLp 2 (fun _ : n ↦ H) :=
+  (PiLp.continuousLinearEquiv 2 ℂ (fun _ : n ↦ H)).symm.toContinuousLinearMap ∘L
     (ContinuousLinearMap.pi fun i ↦ ∑ j, T i j ∘L ContinuousLinearMap.proj j) ∘L
-      (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin n ↦ H)).toContinuousLinearMap
+      (PiLp.continuousLinearEquiv 2 ℂ (fun _ : n ↦ H)).toContinuousLinearMap
 
 omit [CompleteSpace H] in
-lemma matrixOperatorFun_apply (T : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H))
-    (ξ : PiLp 2 (fun _ : Fin n ↦ H)) (i : Fin n) :
+lemma matrixOperatorFun_apply (T : CStarMatrix (n) (n) (H →L[ℂ] H))
+    (ξ : PiLp 2 (fun _ : n ↦ H)) (i : n) :
     matrixOperatorFun T ξ i = ∑ j, T i j (ξ j) := by
   change (∑ j, T i j ∘L ContinuousLinearMap.proj j :
-    (Fin n → H) →L[ℂ] H) (PiLp.continuousLinearEquiv 2 ℂ (fun _ : Fin n ↦ H) ξ) = _
+    (n → H) →L[ℂ] H) (PiLp.continuousLinearEquiv 2 ℂ (fun _ : n ↦ H) ξ) = _
   rw [sum_apply]
   rfl
 
 omit [CompleteSpace H] in
 /-- [The inner product given by a matrix of operators](goal). -/
-lemma inner_matrixOperatorFun (T : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H))
-    (ξ η : PiLp 2 (fun _ : Fin n ↦ H)) :
+lemma inner_matrixOperatorFun (T : CStarMatrix (n) (n) (H →L[ℂ] H))
+    (ξ η : PiLp 2 (fun _ : n ↦ H)) :
     ⟪ξ, matrixOperatorFun T η⟫_ℂ = ∑ i, ∑ j, ⟪ξ i, T i j (η j)⟫_ℂ := by
   rw [PiLp.inner_apply]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [matrixOperatorFun_apply, inner_sum]
 
 variable (H n) in
-/-- [The representation of the C*-algebra of matrices of operators on the direct sum Hⁿ](goal). -/
-noncomputable def matrixOperator : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H) →⋆ₙₐ[ℂ]
-    (PiLp 2 (fun _ : Fin n ↦ H) →L[ℂ] PiLp 2 (fun _ : Fin n ↦ H)) where
+/-- [The representation of the C*-algebra of matrices of operators on the direct sum of copies of
+H](goal). -/
+noncomputable def matrixOperator : CStarMatrix (n) (n) (H →L[ℂ] H) →⋆ₙₐ[ℂ]
+    (PiLp 2 (fun _ : n ↦ H) →L[ℂ] PiLp 2 (fun _ : n ↦ H)) where
   toFun := matrixOperatorFun
   map_smul' c T := by
     ext ξ i
@@ -100,13 +102,14 @@ noncomputable def matrixOperator : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H) �
       ContinuousLinearMap.adjoint_inner_left]
 
 lemma matrixOperator_injective : Function.Injective (matrixOperator H n) := by
+  classical
   refine fun S T h ↦ CStarMatrix.ext fun i j ↦ ContinuousLinearMap.ext fun x ↦ ?_
-  have h1 := congrArg (fun P : PiLp 2 (fun _ : Fin n ↦ H) →L[ℂ] PiLp 2 (fun _ : Fin n ↦ H) ↦
+  have h1 := congrArg (fun P : PiLp 2 (fun _ : n ↦ H) →L[ℂ] PiLp 2 (fun _ : n ↦ H) ↦
     P (PiLp.single 2 j x) i) h
   change matrixOperatorFun S _ i = matrixOperatorFun T _ i at h1
   rw [matrixOperatorFun_apply, matrixOperatorFun_apply] at h1
-  have h2 (R : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H)) :
-      ∑ k, R i k ((PiLp.single 2 j x : PiLp 2 (fun _ : Fin n ↦ H)) k) = R i j x := by
+  have h2 (R : CStarMatrix (n) (n) (H →L[ℂ] H)) :
+      ∑ k, R i k ((PiLp.single 2 j x : PiLp 2 (fun _ : n ↦ H)) k) = R i j x := by
     rw [Finset.sum_eq_single j]
     · simp
     · intro k _ hk
@@ -117,9 +120,9 @@ lemma matrixOperator_injective : Function.Injective (matrixOperator H n) := by
 /-- **Positive matrices of operators**: [a matrix T of operators on H is positive if and only if all
 sums Σ ⟨ξ_i, T_ij ξ_j⟩ are nonnegative](goal). -/
 theorem nonneg_iff_inner_nonneg [PartialOrder (H →L[ℂ] H)] [StarOrderedRing (H →L[ℂ] H)]
-    (T : CStarMatrix (Fin n) (Fin n) (H →L[ℂ] H)) :
-    0 ≤ T ↔ ∀ ξ : Fin n → H, 0 ≤ ∑ i, ∑ j, ⟪ξ i, T i j (ξ j)⟫_ℂ := by
-  have h1 : 0 ≤ matrixOperator H n T ↔ ∀ ξ : Fin n → H, 0 ≤ ∑ i, ∑ j, ⟪ξ i, T i j (ξ j)⟫_ℂ := by
+    (T : CStarMatrix (n) (n) (H →L[ℂ] H)) :
+    0 ≤ T ↔ ∀ ξ : n → H, 0 ≤ ∑ i, ∑ j, ⟪ξ i, T i j (ξ j)⟫_ℂ := by
+  have h1 : 0 ≤ matrixOperator H n T ↔ ∀ ξ : n → H, 0 ≤ ∑ i, ∑ j, ⟪ξ i, T i j (ξ j)⟫_ℂ := by
     rw [ContinuousLinearMap.nonneg_iff_isPositive]
     constructor
     · intro h ξ
