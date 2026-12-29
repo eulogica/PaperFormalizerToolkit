@@ -28,24 +28,20 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
 -- @node: lem:exact-halves-in-g-r-0
-/-- Assume [the family of valued groups satisfies Niemiec's
-characterization](hyp:niemiecCharacterization_of_gate)
-and [Niemiec's extension property](hyp:niemiecExtensionProperty_of_gate). For
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an element of finite additive order in the characterized exponent-zero group](hyp:ha),
 [there is an element of finite additive order in the same group whose double is the
 original element and whose value is half the original value](goal). -/
 lemma exactHalvesAnchor
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ExactHalvesDiameterParameter r)
-    (a : rootGroup U v niemiecCharacterization_of_gate r)
+    (a : rootGroup U v hfamily r)
       -- @realizes a(element of the characterized exponent-zero universal group)
     (ha : IsOfFinAddOrder a) : -- @realizes a(finite order, including zero)
-    ∃ b : rootGroup U v niemiecCharacterization_of_gate r,
+    ∃ b : rootGroup U v hfamily r,
       -- @realizes b(finite-order exact half in the same characterized group)
       IsOfFinAddOrder b ∧ 2 • b = a ∧ v r 0 b = v r 0 a / 2 :=
-  exactHalves U v niemiecCharacterization_of_gate niemiecExtensionProperty_of_gate r hr a ha
+  exactHalves U v hfamily r hr a ha
 
 end Papers.NiemiecUniversalGroups260925151v1

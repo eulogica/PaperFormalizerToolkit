@@ -1,6 +1,7 @@
 module
 
 public import Papers.NiemiecUniversalGroups260925151v1.T2
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExtensionTheorem
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeAmalgamation
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.LevyLimits
 public import Mathlib.Data.ZMod.QuotientGroup
@@ -18,8 +19,7 @@ open scoped ENNReal
 variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext).
+/-- Assume that [the family is identified by Niemiec's characterization](hyp:hchar).
 For [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr) and an exponent N
 [equal to zero or at least two](hyp:hN), if [a finite normed group belongs to the
 corresponding valued class](hyp:hB) and [a homomorphism from one of its subgroups
@@ -28,7 +28,6 @@ homomorphism from the whole finite group into the corresponding member of the fa
 -- @node: finite_isometric_extension
 lemma finite_isometric_extension
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     (B : Type u) [AddCommGroup B] [Finite B] (q : AddGroupNorm B)
@@ -41,7 +40,7 @@ lemma finite_isometric_extension
   have hcompact : ExtensionCompactRangeHom q (v r N) K f :=
     ⟨hf.continuous, (Set.finite_range f).isCompact.closure⟩
   obtain ⟨ψ, _, hfix, hψ⟩ :=
-    (hext r hr N hN B q hB K f hclosed hcompact).2.2 hf
+    (niemiecExtensionProperty_holds U v hchar r hr N hN B q hB K f hclosed hcompact).2.2 hf
   exact ⟨ψ, hψ, hfix⟩
 
 /-- If [an additive commutative group is finite and is annihilated by N whenever N is
@@ -60,8 +59,7 @@ lemma averagedPowerNorm_inValuedClass
   intro hr x
   exact averagedPowerNorm_bounded p m (hb hr) x
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext),
+/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar),
 [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr), and an exponent N
 [equal to zero or at least two](hyp:hN). If [A is finite and annihilated by N when N
 is at least two](hyp:hA), [its norm is bounded by one when r equals one](hyp:hb), and
@@ -71,7 +69,6 @@ member which agrees with the original homomorphism on every constant vector](goa
 -- @node: averagedPower_isometric_realization
 lemma averagedPower_isometric_realization
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     {A : Type u} [AddCommGroup A] (hA : FiniteAbelianClass A N)
@@ -100,7 +97,7 @@ lemma averagedPower_isometric_realization
         rw [show Δ (e.symm x) = x.val from congrArg Subtype.val (e.apply_symm_apply x),
           show Δ (e.symm y) = y.val from congrArg Subtype.val (e.apply_symm_apply y)]
         rfl
-  obtain ⟨ψ, hψ, hfix⟩ := finite_isometric_extension U v hchar hext r hr N hN
+  obtain ⟨ψ, hψ, hfix⟩ := finite_isometric_extension U v hchar r hr N hN
     (Fin (m : ℕ) → A) (averagedPowerNorm p m)
     (averagedPowerNorm_inValuedClass hA p m hb) Δ.range fK hfK
   refine ⟨ψ, hψ, fun a ↦ ?_⟩
@@ -108,8 +105,7 @@ lemma averagedPower_isometric_realization
   change ψ (Δ a) = f (e.symm (e a)) at ha
   exact ha.trans (congrArg f (e.symm_apply_apply a))
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext),
+/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar),
 [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr), and an exponent N
 [equal to zero or at least two](hyp:hN). If [A is finite and annihilated by N when N
 is at least two](hyp:hA), [its norm is bounded by one when r equals one](hyp:hb), and
@@ -119,7 +115,6 @@ m-fold power, with every constant vector mapped to its prescribed image](goal). 
 -- @node: averagedPower_finite_subgroup_realization
 lemma averagedPower_finite_subgroup_realization
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     {A : Type u} [AddCommGroup A] (hA : FiniteAbelianClass A N)
@@ -130,7 +125,7 @@ lemma averagedPower_finite_subgroup_realization
         Isometry e ∧ ∀ a, (e (fun _ ↦ a) : WithValue (U r N) (v r N)) = f a := by
   classical
   have : Finite A := hA.finite
-  obtain ⟨ψ, hψ, hfix⟩ := averagedPower_isometric_realization U v hchar hext r hr N hN
+  obtain ⟨ψ, hψ, hfix⟩ := averagedPower_isometric_realization U v hchar r hr N hN
     hA p m hb f hf
   let e := AddMonoidHom.ofInjective hψ.injective
   have : Finite (WithValue (Fin (m : ℕ) → A) (averagedPowerNorm p m)) :=
@@ -147,8 +142,7 @@ lemma finite_value_positive_bound {A : Type u} [AddCommGroup A] [Finite A]
   refine ⟨max 1 M, lt_of_lt_of_le zero_lt_one (le_max_left _ _), fun a ↦ ?_⟩
   exact (hM (Set.mem_range_self a)).trans (le_max_right _ _)
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext),
+/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar),
 [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr), and an exponent N
 [equal to zero or at least two](hyp:hN). If [A is finite and annihilated by N when N
 is at least two](hyp:hA), [its norm is bounded by one when r equals one](hyp:hb), and
@@ -160,7 +154,6 @@ normalized Hamming distance](goal). -/
 -- @node: exists_finite_levy_step
 lemma exists_finite_levy_step
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     {A : Type u} [AddCommGroup A] (hA : FiniteAbelianClass A N)
@@ -175,7 +168,7 @@ lemma exists_finite_levy_step
   obtain ⟨D, hD, hpD⟩ := finite_value_positive_bound p
   obtain ⟨m, hm⟩ := exists_levy_power_dimension D hD n
   obtain ⟨K, hK, e, he, hfix⟩ :=
-    averagedPower_finite_subgroup_realization U v hchar hext r hr N hN hA p m hb f hf
+    averagedPower_finite_subgroup_realization U v hchar r hr N hN hA p m hb f hf
   refine ⟨K, m, D, hK, hD, hm, e, he, hfix, fun x y ↦ ?_⟩
   rw [he.dist_eq, valueMetric_dist]
   exact averagedPowerNorm_hamming_bound p m D hpD x y
@@ -194,8 +187,7 @@ lemma finite_adjoin_finiteOrder {G : Type u} [AddCommGroup G]
   obtain ⟨y, hy, z, hz, hsum⟩ := AddSubgroup.mem_sup.mp x.property
   exact ⟨(⟨y, hy⟩, ⟨z, hz⟩), Subtype.ext hsum⟩
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext),
+/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar),
 [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr), and an exponent N
 [equal to zero or at least two](hyp:hN). If [N annihilates the ambient group whenever N
 is at least two](hyp:hann), [the ambient norm is bounded by one when r equals one](hyp:hb),
@@ -207,7 +199,6 @@ normalized Hamming distance](goal). -/
 -- @node: exists_finite_levy_enlargement
 lemma exists_finite_levy_enlargement
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     (hann : 2 ≤ N → ∀ x : WithValue (U r N) (v r N), N • x = 0)
@@ -236,7 +227,7 @@ lemma exists_finite_levy_enlargement
     rw [valueMetric_dist, valueMetric_dist]
     rfl
   obtain ⟨K, m, D, hK, hD, hm, e, _, hfix, hdist⟩ :=
-    exists_finite_levy_step U v hchar hext r hr N hN hA p
+    exists_finite_levy_step U v hchar r hr N hN hA p
       (fun hr x ↦ hb hr x.val) f hf n
   have hAK : A ≤ K := by
     intro x hx
@@ -247,8 +238,7 @@ lemma exists_finite_levy_enlargement
   exact ⟨K, m, D, hK, le_sup_left.trans hAK,
     hAK (AddSubgroup.mem_sup_right (AddSubgroup.mem_zmultiples a)), hD, hm, e, hfix, hdist⟩
 
-/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar) and [has Niemiec's
-extension property](hyp:hext),
+/-- Assume [the family is identified by Niemiec's characterization](hyp:hchar),
 [a diameter parameter r](hyp:r) [equal to one or infinity](hyp:hr), and an exponent N
 [equal to zero or at least two](hyp:hN). Suppose [N annihilates the ambient group when
 N is at least two](hyp:hann), [the norm is bounded by one when r equals one](hyp:hb),
@@ -262,7 +252,6 @@ by D squared at least the stage index](goal). -/
 -- @node: exists_finite_levy_chain
 lemma exists_finite_levy_chain
     (hchar : niemiecCharacterization U v)
-    (hext : niemiecExtensionProperty U v hchar)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r)
     (N : ℕ) (hN : ValidExponentParameter N)
     (hann : 2 ≤ N → ∀ x : WithValue (U r N) (v r N), N • x = 0)
@@ -289,7 +278,7 @@ lemma exists_finite_levy_chain
               D * normalizedHammingDist ↥(H.val ⊔ AddSubgroup.zmultiples (a n)) m x y := by
     have : Finite H.val := H.property
     obtain ⟨K, m, D, hK, hHK, haK, hD, hm, e, hfix, hdist⟩ :=
-      exists_finite_levy_enlargement U v hchar hext r hr N hN hann hb H.val (a n) (ha n) n
+      exists_finite_levy_enlargement U v hchar r hr N hN hann hb H.val (a n) (ha n) n
     exact ⟨⟨K, hK⟩, hHK, haK, m, D, hD, hm, e, hfix, hdist⟩
   let step (n : ℕ) (H : S) : S := Classical.choose (hstep n H)
   have hspec (n : ℕ) (H : S) := Classical.choose_spec (hstep n H)

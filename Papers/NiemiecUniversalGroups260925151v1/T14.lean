@@ -99,27 +99,24 @@ lemma generators_residual_of_dyadicRoots
   exact ⟨m • x, hm, AddSubgroup.zsmul_mem _ (AddSubgroup.mem_zmultiples x) m⟩
 
 -- @node: thm:g-r-0-is-generically-monothetic
-/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate) and
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate).
-For [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr),
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
+[a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr),
 [the elements whose integer multiples
 are dense in the exponent-zero family member form a residual set](goal). -/
 theorem niemiecGenericallyMonothetic
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ExactHalvesDiameterParameter r) :
-    topologicalGenerators (rootGroup U v niemiecCharacterization_of_gate r) ∈
-      residual (rootGroup U v niemiecCharacterization_of_gate r) := by
+    topologicalGenerators (rootGroup U v hfamily r) ∈
+      residual (rootGroup U v hfamily r) := by
   obtain ⟨A, _, p, hs, ⟨e, he⟩, _⟩ :=
-    niemiecCharacterization_of_gate r hr 0 (Or.inl rfl)
+    hfamily r hr 0 (Or.inl rfl)
   have hclass : ValuedGroupClassZero A p r := by
     simpa only [InValuedClass, show ¬ 2 ≤ (0 : ℕ) by omega, ↓reduceDIte]
       using hs.1.2
   have : SeparableSpace (WithValue A p) := hclass.separable.separable
-  have : SeparableSpace (rootGroup U v niemiecCharacterization_of_gate r) :=
+  have : SeparableSpace (rootGroup U v hfamily r) :=
     e.surjective.denseRange.separableSpace he.continuous
-  have hd : Dense {x : rootGroup U v niemiecCharacterization_of_gate r |
+  have hd : Dense {x : rootGroup U v hfamily r |
       IsOfFinAddOrder x} := by
     apply (e.surjective.denseRange.dense_image he.continuous (hs.2.2.2 rfl)).mono
     rintro _ ⟨x, hx, rfl⟩
@@ -129,7 +126,7 @@ theorem niemiecGenericallyMonothetic
   apply generators_residual_of_dyadicRoots hd
   intro n a ha
   obtain ⟨t, _, ht, hnorm⟩ := dyadicRoots U v
-    niemiecCharacterization_of_gate niemiecExtensionProperty_of_gate r hr n a ha
+    hfamily r hr n a ha
   exact ⟨t, ht, hnorm⟩
 
 end Papers.NiemiecUniversalGroups260925151v1

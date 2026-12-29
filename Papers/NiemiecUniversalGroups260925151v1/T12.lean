@@ -23,26 +23,22 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
 -- @node: thm:extremely-amenable-through-strongly-exotic
-/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate) and
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate).
-For [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
+[a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent equal to zero or at least two](hyp:hN), [the corresponding valued family member
 is exotic, whirly amenable, and extremely amenable](goal). -/
 theorem niemiecExoticWhirlyAndExtremelyAmenable
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     Exotic.{u, v} (WithValue (U r N) (v r N)) ∧
       WhirlyAmenable.{u, v} (WithValue (U r N) (v r N)) ∧
         ExtremelyAmenable.{u, v} (WithValue (U r N) (v r N)) := by
   let G := WithValue (U r N) (v r N)
   have : IsTopologicalAddGroup G := SeminormedAddCommGroup.toIsTopologicalAddGroup
-  have hs := niemiecStronglyExotic U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr N hN
+  have hs := niemiecStronglyExotic U v hfamily r hr N hN
   have he : Exotic.{u, v} G := exoticWhirlyImplications_holds.1 G hs
   have ha : Amenable.{u, v} G := amenable_of_denseFiniteOrder G
-    (universalFamily_denseFiniteOrder U v niemiecCharacterization_of_gate r hr N hN)
+    (universalFamily_denseFiniteOrder U v hfamily r hr N hN)
   have hw : WhirlyAmenable.{u, v} G := exoticWhirlyImplications_holds.2 G ha he
   exact ⟨he, hw, hw.extremelyAmenable⟩
 

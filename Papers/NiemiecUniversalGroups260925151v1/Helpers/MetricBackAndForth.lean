@@ -36,7 +36,8 @@ lemma IsKatetov.nonneg {ι Y : Type u} [MetricSpace Y] {a : ι → Y} {f : ι �
 
 /-- The metric space obtained from [a metric space](hyp:A) by adding [a point with given positive
 distances](hyp:hf,hpos), as [a metric on the type with one more element](goal). -/
-@[instance_reducible] noncomputable def pointExtensionMetric {A : Type u} [MetricSpace A] (f : A → ℝ)
+@[instance_reducible]
+noncomputable def pointExtensionMetric {A : Type u} [MetricSpace A] (f : A → ℝ)
     (hf : IsKatetov (fun a : A ↦ a) f) (hpos : ∀ a, 0 < f a) : MetricSpace (Option A) where
   dist x y := match x, y with
     | none, none => 0
@@ -283,8 +284,9 @@ lemma IsKatetov.exists_extension {r : ℝ≥0∞} (hX1 : r = 1 → ∀ x x' : X,
       rw [hF₀a, min_eq_right (hf1 hr j)]
   · exact ⟨F₀, hF₀, hF₀a, hF₀pos, fun h ↦ absurd h hr⟩
 
-/-- If in [a complete metric space](hyp:hX1) [possible positive distances to finitely many points are
-attained approximately](hyp:happ), then [the space has the one-point extension property](goal). -/
+/-- If in [a complete metric space](hyp:hX1) [possible positive distances to finitely many points
+are attained approximately](hyp:happ), then [the space has the one-point extension
+property](goal). -/
 theorem hasPointExtension_of_approximate {r : ℝ≥0∞} [CompleteSpace X] [Nonempty X]
     (happ : ∀ (ι : Type u) [Finite ι] [Nonempty ι] (a : ι → X) (f : ι → ℝ), IsKatetov a f →
       (∀ i, 0 < f i) → (r = 1 → ∀ i, f i ≤ 1) → ∀ ε > 0, ∃ x, ∀ i, |dist x (a i) - f i| ≤ ε) :

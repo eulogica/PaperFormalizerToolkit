@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.NiemiecCharacterization
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AmalgamationProof
 public import Papers.NiemiecUniversalGroups260925151v1.T3
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Amalgamation
@@ -28,19 +29,14 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
 -- @node: thm:generic-metric-completion-is-isomorphic-to-niemiecs-universal-group
-/-- For a family of abelian groups with group norms, assume
-[Niemiec's characterization of the family](hyp:niemiecCharacterization_of_gate) and
-[Niemiec's characterization by approximate
-extension](hyp:niemiecApproximateCharacterization_of_gate). For
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the invariant values on the designated countable group whose completions are isometrically
 isomorphic as groups to the corresponding Niemiec group form a dense set and contain a
 countable intersection of dense open sets](goal). -/
 theorem genericCompletionIsNiemiec
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecApproximateCharacterization_of_gate :
-      niemiecApproximateCharacterization U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     Dense (NiemiecCompletionValues U v r N) ∧
       NiemiecCompletionValues U v r N ∈ residual (invariantValues (gammaFraisse N) r) :=
@@ -75,7 +71,7 @@ theorem genericCompletionIsNiemiec
         change Dense {x : WithValue G p | IsOfFinAddOrder x}
         rw [heq]
         exact dense_univ
-      obtain ⟨F⟩ := niemiecApproximateCharacterization_of_gate r hr N hN
+      obtain ⟨F⟩ := niemiecApproximateCharacterization_holds U v hfamily r hr N hN
         (codeValues lam.val) (admissibleValues_codeValues lam.val) G p inferInstance
         hc hq hext hden
       let E := transportedCompletionEquiv e lam.val

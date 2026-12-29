@@ -163,7 +163,8 @@ theorem universalGroupSpecification_of_extension (hN : ValidExponentParameter N)
     fun K L hK _ f hf ↦ hE.exists_automorphism hX ht K L hK f hf, fun _ ↦ ht⟩
   have : Finite (WithValue H q) := hH
   let e : PUnit.{u + 1} →+ WithValue H q := AddMonoidHom.mk' (fun _ ↦ 0) fun _ _ ↦ (add_zero _).symm
-  let e' : PUnit.{u + 1} →+ WithValue X p := AddMonoidHom.mk' (fun _ ↦ 0) fun _ _ ↦ (add_zero _).symm
+  let e' : PUnit.{u + 1} →+ WithValue X p :=
+    AddMonoidHom.mk' (fun _ ↦ 0) fun _ _ ↦ (add_zero _).symm
   obtain ⟨ψ, hψ, -⟩ := hE (WithValue H q) ((inValuedClass_iff q r hN).mp hq) PUnit e e'
     fun _ ↦ (norm_zero (E := WithValue H q)).trans (norm_zero (E := WithValue X p)).symm
   exact ⟨ψ, AddMonoidHomClass.isometry_of_norm ψ hψ⟩

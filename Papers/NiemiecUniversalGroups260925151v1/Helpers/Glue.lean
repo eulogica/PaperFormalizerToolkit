@@ -264,7 +264,8 @@ theorem exists_class_amalgam {r r₁ r₂ : ℝ≥0∞} {N : ℕ} {D₁ D₂ : T
       (∀ y, ‖w₂ y‖ = ‖y‖) ∧ (∀ z, ∃ x y, w₁ x + w₂ y = z) ∧
       ∀ e, ‖w₁ (α e) - w₂ (β e)‖ ≤ γ e := by
   let g := glueSeminorm (normAddGroupSeminorm D₁) (normAddGroupSeminorm D₂) γ α β
-  obtain ⟨t, ht⟩ : ∃ t : AddGroupSeminorm (D₁ × D₂), ∀ z, t z = if r = 1 then min 1 (g z) else g z := by
+  obtain ⟨t, ht⟩ : ∃ t : AddGroupSeminorm (D₁ × D₂),
+      ∀ z, t z = if r = 1 then min 1 (g z) else g z := by
     by_cases hr : r = 1
     · exact ⟨truncSeminorm g 1 zero_le_one, fun z ↦ by rw [if_pos hr, truncSeminorm_apply]⟩
     · exact ⟨g, fun z ↦ by rw [if_neg hr]⟩

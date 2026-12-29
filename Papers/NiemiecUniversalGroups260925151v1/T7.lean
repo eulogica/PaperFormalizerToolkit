@@ -1,5 +1,7 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.NiemiecCharacterization
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.GenericAmenability
 public import Papers.NiemiecUniversalGroups260925151v1.T5
 public import Papers.NiemiecUniversalGroups260925151v1.T6
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AlgebraFacts
@@ -24,20 +26,13 @@ variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
 -- @node: thm:extreme-amenability-of-g-r-n
-/-- For a family of abelian groups with group norms, assume
-[Niemiec's characterization of the family](hyp:niemiecCharacterization_of_gate),
-[Niemiec's characterization by approximate
-extension](hyp:niemiecApproximateCharacterization_of_gate), and
-[the generic extreme-amenability criterion](hyp:genericExtremeAmenabilityCriterion_of_gate). For
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the corresponding normed group is extremely amenable: every continuous action on a
 nonempty compact Hausdorff space has a point fixed by the whole group](goal). -/
 theorem niemiecExtremelyAmenable
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecApproximateCharacterization_of_gate :
-      niemiecApproximateCharacterization U v niemiecCharacterization_of_gate)
-    (genericExtremeAmenabilityCriterion_of_gate : genericExtremeAmenabilityCriterion.{u, v})
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     ExtremelyAmenable.{u, v} (WithValue (U r N) (v r N)) := by
   classical
@@ -77,9 +72,9 @@ theorem niemiecExtremelyAmenable
           exact hu ⟨n, hn, by simpa using h⟩
         · exact Or.inr ⟨by simpa only [AddMonoid.ExponentExists, Nat.one_le_iff_ne_zero,
             Nat.pos_iff_ne_zero] using he, hc⟩
-      exact genericBoundedCompletionExtremelyAmenable genericExtremeAmenabilityCriterion_of_gate
+      exact genericBoundedCompletionExtremelyAmenable
         G hcount hb
-    · exact genericExtremeAmenabilityCriterion_of_gate G hcount hexp
+    · exact genericExtremeAmenabilityCriterion_holds.{u, v} G hcount hexp
   let h := invariantValueHomeomorph e r
   let S := h.symm ⁻¹' ExtremelyAmenableCompletionValues.{u, v} G r
   have hS : S = h '' ExtremelyAmenableCompletionValues.{u, v} G r := by
@@ -98,7 +93,7 @@ theorem niemiecExtremelyAmenable
   have : PolishSpace (invariantValues (gammaFraisse N) r) := invariantValues_polish _ _
   have : Nonempty (invariantValues (gammaFraisse N) r) := invariantValues_nonempty _ _
   obtain ⟨_, hniemiec⟩ := genericCompletionIsNiemiec U v
-    niemiecCharacterization_of_gate niemiecApproximateCharacterization_of_gate
+    hfamily
     r hr N hN
   obtain ⟨lam, hlam, hlamS⟩ := (dense_of_mem_residual (Filter.inter_mem hniemiec hres)).nonempty
   obtain ⟨j, hj⟩ := hlam

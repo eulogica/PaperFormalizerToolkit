@@ -131,9 +131,7 @@ lemma finiteUniform_hamming_gaussian
     (hamming_uniform_productLaw A) (uniformOn Set.univ) m n f hf hmap D hD hdist hdim ε hε
 
 -- @node: thm:niemiec-groups-are-levy
-/-- For a family of abelian groups with group norms, assume
-[Niemiec's existence and uniqueness characterization](hyp:niemiecCharacterization_of_gate) and
-[his extension property for homomorphisms](hyp:niemiecExtensionProperty_of_gate). For
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent parameter](hyp:N) [equal to zero or at least two](hyp:hN),
 [the corresponding normed group is a Polish topological group with an invariant metric
@@ -141,15 +139,13 @@ and an increasing sequence of compact subgroups with dense union whose normalize
 measures concentrate: neighborhoods of any fixed positive radius around measurable sets
 of probability at least one half have probabilities tending to one](goal). -/
 theorem niemiecLevy
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     LevyGroup (WithValue (U r N) (v r N)) := by
   classical
   let G := WithValue (U r N) (v r N)
   obtain ⟨A₀, _, p₀, hs, ⟨e₀, he₀⟩, _⟩ :=
-    niemiecCharacterization_of_gate r hr N hN
+    hfamily r hr N hN
   have hz : ValuedGroupClassZero A₀ p₀ r := by
     have hc := hs.1.2
     unfold InValuedClass at hc
@@ -169,9 +165,9 @@ theorem niemiecLevy
     rw [hval]
     exact hz.bounded hr₁ a
   have hann : 2 ≤ N → ∀ x : G, N • x = 0 :=
-    fun hNN x ↦ universalFamily_annihilates U v niemiecCharacterization_of_gate r hr N hNN x
+    fun hNN x ↦ universalFamily_annihilates U v hfamily r hr N hNN x
   have hd : Dense {x : G | IsOfFinAddOrder x} :=
-    universalFamily_denseFiniteOrder U v niemiecCharacterization_of_gate r hr N hN
+    universalFamily_denseFiniteOrder U v hfamily r hr N hN
   let T := {x : G // IsOfFinAddOrder x}
   have : Nonempty T := ⟨⟨0, by simp⟩⟩
   obtain ⟨a₀, ha₀⟩ := TopologicalSpace.exists_dense_seq T
@@ -179,8 +175,7 @@ theorem niemiecLevy
   have ha : ∀ n, IsOfFinAddOrder (a n) := fun n ↦ (a₀ n).property
   have hda : DenseRange a := hd.denseRange_val.comp ha₀ continuous_subtype_val
   obtain ⟨K, hK₀, hKfin, hKmono, hKdense, hstep⟩ := exists_finite_levy_chain U v
-    niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr N hN hann hb a ha hda
+    hfamily r hr N hN hann hb a ha hda
   have hfin (n : ℕ) : Finite (K n) := hKfin n
   let μ (n : ℕ) : @Measure (K n) (borel (K n)) :=
     @uniformOn (K n) (borel (K n)) Set.univ

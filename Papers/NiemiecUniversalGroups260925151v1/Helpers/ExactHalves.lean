@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExtensionTheorem
 public import Papers.NiemiecUniversalGroups260925151v1.T1
 public import Papers.NiemiecUniversalGroups260925151v1.T2
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.HalfExtension
@@ -24,22 +25,18 @@ open scoped NNReal ENNReal Topology
 variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
   (v : ∀ r N, AddGroupNorm (U r N))
 
-/-- Assume [the family of valued groups satisfies Niemiec's
-characterization](hyp:niemiecCharacterization_of_gate)
-and [Niemiec's extension property](hyp:niemiecExtensionProperty_of_gate). For
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
 [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an element of finite additive order in the characterized exponent-zero group](hyp:ha),
 [there is an element of finite additive order in the same group whose double is the
 original element and whose value is half the original value](goal). -/
 lemma exactHalves
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ExactHalvesDiameterParameter r)
-    (a : rootGroup U v niemiecCharacterization_of_gate r)
+    (a : rootGroup U v hfamily r)
       -- @realizes a(element of the characterized exponent-zero universal group)
     (ha : IsOfFinAddOrder a) : -- @realizes a(finite order, including zero)
-    ∃ b : rootGroup U v niemiecCharacterization_of_gate r,
+    ∃ b : rootGroup U v hfamily r,
       -- @realizes b(finite-order exact half in the same characterized group)
       IsOfFinAddOrder b ∧ 2 • b = a ∧ v r 0 b = v r 0 a / 2 :=
       by
@@ -52,7 +49,7 @@ lemma exactHalves
   have hvbound : r = 1 → ∀ x : U r 0, v r 0 x ≤ 1 := by
     intro hr1 x
     obtain ⟨B, _, pB, hs, ⟨e, he⟩, _⟩ :=
-      niemiecCharacterization_of_gate r hr 0 (Or.inl rfl)
+      hfamily r hr 0 (Or.inl rfl)
     have hb : ValuedGroupClassZero B pB r := by
       simpa only [InValuedClass, show ¬ 2 ≤ (0 : ℕ) by omega, ↓reduceDIte]
         using hs.1.2
@@ -103,7 +100,7 @@ lemma exactHalves
   have hcompact : ExtensionCompactRangeHom q (v r 0) L φ :=
     ⟨hφ.continuous, (Set.finite_range φ).isCompact.closure⟩
   obtain ⟨Φ, _, hΦ, hΦiso⟩ :=
-    (niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl) H q
+    (niemiecExtensionProperty_holds U v hfamily r hr 0 (Or.inl rfl) H q
       (finiteValue_inClassZero q r hqbound) L φ hL hcompact).2.2 hφ
   let t : WithValue H q := halfGenerator aK
   have hfix : Φ (i aK) = a := by

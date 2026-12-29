@@ -102,8 +102,8 @@ lemma exists_approximate_compact_extension (hL : InNormedClass r N L) {f : F →
   constructor <;> linarith [h4.1, h4.2, h5.1, h5.2]
 
 /-- In the same situation, [a homomorphism that preserves the distances up to one
-tolerance](hyp:hε,hψ) can be replaced by [one that preserves them up to a given smaller tolerance and
-is close to it](goal). -/
+tolerance](hyp:hε,hψ) can be replaced by [one that preserves them up to a given smaller tolerance
+and is close to it](goal). -/
 lemma exists_better_compact_extension (hL : InNormedClass r N L) {f : F →+ L} {g : F →+ X}
     (hfg : ∀ c, ‖f c‖ = ‖g c‖) (hg : TotallyBounded (Set.range g)) (ρ : H →+ L) {ε : ℝ}
     (hε : 0 ≤ ε) {ψ : H →+ X} (hψ : ∀ h c, |‖ψ h - g c‖ - ‖ρ h - f c‖| ≤ ε) {δ : ℝ}

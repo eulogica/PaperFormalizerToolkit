@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExtensionTheorem
 public import Papers.NiemiecUniversalGroups260925151v1.T1
 public import Papers.NiemiecUniversalGroups260925151v1.T2
 public import Papers.NiemiecUniversalGroups260925151v1.T10
@@ -100,16 +101,13 @@ lemma universalFamily_annihilates
     _ = 0 := e.map_zero
 
 -- @node: thm:g-r-n-is-strongly-exotic
-/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate) and
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate).
-For [a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
+/-- For [a family of Niemiec's universal valued groups](hyp:hfamily),
+[a diameter parameter](hyp:r) [equal to one or infinity](hyp:hr) and
 [an exponent equal to zero or at least two](hyp:hN), [the corresponding valued family member is
 strongly exotic: every weakly continuous representation by invertible continuous complex linear
 operators on a Hilbert space is trivial](goal). -/
 theorem niemiecStronglyExotic
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
+    (hfamily : niemiecCharacterization U v)
     (r : ℝ≥0∞) (hr : ValidDiameterParameter r) (N : ℕ) (hN : ValidExponentParameter N) :
     StronglyExotic.{u, v} (WithValue (U r N) (v r N)) := by
   classical
@@ -146,7 +144,7 @@ theorem niemiecStronglyExotic
       split_ifs with hNN
       · refine ⟨hclass0, ?_⟩
         have hd : n ∣ N := addOrderOf_dvd_iff_nsmul_eq_zero.mpr
-          (universalFamily_annihilates U v niemiecCharacterization_of_gate r hr N hNN x)
+          (universalFamily_annihilates U v hfamily r hr N hNN x)
         obtain ⟨k, hk⟩ := hd
         intro a
         rw [hk, mul_comm, mul_nsmul, hann]
@@ -167,7 +165,7 @@ theorem niemiecStronglyExotic
       exact (Set.toFinite (K : Set (WithValue A q))).isClosed
     have hf : ExtensionCompactRangeHom q (v r N) K f := by
       exact ⟨continuous_of_discreteTopology, (Set.finite_range f).isCompact.closure⟩
-    obtain ⟨Φ, hΦ, hΦf, _⟩ := (niemiecExtensionProperty_of_gate r hr N hN
+    obtain ⟨Φ, hΦ, hΦf, _⟩ := (niemiecExtensionProperty_holds U v hfamily r hr N hN
       A q hclass K f hK hf).1
     let σ : Multiplicative A →* (H ≃L[ℂ] H) := ρ.comp Φ.toMultiplicative
     have hσ : Continuous (fun a : A ↦
@@ -187,7 +185,7 @@ theorem niemiecStronglyExotic
       simpa only [ei.symm_apply_apply, hθ] using hh
     change ρ (Multiplicative.ofAdd (Φ (i 1))) = 1 at hs
     simpa only [hfix] using hs
-  have hd := universalFamily_denseFiniteOrder U v niemiecCharacterization_of_gate r hr N hN
+  have hd := universalFamily_denseFiniteOrder U v hfamily r hr N hN
   have hall : ∀ x : WithValue (U r N) (v r N),
       ContinuousLinearMapWOT.ofCLM (ρ (Multiplicative.ofAdd x)).toContinuousLinearMap =
       ContinuousLinearMapWOT.ofCLM (1 : H ≃L[ℂ] H).toContinuousLinearMap := by

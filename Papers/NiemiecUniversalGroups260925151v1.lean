@@ -7,6 +7,7 @@ public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AlgebraFacts
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Amalgamation
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.AmalgamationProof
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.BackAndForth
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CircleCharacters
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeAmalgamation
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeBaire
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeExtension
@@ -14,11 +15,13 @@ public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CodeValues
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Codes
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CompactExtension
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Concentration
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.CubeConcentration
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Dynamics
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExactHalves
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.ExtensionTheorem
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.FiniteExtension
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.FiniteExtensionProperty
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.GenericAmenability
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Glue
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.HalfExtension
 public import Papers.NiemiecUniversalGroups260925151v1.Helpers.Implications

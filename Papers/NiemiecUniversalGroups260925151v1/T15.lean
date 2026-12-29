@@ -1,5 +1,6 @@
 module
 
+public import Papers.NiemiecUniversalGroups260925151v1.Helpers.KatetovExtension
 public import Papers.NiemiecUniversalGroups260925151v1.T14
 public import Papers.NiemiecUniversalGroups260925151v1.T8
 public import Papers.NiemiecUniversalGroups260925151v1.T11
@@ -20,25 +21,14 @@ universe u v
 open TopologicalSpace Filter
 open scoped NNReal ENNReal Topology
 
-variable (U : ℝ≥0∞ → ℕ → Type u) [∀ r N, AddCommGroup (U r N)]
-  (v : ∀ r N, AddGroupNorm (U r N))
 variable (Ur : ℝ≥0∞ → Type u) [∀ r, MetricSpace (Ur r)]
 
 -- @node: thm:group-structure-on-urysohn-sphere
-/-- Assume [the Niemiec characterization](hyp:niemiecCharacterization_of_gate),
-[the Niemiec extension property](hyp:niemiecExtensionProperty_of_gate), and
-[the isometry result identifying the exponent-zero family with the specified Urysohn
-spaces](hyp:niemiecUrysohnIsometry_of_gate).
-For [a diameter parameter](hyp:r), if [it equals one or infinity](hyp:hr) and
+/-- For [a diameter parameter](hyp:r), if [it equals one or infinity](hyp:hr) and
 [the designated metric space satisfies the corresponding Urysohn specification](hyp:hUr),
 [that space admits an abelian topological group structure preserving its original metric under
 translation, with a dense cyclic subgroup, the Lévy property, and strong exoticness](goal). -/
 theorem urysohnMonotheticLevyStronglyExotic
-    (niemiecCharacterization_of_gate : niemiecCharacterization U v)
-    (niemiecExtensionProperty_of_gate :
-      niemiecExtensionProperty U v niemiecCharacterization_of_gate)
-    (niemiecUrysohnIsometry_of_gate :
-      niemiecUrysohnIsometry U v Ur niemiecCharacterization_of_gate)
     (r : ℝ≥0∞) (hr : ExactHalvesDiameterParameter r)
     (hUr : UrysohnSpecification Ur r) :
     ∃ grp : AddCommGroup (Ur r),
@@ -47,8 +37,9 @@ theorem urysohnMonotheticLevyStronglyExotic
       (∀ a x y : Ur r, dist (a + x) (a + y) = dist x y) ∧
       Monothetic (Ur r) ∧ LevyGroup (Ur r) ∧ StronglyExotic.{u, v} (Ur r) := by
   classical
+  obtain ⟨U, _, v, hfamily⟩ := exists_niemiecFamily.{u}
   let G := WithValue (U r 0) (v r 0)
-  obtain ⟨e⟩ := niemiecUrysohnIsometry_of_gate r hr hUr
+  obtain ⟨e⟩ := niemiecUrysohnIsometry_holds U v Ur hfamily r hr hUr
   let grp : AddCommGroup (Ur r) := e.symm.toEquiv.addCommGroup
   let := grp
   let f : G ≃+ Ur r := e.symm.toEquiv.addEquiv.symm
@@ -66,8 +57,7 @@ theorem urysohnMonotheticLevyStronglyExotic
         hfc.comp hfic.neg
       exact hc.congr (fun x ↦ by simp)
   have : IsTopologicalAddGroup (Ur r) := htop
-  have hlevy := niemiecLevy U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl)
+  have hlevy := niemiecLevy U v hfamily r hr 0 (Or.inl rfl)
   have hinv : ∀ a x y : Ur r, dist (a + x) (a + y) = dist x y := by
     intro a x y
     rw [← hfi.dist_eq, map_add, map_add]
@@ -75,8 +65,7 @@ theorem urysohnMonotheticLevyStronglyExotic
   have : PolishSpace G := hlevy.polish
   have : CompleteSpace (Ur r) := hUr.2.1
   have : SeparableSpace (Ur r) := hUr.2.2.1
-  have hgen := niemiecGenericallyMonothetic U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr
+  have hgen := niemiecGenericallyMonothetic U v hfamily r hr
   obtain ⟨x, hx⟩ := (dense_of_mem_residual hgen).nonempty
   have hmono : Monothetic (Ur r) := by
     refine ⟨f x, ?_⟩
@@ -85,8 +74,7 @@ theorem urysohnMonotheticLevyStronglyExotic
     obtain ⟨m, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hy
     rw [map_zsmul]
     exact AddSubgroup.zsmul_mem _ (AddSubgroup.mem_zmultiples (f x)) m
-  have hex := niemiecStronglyExotic U v niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl)
+  have hex := niemiecStronglyExotic U v hfamily r hr 0 (Or.inl rfl)
   have hex' : StronglyExotic.{u, v} (Ur r) := by
     constructor
     intro H _ _ _ ρ hρ g
@@ -97,7 +85,7 @@ theorem urysohnMonotheticLevyStronglyExotic
     rw [f.apply_symm_apply] at hh
     exact hh
   have hd : Dense {x : G | IsOfFinAddOrder x} :=
-    universalFamily_denseFiniteOrder U v niemiecCharacterization_of_gate r hr 0 (Or.inl rfl)
+    universalFamily_denseFiniteOrder U v hfamily r hr 0 (Or.inl rfl)
   let T := {x : G // IsOfFinAddOrder x}
   have : Nonempty T := ⟨⟨0, by simp⟩⟩
   obtain ⟨a₀, ha₀⟩ := TopologicalSpace.exists_dense_seq T
@@ -106,7 +94,7 @@ theorem urysohnMonotheticLevyStronglyExotic
   have hda : DenseRange a := hd.denseRange_val.comp ha₀ continuous_subtype_val
   have hb : r = 1 → ∀ x : G, v r 0 x ≤ 1 := by
     obtain ⟨A, _, p, hs, ⟨j, hj⟩, _⟩ :=
-      niemiecCharacterization_of_gate r hr 0 (Or.inl rfl)
+      hfamily r hr 0 (Or.inl rfl)
     have hz : ValuedGroupClassZero A p r := by
       simpa only [InValuedClass, show ¬ 2 ≤ (0 : ℕ) by omega, ↓reduceDIte] using hs.1.2
     intro hr₁ x
@@ -116,8 +104,7 @@ theorem urysohnMonotheticLevyStronglyExotic
     rw [hval]
     exact hz.bounded hr₁ b
   obtain ⟨K, _, hKfin, hKmono, hKdense, hstep⟩ := exists_finite_levy_chain U v
-    niemiecCharacterization_of_gate
-    niemiecExtensionProperty_of_gate r hr 0 (Or.inl rfl) (by omega) hb a ha hda
+    hfamily r hr 0 (Or.inl rfl) (by omega) hb a ha hda
   let L : ℕ → AddSubgroup (Ur r) := fun n ↦ (K n).map f.toAddMonoidHom
   let j (n : ℕ) : K n ≃+ L n :=
     { toFun := fun x ↦ ⟨f x, AddSubgroup.mem_map.mpr ⟨x, x.property, rfl⟩⟩
