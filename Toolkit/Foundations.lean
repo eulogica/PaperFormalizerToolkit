@@ -1,5 +1,6 @@
 module
 public import Toolkit.Foundations.Algebra.SimpleRings
+public import Toolkit.Foundations.BorelDeterminacy.Proof.BorelDeterminacy
 public import Toolkit.Foundations.Operator.CStarAlgebraBasics
 public import Toolkit.Foundations.Operator.CStarFiniteColumn
 public import Toolkit.Foundations.Operator.CStarModuleCompletedInner
