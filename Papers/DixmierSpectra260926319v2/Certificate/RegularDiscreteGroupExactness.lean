@@ -127,11 +127,4 @@ theorem kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences
         exact (hker _).mpr ⟨_, rfl⟩
       rw [h1, map_zero]
 
-theorem sl3Integer_regularExact [DecidableEq SL3Integer] :
-    RegularDiscreteGroupExact.{0,0,0} SL3Integer :=
-  kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences SL3Integer
-    sl3Integer_reducedGroupAlgebra_exact
-
-#print axioms sl3Integer_regularExact
-
 end Papers.DixmierSpectra260926319v2.Certificate

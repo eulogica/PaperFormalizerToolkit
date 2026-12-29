@@ -1,6 +1,6 @@
 module
 
-public import Papers.DixmierSpectra260926319v2.Certificate.RegularCrossedExactness
+public import Papers.DixmierSpectra260926319v2.Certificate.LinearGroupExactness
 public import Papers.DixmierSpectra260926319v2.Certificate.RegularUnitalCrossedClosure
 public import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedRegularRealization
 public import Papers.DixmierSpectra260926319v2.Certificate.SpatialTensorEquivalence

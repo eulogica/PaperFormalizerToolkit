@@ -8,6 +8,7 @@ import Papers.DixmierSpectra260926319v2.Certificate.PublishedHaarRetraction
 import Papers.DixmierSpectra260926319v2.Certificate.PublishedReducedGroupNuclearity
 import Papers.DixmierSpectra260926319v2.Certificate.ReducedPointCrossedSimplicity
 import Papers.DixmierSpectra260926319v2.Certificate.RegularDiscreteGroupExactness
+import Papers.DixmierSpectra260926319v2.Certificate.LinearGroupExactness
 
 /-! Print the axioms behind the published results that the paper uses. Those proved in this
 repository depend on the three axioms of Lean's logic only. -/
@@ -65,3 +66,5 @@ repository depend on the three axioms of Lean's logic only. -/
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.archboldSpielberg1994_corollary_theorem_1_simple_reducedPointCrossedProduct
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.kirchbergWassermann1999_theorem_5_2_exact_regular_action_sequences
 #print axioms Papers.DixmierSpectra260926319v2.Certificate.araExelKatsura2013_corollary_5_3_exact_regular_crossedProduct
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.guentnerHigsonWeinberger2005_theorem_6_specialLinearGroup_int
+#print axioms Papers.DixmierSpectra260926319v2.Certificate.regularDiscreteGroupExact_of_hasFiniteKernels

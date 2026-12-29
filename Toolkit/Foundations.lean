@@ -46,6 +46,8 @@ public import Toolkit.Foundations.Operator.KaplanskyDensity
 public import Toolkit.Foundations.Operator.L2Embedding
 public import Toolkit.Foundations.Operator.L2Fubini
 public import Toolkit.Foundations.Operator.L2ProductIndex
+public import Toolkit.Foundations.Operator.LinearGroupKernels
+public import Toolkit.Foundations.Operator.LocalKernels
 public import Toolkit.Foundations.Operator.MatrixOperatorPositivity
 public import Toolkit.Foundations.Operator.MatrixStagesSimple
 public import Toolkit.Foundations.Operator.NuclearTensorNorm
@@ -60,6 +62,7 @@ public import Toolkit.Foundations.Operator.RegularAbsorption
 public import Toolkit.Foundations.Operator.Schatten
 public import Toolkit.Foundations.Operator.SchattenInterface
 public import Toolkit.Foundations.Operator.SchurLemma
+public import Toolkit.Foundations.Operator.SchurMultiplier
 public import Toolkit.Foundations.Operator.SpatialTensorNorm
 public import Toolkit.Foundations.Operator.StarHomLift
 public import Toolkit.Foundations.Operator.TensorDensity
