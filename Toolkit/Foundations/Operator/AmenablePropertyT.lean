@@ -28,13 +28,13 @@ variable {Γ : Type*} [Group Γ]
 
 /-- **Day's theorem**: if [a mean on the bounded functions of Γ](hyp:m,h1,hpos) is [left
 invariant](hyp:hinv), then for [finitely many group elements](hyp:Q) and [ε > 0](hyp:hε) [some
-probability on Γ is moved by less than ε in ℓ¹ by each of them](goal). -/
+finitely supported probability on Γ is moved by less than ε in ℓ¹ by each of them](goal). -/
 theorem exists_almost_invariant_probability [DecidableEq Γ]
     (m : lp (fun _ : Γ ↦ ℝ) ∞ →L[ℝ] ℝ) (h1 : m 1 = 1)
     (hpos : ∀ f : lp (fun _ : Γ ↦ ℝ) ∞, (∀ g, 0 ≤ f g) → 0 ≤ m f)
     (hinv : ∀ (g : Γ) (f h : lp (fun _ : Γ ↦ ℝ) ∞), (∀ t, h t = f (g⁻¹ * t)) → m h = m f)
     (Q : Finset Γ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ p : Γ → ℝ, (∀ x, 0 ≤ p x) ∧ HasSum p 1 ∧
+    ∃ p : Γ → ℝ, (∀ x, 0 ≤ p x) ∧ p.support.Finite ∧ HasSum p 1 ∧
       ∀ g ∈ Q, Summable (fun x ↦ |p (g⁻¹ * x) - p x|) ∧ ∑' x, |p (g⁻¹ * x) - p x| < ε := by
   let E := Q → lp (fun _ : Γ ↦ ℝ) 1
   let v : Γ → E := fun x g ↦ lp.single 1 (g.1 * x) (1 : ℝ) - lp.single 1 x (1 : ℝ)
@@ -88,7 +88,12 @@ theorem exists_almost_invariant_probability [DecidableEq Γ]
   have hp (g a : Γ) : p (g⁻¹ * a) = ∑ i ∈ t, w i * if a = g * x i then 1 else 0 :=
     Finset.sum_congr rfl fun i _ ↦ by simp only [inv_mul_eq_iff_eq_mul]
   refine ⟨p, fun a ↦ Finset.sum_nonneg fun i hi ↦ mul_nonneg (hw i hi) (by split_ifs <;> simp),
-    ?_, fun g hg ↦ ?_⟩
+    (t.image x).finite_toSet.subset fun a ha ↦ ?_, ?_, fun g hg ↦ ?_⟩
+  · obtain ⟨i, hi, h2⟩ := Finset.exists_ne_zero_of_sum_ne_zero ha
+    have h3 : a = x i := by
+      by_contra h
+      exact h2 (by rw [if_neg h, mul_zero])
+    exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨i, hi, h3.symm⟩)
   · have h2 : HasSum p (∑ i ∈ t, w i * 1) :=
       hasSum_sum fun i _ ↦ (hasSum_ite_eq (x i) (1 : ℝ)).mul_left (w i)
     simpa [hw1] using h2
@@ -168,7 +173,7 @@ theorem exists_almost_invariant_unit_vector
     (Q : Finset Γ) {ε : ℝ} (hε : 0 < ε) :
     ∃ ξ : lp (fun _ : Γ ↦ ℂ) 2, ‖ξ‖ = 1 ∧ ∀ g ∈ Q, ‖lTwoRegular Γ g ξ - ξ‖ < ε := by
   classical
-  obtain ⟨p, hp0, hp1, hp⟩ :=
+  obtain ⟨p, hp0, _, hp1, hp⟩ :=
     exists_almost_invariant_probability m h1 hpos hinv Q (by positivity : 0 < ε ^ 2)
   have hsq (x : Γ) : ‖((√(p x) : ℝ) : ℂ)‖ ^ (2 : ℝ≥0∞).toReal = p x := by
     rw [ENNReal.toReal_ofNat, Real.rpow_ofNat, Complex.norm_real, Real.norm_eq_abs, sq_abs,
