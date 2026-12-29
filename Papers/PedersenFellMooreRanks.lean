@@ -63,6 +63,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.ElementaryDihedralTopology
 public import Papers.PedersenFellMooreRanks.Helpers.ElementaryFiniteGroups
 public import Papers.PedersenFellMooreRanks.Helpers.ElementaryGammaDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.ElementaryGammaRanks
+public import Papers.PedersenFellMooreRanks.Helpers.ElementaryProductRanks
 public import Papers.PedersenFellMooreRanks.Helpers.ElementaryRepresentationTools
 public import Papers.PedersenFellMooreRanks.Helpers.ElementarySemidirectDimensions
 public import Papers.PedersenFellMooreRanks.Helpers.External.OAI.Pontryagin.Algebra

@@ -641,4 +641,17 @@ lemma preliminary_spaceRank_countable (w : X → ℕ) (hX : PreliminarySpace X w
   rw [Ordinal.card_mul, Ordinal.card_omega0]
   exact (mul_le_mul_right hα Cardinal.aleph0).trans_eq Cardinal.aleph0_mul_aleph0
 
+/-- For [a natural-number-valued weight function](hyp:w), if [the weighted space is
+preliminary](hyp:hX), then at [any ordinal stage](hyp:α) [the weight derivative is closed, its
+local constancy locus is open in it, and this locus is nonempty if the derivative is
+nonempty](goal). -/
+theorem preliminary_derivative_closed_locus (w : X → ℕ) (hX : PreliminarySpace X w)
+    (α : Ordinal.{u}) :
+    IsClosed (weightDerivative w α) ∧
+      IsOpen {y : weightDerivative w α | (y : X) ∈ localConstancyLocus w (weightDerivative w α)} ∧
+      ((weightDerivative w α).Nonempty →
+        (localConstancyLocus w (weightDerivative w α)).Nonempty) :=
+  ⟨weightDerivative_isClosed w α hX, localConstancyLocus_isOpen_subtype w _,
+    localConstancyLocus_nonempty_of_nonempty_closed w hX _ (weightDerivative_isClosed w α hX)⟩
+
 end Papers.PedersenFellMooreRanks
