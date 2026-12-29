@@ -215,6 +215,7 @@ public import Papers.PedersenFellMooreRanks.Helpers.InductionClassConvergence
 public import Papers.PedersenFellMooreRanks.Helpers.InductionContinuity
 public import Papers.PedersenFellMooreRanks.Helpers.InductionEigenvectors
 public import Papers.PedersenFellMooreRanks.Helpers.InductionIntegratedRankContinuity
+public import Papers.PedersenFellMooreRanks.Helpers.InequivalentRepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedIntertwiners
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorContinuity
 public import Papers.PedersenFellMooreRanks.Helpers.IntegratedOperatorNonvanishing

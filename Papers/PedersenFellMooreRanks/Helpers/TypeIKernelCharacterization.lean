@@ -1,12 +1,15 @@
 module
 public import Papers.PedersenFellMooreRanks.Helpers.AlgebraWeights
+public import Papers.PedersenFellMooreRanks.Helpers.HereditaryDual
+public import Papers.PedersenFellMooreRanks.Helpers.InequivalentRepresentation
 public import Papers.PedersenFellMooreRanks.Helpers.PrimitiveKernelTopology
 
 /-!
 # The Type I characterization by irreducible kernels
 
-This candidate isolates the exact two additional published inputs. Registration and normal
-source review are pending; no live Toolkit file or source registry is changed by this file.
+The irreducible representations of a C*-algebra of type I are determined up to unitary equivalence
+by their kernels, and a separable C*-algebra with this property is of type I (Blackadar, *Operator
+Algebras* (2006), IV.1.3.6 and IV.1.5.7).
 -/
 
 @[expose] public section
@@ -15,21 +18,12 @@ universe u
 
 namespace Papers.PedersenFellMooreRanks
 
-/-- Blackadar, Operator Algebras (2006), IV.1.3.6 and IV.1.5.7(v), gives uniqueness from
-the Type I property without separability, and the converse for separable algebras.
-The exact source and bounded repository search are recorded in this candidate's evidence. -/
--- @source-axiom: lem:blackadar-type-i-kernel-characterization
-axiom blackadar_typeI_kernel_characterization_source
-    (A : Type u) [NonUnitalCStarAlgebra A] :
-    (IsTypeIAlgebra A → Function.Injective (primitiveKernel A)) ∧
-      (TopologicalSpace.SeparableSpace A →
-        Function.Injective (primitiveKernel A) → IsTypeIAlgebra A)
-
 /-- If [the C*-algebra is Type I](hyp:hA), [its irreducible representations are determined,
 up to unitary equivalence, by their kernels](goal). -/
 theorem typeI_primitiveKernel_injective (A : Type u) [NonUnitalCStarAlgebra A]
-    (hA : IsTypeIAlgebra A) : Function.Injective (primitiveKernel A) :=
-  (blackadar_typeI_kernel_characterization_source A).1 hA
+    (hA : IsTypeIAlgebra A) : Function.Injective (primitiveKernel A) := fun t s h ↦
+  eq_of_algebraKernel_eq hA (by
+    rw [← PrimitiveSpectrumBridge.kernel_carrier A t, h, PrimitiveSpectrumBridge.kernel_carrier])
 
 /-- For [a C*-algebra A](hyp:A) [of Type I](hyp:hA), the kernel map gives
 [a homeomorphism from the space of irreducible representations up to unitary equivalence
@@ -58,8 +52,7 @@ representations are determined, up to unitary equivalence, by their kernels](goa
 theorem typeI_iff_primitiveKernel_injective (A : Type u) [NonUnitalCStarAlgebra A]
     (hA : TopologicalSpace.SeparableSpace A) :
     IsTypeIAlgebra A ↔ Function.Injective (primitiveKernel A) :=
-  ⟨typeI_primitiveKernel_injective A,
-    (blackadar_typeI_kernel_characterization_source A).2 hA⟩
+  ⟨typeI_primitiveKernel_injective A, isTypeIAlgebra_of_primitiveKernel_injective hA⟩
 
 /-- [The kernel characterization assertion](goal) says that for every C*-algebra,
 [(1) the Type I property makes the map from irreducible representation classes to kernels
@@ -77,6 +70,6 @@ def typeIKernelCharacterizationStatement : Sort 0 :=
 for a separable C*-algebra, injectivity also implies the Type I property](goal). -/
 theorem typeIKernelCharacterization_holds : typeIKernelCharacterizationStatement.{u} := by
   intro A _
-  exact blackadar_typeI_kernel_characterization_source A
+  exact ⟨typeI_primitiveKernel_injective A, isTypeIAlgebra_of_primitiveKernel_injective⟩
 
 end Papers.PedersenFellMooreRanks

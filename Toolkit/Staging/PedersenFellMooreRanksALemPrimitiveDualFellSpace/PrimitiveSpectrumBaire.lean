@@ -154,7 +154,7 @@ private lemma coe_bot_eq : ((⊥ : TwoSidedIdeal A) : Set A) = {0} := by
 /-- A primitive ideal outside which [d](hyp:hd) does not vanish and that lies in [an open set
 U](hyp:hU,hp) yields [a norm-one multiple y of d such that every primitive ideal omitting y y*
 lies in U](goal). -/
-private lemma exists_localised_multiple {U : Set (PrimitiveSpectrum A)} (hU : IsOpen U)
+lemma exists_localised_multiple {U : Set (PrimitiveSpectrum A)} (hU : IsOpen U)
     {p : PrimitiveSpectrum A} (hp : p ∈ U) {d : A} (hd : d ∉ p.val) :
     ∃ y : A, ‖y‖ = 1 ∧ (∃ z, y = d * z) ∧
       ∀ q : PrimitiveSpectrum A, y * star y ∉ q.val → q ∈ U := by
@@ -191,46 +191,109 @@ private lemma exists_localised_multiple {U : Set (PrimitiveSpectrum A)} (hU : Is
     rw [← hσ, σ.val.mem_kernel_iff] at hcq ⊢
     rw [map_mul, map_smul, hcq, smul_zero, zero_mul]
 
-/-- The [primitive spectrum of every complex C*-algebra](hyp:A,hA) [is a Baire space](goal). -/
-theorem primitiveSpectrum_baireSpace : BaireSpace (PrimitiveSpectrum A) := by
+/-- For [an element b = yy* of norm one](hyp:hb) there are [a self-adjoint contraction e and a
+nonzero element d, both multiples of b, with ed = d](goal). -/
+lemma exists_cutoff {b : A} (hb : ∃ y : A, ‖y‖ = 1 ∧ b = y * star y) :
+    ∃ e d : A, IsSelfAdjoint e ∧ ‖e‖ ≤ 1 ∧ (∃ c, e = b * c) ∧ d ≠ 0 ∧ (∃ c, d = b * c) ∧
+      e * d = d := by
+  obtain ⟨y, hy, rfl⟩ := hb
   let _ := CStarAlgebra.spectralOrder A
   have _ := CStarAlgebra.spectralOrderedRing A
+  have hb0 : 0 ≤ y * star y := mul_star_self_nonneg y
+  have hbn : ‖y * star y‖ = 1 := by rw [CStarRing.norm_self_mul_star, hy, one_mul]
+  have hmem : (1 : ℝ) ∈ quasispectrum ℝ (y * star y) := by
+    obtain ⟨t, ht, htn⟩ :=
+      (NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_norm_quasispectrum
+        (𝕜 := ℝ) (y * star y) hb0.isSelfAdjoint).1
+    have ht0 : 0 ≤ t := quasispectrum_nonneg_of_nonneg _ hb0 t ht
+    have ht1 : t = 1 := by
+      have h : ‖t‖ = 1 := htn.trans hbn
+      rwa [Real.norm_of_nonneg ht0] at h
+    exact ht1 ▸ ht
+  obtain ⟨h1, h2, h3, h4⟩ := cutoff_facts hb0.isSelfAdjoint
+  refine ⟨cfcₙ upperCut (y * star y), cfcₙ innerCut (y * star y),
+    cfcₙ_predicate upperCut (y * star y), h4, h1, ?_, h2, h3⟩
+  intro hz
+  have h := norm_apply_le_norm_cfcₙ innerCut (y * star y) hmem
+    continuous_innerCut.continuousOn innerCut_zero hb0.isSelfAdjoint
+  rw [hz, norm_zero] at h
+  norm_num [innerCut] at h
+
+/-- Let [every b n be of the form yy* with y of norm one](hyp:hb), let [every e n be a self-adjoint
+contraction](hyp:he,hen), and suppose that [e n fixes b (n + 1)](hyp:hfix) and that [b (n + 1) is a
+right multiple of b n](hyp:hmul). Then [one pure state equals one at every (e n)*(e n)](goal). -/
+theorem exists_isPureState_of_nested (b e : ℕ → A)
+    (hb : ∀ n, ∃ y : A, ‖y‖ = 1 ∧ b n = y * star y) (he : ∀ n, IsSelfAdjoint (e n))
+    (hen : ∀ n, ‖e n‖ ≤ 1) (hfix : ∀ n, e n * b (n + 1) = b (n + 1))
+    (hmul : ∀ n, ∃ w, b (n + 1) = b n * w) :
+    ∃ f : WeakDual ℂ A, IsPureState f ∧ ∀ n, f (star (e n) * e n) = 1 := by
+  let _ := CStarAlgebra.spectralOrder A
+  have _ := CStarAlgebra.spectralOrderedRing A
+  have hsa (n : ℕ) : IsSelfAdjoint (b n) := by
+    obtain ⟨y, -, hy⟩ := hb n
+    rw [hy]
+    exact .mul_star_self y
+  have hfix' (n k : ℕ) : e n * b (n + 1 + k) = b (n + 1 + k) := by
+    induction k with
+    | zero => exact hfix n
+    | succ k ih =>
+      obtain ⟨w, hw⟩ := hmul (n + 1 + k)
+      change e n * b (n + 1 + k + 1) = b (n + 1 + k + 1)
+      rw [hw, ← mul_assoc, ih]
+  refine exists_isPureState_forall_eq_one (fun n ↦ star (e n) * e n) (fun n ↦ ?_) fun N ↦ ?_
+  · rw [CStarRing.norm_star_mul_self]
+    exact mul_le_one₀ (hen n) (norm_nonneg _) (hen n)
+  · obtain ⟨y, hy, hby⟩ := hb N
+    obtain ⟨f, hf, -, hfy⟩ := idealNormAttainingQuasiStates_nonempty (⊥ : TwoSidedIdeal A) (star y)
+    refine ⟨f, hf, fun n hn ↦ ?_⟩
+    have hone : f (b N) = 1 := by
+      rw [coe_bot_eq, Metric.infDist_singleton, dist_zero_right, norm_star, hy, star_star] at hfy
+      rw [hby, hfy]
+      norm_num
+    have hle : b N ≤ star (e n) * e n := by
+      obtain ⟨k, rfl⟩ : ∃ k, N = n + 1 + k := ⟨N - (n + 1), by omega⟩
+      have h1 := hfix' n k
+      have h2 : b (n + 1 + k) * e n = b (n + 1 + k) := by
+        have := congrArg star h1
+        rwa [star_mul, (he n).star_eq, (hsa _).star_eq] at this
+      have h3 := CStarAlgebra.star_left_conjugate_le_norm_smul (a := e n)
+        (b := b (n + 1 + k)) (hsa _)
+      have h4 : ‖b (n + 1 + k)‖ = 1 := by
+        rw [hby, CStarRing.norm_self_mul_star, hy, one_mul]
+      rw [h4, one_smul, (he n).star_eq, h1, h2] at h3
+      rwa [(he n).star_eq]
+    have hmono : (f (b N)).re ≤ (f (star (e n) * e n)).re :=
+      (Complex.le_def.mp ((quasiStatePositiveLinearMap f hf).monotone' hle)).1
+    rw [hone, Complex.one_re] at hmono
+    have hbound := quasiState_star_mul_self_re_le_norm_sq f hf (e n)
+    have hsq : ‖e n‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) (hen n)
+    exact Complex.ext (le_antisymm (hbound.trans hsq) hmono) (hf.1 (e n)).2
+
+/-- [Every nonzero element of a C*-algebra](hyp:hd) [lies outside some primitive ideal that belongs
+to](goal) [a given dense set](hyp:hdense). -/
+lemma exists_not_mem_of_dense {U : Set (PrimitiveSpectrum A)} (hdense : Dense U) {d : A}
+    (hd : d ≠ 0) : ∃ q ∈ U, d ∉ q.val := by
+  have hpos : 0 < Metric.infDist d ((⊥ : TwoSidedIdeal A) : Set A) := by
+    rwa [coe_bot_eq, Metric.infDist_singleton, dist_zero_right, norm_pos_iff]
+  obtain ⟨p, -, hp⟩ := exists_primitiveQuotientNorm_eq_infDist ⊥ _ hpos
+  obtain ⟨q, hqpos, hqU⟩ := hdense.inter_open_nonempty _ (isOpen_primitiveQuotientNorm_gt d 0) ⟨p, by
+    change 0 < primitiveQuotientNorm p d
+    rw [hp]
+    exact hpos⟩
+  refine ⟨q, hqU, fun hmem ↦ ?_⟩
+  have h : 0 < primitiveQuotientNorm q d := hqpos
+  exact h.ne' (Metric.infDist_zero_of_mem hmem)
+
+/-- The [primitive spectrum of every complex C*-algebra](hyp:A,hA) [is a Baire space](goal). -/
+theorem primitiveSpectrum_baireSpace : BaireSpace (PrimitiveSpectrum A) := by
   refine ⟨fun U hU hdense ↦ dense_iff_inter_open.mpr fun W hW hWne ↦ ?_⟩
+  choose cut core hcut hcut1 hcutb hcore hcoreb hfix using
+    fun b : {b : A // ∃ y : A, ‖y‖ = 1 ∧ b = y * star y} ↦ exists_cutoff b.2
   -- One step of the construction.
   have hstep (n : ℕ) (b : {b : A // ∃ y : A, ‖y‖ = 1 ∧ b = y * star y}) :
       ∃ b' : {b : A // ∃ y : A, ‖y‖ = 1 ∧ b = y * star y},
-        (∃ w, b'.1 = cfcₙ innerCut b.1 * w) ∧
-          ∀ q : PrimitiveSpectrum A, b'.1 ∉ q.val → q ∈ U n := by
-    obtain ⟨b, y, hy, rfl⟩ := b
-    have hb0 : 0 ≤ y * star y := mul_star_self_nonneg y
-    have hbn : ‖y * star y‖ = 1 := by rw [CStarRing.norm_self_mul_star, hy, one_mul]
-    have hmem : (1 : ℝ) ∈ quasispectrum ℝ (y * star y) := by
-      obtain ⟨t, ht, htn⟩ := (NonUnitalIsometricContinuousFunctionalCalculus.isGreatest_norm_quasispectrum
-        (𝕜 := ℝ) (y * star y) hb0.isSelfAdjoint).1
-      have ht0 : 0 ≤ t := quasispectrum_nonneg_of_nonneg _ hb0 t ht
-      have ht1 : t = 1 := by
-        have h : ‖t‖ = 1 := htn.trans hbn
-        rwa [Real.norm_of_nonneg ht0] at h
-      exact ht1 ▸ ht
-    have hd : cfcₙ innerCut (y * star y) ≠ 0 := by
-      intro hz
-      have h := norm_apply_le_norm_cfcₙ innerCut (y * star y) hmem
-        continuous_innerCut.continuousOn innerCut_zero hb0.isSelfAdjoint
-      rw [hz, norm_zero] at h
-      norm_num [innerCut] at h
-    have hpos : 0 < Metric.infDist (cfcₙ innerCut (y * star y))
-        ((⊥ : TwoSidedIdeal A) : Set A) := by
-      rwa [coe_bot_eq, Metric.infDist_singleton, dist_zero_right, norm_pos_iff]
-    obtain ⟨p, -, hp⟩ := exists_primitiveQuotientNorm_eq_infDist ⊥ _ hpos
-    have hopen := isOpen_primitiveQuotientNorm_gt (cfcₙ innerCut (y * star y)) 0
-    obtain ⟨q, hqpos, hqU⟩ := (hdense n).inter_open_nonempty _ hopen ⟨p, by
-      change 0 < primitiveQuotientNorm p (cfcₙ innerCut (y * star y))
-      rw [hp]
-      exact hpos⟩
-    have hdq : cfcₙ innerCut (y * star y) ∉ q.val := by
-      intro hmem
-      have h : 0 < primitiveQuotientNorm q (cfcₙ innerCut (y * star y)) := hqpos
-      exact h.ne' (Metric.infDist_zero_of_mem hmem)
+        (∃ w, b'.1 = core b * w) ∧ ∀ q : PrimitiveSpectrum A, b'.1 ∉ q.val → q ∈ U n := by
+    obtain ⟨q, hqU, hdq⟩ := exists_not_mem_of_dense (hdense n) (hcore b)
     obtain ⟨y', hy', ⟨z, hz⟩, hq'⟩ := exists_localised_multiple (hU n) hqU hdq
     exact ⟨⟨y' * star y', y', hy', rfl⟩, ⟨z * star y', by rw [← mul_assoc, ← hz]⟩, hq'⟩
   obtain ⟨b₀, hb₀⟩ : ∃ b : {b : A // ∃ y : A, ‖y‖ = 1 ∧ b = y * star y},
@@ -244,64 +307,28 @@ theorem primitiveSpectrum_baireSpace : BaireSpace (PrimitiveSpectrum A) := by
   choose next hnext hnextU using hstep
   let b : ℕ → {b : A // ∃ y : A, ‖y‖ = 1 ∧ b = y * star y} :=
     fun n ↦ Nat.rec b₀ (fun n b ↦ next n b) n
-  have hsa (n : ℕ) : IsSelfAdjoint (b n).1 := by
-    obtain ⟨y, -, hy⟩ := (b n).2
-    rw [hy]
-    exact .mul_star_self y
-  let e : ℕ → A := fun n ↦ cfcₙ upperCut (b n).1
-  have hesa (n : ℕ) : star (e n) = e n := (cfcₙ_predicate upperCut (b n).1).star_eq
-  have hen (n : ℕ) : ‖e n‖ ≤ 1 := (cutoff_facts (hsa n)).2.2.2
-  have hfix (n k : ℕ) : e n * (b (n + 1 + k)).1 = (b (n + 1 + k)).1 := by
-    induction k with
-    | zero =>
-      obtain ⟨w, hw⟩ := hnext n (b n)
-      change e n * (next n (b n)).1 = (next n (b n)).1
-      rw [hw, ← mul_assoc, (cutoff_facts (hsa n)).2.2.1]
-    | succ k ih =>
-      obtain ⟨w, hw⟩ := hnext (n + 1 + k) (b (n + 1 + k))
-      obtain ⟨c, hc⟩ := (cutoff_facts (hsa (n + 1 + k))).2.1
-      change e n * (next (n + 1 + k) (b (n + 1 + k))).1 = (next (n + 1 + k) (b (n + 1 + k))).1
-      rw [hw, hc, ← mul_assoc, ← mul_assoc, ih]
-  obtain ⟨f, hpure, hf⟩ := exists_isPureState_forall_eq_one (fun n ↦ star (e n) * e n)
+  obtain ⟨f, hpure, hf⟩ := exists_isPureState_of_nested (fun n ↦ (b n).1) (fun n ↦ cut (b n))
+    (fun n ↦ (b n).2) (fun n ↦ hcut _) (fun n ↦ hcut1 _)
     (fun n ↦ by
-      rw [CStarRing.norm_star_mul_self]
-      exact mul_le_one₀ (hen n) (norm_nonneg _) (hen n))
-    (fun N ↦ by
-      obtain ⟨y, hy, hby⟩ := (b N).2
-      obtain ⟨f, hf, -, hfy⟩ := idealNormAttainingQuasiStates_nonempty (⊥ : TwoSidedIdeal A) (star y)
-      refine ⟨f, hf, fun n hn ↦ ?_⟩
-      have hone : f (b N).1 = 1 := by
-        rw [coe_bot_eq, Metric.infDist_singleton, dist_zero_right, norm_star, hy, star_star] at hfy
-        rw [hby, hfy]
-        norm_num
-      have hle : (b N).1 ≤ star (e n) * e n := by
-        obtain ⟨k, rfl⟩ : ∃ k, N = n + 1 + k := ⟨N - (n + 1), by omega⟩
-        have h1 := hfix n k
-        have h2 : (b (n + 1 + k)).1 * e n = (b (n + 1 + k)).1 := by
-          have := congrArg star h1
-          rwa [star_mul, hesa, (hsa _).star_eq] at this
-        have h3 := CStarAlgebra.star_left_conjugate_le_norm_smul (a := e n)
-          (b := (b (n + 1 + k)).1) (hsa _)
-        have h4 : ‖(b (n + 1 + k)).1‖ = 1 := by
-          rw [hby, CStarRing.norm_self_mul_star, hy, one_mul]
-        rw [h4, one_smul, hesa, h1, h2] at h3
-        rwa [hesa]
-      have hmono : (f (b N).1).re ≤ (f (star (e n) * e n)).re :=
-        (Complex.le_def.mp ((quasiStatePositiveLinearMap f hf).monotone' hle)).1
-      rw [hone, Complex.one_re] at hmono
-      have hbound := quasiState_star_mul_self_re_le_norm_sq f hf (e n)
-      have hsq : ‖e n‖ ^ 2 ≤ 1 := pow_le_one₀ (norm_nonneg _) (hen n)
-      exact Complex.ext (le_antisymm (hbound.trans hsq) hmono) (hf.1 (e n)).2)
+      obtain ⟨w, hw⟩ := hnext n (b n)
+      change cut (b n) * (next n (b n)).1 = (next n (b n)).1
+      rw [hw, ← mul_assoc, hfix])
+    (fun n ↦ by
+      obtain ⟨w, hw⟩ := hnext n (b n)
+      obtain ⟨c, hc⟩ := hcoreb (b n)
+      exact ⟨c * w, by
+        change (next n (b n)).1 = _
+        rw [hw, hc, mul_assoc]⟩)
   obtain ⟨π, v, -, hvector, hcyclic⟩ := exists_cyclicRepresentation_of_quasiState f hpure.2.1
   have hirred := π.isIrreducible_of_isPureState f v hpure hvector hcyclic
   let p : PrimitiveSpectrum A := ⟨π.kernel, ⟨π, hirred⟩, rfl⟩
   have hbp (n : ℕ) : (b n).1 ∉ p.val := by
     intro hmem
     have hz : π.hom (b n).1 = 0 := (π.mem_kernel_iff _).mp hmem
-    obtain ⟨c, hc⟩ := (cutoff_facts (hsa n)).1
-    have hez : π.hom (star (e n) * e n) = 0 := by
-      rw [map_mul, show e n = (b n).1 * c from hc, map_mul, hz, zero_mul, mul_zero]
-    have h1 := hvector (star (e n) * e n)
+    obtain ⟨c, hc⟩ := hcutb (b n)
+    have hez : π.hom (star (cut (b n)) * cut (b n)) = 0 := by
+      rw [map_mul, show cut (b n) = (b n).1 * c from hc, map_mul, hz, zero_mul, mul_zero]
+    have h1 := hvector (star (cut (b n)) * cut (b n))
     rw [hez, hf n] at h1
     simp at h1
   exact ⟨p, hb₀ p (hbp 0), mem_iInter.mpr fun n ↦ hnextU n (b n) p (hbp (n + 1))⟩
