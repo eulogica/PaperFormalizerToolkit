@@ -110,6 +110,7 @@ public import Toolkit.Foundations.SetTheory.ModelInternalRecursion
 public import Toolkit.Foundations.SetTheory.ModelZF
 public import Toolkit.Foundations.SetTheory.ModelZFCollection
 public import Toolkit.Foundations.SetTheory.ModelZFKuratowskiPair
+public import Toolkit.Foundations.Topology.AnalyticPerfectSet
 public import Toolkit.Foundations.Topology.BeckerKechris
 public import Toolkit.Foundations.Topology.CategoryQuantifier
 public import Toolkit.Foundations.Topology.CompactDenseTranslation
@@ -121,7 +122,14 @@ public import Toolkit.Foundations.Topology.IdealUniformization
 public import Toolkit.Foundations.Topology.LocallyCompact
 public import Toolkit.Foundations.Topology.LusinNovikov
 public import Toolkit.Foundations.Topology.PolishOpenImage
+public import Toolkit.Foundations.Topology.ProjectionKeeping
+public import Toolkit.Foundations.Topology.ProjectionKeepingAnalytic
+public import Toolkit.Foundations.Topology.ProjectionKeepingCanonization
+public import Toolkit.Foundations.Topology.ProjectionKeepingRestriction
+public import Toolkit.Foundations.Topology.SacksBorelFamilies
+public import Toolkit.Foundations.Topology.SacksReading
 public import Toolkit.Foundations.Topology.SmallTranslations
+public import Toolkit.Foundations.Topology.UniversalBorelSets
 public import Toolkit.Foundations.External.TauCeti.Topology.Baire.KuratowskiUlam
 
 /-!
