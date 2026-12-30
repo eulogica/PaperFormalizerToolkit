@@ -12,12 +12,13 @@ public import Papers.DixmierSpectra260926319v2.Certificate.SacksIncidence
 Theorem A of the paper says that the question whether all simple separable C*-algebras that are not
 of type I have isomorphic spectra, as measurable spaces, is independent of ZFC. The continuum
 hypothesis gives a positive answer. This file proves the negative half in the following form. The
-reading principle `SacksReading`, which holds in the iterated Sacks model, implies that the spectrum
-of the full C*-algebra of the free group on countably many generators is not isomorphic to the
-spectrum of any separable nuclear C*-algebra (`SacksReading.not_spectrumMeasurableEquiv_nuclear`).
-So the CAR algebra and the simple algebra U with a universal spectrum have different spectra,
-although they are separable, unital, simple and not of type I
-(`SacksReading.not_spectrumMeasurableEquiv_universalSimpleAlgebra_car`).
+reading principle `SacksReading` implies that the spectrum of the full C*-algebra of the free group
+on countably many generators is not isomorphic to the spectrum of any separable nuclear C*-algebra
+(`SacksReading.not_spectrumMeasurableEquiv_nuclear`). So the CAR algebra and the simple algebra U
+with a universal spectrum have different spectra, although they are separable, unital, simple and
+not of type I (`SacksReading.not_spectrumMeasurableEquiv_universalSimpleAlgebra_car`). A model of
+ZFC in which the reading principle holds is constructed in
+`Toolkit.Foundations.SetTheory.SacksModel`, see `SacksConsistency`.
 
 The proof is `isEmpty_quotientEquiv_of_sacksReading` for the free action of SL₃(ℤ) on its dyadic
 completion K. The product of the equality of the Cantor space C and the orbit relation reduces to

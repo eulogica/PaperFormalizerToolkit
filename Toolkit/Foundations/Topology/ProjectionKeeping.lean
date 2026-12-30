@@ -394,6 +394,30 @@ theorem paste_of_sameCell {u : CantorPower I} (hu : SameCell F n s u) :
 
 end Paste
 
+/-- Let K be [a set of maps that contains the identity](hyp:hK) and [is closed under
+composition](hyp:hK'). If [finitely many](hyp:_hι) properties of these maps [pass to
+compositions](hyp:hered), and [each of them can be achieved by a composition](hyp:ach), then [they
+can be achieved at the same time](goal). -/
+theorem exists_keeps_forall_of_closed {ι : Type*} [_hι : Finite ι]
+    {K : ProjectionKeeping I → Prop} (hK : K (.id I)) (hK' : ∀ q q', K q → K q' → K (q.comp q'))
+    (Q : ι → ProjectionKeeping I → Prop)
+    (hered : ∀ a q q', K q → K q' → Q a q → Q a (q.comp q'))
+    (ach : ∀ a q, K q → ∃ q', K q' ∧ Q a (q.comp q')) : ∃ q, K q ∧ ∀ a, Q a q := by
+  classical
+  have := Fintype.ofFinite ι
+  have h (t : Finset ι) : ∃ q, K q ∧ ∀ a ∈ t, Q a q := by
+    induction t using Finset.induction_on with
+    | empty => exact ⟨.id I, hK, by simp⟩
+    | insert a t _ ih =>
+      obtain ⟨q, hq, h⟩ := ih
+      obtain ⟨q', hq', h'⟩ := ach a q hq
+      refine ⟨q.comp q', hK' _ _ hq hq', fun b hb ↦ ?_⟩
+      rcases Finset.mem_insert.1 hb with rfl | hb
+      · exact h'
+      · exact hered b _ q' hq hq' (h b hb)
+  obtain ⟨q, hq, h⟩ := h Finset.univ
+  exact ⟨q, hq, fun a ↦ h a (Finset.mem_univ a)⟩
+
 /-- The set of maps that keep the cells is closed under composition. If [finitely many](hyp:_hι)
 properties of such maps [pass to compositions](hyp:hered), and [each of them can be achieved by a
 composition](hyp:ach), then [they can be achieved at the same time](goal). -/
@@ -401,21 +425,8 @@ theorem exists_keeps_forall {ι : Type*} [_hι : Finite ι] {F : Finset I} {n : 
     (Q : ι → ProjectionKeeping I → Prop)
     (hered : ∀ a q q', Keeps F n q → Keeps F n q' → Q a q → Q a (q.comp q'))
     (ach : ∀ a q, Keeps F n q → ∃ q', Keeps F n q' ∧ Q a (q.comp q')) :
-    ∃ q, Keeps F n q ∧ ∀ a, Q a q := by
-  classical
-  have := Fintype.ofFinite ι
-  have h (t : Finset ι) : ∃ q, Keeps F n q ∧ ∀ a ∈ t, Q a q := by
-    induction t using Finset.induction_on with
-    | empty => exact ⟨.id I, Keeps.id F n, by simp⟩
-    | insert a t _ ih =>
-      obtain ⟨q, hq, h⟩ := ih
-      obtain ⟨q', hq', h'⟩ := ach a q hq
-      refine ⟨q.comp q', hq.comp hq', fun b hb ↦ ?_⟩
-      rcases Finset.mem_insert.1 hb with rfl | hb
-      · exact h'
-      · exact hered b _ q' hq hq' (h b hb)
-  obtain ⟨q, hq, h⟩ := h Finset.univ
-  exact ⟨q, hq, fun a ↦ h a (Finset.mem_univ a)⟩
+    ∃ q, Keeps F n q ∧ ∀ a, Q a q :=
+  exists_keeps_forall_of_closed (Keeps.id F n) (fun _ _ ↦ Keeps.comp) Q hered ach
 
 /-- The points that vanish outside of the first n bits at the coordinates in F. [They represent the
 cells](goal). -/
@@ -467,6 +478,102 @@ theorem exists_keeps_cell (F : Finset I) (n : ℕ) (s : CantorPower I) (m : Proj
 
 section Fusion
 
+/-- **Limits**: let p be a sequence of projection-keeping maps with [pₖ₊₁ = pₖ ∘ qₖ](hyp:hp), where
+[qₖ keeps the cells given by F(k) and n(k)](hyp:hq). Let [finite sets E(k) exhaust the subset A of
+I](hyp:hE,hEA). Suppose that [the partitions into cells become finer](hyp:hF,hn,hEF,hnk), that [pₖ
+varies little on the cells](hyp:hosc), and that [pₖ keeps the coordinates outside of A](hyp:hid).
+Then [the sequence has a limit P, and P = pₖ ∘ rₖ where rₖ keeps the cells given by F(k) and n(k).
+The map P keeps the coordinates outside of A](goal). -/
+theorem exists_limit_of_support {A : Set I} {E : ℕ → Finset I} {p q : ℕ → ProjectionKeeping I}
+    {F : ℕ → Finset I} {n : ℕ → ℕ} (hp : ∀ k, p (k + 1) = (p k).comp (q k))
+    (hq : ∀ k, Keeps (F k) (n k) (q k)) (hF : Monotone F) (hn : Monotone n) (hE : Monotone E)
+    (hEA : ∀ i ∈ A, ∃ k, i ∈ E k) (hEF : ∀ k, E k ⊆ F k) (hnk : ∀ k, k ≤ n k)
+    (hosc : ∀ k u v, SameCell (F k) (n k) u v → SameCell (E k) k (p k u) (p k v))
+    (hid : ∀ k u, ∀ i ∉ A, p k u i = u i) :
+    ∃ (P : ProjectionKeeping I) (r : ℕ → ProjectionKeeping I),
+      (∀ k, P = (p k).comp (r k) ∧ Keeps (F k) (n k) (r k)) ∧ (∀ u, ∀ i ∉ A, P u i = u i) ∧
+        ∀ u v, ∀ i ∈ A, (∀ k, p k u i = p k v i) → P u i = P v i := by
+  classical
+  -- the later maps factor through the earlier ones
+  have hchain (k m : ℕ) : ∃ t, Keeps (F k) (n k) t ∧ p (k + m) = (p k).comp t := by
+    induction m with
+    | zero => exact ⟨.id I, Keeps.id _ _, rfl⟩
+    | succ m ih =>
+      obtain ⟨t, ht, h⟩ := ih
+      refine ⟨t.comp (q (k + m)), ht.comp ((hq (k + m)).mono (hF (Nat.le_add_right k m))
+        (hn (Nat.le_add_right k m))), ?_⟩
+      rw [← add_assoc, hp, h, comp_assoc]
+  have hstab (k m : ℕ) (hkm : k ≤ m) (u : CantorPower I) : SameCell (E k) k (p k u) (p m u) := by
+    obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hkm
+    obtain ⟨t, ht, h⟩ := hchain k l
+    rw [h]
+    exact hosc k _ _ (ht u)
+  -- the limit
+  have hst0 (i : I) (k : ℕ) : ∃ m, k < m ∧ (i ∈ A → i ∈ E m) := by
+    by_cases hi : i ∈ A
+    · obtain ⟨m, hm⟩ := hEA i hi
+      exact ⟨max m (k + 1), (Nat.lt_succ_self k).trans_le (le_max_right _ _),
+        fun _ ↦ hE (le_max_left _ _) hm⟩
+    · exact ⟨k + 1, Nat.lt_succ_self k, fun h ↦ absurd h hi⟩
+  choose st hst' hst using hst0
+  let P : CantorPower I → CantorPower I := fun u i k ↦ p (st i k) u i k
+  have hPid (u : CantorPower I) (i : I) (hi : i ∉ A) : P u i = u i :=
+    funext fun k ↦ congrFun (hid _ u i hi) k
+  have hPval (m : ℕ) (u : CantorPower I) : SameCell (E m) m (p m u) (P u) := by
+    intro i hi k hk
+    by_cases hiA : i ∈ A
+    · rcases le_total m (st i k) with h | h
+      · exact hstab m _ h u i hi k hk
+      · exact (hstab _ m h u i (hst i k hiA) k (hst' i k)).symm
+    · rw [hid m u i hiA, hPid u i hiA]
+  have hPcont : Continuous P := continuous_pi fun i ↦ continuous_pi fun k ↦
+    (continuous_apply k).comp ((continuous_apply i).comp (p (st i k)).continuous)
+  have hPmem (m : ℕ) (u : CantorPower I) : ∃ w, SameCell (F m) (n m) u w ∧ p m w = P u := by
+    have hK : IsClosed (p m '' {w | SameCell (F m) (n m) u w}) :=
+      ((isClosed_sameCell (F m) (n m) u).isCompact.image (p m).continuous).isClosed
+    by_contra hcon
+    have hu : P u ∈ (p m '' {w | SameCell (F m) (n m) u w})ᶜ := by
+      rintro ⟨w, hw, h⟩
+      exact hcon ⟨w, hw, h⟩
+    obtain ⟨G, l, hG⟩ := exists_sameCell_subset hK.isOpen_compl hu
+    have hGk : ∃ k, ∀ i ∈ G, i ∈ A → i ∈ E k :=
+      ⟨G.sup fun i ↦ st i 0, fun i hi hiA ↦
+        hE (Finset.le_sup (f := fun i ↦ st i 0) hi) (hst i 0 hiA)⟩
+    obtain ⟨k, hk⟩ := hGk
+    obtain ⟨t, ht, h⟩ := hchain m (k + l)
+    refine hG (p (m + (k + l)) u) (fun i hi j hj ↦ ?_) ⟨t u, ht u, by rw [h]; rfl⟩
+    by_cases hiA : i ∈ A
+    · exact (hPval (m + (k + l)) u i (hE (by omega) (hk i hi hiA)) j (by omega)).symm
+    · rw [hid _ u i hiA, hPid u i hiA]
+  have hPagree (i : I) (u v : CantorPower I) :
+      (∀ j ≤ i, P u j = P v j) ↔ ∀ j ≤ i, u j = v j := by
+    constructor
+    · intro h j hj
+      by_cases hjA : j ∈ A
+      · funext k
+        obtain ⟨a, ha, ha'⟩ := hPmem (st j k) u
+        obtain ⟨b, hb, hb'⟩ := hPmem (st j k) v
+        have hab := ((p (st j k)).agree_iff i a b).1 (fun l hl ↦ by rw [ha', hb', h l hl]) j hj
+        have h1 := hEF _ (hst j k hjA)
+        have h2 := (hst' j k).trans_le (hnk _)
+        rw [ha j h1 k h2, hb j h1 k h2, hab]
+      · rw [← hPid u j hjA, ← hPid v j hjA, h j hj]
+    · intro h j hj
+      funext k
+      exact congrFun (((p (st j k)).agree_iff i u v).2 h j hj) k
+  choose r hr hr' using hPmem
+  have hrcont (m : ℕ) : Continuous (r m) := by
+    have he : IsClosedEmbedding (p m) := (p m).continuous.isClosedEmbedding (p m).injective
+    rw [he.isInducing.continuous_iff]
+    exact hPcont.congr fun u ↦ (hr' m u).symm
+  refine ⟨⟨P, hPcont, hPagree⟩, fun m ↦ ⟨r m, hrcont m, fun i u v ↦ ?_⟩, fun m ↦ ⟨?_, hr m⟩, hPid,
+    fun u v i _ h ↦ funext fun k ↦ congrFun (h _) k⟩
+  · have h := (p m).agree_iff i (r m u) (r m v)
+    simp only [hr'] at h
+    exact h.symm.trans (hPagree i u v)
+  · ext1 u
+    exact (hr' m u).symm
+
 variable [Countable I]
 
 /-- [Finite subsets of I that increase and exhaust I](goal). -/
@@ -486,85 +593,6 @@ theorem stageSet_mono {k m : ℕ} (h : k ≤ m) : stageSet I k ⊆ stageSet I m 
 omit [Preorder I] in
 theorem exists_mem_stageSet (i : I) : ∃ k, i ∈ stageSet I k :=
   ⟨_, mem_stageSet.2 (Nat.lt_succ_self _)⟩
-
-/-- **Limits**: let p be a sequence of projection-keeping maps with [pₖ₊₁ = pₖ ∘ qₖ](hyp:hp), where
-[qₖ keeps the cells given by F(k) and n(k)](hyp:hq). Suppose that [the partitions into cells become
-finer](hyp:hF) and that [pₖ varies little on the cells](hyp:hosc). Then [the sequence has a limit P,
-and P = pₖ ∘ rₖ where rₖ keeps the cells given by F(k) and n(k)](goal). -/
-theorem exists_limit {p q : ℕ → ProjectionKeeping I} {F : ℕ → Finset I} {n : ℕ → ℕ}
-    (hp : ∀ k, p (k + 1) = (p k).comp (q k)) (hq : ∀ k, Keeps (F k) (n k) (q k))
-    (hF : Monotone F) (hn : Monotone n) (hFk : ∀ k, stageSet I k ⊆ F k) (hnk : ∀ k, k ≤ n k)
-    (hosc : ∀ k u v, SameCell (F k) (n k) u v → SameCell (stageSet I k) k (p k u) (p k v)) :
-    ∃ (P : ProjectionKeeping I) (r : ℕ → ProjectionKeeping I),
-      ∀ k, P = (p k).comp (r k) ∧ Keeps (F k) (n k) (r k) := by
-  -- the later maps factor through the earlier ones
-  have hchain (k m : ℕ) : ∃ t, Keeps (F k) (n k) t ∧ p (k + m) = (p k).comp t := by
-    induction m with
-    | zero => exact ⟨.id I, Keeps.id _ _, rfl⟩
-    | succ m ih =>
-      obtain ⟨t, ht, h⟩ := ih
-      refine ⟨t.comp (q (k + m)), ht.comp ((hq (k + m)).mono (hF (Nat.le_add_right k m))
-        (hn (Nat.le_add_right k m))), ?_⟩
-      rw [← add_assoc, hp, h, comp_assoc]
-  have hstab (k m : ℕ) (hkm : k ≤ m) (u : CantorPower I) :
-      SameCell (stageSet I k) k (p k u) (p m u) := by
-    obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hkm
-    obtain ⟨t, ht, h⟩ := hchain k l
-    rw [h]
-    exact hosc k _ _ (ht u)
-  -- the limit
-  let st (i : I) (k : ℕ) : ℕ := max (exists_mem_stageSet i).choose (k + 1)
-  have hst (i : I) (k : ℕ) : i ∈ stageSet I (st i k) ∧ k < st i k :=
-    ⟨stageSet_mono (le_max_left _ _) (exists_mem_stageSet i).choose_spec,
-      (Nat.lt_succ_self k).trans_le (le_max_right _ _)⟩
-  let P : CantorPower I → CantorPower I := fun u i k ↦ p (st i k) u i k
-  have hPval (m : ℕ) (u : CantorPower I) : SameCell (stageSet I m) m (p m u) (P u) := by
-    intro i hi k hk
-    rcases le_total m (st i k) with h | h
-    · exact hstab m _ h u i hi k hk
-    · exact (hstab _ m h u i (hst i k).1 k (hst i k).2).symm
-  have hPcont : Continuous P := continuous_pi fun i ↦ continuous_pi fun k ↦
-    (continuous_apply k).comp ((continuous_apply i).comp (p (st i k)).continuous)
-  have hPmem (m : ℕ) (u : CantorPower I) : ∃ w, SameCell (F m) (n m) u w ∧ p m w = P u := by
-    have hK : IsClosed (p m '' {w | SameCell (F m) (n m) u w}) :=
-      ((isClosed_sameCell (F m) (n m) u).isCompact.image (p m).continuous).isClosed
-    by_contra hcon
-    have hu : P u ∈ (p m '' {w | SameCell (F m) (n m) u w})ᶜ := by
-      rintro ⟨w, hw, h⟩
-      exact hcon ⟨w, hw, h⟩
-    obtain ⟨G, l, hG⟩ := exists_sameCell_subset hK.isOpen_compl hu
-    have hGk : ∃ k, G ⊆ stageSet I k := by
-      choose f hf using fun i : I ↦ exists_mem_stageSet i
-      exact ⟨G.sup f, fun i hi ↦ stageSet_mono (Finset.le_sup hi) (hf i)⟩
-    obtain ⟨k, hk⟩ := hGk
-    obtain ⟨t, ht, h⟩ := hchain m (k + l)
-    refine hG (p (m + (k + l)) u) ?_ ⟨t u, ht u, by rw [h]; rfl⟩
-    exact ((hPval _ u).symm).mono (hk.trans (stageSet_mono (by omega))) (by omega)
-  have hPagree (i : I) (u v : CantorPower I) :
-      (∀ j ≤ i, P u j = P v j) ↔ ∀ j ≤ i, u j = v j := by
-    constructor
-    · intro h j hj
-      funext k
-      obtain ⟨a, ha, ha'⟩ := hPmem (st j k) u
-      obtain ⟨b, hb, hb'⟩ := hPmem (st j k) v
-      have hab := ((p (st j k)).agree_iff i a b).1 (fun l hl ↦ by rw [ha', hb', h l hl]) j hj
-      have h1 := hFk _ (hst j k).1
-      have h2 := (hst j k).2.trans_le (hnk _)
-      rw [ha j h1 k h2, hb j h1 k h2, hab]
-    · intro h j hj
-      funext k
-      exact congrFun (((p (st j k)).agree_iff i u v).2 h j hj) k
-  choose r hr hr' using hPmem
-  have hrcont (m : ℕ) : Continuous (r m) := by
-    have he : IsClosedEmbedding (p m) := (p m).continuous.isClosedEmbedding (p m).injective
-    rw [he.isInducing.continuous_iff]
-    exact hPcont.congr fun u ↦ (hr' m u).symm
-  refine ⟨⟨P, hPcont, hPagree⟩, fun m ↦ ⟨r m, hrcont m, fun i u v ↦ ?_⟩, fun m ↦ ⟨?_, hr m⟩⟩
-  · have h := (p m).agree_iff i (r m u) (r m v)
-    simp only [hr'] at h
-    exact h.symm.trans (hPagree i u v)
-  · ext1 u
-    exact (hr' m u).symm
 
 /-- **Fusion**: suppose that [from each state x at the stage k, with the map p and the cells given
 by F and n, one can pass to a state at the next stage by a map q that keeps the cells and has the
@@ -612,10 +640,11 @@ theorem exists_fusion {S : Type*}
   let y (k : ℕ) : St k := Nat.rec hinit.choose (fun k y ↦ nxt k y) k
   have hF : Monotone fun k ↦ (y k).1.2.1 := monotone_nat_of_le_succ fun k ↦ hnF k (y k)
   have hn : Monotone fun k ↦ (y k).1.2.2 := monotone_nat_of_le_succ fun k ↦ hnn k (y k)
-  obtain ⟨P, r, hP⟩ := exists_limit (p := fun k ↦ (y k).1.1.1) (q := fun k ↦ nq k (y k))
-    (F := fun k ↦ (y k).1.2.1) (n := fun k ↦ (y k).1.2.2) (fun k ↦ hnp k (y k))
-    (fun k ↦ hnq k (y k)) hF hn (fun k ↦ (y k).2.2.1) (fun k ↦ (y k).2.2.2.1)
-    fun k ↦ (y k).2.2.2.2
+  obtain ⟨P, r, hP, -⟩ := exists_limit_of_support (A := univ) (E := stageSet I)
+    (p := fun k ↦ (y k).1.1.1) (q := fun k ↦ nq k (y k)) (F := fun k ↦ (y k).1.2.1)
+    (n := fun k ↦ (y k).1.2.2) (fun k ↦ hnp k (y k)) (fun k ↦ hnq k (y k)) hF hn
+    (fun _ _ ↦ stageSet_mono) (fun i _ ↦ exists_mem_stageSet i) (fun k ↦ (y k).2.2.1)
+    (fun k ↦ (y k).2.2.2.1) (fun k ↦ (y k).2.2.2.2) fun _ _ i hi ↦ absurd (mem_univ i) hi
   exact ⟨fun k ↦ (y k).1.1.1, fun k ↦ nq k (y k), fun k ↦ (y k).1.2.1, fun k ↦ (y k).1.2.2,
     fun k ↦ (y k).1.1.2, P, r, hinit.choose_spec, fun k ↦ hnp k (y k), fun k ↦ hnq k (y k),
     fun k ↦ hnT k (y k), fun k ↦ (y k).2.1, hF, hn, fun k ↦ (y k).2.2.1, fun k ↦ (y k).2.2.2.1,
