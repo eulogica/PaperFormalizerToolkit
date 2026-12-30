@@ -115,7 +115,7 @@ topological group with the metric $d_p$; it is *separable* or *complete* if
 this metric space is. A homomorphism $u\colon(G,p)\to(F,q)$ of valued Abelian groups is
 *isometric* if $q(u(x))=p(x)$ for every $x\in G$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Value`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L36-L36); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Semivalue`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L43-L43); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valueMetric`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L68-L68).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Value`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L36-L36); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Semivalue`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L43-L43); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valueMetric`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L68-L68).
 :::
 
 :::{prf:definition} Completion
@@ -126,7 +126,7 @@ completion of the metric space $(G,d_p)$. The group operations and $p$ extend
 continuously to it, and make it a complete valued Abelian group containing $(G,p)$ as
 a dense subgroup.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedCompletion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L84-L84).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedCompletion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L84-L84).
 :::
 
 :::{prf:definition} Class $\mathcal{O}_0$
@@ -138,7 +138,7 @@ $$
 \lim_{n\to\infty}\frac{p(nx)}{n}=0\qquad\text{for every } x\in G.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ClassOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L88-L90).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ClassOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L88-L90).
 :::
 
 :::{prf:definition} The classes $\mathfrak{G}_r(N)$
@@ -151,7 +151,7 @@ of the groups of exponent dividing $N$, that is, with $Nx=0$ for every $x$, and 
 $\mathfrak{G}_1(N)=\mathfrak{G}_\infty(N)\cap\mathfrak{G}_1(0)$. Throughout the entry,
 $r$ ranges over $\{1,\infty\}$ and $N$ over $\{0,2,3,\ldots\}$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L103-L106); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassPositive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L39-L42); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.SeparableValuedAbelian`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L95-L96); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.InValuedClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L49-L51).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L103-L106); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ValuedGroupClassPositive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L39-L42); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.SeparableValuedAbelian`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L95-L96); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.InValuedClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L49-L51).
 :::
 
 :::{prf:lemma} Torsion groups are of class $\mathcal{O}_0$
@@ -161,7 +161,7 @@ A valued Abelian group in which every element has finite order is of class
 $\mathcal{O}_0$. In particular, a finite valued Abelian group $(H,q)$ belongs to
 $\mathfrak{G}_r(N)$ if and only if $q\le 1$ when $r=1$ and $NH=0$ when $N\geq 2$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.torsion_classOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CodeExtension.lean#L100-L113); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.finiteValue_inClassZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/HalfExtension.lean#L286-L291); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.finiteExponent_classOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T10.lean#L91-L103).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.torsion_classOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/CodeExtension.lean#L100-L113); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.finiteValue_inClassZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/HalfExtension.lean#L286-L291); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.finiteExponent_classOZero`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T10.lean#L91-L103).
 :::
 
 :::{prf:proof}
@@ -186,7 +186,7 @@ $$
 Such a homomorphism is injective; an $\varepsilon$-*almost isometric embedding*
 is an $\varepsilon$-almost isometric homomorphism.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.AlmostIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L114-L119).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.AlmostIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L114-L119).
 :::
 
 :::{prf:definition} Admissible sets
@@ -196,7 +196,7 @@ A set $Q\subseteq[0,\infty)$ is *admissible* if it is countable, contains $0$, i
 dense in $[0,\infty)$ and satisfies $Q+Q\subseteq Q$. For an admissible set $Q$, a
 valued Abelian group $(G,p)$ is $Q$-*valued* if $p(G)\subseteq Q$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.AdmissibleValues`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L125-L129); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.QValued`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L135-L137).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.AdmissibleValues`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L125-L129); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.QValued`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Valued.lean#L135-L137).
 :::
 
 (sec-uvg-niemiec)=
@@ -226,7 +226,7 @@ properties.
 - (4) If $N=0$, the elements of finite order form a dense subgroup of
   $\mathbb{G}_r(N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Basic.lean#L109-L119); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L35-L43).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_niemiecFamily`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L284-L299); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification.isometricAddEquiv`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L198-L207); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.UniversalGroupSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Basic.lean#L109-L119); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L35-L43).
 :::
 
 :::{prf:proof}
@@ -257,7 +257,7 @@ Abelian group* $\mathbb{G}_r(N)$ is the valued group of
 isomorphism. Its value is denoted by $p$, and $\mathbb{G}_r(N)$ is regarded as a
 topological group with the metric $d_p$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.rootGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L51-L52).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.rootGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T1.lean#L51-L52).
 :::
 
 :::{prf:remark} Distinct groups
@@ -281,7 +281,7 @@ $\ker(\Phi)=\ker(\varphi)$. If $\varphi$ is a topological (respectively, isometr
 embedding, then $\Phi$ can be chosen to be a topological (respectively, isometric)
 embedding.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T2.lean#L33-L39).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ExtensionTheorem.lean#L383-L393); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtensionProperty`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T2.lean#L33-L39).
 :::
 
 :::{prf:proof}
@@ -308,7 +308,7 @@ $$
 
 Then $\widehat{(G,p)}$ is isometrically group-isomorphic to $\mathbb{G}_r(N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T3.lean#L33-L39).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/NiemiecCharacterization.lean#L303-L312); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecApproximateCharacterization`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T3.lean#L33-L39).
 :::
 
 :::{prf:proof}
@@ -329,7 +329,7 @@ countable), and $G_1$ and $G_2$ are finite and $Q$-valued, then $G$ can be taken
 and $Q$-valued. In particular, taking $Q=[0,\infty)$, if $G_1$ and $G_2$ are finite,
 then $G$ can be taken finite.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Amalgamation.lean#L29-L53).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/AmalgamationProof.lean#L91-L165); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.valuedAmalgamation`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Amalgamation.lean#L29-L53).
 :::
 
 :::{prf:proof}
@@ -352,7 +352,7 @@ nonempty compact Hausdorff space $X$ admits a $G$-invariant regular Borel probab
 measure on $X$, and *extremely amenable* if every such action has a fixed point,
 a point $x\in X$ with $gx=x$ for every $g\in G$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Amenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L38-L41); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L45-L47).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Amenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L38-L41); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.ExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L45-L47).
 :::
 
 :::{prf:definition} Whirly amenable groups, Definition 2.2 of {cite}`PestovSchneider2017`
@@ -363,7 +363,7 @@ acts continuously on a compact Hausdorff space $X$, every $G$-invariant regular 
 probability measure on $X$ is supported on the set of fixed points of the action, that
 is, gives it measure $1$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L55-L63).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L55-L63).
 :::
 
 :::{prf:lemma} Section 4 of {cite}`CodenottiLupiniNiemiec2026`
@@ -371,7 +371,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups2609251
 
 Every whirly amenable topological group is extremely amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable.extremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L62-L74).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.WhirlyAmenable.extremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L62-L74).
 :::
 
 :::{prf:proof}
@@ -388,7 +388,7 @@ therefore nonempty.
 Let $G$ be a first-countable Abelian topological group in which the elements of finite
 order are dense. Then $G$ is amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.amenable_of_denseFiniteOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionAmenability.lean#L129-L154).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.amenable_of_denseFiniteOrder`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/TorsionAmenability.lean#L129-L154).
 :::
 
 :::{prf:proof}
@@ -431,7 +431,7 @@ topology of pointwise convergence, induced by the product topology of $[0,\infty
 The *generic value* in $\mathfrak{M}_r(G)$ has a property if the set of values in
 $\mathfrak{M}_r(G)$ with this property is comeager in $\mathfrak{M}_r(G)$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L31-L33); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValueTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L41-L42).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L31-L33); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValueTopology`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L41-L42).
 :::
 
 :::{prf:lemma} Section 2 of {cite}`CodenottiLupiniNiemiec2026`
@@ -440,7 +440,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups2609251
 For every countable Abelian group $G$, the spaces $\mathfrak{M}_\infty(G)$ and
 $\mathfrak{M}_1(G)$ are nonempty Polish spaces.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues_polish`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L52-L124); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues_nonempty`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L129-L136).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues_polish`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L52-L124); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.invariantValues_nonempty`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ValueSpaces.lean#L129-L136).
 :::
 
 :::{prf:proof}
@@ -459,7 +459,7 @@ it. Both contain the value equal to $1$ off $0$.
 An Abelian group $G$ has *bounded exponent* if $nG=0$ for some integer
 $n\geq 1$, and is *unbounded* otherwise.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.BoundedExponent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L56-L57).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.BoundedExponent`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L56-L57).
 :::
 
 :::{prf:definition} Prüfer multiplicities
@@ -479,7 +479,7 @@ decomposition*, by a theorem of Prüfer recalled in
 (Section 2 of {cite}`CodenottiLupiniNiemiec2026`), and $m_G(p^n)$ is the number of summands
 isomorphic to $\mathbb{Z}/p^n\mathbb{Z}$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pruferMultiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L85-L89).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pruferMultiplicity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L85-L89).
 :::
 
 :::{prf:definition} The exponent condition
@@ -493,7 +493,7 @@ $$
 m_G(p^n)>0\implies m_G(p^k)=\infty\ \text{for some}\ k\geq n.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exponentCondition`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L95-L98).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exponentCondition`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L95-L98).
 :::
 
 :::{prf:theorem} Melleray–Tsankov criterion, Theorem 6.4 of {cite}`MellerayTsankov2013`
@@ -504,7 +504,7 @@ and satisfies the exponent condition. Then the set of values $\lambda$ on $G$ fo
 the completion $\widehat{(G,\lambda)}$ is extremely amenable is a dense $G_\delta$
 subset of $\mathfrak{M}_\infty(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T4.lean#L31-L35).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/GenericAmenability.lean#L491-L498); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.genericExtremeAmenabilityCriterion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T4.lean#L31-L35).
 :::
 
 :::{prf:proof}
@@ -534,7 +534,7 @@ $$
 
 is a dense $G_\delta$ subset of $\mathfrak{M}_1(G)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericBoundedCompletionExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T6.lean#L28-L48).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericBoundedCompletionExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T6.lean#L28-L48).
 :::
 
 :::{prf:proof}
@@ -565,7 +565,7 @@ criterion of Melleray and Tsankov then makes $\mathbb{G}_r(N)$ extremely amenabl
 Let $\mathfrak{F}_0$ be the class of finite Abelian groups and, for $N\geq 2$, let
 $\mathfrak{F}_N$ be the class of finite Abelian groups of exponent dividing $N$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.FiniteAbelianClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L105-L107).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.FiniteAbelianClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L105-L107).
 :::
 
 :::{prf:definition} The groups $\Gamma_N$
@@ -581,7 +581,7 @@ $$
 
 the groups of finitely supported sequences with coordinatewise addition.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaDirectSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L117-L119); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaFraisse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L136-L136).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaDirectSum`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L117-L119); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaFraisse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L136-L136).
 :::
 
 :::{prf:lemma} Section 3 of {cite}`CodenottiLupiniNiemiec2026`
@@ -594,7 +594,7 @@ the extension property for $\mathfrak{F}_N$: if $B\in\mathfrak{F}_N$, $A$ is a s
 of $B$ and $f\colon A\to\Gamma_N$ is an injective homomorphism, then there is an
 injective homomorphism $g\colon B\to\Gamma_N$ extending $f$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_relativeExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L200-L215); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_countable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L141-L147); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_locallyFinite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L186-L192); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_isAddTorsion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L167-L180); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_annihilates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/CodeAmalgamation.lean#L109-L119).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_relativeExtension`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L200-L215); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_countable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L141-L147); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_locallyFinite`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L186-L192); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_isAddTorsion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Algebra.lean#L167-L180); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gamma_annihilates`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/CodeAmalgamation.lean#L109-L119).
 :::
 
 :::{prf:proof}
@@ -638,7 +638,7 @@ properties of the Fraïssé limit used below are those of
 The group $\Gamma_0$ is unbounded. For every $N\geq 2$, the group $\Gamma_N$ has bounded
 exponent and satisfies the exponent condition.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaExponentHypothesesAnchor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/PaperResultAnchors.lean#L22-L25).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.gammaExponentHypothesesAnchor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/PaperResultAnchors.lean#L22-L25).
 :::
 
 :::{prf:proof}
@@ -674,7 +674,7 @@ syntactically positive. For a finite group $H$ and codes $P_h$, $h\in H$, with $
 (that is, $a=0$ and $m=0$) and $P_h$ syntactically positive for $h\neq 0$, let
 $q_\lambda(h)=\lambda(P_h)$ for $h\in H$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.formalExpressions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L29-L29); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.evaluateCode`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L36-L37); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.evaluatedCodeFunction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L58-L60).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.formalExpressions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L29-L29); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.evaluateCode`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L36-L37); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.evaluatedCodeFunction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L58-L60).
 :::
 
 :::{prf:definition} Coded embedding conditions
@@ -693,7 +693,7 @@ $$
 \end{aligned}
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.codedEmbeddingConditions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L71-L77).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.codedEmbeddingConditions`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Codes.lean#L71-L77).
 :::
 
 :::{prf:theorem} Theorem 3.2 of {cite}`CodenottiLupiniNiemiec2026`
@@ -707,7 +707,7 @@ $$
 
 is dense and comeager in $\mathfrak{M}_r(\Gamma_N)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericCompletionIsNiemiec`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T5.lean#L38-L81).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.genericCompletionIsNiemiec`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T5.lean#L38-L81).
 :::
 
 :::{prf:proof}
@@ -797,7 +797,7 @@ expectation for the groups $\Gamma_N$; the general statement is left open in
 For every $r\in\{1,\infty\}$ and every $N\in\{0,2,3,\ldots\}$, the group
 $\mathbb{G}_r(N)$ is extremely amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T7.lean#L34-L103).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T7.lean#L34-L103).
 :::
 
 :::{prf:proof}
@@ -835,7 +835,7 @@ $$
 \alpha_{(X,d,\mu)}(\varepsilon)=1-\inf\bigl\{\mu(B_d(A,\varepsilon))\bigm| A\subseteq X\ \text{Borel},\ \mu(A)\geq 1/2\bigr\}.
 $$
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.concentrationFunction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L45-L51).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.concentrationFunction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L45-L51).
 :::
 
 :::{prf:definition} Lévy sequence
@@ -848,7 +848,7 @@ $\lim_{i\to\infty}\mu_i(B_{d_i}(A_i,\varepsilon))=1$; equivalently,
 $\lim_{i\to\infty}\alpha_{(X_i,d_i,\mu_i)}(\varepsilon)=0$ for every $\varepsilon>0$
 (see {cite}`GromovMilman1983`).
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevySequence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L90-L97).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevySequence`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L90-L97).
 :::
 
 :::{prf:definition} Lévy group
@@ -861,7 +861,7 @@ measure of $K_i$. Any two compatible left-invariant metrics on $G$ induce its le
 uniformity, so they are uniformly equivalent on $G$; as the condition is preserved by
 uniform equivalence, it does not depend on the choice of $d$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L106-L121).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L106-L121).
 :::
 
 :::{prf:theorem} Talagrand's inequality, Proposition 2.1.1 of {cite}`Talagrand1995`
@@ -879,7 +879,7 @@ Then $\alpha_{(X^n,\delta_n,\mu^{\otimes n})}(\varepsilon)\le 2\exp(-\varepsilon
 for every $\varepsilon>0$; in particular $(X^n,\delta_n,\mu^{\otimes n})_{n\geq 1}$ is a
 Lévy sequence (see (Example 3.3 of {cite}`PestovSchneider2017`)).
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L211-L225).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.discreteProductConcentration_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/ProductConcentration.lean#L348-L371); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.DiscreteProductConcentration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Concentration.lean#L211-L225).
 :::
 
 :::{prf:proof}
@@ -892,7 +892,7 @@ This is {prf:ref}`thm-cwa-talagrand`.
 
 Every Lévy group is whirly amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.LevyGroup.whirlyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/LevyWhirly.lean#L188-L297).
 :::
 
 :::{prf:proof}
@@ -906,7 +906,7 @@ This is {prf:ref}`thm-cwa-levy`.
 For every $r\in\{1,\infty\}$ and every $N\in\{0,2,3,\ldots\}$, the group
 $\mathbb{G}_r(N)$ with the metric $d_p$ is a Lévy group.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecLevy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T8.lean#L141-L209).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecLevy`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T8.lean#L141-L209).
 :::
 
 :::{prf:proof}
@@ -965,7 +965,7 @@ sequence $(H_n,d_p,\mu_n)$ is a Lévy sequence, and $G$ is a Lévy group.
 For every $r\in\{1,\infty\}$ and every $N\in\{0,2,3,\ldots\}$, the group
 $\mathbb{G}_r(N)$ is whirly amenable, hence extremely amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecWhirlyAndExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T9.lean#L32-L40).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecWhirlyAndExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T9.lean#L32-L40).
 :::
 
 :::{prf:proof}
@@ -991,7 +991,7 @@ representation of $G$ on a Hilbert space is trivial: every homomorphism from $G$
 unitary group $U(H)$ of a Hilbert space $H$ that is continuous for the strong operator
 topology is constant.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Representations.lean#L27-L33).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Representations.lean#L27-L33).
 :::
 
 :::{prf:definition} Strongly exotic groups, {cite}`Banaszczyk1983`
@@ -1002,7 +1002,7 @@ representation of $G$ on a Hilbert space is trivial: every homomorphism from $G$
 group $\mathrm{GL}(H)$ of bounded invertible linear operators on a Hilbert space $H$
 that is continuous for the weak operator topology is constant.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.StronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Representations.lean#L40-L47).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.StronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Representations.lean#L40-L47).
 :::
 
 :::{prf:theorem} Remark 5.7 of {cite}`SchneiderSolecki2025`
@@ -1011,7 +1011,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups2609251
 Every strongly exotic topological group is exotic, and every amenable exotic
 topological group is whirly amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L77-L88); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L135-L158).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.StronglyExotic.exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L77-L88); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.whirlyAmenable_of_amenable_of_exotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/WhirlyAmenability.lean#L135-L158).
 :::
 
 :::{prf:proof}
@@ -1028,7 +1028,7 @@ satisfies $\varphi(a\vee b)\le\varphi(a)+\varphi(b)$. It is *pathological* if th
 only finitely additive measure $\nu\colon\mathcal{B}\to[0,\infty)$ with $\nu\le\varphi$
 is $\nu=0$, and *non-zero* if $\varphi(1)>0$ {cite}`SchneiderSolecki2025`.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.BooleanSubmeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L30-L36); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.NonzeroPathologicalSubmeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L44-L50).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.BooleanSubmeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L30-L36); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.NonzeroPathologicalSubmeasure`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L44-L50).
 :::
 
 :::{prf:definition} The groups $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$, Definition 2.2 of {cite}`SchneiderSolecki2025`
@@ -1045,7 +1045,7 @@ $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$ is the completion of the quotient of
 $S(\varphi,\mathbb{Z}/N\mathbb{Z})$ by the subgroup where this semivalue vanishes,
 with the value it induces (see (Remark 2.6 of {cite}`SchneiderSolecki2025`)).
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.submeasureGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L299-L300).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.submeasureGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Submeasure.lean#L299-L300).
 :::
 
 :::{prf:theorem} Herer–Christensen, Corollary on p. 205 of {cite}`HererChristensen1975`
@@ -1054,7 +1054,7 @@ Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups2609251
 There is a non-zero pathological submeasure on a countable Boolean algebra (see also
 (Corollary A.9 of {cite}`SchneiderSolecki2025`)).
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L30-L32).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/PathologicalSubmeasure.lean#L229-L231); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.pathologicalSubmeasureExists`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L30-L32).
 :::
 
 :::{prf:proof}
@@ -1068,7 +1068,7 @@ This is {prf:ref}`thm-pse-herer-christensen`.
 If $\varphi$ is a pathological submeasure and $N\geq 2$, then the group
 $L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$ is strongly exotic.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L43-L46).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.IsPathologicalSubmeasure.stronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasureExoticity.lean#L395-L453); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.submeasureGroupStrongExoticity`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/SubmeasurePrimitives.lean#L43-L46).
 :::
 
 :::{prf:proof}
@@ -1092,7 +1092,7 @@ $N\geq 2$ and let $G_N=L^0(\varphi,\mathbb{Z}/N\mathbb{Z})$.
 - (4) $Ng=0$ for every $g\in G_N$; in particular $G_N$, with any compatible
   invariant value, is of class $\mathcal{O}_0$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.propertiesOfSubmeasureGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T10.lean#L110-L124).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.propertiesOfSubmeasureGroup`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T10.lean#L110-L124).
 :::
 
 :::{prf:proof}
@@ -1115,7 +1115,7 @@ $G_N$; {prf:ref}`lem-uvg-torsion-class-o-zero` gives the rest.
 For every $r\in\{1,\infty\}$ and every $N\in\{0,2,3,\ldots\}$, the group
 $\mathbb{G}_r(N)$ is strongly exotic.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecStronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T11.lean#L109-L201).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecStronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T11.lean#L109-L201).
 :::
 
 :::{prf:proof}
@@ -1148,7 +1148,7 @@ $\pi(x)=\pi(j_x(1))=\mathrm{id}_H$.
 For every $r\in\{1,\infty\}$ and every $N\in\{0,2,3,\ldots\}$, the group
 $\mathbb{G}_r(N)$ is exotic, whirly amenable and extremely amenable.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExoticWhirlyAndExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T12.lean#L30-L43).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecExoticWhirlyAndExtremelyAmenable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T12.lean#L30-L43).
 :::
 
 :::{prf:proof}
@@ -1194,7 +1194,7 @@ set of *topological generators* is
 $\operatorname{Gen}(G)=\{x\in G\mid\overline{\langle x\rangle}=G\}$, and $G$ is
 *generically monothetic* if $\operatorname{Gen}(G)$ is comeager in $G$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Monothetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L68-L69); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L76-L76).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.Monothetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L68-L69); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.topologicalGenerators`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Dynamics.lean#L76-L76).
 :::
 
 :::{prf:remark} Bounded exponent
@@ -1212,7 +1212,7 @@ Let $r\in\{1,\infty\}$ and let $p$ be the value of $\mathbb{G}_r(0)$. For every
 $a\in\mathbb{G}_r(0)$ of finite order there is $b\in\mathbb{G}_r(0)$ of finite order with
 $2b=a$ and $p(b)=\frac{1}{2}p(a)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exactHalvesAnchor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/PaperResultAnchors.lean#L36-L45).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exactHalvesAnchor`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/PaperResultAnchors.lean#L36-L45).
 :::
 
 :::{prf:proof}
@@ -1245,7 +1245,7 @@ Let $r\in\{1,\infty\}$ and let $p$ be the value of $\mathbb{G}_r(0)$. For every
 $a\in\mathbb{G}_r(0)$ of finite order and every $n\geq 0$ there is
 $b\in\mathbb{G}_r(0)$ of finite order with $2^nb=a$ and $p(b)=2^{-n}p(a)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.dyadicRoots`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T13.lean#L30-L52).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.dyadicRoots`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T13.lean#L30-L52).
 :::
 
 :::{prf:proof}
@@ -1263,7 +1263,7 @@ For $r\in\{1,\infty\}$, the set $\operatorname{Gen}(\mathbb{G}_r(0))$ is comeage
 $\mathbb{G}_r(0)$: the group $\mathbb{G}_r(0)$ is generically monothetic, and in
 particular monothetic.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGenericallyMonothetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T14.lean#L106-L130).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGenericallyMonothetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T14.lean#L106-L130).
 :::
 
 :::{prf:proof}
@@ -1315,7 +1315,7 @@ diameter $r$, unique up to isometry (Section 1 of {cite}`NiemiecValuedGroups2013
 $\mathbb{U}=\mathbb{U}_\infty$ is the *Urysohn space* and $\mathbb{U}_1$ the
 *Urysohn sphere*.
 
-Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Urysohn.lean#L34-L44); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/Urysohn.lean#L54-L55); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L58-L62).
+Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.UrysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Urysohn.lean#L34-L44); Defined in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/Urysohn.lean#L54-L55); Formalised in part in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.exists_urysohnSpaces`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L58-L62).
 :::
 
 :::{prf:theorem} Theorem 5.1 of {cite}`NiemiecValuedGroups2013`
@@ -1325,7 +1325,7 @@ For $r\in\{1,\infty\}$ and $N\in\{0,2\}$, the metric space underlying
 $\mathbb{G}_r(N)$ is a Urysohn space of diameter $r$. In particular $\mathbb{G}_r(0)$,
 with the metric $d_p$, is isometric to $\mathbb{U}_r$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnIsometry.lean#L36-L38).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecGroup_urysohnSpecification`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnGroups.lean#L42-L54); Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry_holds`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/KatetovExtension.lean#L391-L405); Related declaration in the PaperFormalizer toolkit: [`Papers.NiemiecUniversalGroups260925151v1.niemiecUrysohnIsometry`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/Helpers/UrysohnIsometry.lean#L36-L38).
 :::
 
 :::{prf:proof}
@@ -1339,7 +1339,7 @@ This is {prf:ref}`thm-nug-urysohn`.
 For $r\in\{1,\infty\}$, there is a monothetic, Lévy, strongly exotic group structure
 on $\mathbb{U}_r$ for which the metric of $\mathbb{U}_r$ is invariant.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.urysohnMonotheticLevyStronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/NiemiecUniversalGroups260925151v1/T15.lean#L31-L159).
+Formalised in the PaperFormalizer toolkit as [`Papers.NiemiecUniversalGroups260925151v1.urysohnMonotheticLevyStronglyExotic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/NiemiecUniversalGroups260925151v1/T15.lean#L31-L159).
 :::
 
 :::{prf:proof}
@@ -1356,7 +1356,7 @@ properties of $\mathbb{G}_r(0)$ given by {prf:ref}`thm-uvg-generically-monotheti
 The results of this entry are formalised in Lean 4 with Mathlib in the PaperFormalizer
 toolkit (<https://github.com/eulogica/PaperFormalizerToolkit>), in the folder
 `Papers/NiemiecUniversalGroups260925151v1/` at commit
-`b9f5edada1ca66a647f9cd1b7aaa380600226885`, following version 1 of
+`9b008cc3dce4a77856ce35b39046bc227a2848d9`, following version 1 of
 arXiv:2609.25151 (21 September 2026) by Codenotti and Lupini. The formalisation
 is complete: every definition, theorem, proposition, lemma and corollary of this entry is
 formalised, and the published results on which the paper rests are proved as well. The

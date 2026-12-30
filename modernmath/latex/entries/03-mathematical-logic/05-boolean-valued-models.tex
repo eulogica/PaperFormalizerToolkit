@@ -1,0 +1,217 @@
+\section{Names over a complete Boolean algebra and countable models}\label{sec:bvm-boolean-names}
+
+Forcing constructs models of set theory in which given statements hold. In the approach of Scott, Solovay and Vop\v{e}nka one starts with a complete Boolean algebra $B$ and a class of names. Every formula on names has a value in $B$, and the axioms of ZFC have the value $1$ \cite[Chapter~14]{Jech2003}. The names modulo an ultrafilter on $B$ are therefore a model of ZFC.
+
+This entry proves this theorem and derives a version for countable sets of names. The set of names can be chosen closed under countably many given operations, and the ultrafilter can be chosen such that it respects countably many given suprema. The operations and the suprema need not be definable in a ground model. This is convenient if the names come from a construction with continuous maps, as in Section~\ref{sec:srm-model}. The last two sections describe the Boolean algebra of a preordered set of conditions and the names of subsets of $\omega$.
+
+This entry contains:
+\begin{itemize}
+\item Section~\ref{sec:bvm-names}: names, their equality and the maximum principle (Lemmas~\ref{lem:bvm-equality} and~\ref{lem:bvm-maximum});
+\item Section~\ref{sec:bvm-zfc}: the axioms of ZFC (Theorem~\ref{thm:bvm-zfc});
+\item Section~\ref{sec:bvm-countable}: countable models (Theorem~\ref{thm:bvm-countable});
+\item Section~\ref{sec:bvm-forcing}: the algebra of a set of conditions (Lemma~\ref{lem:bvm-forcing});
+\item Section~\ref{sec:bvm-reals}: names of subsets of $\omega$ (Lemma~\ref{lem:bvm-reals}).
+\end{itemize}
+
+Throughout, $B$ is a complete Boolean algebra with the operations $\wedge$, $\vee$ and $\neg$, and $b\to c$ denotes $\neg b\vee c$. So $d\leq(b\to c)$ if and only if $d\wedge b\leq c$. We fix an inaccessible cardinal $\mu$ such that $B$ has rank less than $\mu$. All names have rank less than $\mu$, and the names form a set. With this convention we can speak about the truth of all formulas at the same time.
+
+\subsection{Names}\label{sec:bvm-names}
+
+\begin{definition}[Names {\cite[Chapter~14]{Jech2003}}]\label{def:bvm-name}
+\uses{def:cst-boolean-valued}
+A \emph{name} is, by recursion, a set of pairs $(x,b)$ with a name $x$ and $b\in B$. For names $a$ and $c$ the values $[\![a=c]\!]$ and $[\![a\in c]\!]$ in $B$ are defined by recursion:
+\begin{align*}
+[\![a\in c]\!]&=\bigvee_{(y,b)\in c}b\wedge[\![a=y]\!],\\
+[\![a=c]\!]&=\bigwedge_{(x,b)\in a}(b\to[\![x\in c]\!])\wedge\bigwedge_{(y,b)\in c}(b\to[\![y\in a]\!]).
+\end{align*}
+A function $f$ from the names to $B$ is \emph{extensional} if $[\![a=c]\!]\wedge f(a)\leq f(c)$ for all names $a$ and $c$.
+% lean-link
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L27-L28}{\texttt{Toolkit.Foundations.SetTheory.BooleanName}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L49-L51}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L54-L54}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.memV}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L155-L155}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.Extensional}}.
+\end{definition}
+
+\begin{lemma}\label{lem:bvm-equality}
+\uses{def:bvm-name}
+Let $a,c,d,x,y$ be names and $f$ an extensional function.
+\begin{enumerate}
+\item[(a)] $[\![a=a]\!]=1$, $[\![a=c]\!]=[\![c=a]\!]$ and $[\![a=c]\!]\wedge[\![c=d]\!]\leq[\![a=d]\!]$.
+\item[(b)] $[\![x=y]\!]\wedge[\![x\in a]\!]\leq[\![y\in a]\!]$ and $[\![a=c]\!]\wedge[\![x\in a]\!]\leq[\![x\in c]\!]$.
+\item[(c)] $\bigvee_w[\![w\in a]\!]\wedge f(w)=\bigvee_{(x,b)\in a}b\wedge f(x)$ and $\bigwedge_w([\![w\in a]\!]\to f(w))=\bigwedge_{(x,b)\in a}(b\to f(x))$, where $w$ ranges over all names.
+\item[(d)] If $e\in B$ satisfies $e\wedge[\![w\in a]\!]=e\wedge[\![w\in c]\!]$ for all names $w$, then $e\leq[\![a=c]\!]$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L62-L68}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_refl}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L70-L76}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_comm}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L91-L131}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_trans}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L134-L143}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_inf\_memV\_le}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L146-L150}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_inf\_memV\_le'}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L53-L56}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.Extensional.iSup\_inf}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L37-L49}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.Extensional.iInf\_himp}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L59-L63}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.le\_eqV\_iff}}.
+\end{lemma}
+
+\begin{proof}
+\uses{}
+(a) If $[\![x=x]\!]=1$ for all $(x,b)\in a$, then $b\leq[\![x\in a]\!]$ for these pairs, and $[\![a=a]\!]=1$. So the first statement follows by induction. The second one is clear from the definition. We prove the third one by induction on $a$, for all $c$ and $d$. By definition $[\![a=c]\!]\wedge b\leq[\![x\in c]\!]$ for $(x,b)\in a$. Hence
+\[
+[\![a=c]\!]\wedge[\![c=d]\!]\wedge b\leq\bigvee_{(y,b')\in c}[\![c=d]\!]\wedge b'\wedge[\![x=y]\!]\leq\bigvee_{y}\bigvee_{(z,b'')\in d}b''\wedge[\![x=y]\!]\wedge[\![y=z]\!]\leq[\![x\in d]\!],
+\]
+where the last step is the induction hypothesis for $x$. In the same way, for $(z,b'')\in d$ the element $[\![a=c]\!]\wedge[\![c=d]\!]\wedge b''$ is at most the supremum of the elements $b\wedge[\![x=y]\!]\wedge[\![y=z]\!]$ with $(x,b)\in a$ and $(y,b')\in c$, and this is at most $[\![z\in a]\!]$.
+
+(b) The first statement follows from~(a) and the definition of $[\![x\in a]\!]$. For the second one we use $b\wedge[\![a=c]\!]\leq[\![y\in c]\!]$ for $(y,b)\in a$ and then the first one.
+
+(c) If $(x,b)\in a$, then $b\leq[\![x\in a]\!]$ by~(a). This is one inequality of the first equation. The other one follows from $[\![w=x]\!]\wedge f(w)\leq f(x)$. The second equation is the first one for $\neg f$. This function is extensional by the symmetry of the equality.
+
+(d) For $(x,b)\in a$ we have $e\wedge b\leq e\wedge[\![x\in a]\!]\leq[\![x\in c]\!]$, and similarly with $a$ and $c$ exchanged.
+\end{proof}
+
+By~(a) and~(b) the names form a $B$-valued membership model in the sense of Definition~\ref{def:cst-boolean-valued}. So every formula $\varphi(v_1,\dots,v_n)$ of set theory has a value $[\![\varphi(a_1,\dots,a_n)]\!]\in B$ for names $a_1,\dots,a_n$, where the quantifiers range over all names. By induction on the formula, this value is an extensional function of every $a_i$.
+
+\begin{lemma}[Mixtures and the maximum principle {\cite[Chapter~14]{Jech2003}}]\label{lem:bvm-maximum}
+\uses{def:bvm-name}
+\begin{enumerate}
+\item[(a)] Let $(b_i)_{i\in I}$ be a family of pairwise disjoint elements of $B$ and $(x_i)_{i\in I}$ a family of names. There is a name $m$ with $b_i\leq[\![m=x_i]\!]$ for all $i$.
+\item[(b)] For every extensional function $f$ there is a name $m$ with $f(m)=\bigvee_af(a)$.
+\end{enumerate}
+In particular the $B$-valued membership model of all names is full.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L212-L229}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.exists\_mixture}}; Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L233-L255}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.exists\_disjoint\_refinement}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNames.lean#L269-L274}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.Extensional.exists\_eq\_iSup}}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:bvm-equality}
+(a) Let $m$ be the set of all pairs $(y,b_i\wedge b)$ with $i\in I$ and $(y,b)\in x_i$. If $k\neq i$, then $b_i\wedge b_k\wedge b=0$. So $b_i\wedge b'\leq[\![y\in x_i]\!]$ for all $(y,b')\in m$. If $(y,b)\in x_i$, then $b_i\wedge b\leq[\![y\in m]\!]$.
+
+(b) Choose names $x_i$ for $i\in I$ such that every value of $f$ is $f(x_i)$ for some $i$, and well-order $I$. The elements $b_i=f(x_i)\wedge\neg\bigvee_{j<i}f(x_j)$ are pairwise disjoint. By induction on $i$ we get $f(x_i)\leq\bigvee_jb_j$. Let $m$ be as in~(a). Then $b_i\leq[\![m=x_i]\!]\wedge f(x_i)\leq f(m)$ for all $i$, and $\bigvee_af(a)=\bigvee_ib_i\leq f(m)$.
+\end{proof}
+
+\subsection{The axioms of ZFC}\label{sec:bvm-zfc}
+
+\begin{definition}\label{def:bvm-quotient}
+\uses{def:bvm-name, def:cst-boolean-valued}
+Let $U$ be an ultrafilter on $B$ and $N$ a set of names. The structure $N/U$ consists of the classes of the equivalence relation $[\![a=c]\!]\in U$ on $N$, and the class of $a$ is a member of the class of $c$ if $[\![a\in c]\!]\in U$. The set $N$ \emph{contains witnesses} if for each formula $\varphi(v_0,\dots,v_n)$ and all $a_1,\dots,a_n\in N$ there is $a_0\in N$ with $[\![\varphi(a_0,\dots,a_n)]\!]=\bigvee_a[\![\varphi(a,a_1,\dots,a_n)]\!]$, where $a$ ranges over all names.
+% lean-link
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L165-L170}{\texttt{Toolkit.Foundations.SetTheory.nameSetoid}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L173-L179}{\texttt{Toolkit.Foundations.SetTheory.nameModel}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L117-L119}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.Witnessed}}.
+\end{definition}
+
+By Lemma~\ref{lem:bvm-maximum} the set of all names contains witnesses.
+
+\begin{theorem}\label{thm:bvm-truth}
+\uses{def:bvm-quotient}
+Let $N$ contain witnesses, and let $U$ be an ultrafilter on $B$. For every formula $\varphi(v_1,\dots,v_n)$ and all $a_1,\dots,a_n\in N$ the formula is true for the classes of $a_1,\dots,a_n$ in $N/U$ if and only if $[\![\varphi(a_1,\dots,a_n)]\!]\in U$. The natural map from $N/U$ to the structure of all names modulo $U$ is an elementary embedding.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L98-L103}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.extensional\_formulaV}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L122-L124}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.witnessed\_univ}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L207-L257}{\texttt{Toolkit.Foundations.SetTheory.realizesBounded\_nameModel\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameTruth.lean#L261-L272}{\texttt{Toolkit.Foundations.SetTheory.nameModelEmbedding}}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:cst-boolean-truth}
+The first statement is proved by induction on $\varphi$ in the same way as Theorem~\ref{thm:cst-boolean-truth}. In the step for the existential quantifier we take a witness in $N$. The second statement follows, because the value of $\varphi$ is the same in both cases.
+\end{proof}
+
+\begin{theorem}[Scott, Solovay and Vop\v{e}nka {\cite[Theorem~14.24]{Jech2003}}]\label{thm:bvm-zfc}
+\uses{def:bvm-quotient, def:cst-model}
+Let $N$ be a set of names that contains witnesses, and let $U$ be an ultrafilter on $B$. Then $N/U$ is a model of ZFC.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L477-L527}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.satisfiesZFC\_nameModel\_univ}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L531-L534}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.satisfiesZFC\_nameModel}}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:bvm-truth, lem:bvm-equality, lem:bvm-maximum}
+By Theorem~\ref{thm:bvm-truth} it suffices to consider the set of all names, and to find for each axiom names such that the required statement has a value in $U$. Let $a$ and $c$ be names. Extensionality is Lemma~\ref{lem:bvm-equality}(d). We use Lemma~\ref{lem:bvm-equality}(c) for the values of formulas with a quantifier that is bounded by $a$.
+
+\emph{Pairs and unions.} The names $\{(a,1),(c,1)\}$ and $\{(y,b\wedge b'):(x,b)\in a,\,(y,b')\in x\}$ are as required.
+
+\emph{Power sets.} For a function $g\colon a\to B$ let $a_g=\{(x,g(x,b)\wedge b):(x,b)\in a\}$, and let $\mathcal{P}$ be the set of all pairs $(a_g,1)$. If $z$ is a name and $g(x,b)=[\![x\in z]\!]$, then $[\![z\subseteq a]\!]\leq[\![z=a_g]\!]$. So $[\![z\subseteq a]\!]=[\![z\in\mathcal{P}]\!]$.
+
+\emph{Infinity.} Let $\hat0=\emptyset$ and $\widehat{n+1}=\hat n\cup\{(\hat n,1)\}$. The name $\hat\omega=\{(\hat n,1):n\in\mathbb{N}\}$ contains the empty set, and it is closed under successors.
+
+\emph{Separation.} For a formula $\varphi(v)$ with names as parameters, $\{(x,b\wedge[\![\varphi(x)]\!]):(x,b)\in a\}$ is as required.
+
+\emph{Replacement.} Let $\varphi(v,w)$ be a formula with names as parameters, and let $e\in U$ be the value of the statement that for all $x\in a$ there is at most one $y$ with $\varphi(x,y)$. For $(x,b)\in a$ choose a name $y_x$ with $[\![\varphi(x,y_x)]\!]=[\![\exists y\,\varphi(x,y)]\!]$. Let $c$ consist of the pairs $(y_x,b\wedge[\![\varphi(x,y_x)]\!])$. For every name $y$ the value $[\![y\in c]\!]$ is at most $[\![\exists x\in a\;\varphi(x,y)]\!]$. Conversely, $e\wedge b\wedge[\![\varphi(x,y)]\!]\leq b\wedge[\![\varphi(x,y_x)]\!]\wedge[\![y=y_x]\!]\leq[\![y\in c]\!]$ for all $(x,b)\in a$.
+
+\emph{Foundation.} Let $m=[\![\exists x\in a\;(x\cap a=\emptyset)]\!]$. We show $[\![x\in a]\!]\leq m$ by induction on the name $x$. Let $e=[\![x\cap a=\emptyset]\!]$. Then $[\![x\in a]\!]\wedge e\leq m$. The element $\neg e$ is the supremum of all $b\wedge[\![y\in a]\!]$ with $(y,b)\in x$, so $\neg e\leq m$ by the induction hypothesis.
+
+\emph{Choice.} Let $F$ be a name of a set of nonempty sets. Let $(w_j)_{j\in J}$ be the family of all names $w$ with $(w,b)\in x$ for some $(x,b')\in F$ and $b\in B$, and well-order $J$. For a name $x$ let
+\[
+\lambda_j(x)=[\![w_j\in x]\!]\wedge\bigwedge_{k<j}\neg[\![w_k\in x]\!].
+\]
+This is the value of the statement that $w_j$ is the first of these names that belongs to $x$. The elements $\lambda_j(x)$ for $j\in J$ are pairwise disjoint, and their supremum is $\bigvee_j[\![w_j\in x]\!]$. By Lemma~\ref{lem:bvm-equality}(c) the latter is at least $[\![x\in F]\!]\wedge[\![x\neq\emptyset]\!]$. Let $\langle x,w\rangle$ be the name of the ordered pair. Then $\{(\langle x,w_j\rangle,b\wedge\lambda_j(x)):(x,b)\in F,\,j\in J\}$ is a name of a choice function on $F$, since $\lambda_j$ is extensional.
+\end{proof}
+
+\subsection{Countable models}\label{sec:bvm-countable}
+
+\begin{lemma}[Generic ultrafilters \cite{RasiowaSikorski1950}]\label{lem:bvm-generic}
+\uses{}
+Let $S_0,S_1,\dots$ be subsets of $B$ and $b\in B$ with $b\neq0$. There is an ultrafilter $U$ on $B$ with $b\in U$ such that for all $n$, if $\bigvee S_n\in U$, then $S_n\cap U\neq\emptyset$.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameCountable.lean#L65-L88}{\texttt{Toolkit.Foundations.SetTheory.exists\_generic\_ultrafilter}}.
+\end{lemma}
+
+\begin{proof}
+\uses{}
+Let $b_0=b$. If $b_n\neq0$ is constructed and $b_n\wedge s\neq0$ for some $s\in S_n$, let $b_{n+1}=b_n\wedge s$. Otherwise $b_n\wedge\bigvee S_n=0$, and we let $b_{n+1}=b_n$. An ultrafilter that contains all $b_n$ is as required.
+\end{proof}
+
+\begin{theorem}[Countable generic models]\label{thm:bvm-countable}
+\uses{def:bvm-quotient}
+Let $b\in B$ with $b\neq0$. For each $n\in\mathbb{N}$ let $o_n$ be a map from the finite sequences of names to the names, and let $S_n$ be a map from the finite sequences of names to the subsets of $B$. There are a countable set $N$ of names and an ultrafilter $U$ on $B$ with $b\in U$ such that
+\begin{enumerate}
+\item[(a)] $N$ contains witnesses, so $N/U$ is a countable model of ZFC;
+\item[(b)] $N$ is closed under all operations $o_n$;
+\item[(c)] for all $n$ and all finite sequences $s$ in $N$, if $\bigvee S_n(s)\in U$, then $S_n(s)\cap U\neq\emptyset$.
+\end{enumerate}
+% lean-link
+\par\noindent Related declaration in the PaperFormalizer toolkit: \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameCountable.lean#L113-L139}{\texttt{Toolkit.Foundations.SetTheory.exists\_countable\_closed}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameCountable.lean#L149-L183}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.exists\_countable\_generic}}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:bvm-maximum, lem:bvm-generic, thm:bvm-zfc}
+There are countably many formulas of set theory. For each formula $\varphi(v_0,\dots,v_n)$ choose an operation that maps $(a_1,\dots,a_n)$ to a name $a_0$ with the largest possible value $[\![\varphi(a_0,\dots,a_n)]\!]$. This is possible by Lemma~\ref{lem:bvm-maximum}. There is a countable set $N$ that is closed under these operations and under all $o_n$. The family of all sets $S_n(s)$ with $n\in\mathbb{N}$ and a finite sequence $s$ in $N$ is countable, and Lemma~\ref{lem:bvm-generic} gives $U$. By Theorem~\ref{thm:bvm-zfc} the structure $N/U$ is a model of ZFC.
+\end{proof}
+
+\subsection{The algebra of a set of conditions}\label{sec:bvm-forcing}
+
+\begin{definition}\label{def:bvm-forcing-algebra}
+\uses{}
+Let $P$ be a preordered set. Its elements are called \emph{conditions}, and $q$ is \emph{stronger} than $p$ if $q\leq p$. A subset $b$ of $P$ is \emph{regular} if for every $p\in P$ we have $p\in b$ if and only if for every $q\leq p$ there is $r\leq q$ with $r\in b$. Let $B(P)$ be the set of all regular subsets, ordered by inclusion. We write $p\Vdash b$, in words $p$ \emph{forces} $b$, if $p\in b$. If $b=[\![\varphi]\!]$ is the value of a formula, we also say that $p$ forces $\varphi$. For $p\in P$ let $\overline{p}$ be the set of all $q\in P$ such that for every $r\leq q$ there is $s\leq r$ with $s\leq p$.
+% lean-link
+\par\noindent Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L37-L37}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L44-L44}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.Forces}}; Defined in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L125-L125}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.value}}.
+\end{definition}
+
+\begin{lemma}[{\cite[Chapter~14]{Jech2003}}]\label{lem:bvm-forcing}
+\uses{def:bvm-forcing-algebra}
+Let $P$ be a preordered set.
+\begin{enumerate}
+\item[(a)] $B(P)$ is a complete Boolean algebra. If $p\Vdash b$ and $q\leq p$, then $q\Vdash b$.
+\item[(b)] $p\Vdash\neg b$ if and only if no $q\leq p$ forces $b$. For a family $(b_i)$ we have $p\Vdash\bigwedge_ib_i$ if and only if $p\Vdash b_i$ for all $i$, and $p\Vdash\bigvee_ib_i$ if and only if for every $q\leq p$ there are $r\leq q$ and $i$ with $r\Vdash b_i$. Moreover, $p\Vdash(b\to c)$ if and only if every $q\leq p$ that forces $b$ also forces $c$.
+\item[(c)] $\overline{p}$ is the least element of $B(P)$ that is forced by $p$, and $\overline{p}\neq0$. If $b\neq0$, then some $p\in P$ forces $b$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L49-L50}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.Forces.mono}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L65-L66}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.forces\_compl\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L80-L86}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.forces\_iInf\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L90-L103}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.forces\_iSup\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L110-L122}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.forces\_himp\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L128-L129}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.value\_le\_iff}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L146-L146}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.value\_ne\_bot}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ForcingAlgebra.lean#L149-L151}{\texttt{Toolkit.Foundations.SetTheory.ForcingAlgebra.exists\_forces}}.
+\end{lemma}
+
+\begin{proof}
+\uses{}
+Regular sets are closed under stronger conditions. The sets with this closure property are the open sets of a topology on $P$, and the regular ones are the regular open sets, that is, the interiors of closed sets. They form a complete Boolean algebra. The infimum of a family is the intersection, and the supremum is the interior of the closure of the union. The complement of $b$ is the interior of $P\setminus b$. This gives~(a) and~(b), and~(c) follows directly from the definitions.
+\end{proof}
+
+\subsection{Names of subsets of \texorpdfstring{$\omega$}{omega}}\label{sec:bvm-reals}
+
+Let $\hat n$ and $\hat\omega$ be the names from the proof of Theorem~\ref{thm:bvm-zfc}.
+
+\begin{lemma}\label{lem:bvm-reals}
+\uses{def:bvm-quotient}
+\begin{enumerate}
+\item[(a)] $[\![\hat m\in\hat n]\!]=1$ for $m<n$ and $[\![\hat m=\hat n]\!]=0$ for $m\neq n$. For every name $a$ we have $[\![a\in\hat\omega]\!]=\bigvee_n[\![a=\hat n]\!]$.
+\item[(b)] For $(b_n)\in B^{\mathbb{N}}$ let $a=\{(\hat n,b_n):n\in\mathbb{N}\}$. Then $[\![a\subseteq\hat\omega]\!]=1$ and $[\![\hat n\in a]\!]=b_n$ for all $n$.
+\item[(c)] Let $a$ and $c$ be names and $e\in B$ with $e\leq[\![a\subseteq\hat\omega]\!]\wedge[\![c\subseteq\hat\omega]\!]$ and $e\wedge[\![\hat n\in a]\!]=e\wedge[\![\hat n\in c]\!]$ for all $n$. Then $e\leq[\![a=c]\!]$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameReals.lean#L39-L47}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.memV\_natN\_of\_lt}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameReals.lean#L50-L60}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.eqV\_natN\_of\_ne}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameZFC.lean#L176-L178}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.memV\_omegaN}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameReals.lean#L70-L76}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.memV\_natN\_realN}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameReals.lean#L84-L87}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.subV\_realN}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanNameReals.lean#L91-L111}{\texttt{Toolkit.Foundations.SetTheory.BooleanName.le\_eqV\_of\_forall\_natN}}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:bvm-equality}
+(a) The first statement is clear, since $\hat n=\{(\hat k,1):k<n\}$. By induction on names $[\![a\in a]\!]=0$ for all $a$. Indeed, for $(x,b)\in a$ the element $b\wedge[\![a=x]\!]$ is at most $[\![x\in a]\!]\wedge[\![a=x]\!]\leq[\![x\in x]\!]$. For $m<n$ this gives $[\![\hat m=\hat n]\!]\leq[\![\hat m\in\hat m]\!]=0$. The last statement is the definition of $[\![a\in\hat\omega]\!]$.
+
+(b) By~(a) we have $[\![\hat n\in a]\!]=\bigvee_mb_m\wedge[\![\hat n=\hat m]\!]=b_n$, and $[\![a\subseteq\hat\omega]\!]=1$ by Lemma~\ref{lem:bvm-equality}(c).
+
+(c) For a name $w$ the element $e\wedge[\![w\in a]\!]$ is at most the supremum of $e\wedge[\![w=\hat n]\!]\wedge[\![\hat n\in a]\!]$ over all $n$, by~(a). Hence it is at most $[\![w\in c]\!]$. The same holds with $a$ and $c$ exchanged. Now apply Lemma~\ref{lem:bvm-equality}(d).
+\end{proof}
+
+If $U$ is an ultrafilter and $a$ is a name with $[\![a\subseteq\hat\omega]\!]\in U$, then the class of $a$ in $N/U$ describes the subset $a^U=\{n\in\mathbb{N}:[\![\hat n\in a]\!]\in U\}$ of $\mathbb{N}$. In general the model $N/U$ has nonstandard natural numbers. They are standard if $U$ respects the suprema $\bigvee_n[\![a=\hat n]\!]$ for all $a\in N$, and by Theorem~\ref{thm:bvm-countable} this can be achieved for countable sets $N$.
+
+% formalisation-note
+\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory}{commit \texttt{9b008cc}}, Lean 4.33.0 with Mathlib), in the files \texttt{BooleanNames}, \texttt{BooleanNameTruth}, \texttt{BooleanNameZFC}, \texttt{BooleanNameCountable}, \texttt{BooleanNameReals} and \texttt{ForcingAlgebra} of \texttt{Toolkit/Foundations/SetTheory}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean a name is a family of pairs and not a set. The algebra $B$ belongs to a universe of types, the names are formed over this universe, and they belong to the next one. This replaces the inaccessible cardinal. A formal proof that the Boolean-valued universe satisfies ZFC was given before by Han and van Doorn \cite{HanVanDoorn2019} in Lean~3. The proof here is independent of it. It works for arbitrary ultrafilters and for countable sets of names.

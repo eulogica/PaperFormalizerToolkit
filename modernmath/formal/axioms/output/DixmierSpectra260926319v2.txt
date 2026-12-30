@@ -875,6 +875,39 @@
 'Papers.DixmierSpectra260926319v2.Certificate.sl3Dyadic_structural_properties' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_simple_not_spectrumMeasurableEquiv_of_codedReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.isEmpty_quotientEquiv_of_sacksReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.polishSpace_continuousMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.stronglyIdealistic_prod_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.SacksReading.exists_simple_not_spectrumMeasurableEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_freeCStar_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_nuclear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_universalSimpleAlgebra_car' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Papers.DixmierSpectra260926319v2.Certificate.exists_reduction_prod_orbit_freeCStar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Toolkit.Foundations.Topology.SacksReading.not_spectrumMeasurableEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.CStarExact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Papers.DixmierSpectra260926319v2.Certificate.murphy1990_theorem_6_5_1_minimal_tensor_map_contractive' depends on axioms: [propext,
  Classical.choice,

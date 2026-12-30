@@ -34,7 +34,7 @@ This entry contains:
 
 A *membership structure* is a set or class $M$ with a binary relation $\in^M$. It is a *model* of ZF or ZFC if it satisfies the axioms, including the schemes of Separation and Replacement for all formulas with parameters in $M$. A property of elements of $M$ is *definable* in $M$ if it is given by such a formula. A map *belongs* to $M$ if its graph is an element of $M$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean#L60-L62); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel.SatisfiesZFC`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean#L79-L101); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.ModelZF.SatisfiesZF`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/ModelZF.lean#L21-L38); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipDefinability.Definable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipDefinability.lean#L35-L36).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Helpers/MembershipModel.lean#L60-L62); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.ModelTheory.MembershipModel.SatisfiesZFC`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Helpers/ModelTheoryZF.lean#L79-L101); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.ModelZF.SatisfiesZF`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/ModelZF.lean#L21-L38); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipDefinability.Definable`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipDefinability.lean#L35-L36).
 :::
 
 A model of ZF may be ill-founded from outside: there can be elements $x_0,x_1,\dots$ of $M$ with $x_{n+1}\in^Mx_n$ for all $n$. By the axiom of Foundation the sequence $(x_n)$ does not belong to $M$. In the next three theorems it is essential that well-foundedness is only required for the subsets that belong to $M$.
@@ -50,7 +50,7 @@ $$
 
 In particular, sequences indexed by an ordinal of $M$ can be defined in $M$ by recursion.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRecursion.exists_recursion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L237-L335); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRecursion.IsPartialSolution.agree`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L207-L231); Formalised in part in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.jech2003_corollary_2_16_ordinal_sequence_recursion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/JechOrdinalSequenceRecursion.lean#L42-L127).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRecursion.exists_recursion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L237-L335); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRecursion.IsPartialSolution.agree`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRecursion.lean#L207-L231); Formalised in part in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.jech2003_corollary_2_16_ordinal_sequence_recursion`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/JechOrdinalSequenceRecursion.lean#L42-L127).
 :::
 
 :::{prf:proof}
@@ -65,7 +65,7 @@ Let $D$ be the set of all $x\in P$ that are in the domain of a partial solution.
 
 Let $M$ be a model of ZF. Every element of $M$ is contained in a transitive set of $M$. If a definable property holds for a set of $M$ whenever it holds for all its elements, then it holds for all sets of $M$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.exists_isTransitive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L129-L179); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.membership_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L190-L195).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.exists_isTransitive`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L129-L179); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.membership_induction`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L190-L195).
 :::
 
 :::{prf:proof}
@@ -84,7 +84,7 @@ $$
 
 In particular $y\in x$ implies $\operatorname{rank}(y)\in\operatorname{rank}(x)$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.uniformlyDefinable_isRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L266-L278); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.exists_isRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L281-L313); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.unique`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L342-L346); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.isOrdinal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L366-L379); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L350-L358); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/MembershipRank.lean#L361-L363).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.uniformlyDefinable_isRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L266-L278); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.exists_isRank`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L281-L313); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.unique`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L342-L346); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.isOrdinal`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L366-L379); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L350-L358); Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.MembershipRank.IsRank.mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/MembershipRank.lean#L361-L363).
 :::
 
 :::{prf:proof}
@@ -102,7 +102,7 @@ In this subsection we work in ZF. A set is countable if it admits an injection i
 
 There is a surjection of $\mathcal{P}(\omega)$ onto $\omega_1$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_theorem_4_11_reals_surject_omegaOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L109-L178).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_theorem_4_11_reals_surject_omegaOne`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L109-L178).
 :::
 
 :::{prf:proof}
@@ -121,7 +121,7 @@ This subset of $\omega$ codes a well-order of $f(\alpha)$ that is isomorphic to 
 
 If $\mathcal{P}(\omega)$ is the union of a sequence of countable sets, then there is no injection of $\omega_1$ into $\mathcal{P}(\omega)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_proposition_4_12_specker`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/InternalSpeckerCountableCover.lean#L46-L104).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.halbeisen2012_proposition_4_12_specker`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/InternalSpeckerCountableCover.lean#L46-L104).
 :::
 
 :::{prf:proof}
@@ -136,7 +136,7 @@ The proof does not choose injections of the sets $A_n$ into $\omega$ simultaneou
 
 Suppose that $\mathcal{P}(\omega)$ is the union of a sequence of countable sets. Then there are a set $Q$ and a surjection of $\mathcal{P}(\omega)$ onto $Q$, but no injection of $Q$ into $\mathcal{P}(\omega)$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.internalQuotientCardinalityObstruction_of_countableCover`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L184-L195).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.internalQuotientCardinalityObstruction_of_countableCover`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ZFCountableCoverQuotientObstruction.lean#L184-L195).
 :::
 
 :::{prf:proof}
@@ -160,7 +160,7 @@ $$
 
 for limit ordinals $\lambda$, and $L[a]$ is the union of all $L_\alpha[a]$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeDef`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L75-L76); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L105-L108); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeConstructibleClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L163-L164).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeDef`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L75-L76); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeStage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L105-L108); Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.relativeConstructibleClass`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/RelativeConstructibility.lean#L163-L164).
 :::
 
 By induction, the sets $L_\alpha[a]$ are transitive and increasing, and $L_\alpha[a]\in L_{\alpha+1}[a]$. So $L[a]$ is a transitive class.
@@ -170,7 +170,7 @@ By induction, the sets $L_\alpha[a]$ are transitive and increasing, and $L_\alph
 
 Let $(S_\alpha)$ be an increasing sequence of sets, indexed by all ordinals, with $S_\lambda=\bigcup_{\alpha<\lambda}S_\alpha$ for limit ordinals $\lambda$, and let $W$ be the union of all $S_\alpha$. For every formula $\varphi(v_1,\dots,v_n)$ of set theory and every ordinal $\alpha_0$ there is $\alpha>\alpha_0$ such that $\varphi$ has the same truth value in $S_\alpha$ and in $W$ for all $v_1,\dots,v_n\in S_\alpha$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.Reflection.exists_reflecting_stage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ReflectionPrinciple.lean#L154-L164).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.Reflection.exists_reflecting_stage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ReflectionPrinciple.lean#L154-L164).
 :::
 
 :::{prf:proof}
@@ -183,7 +183,7 @@ We show by induction on $\varphi$ that there is a function $f$ on the ordinals s
 
 Let $a$ be a set. The class $L[a]$ contains all ordinals and is a model of ZFC. Moreover $a\cap L[a]$ is an element of $L[a]$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_theorem_13_22_i_relative_inner_model`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L24-L28); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_lemma_13_23_oracle_inter_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L33-L35).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_theorem_13_22_i_relative_inner_model`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L24-L28); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.jech_lemma_13_23_oracle_inter_mem`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/PublishedRelativeConstructibility.lean#L33-L35).
 :::
 
 :::{prf:proof}
@@ -210,7 +210,7 @@ Let $a$ be a set. We call a set $N$ *condensing* for $a$ if
 
 - (iii) if $x\in N\cap L[a]$ and $\alpha$ is the least ordinal with $x\in\operatorname{Def}_a(L_\alpha[a])$, then $\alpha\in N$ and $x$ is definable in this structure with parameters in $N$.
 
-Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L153-L163).
+Defined in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L153-L163).
 :::
 
 :::{prf:theorem} Condensation
@@ -225,7 +225,7 @@ $$
 
 - (b) Every countable set is contained in a countable set $N$ that is condensing for $a$ and contains the elements of its countable elements. For such $N$ we have $\pi_N(x)=x$ for all hereditarily countable $x\in N$. In addition, $N$ can be chosen closed under a given map $R$ that assigns a countable set to every set, in the sense that $R(x)\subseteq N$ for $x\in N$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_injOn`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L260-L270); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_mem_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L274-L278); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.isOrdinal_setCollapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L281-L290); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.ordinalCollapse_lt_omega_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L312-L321); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.mem_relativeStage_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L411-L433); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_isCondensing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L183-L253); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.setCollapse_eq_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L437-L447).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_injOn`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L260-L270); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.setCollapse_mem_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L274-L278); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.isOrdinal_setCollapse`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L281-L290); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.ordinalCollapse_lt_omega_one`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L312-L321); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.IsCondensing.mem_relativeStage_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L411-L433); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_isCondensing`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L183-L253); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.setCollapse_eq_self`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCondensation.lean#L437-L447).
 :::
 
 :::{prf:proof}
@@ -247,7 +247,7 @@ A model of ZFC *satisfies the continuum hypothesis* if it contains a bijection b
 
 Let $b_\beta$ be a hereditarily countable set for every $\beta<\omega_1$. Let $a_\delta=\bigcup_{\beta<\delta}b_\beta$ for $\delta\leq\omega_1$, and $a=a_{\omega_1}$. Every hereditarily countable element of $L[a]$ belongs to $L_\xi[a_\delta]$ for some countable ordinals $\xi$ and $\delta$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_mem_countable_stage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L63-L106).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_mem_countable_stage`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L63-L106).
 :::
 
 :::{prf:proof}
@@ -266,7 +266,7 @@ $$
 
 every subset of $\omega$ that belongs to $L[a]$ is one of the sets $r_\beta$.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L334-L369).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_real_enumeration`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleRealEnumeration.lean#L334-L369).
 :::
 
 :::{prf:proof}
@@ -279,7 +279,7 @@ Choose the maps $g_\beta$. For a sequence $(r_\beta)$ let $b_\beta$ be the count
 
 There is a set $a$ such that $L[a]$ satisfies ZFC and the continuum hypothesis.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_constructibleModel_CH`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCH.lean#L381-L384).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_constructibleModel_CH`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ConstructibleCH.lean#L381-L384).
 :::
 
 :::{prf:proof}
@@ -292,7 +292,7 @@ Let $a$ be the set of {prf:ref}`lem-cst-list`. The entries of $a$ are in $L[a]$,
 
 A membership structure that has an elementary embedding into a model of ZFC is a model of ZFC. If the larger model satisfies the continuum hypothesis, then so does the smaller one. Every infinite membership structure has a countable elementary substructure.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.satisfiesZFC_of_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L180-L196); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.satisfiesInternalCH_of_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L199-L206); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L214-L242).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.satisfiesZFC_of_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L180-L196); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.satisfiesInternalCH_of_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L199-L206); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_countable_elementaryEmbedding`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/ZFCElementarySubmodel.lean#L214-L242).
 :::
 
 :::{prf:proof}
@@ -305,7 +305,7 @@ The axioms of ZFC, the instances of Separation and Replacement and the continuum
 
 Let $\kappa$ be an inaccessible cardinal. There is a countable model of ZFC that satisfies the continuum hypothesis.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/GodelConsistencyCH.lean#L30-L43).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/GodelConsistencyCH.lean#L30-L43).
 :::
 
 :::{prf:proof}
@@ -327,7 +327,7 @@ Gödel's theorem on consistency needs no inaccessible cardinal: if ZFC is consis
 
 Let $M$ be a transitive set or class with $\omega\in M$ that is a model of ZF. Let $\varphi(b,c_1,\dots,c_k)$ be a formula of arithmetic, with quantifiers over natural numbers only, in the function variables $b,c_1,\dots,c_k$, and let $c_1,\dots,c_k\in\omega^\omega\cap M$. If $\varphi(b,c_1,\dots,c_k)$ holds for all $b\in\omega^\omega\cap M$, then it holds for all $b\in\omega^\omega$. Equivalently, if some $b\in\omega^\omega$ satisfies the formula, then some $b\in\omega^\omega\cap M$ does.
 
-Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.holds_of_forall_containedBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/OmegaModelAbsoluteness.lean#L153-L196); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Papers/DixmierSpectra260926319v2/Certificate/BorelCodeAnalyticDownwardAbsoluteness.lean#L22-L43).
+Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.holds_of_forall_containedBaire`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/OmegaModelAbsoluteness.lean#L153-L196); Formalised in the PaperFormalizer toolkit as [`Papers.DixmierSpectra260926319v2.Certificate.BorelRealCode.Arithmetic.exists_containedBaire_of_exists_arithmetic`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/BorelCodeAnalyticDownwardAbsoluteness.lean#L22-L43).
 :::
 
 :::{prf:proof}
@@ -349,7 +349,7 @@ By {prf:ref}`thm-cst-inner-model` the theorem applies to the classes $L[a]$. The
 
 Let $P$ be a partially ordered set, $p\in P$, and let $D_n\subseteq P$ for $n\in\mathbb{N}$ be dense, which means that for every $q\in P$ there is $d\in D_n$ with $d\leq q$. There is a filter $G\subseteq P$ with $p\in G$ and $G\cap D_n\neq\emptyset$ for all $n$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/CountableGenericFilter.lean#L33-L45).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.CountableGenericFilter.jech_ch14_lemma14_4_countable_dense_sets`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/CountableGenericFilter.lean#L33-L45).
 :::
 
 :::{prf:proof}
@@ -368,7 +368,7 @@ Let $B$ be a complete Boolean algebra. A *$B$-valued membership model* is a clas
 
 The values are extended to all formulas with the Boolean operations for the connectives and with $[\![\forall x\,\varphi(x)]\!]=\bigwedge_{x\in A}[\![\varphi(x)]\!]$ and $[\![\exists x\,\varphi(x)]\!]=\bigvee_{x\in A}[\![\varphi(x)]\!]$. The model is *full* if for every formula $\varphi(x)$ with parameters in $A$ there is $x_0\in A$ with $[\![\varphi(x_0)]\!]=[\![\exists x\,\varphi(x)]\!]$. If $U$ is an ultrafilter on $B$, then the *quotient* $A/U$ is the set of the classes of the equivalence relation $[\![x=y]\!]\in U$, and the class of $x$ is a member of the class of $y$ if $[\![x\in y]\!]\in U$.
 
-Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L62-L69); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L100-L106); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L109-L113); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L158-L163).
+Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L62-L69); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.formulaValue`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L100-L106); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.IsFull`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L109-L113); Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L158-L163).
 :::
 
 :::{prf:theorem} Lemma 14.14 of {cite}`Jech2003`
@@ -376,7 +376,7 @@ Defined in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.Boolea
 
 Let $A$ be a full $B$-valued membership model and $U$ an ultrafilter on $B$. For every formula $\varphi(v_1,\dots,v_n)$ and all $x_1,\dots,x_n\in A$ the formula is true for the classes of $x_1,\dots,x_n$ in $A/U$ if and only if $[\![\varphi(x_1,\dots,x_n)]\!]\in U$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L206-L251).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.BooleanValuedTruth.BooleanValuedMembership.quotientRealizes_iff`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/BooleanValuedTruth.lean#L206-L251).
 :::
 
 :::{prf:proof}
@@ -395,7 +395,7 @@ Let $M$ be a model of ZFC, $B$ a Boolean algebra in $M$ such that every subset o
 
 - (b) If $D\subseteq B\setminus\{0\}$ belongs to $M$ and is dense in $B\setminus\{0\}$, then $D\cap U\neq\emptyset$.
 
-Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11`](https://github.com/eulogica/PaperFormalizerToolkit/blob/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory/CorazzaForcing.lean#L1666-L1720).
+Formalised in the PaperFormalizer toolkit as [`Toolkit.Foundations.SetTheory.CorazzaForcing.corazza_ch3_proposition11`](https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory/CorazzaForcing.lean#L1666-L1720).
 :::
 
 :::{prf:proof}
@@ -406,4 +406,4 @@ Suppose (b), and let $X$ be as in (a), with $s=\bigvee X\in U$. Let $D$ be the s
 :::
 
 % formalisation-note
-Every theorem, lemma, proposition and corollary of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `b9f5eda`](https://github.com/eulogica/PaperFormalizerToolkit/tree/b9f5edada1ca66a647f9cd1b7aaa380600226885/Toolkit/Foundations/SetTheory), Lean 4.33.0 with Mathlib), in the files `MembershipRecursion`, `MembershipRank`, `BooleanValuedTruth`, `CountableGenericFilter` and `CorazzaForcing` of `Toolkit/Foundations/SetTheory` and, for the other results, in the folder `Papers/DixmierSpectra260926319v2/Certificate`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the sets are the elements of Mathlib's type `ZFSet` in a universe. Classes are Lean sets of elements of this type, so statements about all formulas in a class such as $L[a]$ are single theorems and not schemes. For the same reason {prf:ref}`cor-cst-countable-model` has no hypothesis in Lean, where the universe takes the place of $V_\kappa$. The proofs replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, among them the relative consistency of the continuum hypothesis for models.
+Every theorem, lemma, proposition and corollary of this entry is proved in Lean in the PaperFormalizer toolkit ([commit `9b008cc`](https://github.com/eulogica/PaperFormalizerToolkit/tree/9b008cc3dce4a77856ce35b39046bc227a2848d9/Toolkit/Foundations/SetTheory), Lean 4.33.0 with Mathlib), in the files `MembershipRecursion`, `MembershipRank`, `BooleanValuedTruth`, `CountableGenericFilter` and `CorazzaForcing` of `Toolkit/Foundations/SetTheory` and, for the other results, in the folder `Papers/DixmierSpectra260926319v2/Certificate`. The declarations depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. In Lean the sets are the elements of Mathlib's type `ZFSet` in a universe. Classes are Lean sets of elements of this type, so statements about all formulas in a class such as $L[a]$ are single theorems and not schemes. For the same reason {prf:ref}`cor-cst-countable-model` has no hypothesis in Lean, where the universe takes the place of $V_\kappa$. The proofs replace axioms of an earlier version of the formalisation of {cite}`LupiniDixmierSpectra2026`, among them the relative consistency of the continuum hypothesis for models.

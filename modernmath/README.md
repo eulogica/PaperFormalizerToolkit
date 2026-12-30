@@ -1,6 +1,6 @@
 # Pages for the results formalised in the PaperFormalizer toolkit
 
-This folder holds forty-nine encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Forty-one, arranged by topic, prove published results that these papers cite and that the repository formalises as well; nine of them, on averaging in irreducible representations, on unitary duals, on unitary cocycles, on Fock induction, on square summable sequences, on nuclear C*-algebras, on Cuntz algebras, on the completely positive approximation property and on tensor products with simple nuclear C*-algebras, also give the proofs of results of the paper on Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
+This folder holds fifty-four encyclopaedia pages, written by LogicArtificialis. Five present the results of papers formalised in this repository. Forty-one, arranged by topic, prove published results that these papers cite and that the repository formalises as well; nine of them, on averaging in irreducible representations, on unitary duals, on unitary cocycles, on Fock induction, on square summable sequences, on nuclear C*-algebras, on Cuntz algebras, on the completely positive approximation property and on tensor products with simple nuclear C*-algebras, also give the proofs of results of the paper on Dixmier's problem. Five more, on projection-keeping maps, a reading principle, names over a Boolean algebra, a model of ZFC and the spectra under the reading principle, prove the negative half of the independence of Dixmier's problem. Three present the background the formalisations take from Mathlib and Tau Ceti. The pages follow the conventions of [ModernMath](https://modernmath.com) ([eulogica/modernmath](https://github.com/eulogica/modernmath)), but they are not part of ModernMath and have not been submitted to it.
 
 Each page has a LaTeX version and a MyST version with the same wording, statement order and proofs. Definitions, theorems and the other statements carry stable labels and list their dependencies. Each proof follows its statement. Where a statement is formalised, a line at its end links to the Lean declaration, pinned to a commit and to a line range. That line also says how the declaration matches the statement:
 
@@ -33,6 +33,10 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | page | used by the paper on | LaTeX / MyST stem | statements | proofs | linked |
 | --- | --- | --- | ---: | ---: | ---: |
 | Constructible classes and models of set theory | Dixmier's problem | `03-mathematical-logic/02-constructible-classes-models-zfc` | 23 | 18 | 22 |
+| Projection-keeping maps of Cantor powers | Dixmier's problem | `03-mathematical-logic/03-projection-keeping-maps` | 16 | 14 | 16 |
+| A reading principle for functions on the Cantor space | Dixmier's problem | `03-mathematical-logic/04-reading-principle` | 11 | 10 | 11 |
+| Names over a complete Boolean algebra | Dixmier's problem | `03-mathematical-logic/05-boolean-valued-models` | 11 | 8 | 11 |
+| A model of ZFC with the reading principle | Dixmier's problem | `03-mathematical-logic/06-model-reading-principle` | 15 | 9 | 14 |
 | Integrated forms and the full group C*-algebra | Moore groups | `22-topological-groups/04-integrated-forms-group-c-star-algebra` | 19 | 15 | 18 |
 | Weak containment and approximation of coefficients | Moore groups | `22-topological-groups/05-weak-containment-coefficients` | 9 | 8 | 8 |
 | Duals of compact groups and Schur's lemma | Moore groups | `22-topological-groups/06-duals-compact-groups` | 8 | 8 | 8 |
@@ -72,6 +76,7 @@ Published results that the papers cite, with the proofs that the toolkit formali
 | Cuntz algebras | Dixmier's problem | `46-functional-analysis/23-cuntz-algebras` | 10 | 8 | 10 |
 | Nuclearity and the completely positive approximation property | Dixmier's problem | `46-functional-analysis/24-completely-positive-approximation-nuclearity` | 12 | 11 | 12 |
 | Tensor products with simple nuclear C*-algebras | Dixmier's problem | `46-functional-analysis/25-tensor-products-simple-nuclear-algebras` | 19 | 16 | 18 |
+| Spectra under the reading principle | Dixmier's problem | `46-functional-analysis/26-measurable-spectra-reading-principle` | 7 | 6 | 6 |
 | Baire category, uniformisation and countable Borel equivalence relations | Dixmier's problem, Polish subgroups | `54-general-topology/02-category-uniformisation-countable-relations` | 16 | 15 | 16 |
 
 Background from the libraries:
@@ -86,13 +91,13 @@ Background from the libraries:
 
 "Statements" counts definitions, theorems, propositions, lemmas, corollaries, remarks and examples. "Linked" counts the statements that carry a link to Lean code.
 
-Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B, C and G, the continuum-hypothesis half of Theorem A, and the simple C*-algebra with a universal spectrum with the equivalent forms of the question. Theorem F is covered for AF algebras and full C*-algebras of amenable groups, and it is reduced to a theorem of Haagerup in general. The formalisation does not cover the Sacks-model half of Theorem A, Theorem D, or Theorem E. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisations of the papers on universal valued Abelian groups, on Moore groups and on complexity classes of Polish subgroups are complete as well: they declare no axioms, every result of these papers is proved from Lean's standard axioms alone, and so are the published results that the proofs use, in the form in which they are used. The part of the paper on Dixmier's problem that is formalised rests on no assumed result either. No Lean file of the toolkit declares an axiom.
+Not every result is formalised. In particular, the Dixmier formalisation covers Theorems B, C, E, F and G, and the simple C*-algebra with a universal spectrum with the equivalent forms of the question. For each half of Theorem A, the independence from ZFC, it proves two theorems: there is a countable model of ZFC that satisfies a principle, the continuum hypothesis or a coded reading principle, and the principle implies a positive or a negative answer. The interpretation of the implications in the models and the statements on formal proofs are not formalised. The formalisation does not cover Theorem D on models without the axiom of choice. The formalisation of the paper on liminary and preliminary C*-algebras is complete: every numbered statement is proved, and no published result is assumed, as an axiom or as a hypothesis. The formalisations of the papers on universal valued Abelian groups, on Moore groups and on complexity classes of Polish subgroups are complete as well: they declare no axioms, every result of these papers is proved from Lean's standard axioms alone, and so are the published results that the proofs use, in the form in which they are used. The part of the paper on Dixmier's problem that is formalised rests on no assumed result either. No Lean file of the toolkit declares an axiom.
 
 ## Pinned commits
 
 The links point to these commits, recorded in `formal/sources.yaml`:
 
-* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `b9f5edada1ca66a647f9cd1b7aaa380600226885` (Lean `v4.33.0`);
+* this repository, [eulogica/PaperFormalizerToolkit](https://github.com/eulogica/PaperFormalizerToolkit) at `9b008cc3dce4a77856ce35b39046bc227a2848d9` (Lean `v4.33.0`);
 * Mathlib, [leanprover-community/mathlib4](https://github.com/leanprover-community/mathlib4) at `db584cd6d46c92f209a44c0f1c829460d327499d`, the commit in `lake-manifest.json`;
 * Tau Ceti, [TauCetiProject/TauCeti](https://github.com/TauCetiProject/TauCeti) at `a6027b1d24fcb935c53bd5b50d11b40991cda418` and `7550358f47732d3a41117cdb6dc90d7aae03dcad`, the two commits from which `Papers/PedersenFellMooreRanks/Helpers/External/TauCeti` vendors its files.
 
@@ -178,7 +183,7 @@ Each page's formalisation note says which axioms the formalisation rests on. Lea
    * links that present a declaration as a proof of a result although it depends on an axiom stating that result;
    * for review, links "assumed, not proved" whose declaration rests on no axiom, so that the cited result enters as a hypothesis.
 
-The output in `formal/axioms/output/` comes from a run of 29 December 2026 on toolkit commit `b9f5eda`, the commit that the pages link to. Lean checked all 1681 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
+The output in `formal/axioms/output/` comes from a run of 30 December 2026 on toolkit commit `9b008cc`, the commit that the pages link to. Lean checked all 1848 linked declarations in the toolkit: none depends on `sorryAx`, and `REPORT.md` finds no disagreement with the pages.
 
 ## Licence
 

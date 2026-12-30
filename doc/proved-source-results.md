@@ -114,6 +114,12 @@ Set theory:
   submodel of a class L[a], where the predicate a lists its own reals in a sequence of length ω₁. Lean's
   type theory already proves that ZFC has a model, so this is stronger than the implication for models.
   Gödel's arithmetical statement about formal proofs is not formalised.
+- Kanovei, *On non-wellfounded iterations of the perfect set forcing* (1999): projection-keeping maps,
+  their fusion and their Ramsey property for countable partially ordered index sets, and the canonical
+  form of continuous reductions if the index set is finitely cut, for instance well-ordered
+  (`Toolkit.Foundations.Topology.ProjectionKeeping` and the files that begin with this name). They are
+  used for a countable model of ZFC in which a coded reading principle of the iterated Sacks model holds
+  (`Toolkit.Foundations.SetTheory.SacksModel`).
 
 The Kuratowski–Ulam theorem and the G₀ dichotomy come from the Tau Ceti project; see
 `Toolkit/Foundations/External/TauCeti/PORTING.md`.

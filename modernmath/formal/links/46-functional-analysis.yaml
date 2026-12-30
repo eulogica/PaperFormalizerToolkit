@@ -1177,12 +1177,33 @@ thm:dsp-measurable-dixmier:
     source: paperformalizertoolkit
     match: partial
     note: >-
-      Only the implication from CH to the assertion of the theorem, and in fact for any two
-      separable C*-algebras that are not of type I. The algebra of the theorem and its properties
-      are formalised, see the section on the universal simple spectrum. The statement on the Sacks
-      model and the consistency statements are not formalised; only preliminaries on Sacks trees
-      and forcing are present. No `sorry` and no axioms other than `propext`, `Classical.choice`
-      and `Quot.sound`.
+      The implication from CH to the assertion of the theorem, for any two separable C*-algebras
+      that are not of type I. The algebra of the theorem and its properties are formalised, see
+      the section on the universal simple spectrum. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      A countable model of ZFC in which the continuum hypothesis holds. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_simple_not_spectrumMeasurableEquiv_of_codedReading
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      The implication from the coded reading principle to the negation of the assertion. No
+      `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_reading
+    source: paperformalizertoolkit
+    match: partial
+    note: >-
+      A countable model of ZFC in which the coded reading principle holds. The interpretation of
+      the two implications in the models, the statements on formal proofs, and the identification
+      of the second model with an iterated Sacks model are not formalised. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
 
 thm:dsp-nuclear-spectra:
@@ -5403,4 +5424,99 @@ thm:tns-example:
     note: >-
       The comparison of B'' with the Cuntz algebra. No `sorry` and no axioms other than `propext`,
       `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 26-measurable-spectra-reading-principle
+
+lem:msr-continuous-maps:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.polishSpace_continuousMap
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.stronglyIdealistic_prod_orbit
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:msr-incidence:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.isEmpty_quotientEquiv_of_sacksReading
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:msr-free-action:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_reduction_prod_orbit_freeCStar
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:msr-spectra:
+  - decl: Toolkit.Foundations.Topology.SacksReading.not_spectrumMeasurableEquiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_nuclear
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b), for the algebras with the completely positive approximation property. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_freeCStar_car
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The case of the CAR algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:msr-simple:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not_spectrumMeasurableEquiv_universalSimpleAlgebra_car
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.SacksReading.exists_simple_not_spectrumMeasurableEquiv
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:msr-model:
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_simple_not_spectrumMeasurableEquiv_of_codedReading
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_reading
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b), with a universe of types in place of the inaccessible cardinal. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Papers.DixmierSpectra260926319v2.Certificate.nonempty_pureStateQuotientEquiv_of_CH, Papers.DixmierSpectra260926319v2.Certificate.exists_countable_zfcModel_internalCH]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
     checked: 2026-12-29

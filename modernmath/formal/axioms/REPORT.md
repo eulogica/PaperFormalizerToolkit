@@ -3,23 +3,27 @@
 Written by `modernmath/tools/axiom_compare.py` from the output of `modernmath/tools/axiom-check.ps1` in `formal/axioms/output/`. Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are not listed.
 
 ```
-commit: b9f5edada1ca66a647f9cd1b7aaa380600226885
+commit: 9b008cc3dce4a77856ce35b39046bc227a2848d9
 lean: Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-date: 2026-12-29 23:56 UTC
+date: 2026-12-30 07:09 UTC
 
 groups, run by hand:
   ComplexityPolishSubgroups20261115 : 181 of 181 printed together (lean exit code 0)
-  DixmierSpectra260926319v2 : 345 of 345 printed together (lean exit code 0)
+  DixmierSpectra260926319v2 : 356 of 356 printed together (lean exit code 0)
   LiminaryCharacterization20261113 : 183 of 183 printed together (lean exit code 0)
   NiemiecUniversalGroups260925151v1 : 162 of 162 printed together (lean exit code 0)
   PedersenFellMooreRanks : 414 of 414 printed together (lean exit code 0)
-  Toolkit : 396 of 396 printed together (lean exit code 0)
+  Toolkit : 552 of 552 printed together (lean exit code 0)
 ```
 
 | page | linked | checked | with `sorryAx` | other axioms used | not named on the page | "no axioms" notes contradicted | proofs from their own statement | assumed as hypotheses |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `03-mathematical-logic/01-complexity-classes-polish-subgroups` | 181 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `03-mathematical-logic/02-constructible-classes-models-zfc` | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/03-projection-keeping-maps` | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/04-reading-principle` | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/05-boolean-valued-models` | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `03-mathematical-logic/06-model-reading-principle` | 53 | 53 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/01-universal-valued-abelian-groups` | 90 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/02-ranks-moore-groups` | 139 | 139 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/03-compact-groups-representations` | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -40,7 +44,7 @@ groups, run by hand:
 | `22-topological-groups/18-property-t-sums-of-squares` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/19-unitary-duals-free-amenable-groups` | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `22-topological-groups/20-unitary-cocycles-equivalence-relations` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `46-functional-analysis/01-dixmier-problem-spectra` | 128 | 128 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/01-dixmier-problem-spectra` | 131 | 131 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/02-liminary-c-star-algebras` | 134 | 134 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/03-c-star-algebras-operators` | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/04-primitive-ideal-space` | 61 | 61 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -65,6 +69,7 @@ groups, run by hand:
 | `46-functional-analysis/23-cuntz-algebras` | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/24-completely-positive-approximation-nuclearity` | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `46-functional-analysis/25-tensor-products-simple-nuclear-algebras` | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `46-functional-analysis/26-measurable-spectra-reading-principle` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `54-general-topology/02-category-uniformisation-countable-relations` | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## `03-mathematical-logic/01-complexity-classes-polish-subgroups`
@@ -73,6 +78,26 @@ No problems.
 
 
 ## `03-mathematical-logic/02-constructible-classes-models-zfc`
+
+No problems.
+
+
+## `03-mathematical-logic/03-projection-keeping-maps`
+
+No problems.
+
+
+## `03-mathematical-logic/04-reading-principle`
+
+No problems.
+
+
+## `03-mathematical-logic/05-boolean-valued-models`
+
+No problems.
+
+
+## `03-mathematical-logic/06-model-reading-principle`
 
 No problems.
 
@@ -298,6 +323,11 @@ No problems.
 
 
 ## `46-functional-analysis/25-tensor-products-simple-nuclear-algebras`
+
+No problems.
+
+
+## `46-functional-analysis/26-measurable-spectra-reading-principle`
 
 No problems.
 

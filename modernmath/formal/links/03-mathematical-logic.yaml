@@ -1334,3 +1334,904 @@ thm:cst-corazza:
     note: >-
       No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
     checked: 2026-12-29
+
+# 03-projection-keeping-maps
+
+def:pkm-map:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      A continuous map with the stated property of the restrictions to the initial segments.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.SameCell
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Two points in the same (F,n)-cell.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.Keeps
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Maps that keep the (F,n)-cells.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.insert
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The insertion with a given cell as its range.
+    checked: 2026-12-29
+
+lem:pkm-basic:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.agree_on_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.injective
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a), injectivity. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_eq_insert_comp
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.Keeps.exists_comp_insert
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-pasting:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_keeps_cell
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-finite:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_keeps_forall
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_keeps_forall_of_closed
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For a class of maps that contains the identity and is closed under composition. No `sorry`
+      and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pkm-fusion:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_limit_of_support
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The limit of a fusion sequence. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_fusion
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The recursion that constructs a fusion sequence, for a countable index set. No `sorry` and
+      no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:pkm-ideal:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_notMem_of_forall
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pkm-uniformisation:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_notMem_or_uniformization
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_ne_or_section
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The case of the range of a continuous map on the Baire space, from which the theorem
+      follows. No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pkm-ramsey:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_notMem_or_forall_mem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_mem_of_forall_exists
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_notMem_of_forall_exists
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The third statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:pkm-finitely-cut:
+  - decl: Toolkit.Foundations.Topology.FinitelyCut
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:pkm-finitely-cut:
+  - decl: Toolkit.Foundations.Topology.finitelyCut_of_linearOrder
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Linear orders. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.FinitelyCut.sum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Disjoint sums. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.FinitelyCut.withBot
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Adding a least element. No `sorry` and no axioms other than `propext`, `Classical.choice`
+      and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.FinitelyCut.wellFounded
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A finitely cut order is well-founded. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-cell:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_canonical_cell
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-decide:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.Decides
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_keeps_decides
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:pkm-canonical:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_canonical
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:pkm-transversal:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_transversal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-restriction:
+  - decl: [Toolkit.Foundations.Topology.ProjectionKeeping.restrict, Toolkit.Foundations.Topology.ProjectionKeeping.lift]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The restriction to a lower set and the extension of a map of the smaller power.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.lift_comp
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_comp_notMem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:pkm-root:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.root
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The map of the least coordinate.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.root_apply
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.injective_root
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 04-reading-principle
+
+thm:rdp-perfect:
+  - decl: Toolkit.Foundations.Topology.exists_split_of_not_countable_image
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The splitting step. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_cantor_injective_comp
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The second statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_cantor_injection_of_analyticSet
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The first statement. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-universal:
+  - decl: Toolkit.Foundations.Topology.Parametrized
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Families of Borel sets with a Borel parametrisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_parametrization_of_measurableSet
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:rdp-principle:
+  - decl: Toolkit.Foundations.Topology.Reads
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.SacksReading
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+lem:rdp-refine:
+  - decl: Toolkit.Foundations.Topology.Reads.comp
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.Reads.exists_rel_range
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_continuous_injective_notMem
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-polish:
+  - decl: Toolkit.Foundations.Topology.SacksReading.exists_reads
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-cover:
+  - decl: Toolkit.Foundations.Topology.SacksReading.exists_cover
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+cor:rdp-not-ch:
+  - decl: Toolkit.Foundations.Topology.SacksReading.aleph_one_lt_continuum
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-read-borel:
+  - decl: Toolkit.Foundations.Topology.SacksReading.exists_reads_borel
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:rdp-transfer:
+  - decl: Toolkit.Foundations.Topology.transferSection
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.measurableSet_transferSection
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.measurableSet_graph_transversal
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.analyticSet_exists_ne
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-fork:
+  - decl: [Toolkit.Foundations.Topology.forkLeft, Toolkit.Foundations.Topology.forkRight]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The two embeddings of the index set that are used in the proof.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.Reads.exists_invariant
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.Reads.exists_fork
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:rdp-sections:
+  - decl: Toolkit.Foundations.Topology.SacksReading.exists_borel_sections
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 05-boolean-valued-models
+
+def:bvm-name:
+  - decl: Toolkit.Foundations.SetTheory.BooleanName
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Names over a Boolean algebra in a universe, with index sets in this universe.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.BooleanName.eqV, Toolkit.Foundations.SetTheory.BooleanName.memV]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The values of equality and membership.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.Extensional
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Extensional functions on the names.
+    checked: 2026-12-29
+
+lem:bvm-equality:
+  - decl: [Toolkit.Foundations.SetTheory.BooleanName.eqV_refl, Toolkit.Foundations.SetTheory.BooleanName.eqV_comm, Toolkit.Foundations.SetTheory.BooleanName.eqV_trans, Toolkit.Foundations.SetTheory.BooleanName.eqV_inf_memV_le, Toolkit.Foundations.SetTheory.BooleanName.eqV_inf_memV_le']
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The laws of equality. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.BooleanName.Extensional.iSup_inf, Toolkit.Foundations.SetTheory.BooleanName.Extensional.iInf_himp]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Bounded quantifiers. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.le_eqV_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Extensionality. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+lem:bvm-maximum:
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.exists_mixture
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Mixtures. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.exists_disjoint_refinement
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The antichain that is used for the maximum principle. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.Extensional.exists_eq_iSup
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The maximum principle. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:bvm-quotient:
+  - decl: [Toolkit.Foundations.SetTheory.nameSetoid, Toolkit.Foundations.SetTheory.nameModel]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The quotient by an ultrafilter.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.Witnessed
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Sets of names that contain witnesses.
+    checked: 2026-12-29
+
+thm:bvm-truth:
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.extensional_formulaV
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The value of a formula is extensional. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.witnessed_univ
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The class of all names contains witnesses. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.realizesBounded_nameModel_iff
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The truth lemma. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.nameModelEmbedding
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The elementary embedding of a small quotient. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:bvm-zfc:
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.satisfiesZFC_nameModel_univ
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For all names. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.satisfiesZFC_nameModel
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      For a set of names that contains witnesses. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:bvm-generic:
+  - decl: Toolkit.Foundations.SetTheory.exists_generic_ultrafilter
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:bvm-countable:
+  - decl: Toolkit.Foundations.SetTheory.exists_countable_closed
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      A countable set that is closed under countably many operations. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.exists_countable_generic
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:bvm-forcing-algebra:
+  - decl: Toolkit.Foundations.SetTheory.ForcingAlgebra
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The regular lower sets.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.ForcingAlgebra.Forces
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.ForcingAlgebra.value
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The element given by a condition.
+    checked: 2026-12-29
+
+lem:bvm-forcing:
+  - decl: Toolkit.Foundations.SetTheory.ForcingAlgebra.Forces.mono
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.ForcingAlgebra.forces_compl_iff, Toolkit.Foundations.SetTheory.ForcingAlgebra.forces_iInf_iff, Toolkit.Foundations.SetTheory.ForcingAlgebra.forces_iSup_iff, Toolkit.Foundations.SetTheory.ForcingAlgebra.forces_himp_iff]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The operations. No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.ForcingAlgebra.value_le_iff, Toolkit.Foundations.SetTheory.ForcingAlgebra.value_ne_bot, Toolkit.Foundations.SetTheory.ForcingAlgebra.exists_forces]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Conditions as elements of the algebra. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:bvm-reals:
+  - decl: [Toolkit.Foundations.SetTheory.BooleanName.memV_natN_of_lt, Toolkit.Foundations.SetTheory.BooleanName.eqV_natN_of_ne, Toolkit.Foundations.SetTheory.BooleanName.memV_omegaN]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      The names of the natural numbers. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.BooleanName.memV_natN_realN, Toolkit.Foundations.SetTheory.BooleanName.subV_realN]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Names of sets of natural numbers. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.BooleanName.le_eqV_of_forall_natN
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Equality of sets of natural numbers. No `sorry` and no axioms other than `propext`,
+      `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+# 06-model-reading-principle
+
+def:srm-support:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.SupportedOn
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.CountablySupported
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.SacksCondition
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The preorder of the conditions.
+    checked: 2026-12-29
+
+lem:srm-support:
+  - decl: [Toolkit.Foundations.Topology.ProjectionKeeping.SupportedOn.comp, Toolkit.Foundations.Topology.ProjectionKeeping.SupportedOn.of_comp, Toolkit.Foundations.Topology.ProjectionKeeping.CountablySupported.comp]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Topology.ProjectionKeeping.countablySupported_insert, Toolkit.Foundations.Topology.ProjectionKeeping.exists_keeps_cell_of_support, Toolkit.Foundations.Topology.ProjectionKeeping.Keeps.exists_comp_insert_of_support]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_forall_mem_of_isOpen
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_countable_support
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (d). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+thm:srm-decisions:
+  - decl: Toolkit.Foundations.Topology.ProjectionKeeping.exists_reading
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:srm-name:
+  - decl: Toolkit.Foundations.SetTheory.rangeValue
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The element of the algebra for a set.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.realName
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The name for a continuous map.
+    checked: 2026-12-29
+
+thm:srm-reading-names:
+  - decl: [Toolkit.Foundations.SetTheory.forces_rangeValue_iff, Toolkit.Foundations.SetTheory.forces_memV_realName_iff]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.forces_eqV_realName_comp
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.exists_read
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.exists_genericPoint_clopen, Toolkit.Foundations.SetTheory.exists_genericPoint]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (d). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:srm-codes:
+  - decl: Toolkit.Foundations.Topology.evalCode
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The map with a given code. The relation V restricts the coordinates that are used.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.testCodes
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The set in (b).
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Topology.readRel, Toolkit.Foundations.Topology.readRoot, Toolkit.Foundations.Topology.readValue, Toolkit.Foundations.Topology.testMap]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The relation, the two maps and the projection-keeping map that are read from the codes.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.graphReal
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The real that codes a function.
+    checked: 2026-12-29
+
+lem:srm-codes:
+  - decl: [Toolkit.Foundations.Topology.continuous_evalCode, Toolkit.Foundations.Topology.exists_mapCode]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Topology.evalCode_agree_iff, Toolkit.Foundations.Topology.exists_testCode, Toolkit.Foundations.Topology.isClosed_testCodes, Toolkit.Foundations.Topology.mem_testCodes_iff_of_dense]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_graphReal_reading
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (c). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+
+def:srm-coded:
+  - decl: Toolkit.Foundations.Topology.CodedReading
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:srm-coded:
+  - decl: Toolkit.Foundations.Topology.sacksReading_of_coded
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:srm-closed:
+  - decl: Toolkit.Foundations.SetTheory.exists_forall_lt_of_mk_le
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (a). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.exists_closed_stage
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      Part (b). No `sorry` and no axioms other than `propext`, `Classical.choice` and
+      `Quot.sound`.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.continuum_lt_mk_continuumSucc, Toolkit.Foundations.SetTheory.mk_Iic_continuumSucc_le]
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The successor cardinal of the continuum satisfies the hypotheses. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+lem:srm-cut:
+  - decl: [Toolkit.Foundations.Topology.ProjectionKeeping.below, Toolkit.Foundations.Topology.ProjectionKeeping.above]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The two parts of a map.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.Topology.ProjectionKeeping.below_comp_above, Toolkit.Foundations.Topology.ProjectionKeeping.below_comp, Toolkit.Foundations.Topology.ProjectionKeeping.SupportedOn.below]
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+thm:srm-stage:
+  - decl: Toolkit.Foundations.Topology.mk_stageData_le
+    source: paperformalizertoolkit
+    match: related
+    note: >-
+      The number of data with a given countable support. No `sorry` and no axioms other than
+      `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.Topology.exists_reading_stage
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      No `sorry` and no axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+
+def:srm-standard:
+  - decl: Toolkit.Foundations.SetTheory.StandardNaturals
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+  - decl: [Toolkit.Foundations.SetTheory.StandardNaturals.reals, Toolkit.Foundations.SetTheory.StandardNaturals.Related]
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      The reals of the model and the relation that is defined by an element.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.StandardNaturals.SatisfiesReading
+    source: paperformalizertoolkit
+    match: definition
+    note: >-
+      Definition used by the formalisation.
+    checked: 2026-12-29
+
+thm:srm-model:
+  - decl: Toolkit.Foundations.SetTheory.exists_sacksModel
+    source: paperformalizertoolkit
+    match: same
+    note: >-
+      A universe of types takes the place of the inaccessible cardinal. No `sorry` and no axioms
+      other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29
+  - decl: Toolkit.Foundations.SetTheory.exists_sacksModel_of_index
+    source: paperformalizertoolkit
+    match: general
+    note: >-
+      For every well-ordered index set as in the section on the reading stage. No `sorry` and no
+      axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+    checked: 2026-12-29

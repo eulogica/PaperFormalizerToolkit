@@ -1,0 +1,143 @@
+\section{Spectra under the reading principle}\label{sec:msr-spectra-reading}
+
+Dixmier asked whether all simple separable C*-algebras that are not of type~I have isomorphic spectra, as measurable spaces; see Section~\ref{sec:dsp-solution}. The continuum hypothesis implies that the answer is positive (Theorem~\ref{thm:dsp-ch-spectra}). Lupini proved that the answer is negative in the iterated Sacks model \cite[Theorem~15.15]{LupiniDixmierSpectra2026}. This entry deduces the negative answer from the reading principle of Section~\ref{sec:rdp-reading-principle}.
+
+Under this principle the spectrum of the full C*-algebra $C^*(F)$ of a free group $F$ of countably infinite rank is not isomorphic to the spectrum of any separable nuclear C*-algebra. The proof combines two facts. By the principle an isomorphism of quotient spaces acts in a Borel way on a perfect set of parameters. By property~(T) a certain orbit relation is not Borel reducible to the equivalence of pure states of a nuclear algebra. These facts contradict each other when the spectrum contains one copy of the orbit relation for each parameter and each continuous map of the Cantor space.
+
+This entry contains:
+\begin{itemize}
+\item Section~\ref{sec:msr-incidence}: an obstruction to isomorphisms of quotient spaces (Theorem~\ref{thm:msr-incidence});
+\item Section~\ref{sec:msr-spectra}: the spectra of $C^*(F)$ and of nuclear algebras (Theorem~\ref{thm:msr-spectra});
+\item Section~\ref{sec:msr-independence}: the consequences for the question of Dixmier (Theorem~\ref{thm:msr-model} and Remark~\ref{rem:msr-status}).
+\end{itemize}
+
+We write $C=2^{\mathbb{N}}$ for the Cantor space. A quotient of a standard Borel space by an equivalence relation has the quotient $\sigma$-algebra, and $\cong_{\mathrm{q}}$ denotes isomorphism of measurable spaces. The orbit relation of an action of a group $\Gamma$ on a set $K$ is denoted by $R_\Gamma^K$.
+
+\subsection{The incidence theorem}\label{sec:msr-incidence}
+
+\begin{lemma}\label{lem:msr-continuous-maps}
+\uses{def:bgt-polish-space, def:dsp-borel-definable}
+\begin{enumerate}
+\item[(a)] The space $C(A,B)$ of continuous maps from a compact metrisable space $A$ to a Polish space $B$ is Polish in the compact-open topology.
+\item[(b)] Let a countable group $\Gamma$ act by Borel maps on a standard Borel space $K$, and let $P$ be a standard Borel space. The relation on $P\times K$ in which $(p,z)$ is equivalent to $(p',z')$ if $p=p'$ and $z'\in\Gamma z$ is strongly idealistic.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksIncidence.lean#L59-L65}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.polishSpace\_continuousMap}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksIncidence.lean#L37-L55}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.stronglyIdealistic\_prod\_orbit}}.
+\end{lemma}
+
+\begin{proof}
+\uses{}
+(a) If $d$ is a complete metric for $B$, then $\sup_ad(f(a),g(a))$ is a complete metric for $C(A,B)$. The space is separable because $A$ and $B$ have countable bases.
+
+(b) This is the orbit relation of the Borel action of the discrete group $\Gamma$ on $P\times K$ with $g(p,z)=(p,gz)$. It is Borel, since it is a countable union of Borel graphs. So it is strongly idealistic, see Definition~\ref{def:dsp-borel-definable}.
+\end{proof}
+
+\begin{theorem}[Incidence theorem, after {\cite[Theorem~15.15]{LupiniDixmierSpectra2026}}]\label{thm:msr-incidence}
+\uses{def:rdp-principle, def:dsp-borel-reducibility, def:dsp-borel-definable, def:dsp-measurable-embedding}
+Assume the reading principle. Let $E$ be a Borel equivalence relation on a standard Borel space $X$. Let $F$ be a strongly idealistic equivalence relation on a Polish space $Y$ that is a countable union of closed subsets of $Y\times Y$. Let a countable group $\Gamma$ act by Borel maps on a standard Borel space $K$. Suppose that there is a Borel map $a\colon C\times K\to X$ with
+\[
+a(s,z)\mathrel{E}a(s',z')\quad\Longleftrightarrow\quad s=s'\text{ and }z'\in\Gamma z,
+\]
+and that $R_\Gamma^K$ is not Borel reducible to $F$. Then $X/E\not\cong_{\mathrm{q}}Y/F$.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksIncidence.lean#L73-L236}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.isEmpty\_quotientEquiv\_of\_sacksReading}}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:msr-continuous-maps, thm:rdp-sections, lem:rdp-transfer, thm:dsp-kechris-macdonald, thm:cuc-ideals, prop:bgt-countably-separated-cantor}
+Suppose that $h\colon X/E\to Y/F$ is an isomorphism of measurable spaces. We show that $R_\Gamma^K$ is Borel reducible to $F$. Let $T=C(C,C)$. There are injective Borel maps $b\colon T\to C$ and $\theta\colon K\to C$.
+
+\emph{The set $S$.} For $t\in C$ let $S_t\subseteq X$ be the set of all $x$ such that $x\mathrel{E}a(b(\varphi),z)$ for some $\varphi\in T$ and $z\in K$ with $\varphi(\theta(z))=t$. We claim that $S=\{(t,x):x\in S_t\}$ is a Borel subset of $C\times X$. Consider the relation on $(C\times T)\times K$ in which $(t,\varphi,z)$ and $(t',\varphi',z')$ are equivalent if $(t,\varphi)=(t',\varphi')$ and $z'\in\Gamma z$. It is strongly idealistic by Lemma~\ref{lem:msr-continuous-maps}. The map $(t,\varphi,z)\mapsto(t,a(b(\varphi),z))$ is a Borel reduction of it to the product of the equality relation of $C$ and $E$. The set
+\[
+A=\{(t,\varphi,z):\varphi(\theta(gz))=t\text{ for some }g\in\Gamma\}
+\]
+is Borel and invariant, and $S$ is the saturation of its image. So $S$ is Borel by Theorem~\ref{thm:dsp-kechris-macdonald}.
+
+\emph{The parameter.} The sets $S_t$ are $E$-invariant. As in Section~\ref{sec:rdp-quotients} let $S^h_t$ be the set of all $y\in Y$ such that $[y]_F=h([x]_E)$ for some $x\in S_t$. By Theorem~\ref{thm:rdp-sections} there is an injective map $\varepsilon\in T$ such that $\{(\tau,y):y\in S^h_{\varepsilon(\tau)}\}$ is Borel. We consider the copy of $R_\Gamma^K$ with the parameter $\varepsilon$, that is, the reduction $k\colon K\to X$ with $k(z)=a(b(\varepsilon),z)$. By Theorem~\ref{thm:dsp-kechris-macdonald} the saturation of $k(K)$ is Borel. So by Lemma~\ref{lem:rdp-transfer}(a) the set $H$ of all $y\in Y$ such that $[y]_F=h([k(z)]_E)$ for some $z\in K$ is Borel.
+
+\emph{The graph.} Let
+\[
+W=\{(z,y)\in K\times Y:y\in H\text{ and }y\in S^h_{\varepsilon(\theta(z))}\}.
+\]
+This is a Borel set. We claim that $(z,y)\in W$ if and only if $[y]_F=h([k(z)]_E)$. If the equation holds, then $y\in H$. Moreover $k(z)\in S_t$ for $t=\varepsilon(\theta(z))$, by the choice $\varphi=\varepsilon$. So $(z,y)\in W$. Conversely, let $(z,y)\in W$. There are $z'\in K$ with $[y]_F=h([k(z')]_E)$, and $\varphi\in T$ and $z''\in K$ with $\varphi(\theta(z''))=\varepsilon(\theta(z))$ and $[y]_F=h([a(b(\varphi),z'')]_E)$. As $h$ is injective, $a(b(\varphi),z'')\mathrel{E}a(b(\varepsilon),z')$. Hence $\varphi=\varepsilon$ and $z'\in\Gamma z''$. Now $\varepsilon(\theta(z''))=\varepsilon(\theta(z))$, so $z''=z$. Therefore $z'\in\Gamma z$ and $[y]_F=h([k(z)]_E)$.
+
+\emph{The reduction.} Every section $W_z$ is a class of $F$. Since $F$ is strongly idealistic, Theorem~\ref{thm:cuc-ideals} applies to the complements of the filters on the classes. There is a Borel map $f\colon K\to Y$ with $(z,f(z))\in W$ for all $z$. Then $f(z)\mathrel{F}f(z')$ if and only if $h([k(z)]_E)=h([k(z')]_E)$, if and only if $k(z)\mathrel{E}k(z')$, if and only if $z'\in\Gamma z$. So $f$ reduces $R_\Gamma^K$ to $F$, a contradiction.
+\end{proof}
+
+The proof is a diagonal argument. The parameter $\varepsilon$ is found after the set $S$ is defined, but $S$ was built from the copies for all continuous maps. The section $S_{\varepsilon(\theta(z))}$ meets the copy with the parameter $\varepsilon$ exactly in the class of $k(z)$. So the Borel set of Theorem~\ref{thm:rdp-sections} describes the graph of the map that $h$ induces on this copy.
+
+\subsection{The free group C*-algebra and nuclear algebras}\label{sec:msr-spectra}
+
+\begin{lemma}\label{lem:msr-free-action}
+\uses{def:nex-full-group-algebra, def:dsp-spectrum, def:dsp-borel-reducibility}
+Let a countable group $\Gamma$ act freely by homeomorphisms on a compact metrisable space $K$. There is a Borel map $a$ from $C\times K$ to the space of pure states of $C^*(F)$ such that $a(s,z)\mathrel{F_{C^*(F)}}a(s',z')$ if and only if $s=s'$ and $z'\in\Gamma z$.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L47-L76}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_reduction\_prod\_orbit\_freeCStar}}.
+\end{lemma}
+
+\begin{proof}
+\uses{prop:dsp-point-representations, thm:usp-free, prop:dsp-gns-presentation}
+Let $\Gamma$ act on $C\times K$ by $g(s,z)=(s,gz)$. This action is free. Proposition~\ref{prop:dsp-point-representations} is true for every free action of a countable group by homeomorphisms on a compact metrisable space, with the same proof. So the orbit relation of $C\times K$ is Borel reducible to the equivalence of pure states of the separable C*-algebra $C(C\times K)\rtimes_r\Gamma$. By Theorem~\ref{thm:usp-free} the latter is Borel reducible to the equivalence of pure states of $C^*(F)$.
+\end{proof}
+
+\begin{theorem}\label{thm:msr-spectra}
+\uses{def:rdp-principle, def:nex-full-group-algebra, def:tnn-nuclear, def:dsp-spectrum, def:dsp-measurable-embedding, def:dsp-borel-reducibility}
+Assume the reading principle.
+\begin{enumerate}
+\item[(a)] If $D$ is a separable C*-algebra such that $F_D$ is Borel reducible to $F_{M_{2^\infty}}$, then $Q_{C^*(F)}\not\cong_{\mathrm{q}}Q_D$.
+\item[(b)] The spectrum of $C^*(F)$ is not isomorphic, as a measurable space, to the spectrum of any separable nuclear C*-algebra. In particular $Q_{C^*(F)}\not\cong_{\mathrm{q}}Q_{M_{2^\infty}}$.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L82-L109}{\texttt{Toolkit.Foundations.Topology.SacksReading.not\_spectrumMeasurableEquiv}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L122-L125}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not\_spectrumMeasurableEquiv\_nuclear}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L129-L131}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not\_spectrumMeasurableEquiv\_freeCStar\_car}}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:msr-incidence, lem:msr-free-action, lem:dsp-compact-action, thm:dsp-kazhdan-sl3, prop:dsp-af-averaging, thm:dsp-collapse, lem:dsp-pure-state-fsigma, prop:dsp-gns-presentation, thm:cpa-spectra}
+(a) By Proposition~\ref{prop:dsp-gns-presentation} we may replace the spectra by the quotients of the spaces of pure states. We apply Theorem~\ref{thm:msr-incidence} to $E=F_{C^*(F)}$ and to $F_D$ in place of $F$. By Lemma~\ref{lem:dsp-pure-state-fsigma} the relation $F_D$ is a countable union of closed sets, and it is the orbit relation of a continuous action of a Polish group, so it is strongly idealistic.
+
+Let $\Gamma=\mathrm{SL}_3(\mathbb{Z})$, and let $K$ be the dyadic completion of $\Gamma$. The action of $\Gamma$ on $K$ is free, so Lemma~\ref{lem:msr-free-action} gives the map $a$. It remains to show that $R_\Gamma^K$ is not Borel reducible to $F_D$. Otherwise there is a Borel reduction $f$ of $R_\Gamma^K$ to $F_{M_{2^\infty}}$. The action is ergodic for the normalised Haar measure, and $\Gamma$ has property~(T). By Proposition~\ref{prop:dsp-af-averaging} and Theorem~\ref{thm:dsp-collapse} almost all points of $K$ are mapped by $f$ into one class of $F_{M_{2^\infty}}$. So almost all points of $K$ belong to one orbit of $\Gamma$. This is impossible, because the orbits are countable and the measure has no atoms.
+
+(b) If $D$ is nuclear, then $F_D$ is Borel reducible to $F_{M_{2^\infty}}$ by Theorem~\ref{thm:cpa-spectra}(a).
+\end{proof}
+
+\begin{corollary}\label{cor:msr-simple}
+\uses{def:rdp-principle, def:cre-toeplitz, def:dsp-spectrum, def:dsp-measurable-embedding, def:lim-classes}
+Assume the reading principle. The simple algebra $\mathcal{U}$ of Section~\ref{sec:usp-universal} and the CAR algebra $M_{2^\infty}$ satisfy $Q_{\mathcal{U}}\not\cong_{\mathrm{q}}Q_{M_{2^\infty}}$. So there are two separable unital simple C*-algebras that are not of type~I and whose spectra are not isomorphic as measurable spaces.
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L136-L138}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.SacksReading.not\_spectrumMeasurableEquiv\_universalSimpleAlgebra\_car}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksNegative.lean#L142-L148}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.SacksReading.exists\_simple\_not\_spectrumMeasurableEquiv}}.
+\end{corollary}
+
+\begin{proof}
+\uses{thm:msr-spectra, thm:usp-equivalent, thm:usp-universal, thm:tnn-matrix-limits}
+The statements $Q_{\mathcal{U}}\cong_{\mathrm{q}}Q_{M_{2^\infty}}$ and $Q_{C^*(F)}\cong_{\mathrm{q}}Q_{M_{2^\infty}}$ are equivalent by Theorem~\ref{thm:usp-equivalent}, and the second one is false by Theorem~\ref{thm:msr-spectra}. Both algebras are separable, unital, simple and not of type~I by Theorems~\ref{thm:usp-universal} and~\ref{thm:tnn-matrix-limits}.
+\end{proof}
+
+\subsection{The question of Dixmier}\label{sec:msr-independence}
+
+Let $\Phi$ be the assertion that $Q_A\cong_{\mathrm{q}}Q_B$ for all simple separable C*-algebras $A$ and $B$ that are not of type~I.
+
+\begin{theorem}\label{thm:msr-model}
+\uses{def:srm-coded, def:srm-standard, def:cst-model, def:dsp-spectrum, def:dsp-measurable-embedding}
+\begin{enumerate}
+\item[(a)] If the coded reading principle of Definition~\ref{def:srm-coded} holds for the graphs of all functions $C\to C$ relative to $C$, then $\Phi$ is false.
+\item[(b)] If there is an inaccessible cardinal, then there is a countable model of ZFC with standard natural numbers that satisfies the coded reading principle.
+\item[(c)] The continuum hypothesis implies $\Phi$. If there is an inaccessible cardinal, then there is a countable model of ZFC in which the continuum hypothesis holds.
+\end{enumerate}
+% lean-link
+\par\noindent Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksConsistency.lean#L40-L45}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_simple\_not\_spectrumMeasurableEquiv\_of\_codedReading}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/SacksConsistency.lean#L33-L36}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_countable\_zfcModel\_reading}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/CHPureStateSpectra.lean#L93-L106}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.nonempty\_pureStateQuotientEquiv\_of\_CH}}; Formalised in the PaperFormalizer toolkit as \href{https://github.com/eulogica/PaperFormalizerToolkit/blob/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate/GodelConsistencyCH.lean#L30-L43}{\texttt{Papers.DixmierSpectra260926319v2.Certificate.exists\_countable\_zfcModel\_internalCH}}.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:srm-coded, cor:msr-simple, thm:srm-model, thm:dsp-ch-spectra, thm:cst-ch, cor:cst-countable-model}
+Part~(a) follows from Theorem~\ref{thm:srm-coded} and Corollary~\ref{cor:msr-simple}, part~(b) is Theorem~\ref{thm:srm-model}, and part~(c) follows from Theorems~\ref{thm:dsp-ch-spectra} and~\ref{thm:cst-ch} and Corollary~\ref{cor:cst-countable-model}.
+\end{proof}
+
+\begin{remark}[Independence]\label{rem:msr-status}
+\uses{thm:msr-model, rem:srm-status, rem:cst-goedel}
+Theorem~\ref{thm:msr-model} contains the two halves of the theorem of Lupini that $\Phi$ is independent of ZFC (Theorem~\ref{thm:dsp-measurable-dixmier}). To obtain the independence from it, one interprets theorems of ZFC in the models. By Remark~\ref{rem:srm-status} the model of part~(b) satisfies the reading principle. Corollary~\ref{cor:msr-simple} is a theorem of ZFC, so $\Phi$ is false in this model. Similarly $\Phi$ is true in the model of part~(c). Hence neither $\Phi$ nor its negation can be proved in ZFC, provided that ZFC is consistent; as in Remark~\ref{rem:cst-goedel}, no inaccessible cardinal is needed for this conclusion. The interpretation in the models and the conclusion on formal proofs are not formalised.
+
+The paper proves that $\Phi$ fails in the extension of a model of ZFC and the generalised continuum hypothesis by the countable-support iteration of Sacks forcing of length $\omega_2$. Its proof works in the extension and uses names of continuous maps throughout. Here the part that depends on the extension is separated in the reading principle. The successor cardinal of the continuum takes the place of $\omega_2$, and no hypothesis on cardinal arithmetic is needed.
+\end{remark}
+
+% formalisation-note
+\noindent Every theorem and lemma of this entry is proved in Lean in the PaperFormalizer toolkit (\href{https://github.com/eulogica/PaperFormalizerToolkit/tree/9b008cc3dce4a77856ce35b39046bc227a2848d9/Papers/DixmierSpectra260926319v2/Certificate}{commit \texttt{9b008cc}}, Lean 4.33.0 with Mathlib), in the files \texttt{SacksIncidence}, \texttt{SacksNegative} and \texttt{SacksConsistency} of \texttt{Papers/DixmierSpectra260926319v2/Certificate}. The declarations depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In Lean nuclear algebras are the algebras with the completely positive approximation property, which is equivalent by Theorem~\ref{thm:cpa-equivalence}, and a universe of types takes the place of the inaccessible cardinal. Not formalised is what Remark~\ref{rem:msr-status} describes, namely the interpretation of theorems in the models and the statement on formal proofs.
